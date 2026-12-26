@@ -40,7 +40,7 @@
     background: rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 20px;
     font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
   }
-  .container { max-width: 740px; margin: 0 auto; padding: 14px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 14px; }
   .card {
     background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px;
     box-shadow: 0 6px 20px rgba(80,50,110,0.07); border: 1px solid rgba(142,84,199,0.08);
@@ -51,7 +51,7 @@
     border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
     border: 1px solid rgba(142,84,199,0.12);
   }
-  .avatar-wrap { width: 66px; height: 66px; flex-shrink: 0; animation: floaty 3s ease-in-out infinite; }
+  .avatar-wrap { width: 64px; height: 64px; flex-shrink: 0; animation: floaty 3s ease-in-out infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   .speech { flex: 1; }
   .speech .en { font-weight: 800; font-size: 14px; direction: ltr; text-align: left; color: var(--primary-dark); }
@@ -67,6 +67,13 @@
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
   .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 12px; font-size: 16px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lesson-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .lesson-pill {
+    flex-shrink: 0; padding: 8px 13px; border-radius: 20px; background: var(--primary-soft);
+    color: var(--primary-dark); font-size: 12px; font-weight: 800; cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .lesson-pill.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
   .game-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
   .game-tile {
     padding: 12px 10px; border-radius: 15px; background: var(--primary-soft); color: var(--primary-dark);
@@ -93,6 +100,14 @@
   .vocab-item {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 12px 14px; border-radius: 15px; background: var(--bg); margin-bottom: 8px;
+  }
+  .wb-card {
+    background: var(--bg); border-radius: 15px; padding: 14px; margin-bottom: 10px;
+    border-right: 4px solid var(--primary);
+  }
+  .wb-ans {
+    background: var(--ok-bg); border: 1px solid var(--ok); color: #196947;
+    border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; font-weight: 700;
   }
   .en-text { direction: ltr; text-align: left; }
   .word-chip {
@@ -253,11 +268,10 @@
     <button class="btn btn-soft btn-sm" style="margin-bottom:10px;" onclick="backToUnits()">← العودة للوحدات</button>
     <h2 id="unitTitle" style="font-size:18px;margin:4px 0 12px;"></h2>
     <div class="tabs" id="stageTabs">
-      <button class="tab active" onclick="showStage('vocab')">1. المعاني</button>
-      <button class="tab" onclick="showStage('read')">2. القراءة والقواعد</button>
-      <button class="tab" onclick="showStage('build')">3. تركيب الجمل</button>
-      <button class="tab" onclick="showStage('games')">4. الألعاب (10) 🎮</button>
-      <button class="tab" onclick="showStage('quiz')">5. اختبار لا محدود ♾️</button>
+      <button class="tab active" onclick="showStage('lessons')">1. الدروس المرقّمة 📑</button>
+      <button class="tab" onclick="showStage('workbook')">2. كتاب التمارين والحلول 📘</button>
+      <button class="tab" onclick="showStage('games')">3. الألعاب والمسابقات (10) 🎮</button>
+      <button class="tab" onclick="showStage('quiz')">4. اختبار لا محدود ♾️</button>
     </div>
     <div id="stageContent"></div>
   </div>
@@ -269,7 +283,7 @@
     <div style="font-size:36px;margin-bottom:6px;">🔐</div>
     <h3 style="margin:0 0 6px;color:var(--primary-dark);">تفعيل الوحدات الكاملة</h3>
     <p id="unlockDesc" style="font-size:13px;color:var(--muted);margin:0 0 12px;">
-      الوحدة الأولى مجانية للتجربة! أدخل كود التفعيل لفتح جميع الوحدات والـ 10 ألعاب والاختبارات اللا محدودة.
+      الوحدة الأولى مجانية للتجربة! أدخل كود التفعيل لفتح جميع الوحدات والدروس وكتاب التمارين والألعاب الـ 10.
     </p>
     <input class="input-box ltr" id="codeInput" placeholder="مثال: G7S1-2026 أو ALL-VIP-2026" style="text-align:center;font-weight:800;" />
     <div id="unlockMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;"></div>
@@ -283,7 +297,7 @@
 <script>
   window.CURRICULUM = window.CURRICULUM || {};
 
-  // === أكواد التفعيل الرسمية (تعمل بدون إنترنت — يمكنك تعديلها كما تشائين) ===
+  // === أكواد التفعيل الرسمية (تعمل بدون إنترنت) ===
   const ACTIVATION_CODES = {
     "ALL-VIP-2026": "ALL",
     "G5S1-2026": "g5_s1",
@@ -294,7 +308,6 @@
     "G7S2-2026": "g7_s2"
   };
   const UNLOCK_STORAGE_KEY = "eng_unlocked_books_v1";
-  let pendingUnlockBook = null;
 
   function getUnlockedBooks() {
     try { return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"); }
@@ -305,29 +318,21 @@
     return list.includes("ALL") || list.includes(bookKey);
   }
   function openUnlockModal(bookKey) {
-    pendingUnlockBook = bookKey;
     document.getElementById("codeInput").value = "";
     document.getElementById("unlockMsg").innerText = "";
     document.getElementById("unlockModal").classList.remove("hidden");
   }
-  function closeUnlockModal() {
-    document.getElementById("unlockModal").classList.add("hidden");
-  }
+  function closeUnlockModal() { document.getElementById("unlockModal").classList.add("hidden"); }
   function verifyActivationCode() {
     const code = (document.getElementById("codeInput").value || "").trim().toUpperCase();
     const msg = document.getElementById("unlockMsg");
     const target = ACTIVATION_CODES[code];
     if (!target) {
-      msg.style.color = "var(--bad)";
-      msg.innerText = "❌ الكود غير صحيح، تأكد من كتابته بشكل سليم.";
-      playChime('lose');
-      return;
+      msg.style.color = "var(--bad)"; msg.innerText = "❌ الكود غير صحيح، تأكد من كتابته بشكل سليم.";
+      playChime('lose'); return;
     }
     const list = getUnlockedBooks();
-    if (!list.includes(target)) {
-      list.push(target);
-      localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(list));
-    }
+    if (!list.includes(target)) { list.push(target); localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(list)); }
     msg.style.color = "var(--ok)";
     msg.innerText = target === "ALL" ? "✅ تم تفعيل جميع الصفوف بنجاح!" : "✅ تم تفعيل هذا الفصل بنجاح!";
     celebrate(20, "Congratulations! All units are now unlocked!");
@@ -371,21 +376,17 @@
   const PRAISE_EN = ["Brilliant! You nailed it!", "Amazing job! Keep shining!", "Awesome work! You are a star!", "Fantastic! Perfect answer!", "Super smart! Well done!"];
   const PRAISE_AR = ["رائع جداً! إجابة متقنة!", "عمل مذهل! واصل التألق!", "ممتاز! أنت نجم الدرس!", "إجابة مثالية وصحيحة!", "أحسنت يا بطل!"];
 
-  // === إدارة حسابات الطلاب وحفظ التقدم محلياً ===
+  // === إدارة حسابات الطلاب ===
   const PROFILES_KEY = 'eng_student_profiles_v1';
   const ACTIVE_KEY = 'eng_active_student_v1';
   let loginCharChoice = 'girl';
-
-  function loadProfiles() {
-    try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}'); }
-    catch (e) { return {}; }
-  }
+  function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}'); } catch (e) { return {}; } }
   function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
 
   let state = {
     student: null, char: 'girl', score: 0, streak: 0, completed: [],
     bookKey: null, unit: null, compEn: "Hello! Ready to learn and play?",
-    activeGame: 1, flashFlip: false, gIdx: 0, quizPool: []
+    activeLesson: 1, activeGame: 1, flashFlip: false, gIdx: 0, quizPool: []
   };
 
   function pickLoginChar(type) {
@@ -394,76 +395,52 @@
     document.getElementById('loginBoy').classList.toggle('selected', type === 'boy');
     document.body.className = type === 'boy' ? 'theme-boy' : '';
   }
-
   function renderSavedStudents() {
     const profiles = loadProfiles(), names = Object.keys(profiles), wrap = document.getElementById('savedStudentsWrap');
     if (!names.length) { wrap.innerHTML = ''; return; }
     wrap.innerHTML = `<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">أو اختر اسماً مسجّلاً مسبقاً:</div>` +
       names.map(n => `<span class="student-chip" onclick="quickLogin('${esc(n)}')">👤 ${n} (${profiles[n].score || 0} ⭐)</span>`).join('');
   }
-
   function quickLogin(name) {
     document.getElementById('studentNameInput').value = name;
-    const p = loadProfiles()[name];
-    if (p && p.char) pickLoginChar(p.char);
-    loginStudent();
+    const p = loadProfiles()[name]; if (p && p.char) pickLoginChar(p.char); loginStudent();
   }
-
   function loginStudent() {
     const raw = (document.getElementById('studentNameInput').value || '').trim();
     if (!raw) { showToast('يرجى كتابة اسم الطالب أولاً ✍️'); return; }
     const profiles = loadProfiles();
     if (!profiles[raw]) profiles[raw] = { score: 0, char: loginCharChoice, streak: 0, completed: [] };
     else profiles[raw].char = profiles[raw].char || loginCharChoice;
-    saveProfiles(profiles);
-    localStorage.setItem(ACTIVE_KEY, raw);
+    saveProfiles(profiles); localStorage.setItem(ACTIVE_KEY, raw);
     applyStudentProfile(raw, profiles[raw]);
   }
-
   function applyStudentProfile(name, profile) {
-    state.student = name;
-    state.char = profile.char || 'girl';
-    state.score = profile.score || 0;
-    state.streak = profile.streak || 0;
-    state.completed = Array.isArray(profile.completed) ? profile.completed : [];
+    state.student = name; state.char = profile.char || 'girl'; state.score = profile.score || 0;
+    state.streak = profile.streak || 0; state.completed = Array.isArray(profile.completed) ? profile.completed : [];
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
     document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
     document.getElementById('studentBadge').innerText = '👤 ' + name;
-    document.getElementById('studentBadge').classList.remove('hidden');
-    document.getElementById('leaderBtn').classList.remove('hidden');
-    document.getElementById('switchBtn').classList.remove('hidden');
-    document.getElementById('homeBtn').classList.remove('hidden');
-    updateScoreUI();
-    document.getElementById('loginView').classList.add('hidden');
-    goHome();
-    const msg = `Welcome ${name}! Let's learn English!`;
-    setComp(msg, `أهلاً يا ${name}! هيا نتعلّم الإنجليزية ونحصد النجوم!`);
-    speak(msg);
+    ['studentBadge','leaderBtn','switchBtn','homeBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    updateScoreUI(); document.getElementById('loginView').classList.add('hidden'); goHome();
+    const msg = `Welcome ${name}! Let's learn lesson by lesson!`;
+    setComp(msg, `أهلاً يا ${name}! هيا نتعلّم درساً بدرس معاً!`); speak(msg);
   }
-
   function persistCurrentProfile() {
     if (!state.student) return;
     const profiles = loadProfiles();
     profiles[state.student] = { score: state.score, char: state.char, streak: state.streak, completed: state.completed };
     saveProfiles(profiles);
   }
-
   function logoutStudent() {
-    localStorage.removeItem(ACTIVE_KEY);
-    state.student = null;
+    localStorage.removeItem(ACTIVE_KEY); state.student = null;
     ['studentBadge','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('loginView').classList.remove('hidden');
-    renderSavedStudents();
+    document.getElementById('loginView').classList.remove('hidden'); renderSavedStudents();
   }
-
   function markUnitCompleted(unitId) {
     if (!unitId || state.completed.includes(unitId)) return;
-    state.completed.push(unitId);
-    persistCurrentProfile();
-    updateScoreUI();
+    state.completed.push(unitId); persistCurrentProfile(); updateScoreUI();
   }
-
   function updateScoreUI() {
     document.getElementById('scoreBadge').innerText = '⭐ ' + state.score;
     document.getElementById('streakBadge').innerText = '🔥 ' + state.streak;
@@ -478,11 +455,8 @@
   function openLeaderboard() {
     const profiles = loadProfiles();
     const list = Object.keys(profiles).map(name => ({
-      name,
-      score: profiles[name].score || 0,
-      completed: (profiles[name].completed || []).length
+      name, score: profiles[name].score || 0, completed: (profiles[name].completed || []).length
     })).sort((a, b) => b.score - a.score || b.completed - a.completed);
-
     const medals = ['🥇', '🥈', '🥉'];
     document.getElementById('leaderboardList').innerHTML = list.length
       ? list.map((s, i) => `
@@ -497,14 +471,13 @@
           <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">⭐ ${s.score}</span>
         </div>`).join('')
       : '<p style="text-align:center;color:var(--muted);">لا يوجد طلاب مسجّلون بعد.</p>';
-
     document.getElementById('homeView').classList.add('hidden');
     document.getElementById('unitsView').classList.add('hidden');
     document.getElementById('unitView').classList.add('hidden');
     document.getElementById('leaderboardView').classList.remove('hidden');
   }
 
-  // === مؤثرات صوتية مدمجة تعمل بدون إنترنت ===
+  // === الصوت والاحتفال ===
   let audioCtx = null;
   function getCtx() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -560,6 +533,51 @@
   function speakComp() { speak(state.compEn); }
   function esc(s) { return String(s || '').replace(/'/g, "\\'"); }
 
+  // === بناء الدروس المرقّمة وأفكار كتاب التمارين تلقائياً من بيانات الوحدة ===
+  function getWorkbookExercises(u) {
+    if (Array.isArray(u.workbook) && u.workbook.length) return u.workbook;
+    const out = [], vocab = u.vocab || [], builder = u.builder || [], quiz = u.quiz || [];
+    if (vocab.length >= 2) {
+      const sample = vocab.slice(0, Math.min(4, vocab.length));
+      out.push({
+        lesson: "Lesson 1 – Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية واستخدم واحدة منها في جملة مفيدة:",
+        prompt: sample.map(v => v.en).join("  •  "),
+        answer: sample.map(v => `${v.en}: ${v.ar}`).join(" | "),
+        tip: "تدرب على كتابة كل كلمة 3 مرات مع سماع نطقها البريطاني."
+      });
+    }
+    if (vocab.length >= 1 && vocab[0].ex) {
+      const v = vocab[0];
+      out.push({
+        lesson: "Lesson 2 – Complete the Sentence",
+        task: "أكمل الفراغ بالكلمة المناسبة من صندوق المفردات:",
+        prompt: v.ex.replace(new RegExp(v.en, 'i'), '________'),
+        answer: `${v.en} — (${v.ex})`,
+        tip: "اقرأ الجملة كاملة قبل اختيار الكلمة لفهم السياق الصحيح."
+      });
+    }
+    if (quiz.length) {
+      out.push({
+        lesson: "Lesson 3 – Grammar Practice",
+        task: "أجب عن سؤال القواعد التالي ثم تحقق من الشرح:",
+        prompt: `${quiz[0].q} (${quiz[0].options.join(' / ')})`,
+        answer: `الإجابة: ${quiz[0].options[quiz[0].correct]} — الشرح: ${quiz[0].exp}`,
+        tip: "ركز على الكلمات الدالة (مثل زمن الجملة أو الفاعل مفرد أم جمع)."
+      });
+    }
+    if (builder.length) {
+      out.push({
+        lesson: "Lesson 4 – Word Order & Writing",
+        task: `رتّب الكلمات لتكوين جملة صحيحة بمعنى: (${builder[0].ar})`,
+        prompt: [...builder[0].words].sort(() => Math.random() - 0.5).join(" / "),
+        answer: builder[0].en,
+        tip: "ابدأ دائماً بالفاعل ثم الفعل ثم التكملة، ولا تنسَ الحرف الكبير والنقطة."
+      });
+    }
+    return out;
+  }
+
   function generateInfiniteQuestions(unit, count = 8) {
     const out = [], vocab = unit.vocab || [], baseQuiz = unit.quiz || [];
     baseQuiz.forEach(q => out.push({ ...q }));
@@ -611,47 +629,107 @@
     document.getElementById('unitsView').classList.remove('hidden');
     document.getElementById('unitView').classList.add('hidden');
     document.getElementById('leaderboardView').classList.add('hidden');
-    setComp("Choose a unit to start!", "اختر وحدة لتبدأ التعلّم واللعب!");
+    setComp("Choose a unit to start!", "اختر وحدة لتبدأ الدروس المرقّمة!");
   }
   function backToUnits() { openBook(state.bookKey, document.getElementById('bookTitle').innerText); }
   function openUnit(idx) {
     state.unit = window.CURRICULUM[state.bookKey][idx];
+    state.activeLesson = 1;
     document.getElementById('unitTitle').innerText = state.unit.title;
     document.getElementById('unitsView').classList.add('hidden');
     document.getElementById('unitView').classList.remove('hidden');
-    showStage('vocab');
+    showStage('lessons');
   }
 
   function showStage(stage) {
-    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['vocab','read','build','games','quiz'][i] === stage));
-    const box = document.getElementById('stageContent'), u = state.unit;
-    if (stage === 'vocab') {
-      box.innerHTML = `<div class="card">` + u.vocab.map(v => `
-        <div class="vocab-item"><div>
+    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['lessons','workbook','games','quiz'][i] === stage));
+    const box = document.getElementById('stageContent');
+    if (stage === 'lessons') renderLessonsStage(box);
+    else if (stage === 'workbook') renderWorkbookStage(box);
+    else if (stage === 'games') renderGamesHub(box);
+    else if (stage === 'quiz') renderInfiniteQuiz(box);
+  }
+
+  function pickLesson(num) {
+    state.activeLesson = num;
+    renderLessonsStage(document.getElementById('stageContent'));
+  }
+
+  function renderLessonsStage(box) {
+    const u = state.unit, g = u.grammar || { title:'', intro:'', rules:[] };
+    const lessonTabs = [
+      { n: 1, label: "Lesson 1: المعاني" },
+      { n: 2, label: "Lesson 2: القراءة" },
+      { n: 3, label: "Lesson 3: القواعد" },
+      { n: 4, label: "Lesson 4: تركيب الجمل" },
+      { n: 5, label: "Lesson 5: مراجعة" }
+    ];
+    let body = `<div class="lesson-pills">` +
+      lessonTabs.map(l => `<button class="lesson-pill ${state.activeLesson===l.n?'active':''}" onclick="pickLesson(${l.n})">${l.label}</button>`).join('') +
+      `</div>`;
+
+    if (state.activeLesson === 1) {
+      setComp("Lesson 1: Listen and repeat each word!", "الدرس 1: استمع لكل كلمة وكرّرها لحفظها بسهولة.");
+      body += `<div class="card"><h3 style="margin-top:0;">📑 Lesson 1: مفردات الدرس والنطق</h3>` +
+        u.vocab.map(v => `<div class="vocab-item"><div>
           <div class="en-text" style="font-weight:800;font-size:16px;">${v.en} <span style="font-weight:400;font-size:12px;color:var(--muted);">${v.ph || ''}</span></div>
           <div style="font-size:14px;color:var(--primary-dark);font-weight:700;">${v.ar}</div>
           <div class="en-text" style="font-size:12px;color:var(--muted);margin-top:2px;">${v.ex || ''}</div>
         </div><button class="btn btn-icon" onclick="speak('${esc(v.en)}')">🔊</button></div>`).join('') + `</div>`;
-    } else if (stage === 'read') {
-      const g = u.grammar || { title:'', intro:'', rules:[] };
-      box.innerHTML = `<div class="card"><h3 style="margin-top:0;">📖 القراءة والترجمة</h3>
-        ${u.reading.map(r => `<div class="vocab-item"><div><div class="en-text" style="font-weight:800;">${r.en}</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${r.ar}</div></div><button class="btn btn-icon" onclick="speak('${esc(r.en)}')">🔊</button></div>`).join('')}
-      </div><div class="card"><h3 style="margin-top:0;">💡 ${g.title}</h3><p>${g.intro}</p>
-        ${g.rules.map(rl => `<div style="background:var(--bg);padding:12px;border-radius:14px;margin-bottom:8px;"><div style="font-weight:800;">${rl.heading}</div><div style="font-size:13px;margin:4px 0;">${rl.desc}</div><div class="en-text" style="font-size:13px;color:var(--primary-dark);font-weight:700;">${rl.example}</div></div>`).join('')}
-      </div>`;
-    } else if (stage === 'build') {
-      box.innerHTML = u.builder.map((b, bi) => `
+    } else if (state.activeLesson === 2) {
+      setComp("Lesson 2: Read aloud and follow the translation!", "الدرس 2: اقرأ الجمل بصوت عالٍ وتابع الترجمة.");
+      body += `<div class="card"><h3 style="margin-top:0;">📑 Lesson 2: القراءة والترجمة</h3>` +
+        u.reading.map(r => `<div class="vocab-item"><div><div class="en-text" style="font-weight:800;">${r.en}</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${r.ar}</div></div><button class="btn btn-icon" onclick="speak('${esc(r.en)}')">🔊</button></div>`).join('') + `</div>`;
+    } else if (state.activeLesson === 3) {
+      setComp("Lesson 3: Master the grammar rule!", "الدرس 3: ركّز على القاعدة الأساسية وأمثلتها.");
+      body += `<div class="card"><h3 style="margin-top:0;">📑 Lesson 3: ${g.title}</h3><p>${g.intro}</p>` +
+        g.rules.map(rl => `<div style="background:var(--bg);padding:12px;border-radius:14px;margin-bottom:8px;">
+          <div style="font-weight:800;">${rl.heading}</div>
+          <div style="font-size:13px;margin:4px 0;">${rl.desc}</div>
+          <div class="en-text" style="font-size:13px;color:var(--primary-dark);font-weight:700;">${rl.example}</div>
+        </div>`).join('') + `</div>`;
+    } else if (state.activeLesson === 4) {
+      setComp("Lesson 4: Put the words in order!", "الدرس 4: ركّب الجمل بالترتيب الصحيح.");
+      body += u.builder.map((b, bi) => `
         <div class="card"><div style="font-weight:800;margin-bottom:6px;">${b.ar}</div>
           <div class="answer-box" id="ans_${bi}"></div>
           <div>${[...b.words].sort(()=>Math.random()-0.5).map((w, wi) => `<span class="word-chip" id="ch_${bi}_${wi}" onclick="pickWord(${bi},${wi},'${esc(w)}')">${w}</span>`).join('')}</div>
           <div style="margin-top:10px;display:flex;gap:8px;"><button class="btn btn-sm" onclick="checkBuild(${bi})">تحقق ✅</button><button class="btn btn-sm btn-soft" onclick="resetBuild(${bi})">إعادة 🔄</button></div>
           <div id="bres_${bi}" style="margin-top:8px;font-weight:800;font-size:13px;"></div>
         </div>`).join('');
-    } else if (stage === 'games') {
-      renderGamesHub(box);
-    } else if (stage === 'quiz') {
-      renderInfiniteQuiz(box);
+    } else {
+      setComp("Lesson 5: Time to test your memory!", "الدرس 5: حان وقت المراجعة السريعة والمسابقات!");
+      body += `<div class="card" style="text-align:center;">
+        <h3 style="margin-top:0;">📑 Lesson 5: مراجعة شاملة للوحدة</h3>
+        <p style="color:var(--muted);font-size:14px;">أكملت الدروس الأربعة! اختر الآن كيف تريد أن تثبّت حفظك:</p>
+        <div class="grid-2">
+          <button class="btn" onclick="showStage('workbook')">📘 حلول كتاب التمارين</button>
+          <button class="btn" onclick="showStage('games')">🎮 الألعاب (10)</button>
+        </div>
+        <button class="btn btn-soft" style="width:100%;margin-top:10px;" onclick="showStage('quiz')">♾️ ابدأ اختباراً لا محدوداً</button>
+      </div>`;
     }
+    box.innerHTML = body;
+  }
+
+  function renderWorkbookStage(box) {
+    setComp("Try first, then check the model answer!", "حاول حل التمرين بنفسك أولاً ثم اضغط لإظهار الحل النموذجي!");
+    const exs = getWorkbookExercises(state.unit);
+    box.innerHTML = `<div class="card">
+      <h3 style="margin-top:0;">📘 أفكار وحلول كتاب التمارين (Activity Book)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">تمارين مركّزة تحاكي أنماط كتاب التمارين مع شرح مبسّط لكل حل:</p>
+      ${exs.map((ex, i) => `
+        <div class="wb-card">
+          <div style="font-size:12px;font-weight:800;color:var(--primary-dark);">${ex.lesson}</div>
+          <div style="font-weight:800;margin:4px 0;">${i+1}. ${ex.task}</div>
+          <div class="en-text" style="background:#fff;padding:8px 10px;border-radius:10px;font-weight:700;margin:6px 0;">${ex.prompt}</div>
+          <button class="btn btn-sm btn-soft" onclick="document.getElementById('wb_ans_${i}').classList.toggle('hidden')">👁️ إظهار / إخفاء الحل</button>
+          <div id="wb_ans_${i}" class="wb-ans hidden">
+            <div>✅ ${ex.answer}</div>
+            <div style="font-size:12px;font-weight:600;color:#275f47;margin-top:4px;">💡 نصيحة: ${ex.tip}</div>
+          </div>
+        </div>`).join('')}
+    </div>`;
   }
 
   function renderInfiniteQuiz(box) {
@@ -788,11 +866,8 @@
   document.getElementById('boyPreview').innerHTML = BOY_SVG;
   const lastActive = localStorage.getItem(ACTIVE_KEY);
   const allProfiles = loadProfiles();
-  if (lastActive && allProfiles[lastActive]) {
-    applyStudentProfile(lastActive, allProfiles[lastActive]);
-  } else {
-    renderSavedStudents();
-  }
+  if (lastActive && allProfiles[lastActive]) applyStudentProfile(lastActive, allProfiles[lastActive]);
+  else renderSavedStudents();
 </script>
 
 <script src="g5_s1.js"></script>
