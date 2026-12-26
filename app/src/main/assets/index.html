@@ -362,8 +362,8 @@
       <div class="wb-card">
         <div style="font-weight:800;margin-bottom:6px;">👤 المستخدم الحالي والصوت المساعد</div>
         <div class="grid-2">
-          <button class="btn btn-sm ${state.char==='girl'?'':'btn-soft'}" id="setGirlBtn" onclick="switchCharInSettings('girl')">ريم (صوت بنت)</button>
-          <button class="btn btn-sm ${state.char==='boy'?'':'btn-soft'}" id="setBoyBtn" onclick="switchCharInSettings('boy')">رامي (صوت ولد)</button>
+          <button class="btn btn-sm" id="setGirlBtn" onclick="switchCharInSettings('girl')">ريم (صوت بنت)</button>
+          <button class="btn btn-sm btn-soft" id="setBoyBtn" onclick="switchCharInSettings('boy')">رامي (صوت ولد)</button>
         </div>
       </div>
       <div class="wb-card">
@@ -601,9 +601,80 @@
     flashFlip: false, gIdx: 0, quizPool: [], gramRuleIdx: 0
   };
 
+  // === مشغّل الصوت التسلسلي للملفات الصوتية (يدعم أكثر من باركود في نفس الصفحة) ===
+  let currentPageAudioTracks = [];
+  let audioQueue = [];
+  let queueIndex = 0;
+
+  function stopAllAudio() {
+    audioQueue = [];
+    queueIndex = 0;
+    const player = document.getElementById('moeAudioPlayer');
+    if (player) {
+      player.pause();
+      player.currentTime = 0;
+      player.onended = null;
+      player.classList.add('hidden');
+    }
+    if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') {
+      window.AndroidTTS.stop();
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function playSingleAudio(url, fallbackText, label) {
+    stopAllAudio();
+    const player = document.getElementById('moeAudioPlayer');
+    if (url && String(url).trim().startsWith('http')) {
+      if (player) {
+        player.src = url;
+        player.classList.remove('hidden');
+        player.play().catch(() => window.open(url, '_blank'));
+      } else {
+        window.open(url, '_blank');
+      }
+      showToast(`🎧 جاري تشغيل: ${label || 'ملف صوتي'}`);
+    } else {
+      speak(fallbackText);
+      showToast(`🎧 قراءة: ${label || 'ملف صوتي'}`);
+    }
+  }
+
+  function playAllPageAudios() {
+    stopAllAudio();
+    if (!currentPageAudioTracks.length) return;
+    audioQueue = [...currentPageAudioTracks];
+    queueIndex = 0;
+    playNextInQueue();
+  }
+
+  function playNextInQueue() {
+    if (queueIndex >= audioQueue.length) {
+      showToast('✅ انتهى تشغيل جميع ملفات الصوت في الصفحة');
+      return;
+    }
+    const item = audioQueue[queueIndex];
+    const player = document.getElementById('moeAudioPlayer');
+    if (item.url && String(item.url).trim().startsWith('http') && player) {
+      player.src = item.url;
+      player.classList.remove('hidden');
+      player.onended = () => { queueIndex++; playNextInQueue(); };
+      player.play().catch(() => { queueIndex++; playNextInQueue(); });
+      showToast(`🎧 تشغيل (${queueIndex + 1}/${audioQueue.length}): ${item.label}`);
+    } else {
+      speak(item.text);
+      showToast(`🎧 قراءة (${queueIndex + 1}/${audioQueue.length}): ${item.label}`);
+      if (queueIndex < audioQueue.length - 1) {
+        queueIndex++;
+        setTimeout(() => { if (audioQueue.length) playNextInQueue(); }, 3500);
+      }
+    }
+  }
+
   // === نظام التنقل والرجوع للخلف من أي خطوة ===
   function showOnlyView(viewId, pushHist = true) {
     closeTooltip();
+    stopAllAudio();
     if (pushHist && state.activeView && state.activeView !== viewId && state.activeView !== 'loginView') {
       viewHistory.push(state.activeView);
     }
@@ -812,6 +883,7 @@
   }
   function logoutStudent() {
     closeTooltip();
+    stopAllAudio();
     localStorage.removeItem(ACTIVE_KEY); state.student = null; viewHistory = [];
     ['studentBadge','settingsBtn','homeBtn','companionBar','fabAssistant','globalBackBtn']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -902,15 +974,6 @@
     const slow = appSettings.slowRate || 0.48;
     speak(text, slow);
   }
-  function playAudioTrack(audioUrl, fallbackText, label) {
-    if (audioUrl && String(audioUrl).trim().startsWith('http')) {
-      window.open(audioUrl, '_blank');
-      showToast(`🎧 جاري فتح ${label || 'الملف الصوتي'}...`);
-    } else {
-      speak(fallbackText);
-      showToast(`🎧 تشغيل ${label || 'الملف الصوتي'} بالنطق البريطاني`);
-    }
-  }
   function setComp(en, ar) { state.compEn = en; document.getElementById('compEn').innerText = en; document.getElementById('compAr').innerText = ar; }
   function speakComp() { speak(state.compEn); }
   function esc(s) { return String(s || '').replace(/'/g, "\\'").replace(/\n/g, ' '); }
@@ -989,6 +1052,7 @@
 
   function showStage(stage) {
     closeTooltip();
+    stopAllAudio();
     state.activeStage = stage;
     const order = ['quest','book','worksheet','lessons','workbook','games','quiz'];
     document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', order[i] === stage));
@@ -1055,6 +1119,7 @@
 
   function pickPage(idx) {
     closeTooltip();
+    stopAllAudio();
     const pages = getBookPages(state.unit);
     state.activePage = Math.max(0, Math.min(pages.length - 1, idx));
     renderBookModeStage(document.getElementById('stageContent'));
@@ -1073,18 +1138,50 @@
     else { markUnitCompleted(u.id); celebrate(20, "You finished the whole unit!"); renderBookModeStage(document.getElementById('stageContent')); }
   }
 
-  // === بناء أزرار الملفات الصوتية (يدعم ملف صوتي واحد أو عدة ملفات في نفس الصفحة) ===
+  // === بناء أزرار الملفات الصوتية (يدعم عدة باركودات في نفس الصفحة + تشغيل متسلسل) ===
   function buildAudioButtons(p) {
     let tracks = [];
     if (Array.isArray(p.audios) && p.audios.length) {
-      tracks = p.audios.map((a, i) => typeof a === 'string' ? { label: `ملف صوتي ${i+1}`, url: a } : { label: a.label || `ملف صوتي ${i+1}`, url: a.url || '' });
+      tracks = p.audios.map((a, i) =>
+        typeof a === 'string'
+          ? { label: `ملف صوتي ${i + 1}`, url: a, text: p.content || p.title }
+          : { label: a.label || `ملف صوتي ${i + 1}`, url: a.url || '', text: a.text || p.content || p.title }
+      );
     } else if (Array.isArray(p.audio) && p.audio.length) {
-      tracks = p.audio.map((a, i) => ({ label: `ملف صوتي ${i+1}`, url: a }));
-    } else {
-      tracks = [{ label: 'ملف صوتي', url: p.audio || '' }];
+      tracks = p.audio.map((a, i) => ({ label: `ملف صوتي ${i + 1}`, url: a, text: p.content || p.title }));
+    } else if (p.audio && String(p.audio).trim()) {
+      tracks = [{ label: 'ملف صوتي', url: p.audio, text: p.content || p.title }];
     }
-    return tracks.map(t => `<button class="btn btn-sm btn-audio" onclick="playAudioTrack('${esc(t.url)}','${esc(p.content||p.title)}','${esc(t.label)}')">🎧 ${t.label}</button>`).join('') +
-      `<button class="btn btn-sm btn-soft" title="قراءة بطيئة" onclick="speakSlow('${esc(p.content||p.title)}')">🐢</button>`;
+
+    // إضافة أي ملفات صوتية مرتبطة مباشرةً بالأسئلة داخل الصفحة
+    if (Array.isArray(p.qa)) {
+      p.qa.forEach((item, i) => {
+        if (item && item.audio && String(item.audio).trim()) {
+          tracks.push({
+            label: item.label || `صوت تمرين ${i + 1}`,
+            url: item.audio,
+            text: item.q || p.content || p.title
+          });
+        }
+      });
+    }
+
+    if (!tracks.length) {
+      tracks = [{ label: 'ملف صوتي', url: '', text: p.content || p.title }];
+    }
+
+    currentPageAudioTracks = tracks;
+
+    const playAllBtn = tracks.length > 1
+      ? `<button class="btn btn-sm" onclick="playAllPageAudios()">▶️ تشغيل الكل (${tracks.length})</button>`
+      : '';
+
+    const trackBtns = tracks.map(t =>
+      `<button class="btn btn-sm btn-audio" onclick="playSingleAudio('${esc(t.url)}','${esc(t.text)}','${esc(t.label)}')">🎧 ${t.label}</button>`
+    ).join('');
+
+    return playAllBtn + trackBtns +
+      `<button class="btn btn-sm btn-soft" title="قراءة بطيئة" onclick="stopAllAudio();speakSlow('${esc(p.content || p.title)}')">🐢</button>`;
   }
 
   function renderBookModeStage(box) {
@@ -1110,14 +1207,18 @@
       const tid = `${u.id}_p${state.activePage}_q${qi}`;
       const done = isTaskDone(tid);
       const hintTxt = item.hint || makeHint(item.a);
+      const qAudioBtn = item.audio
+        ? `<button class="btn btn-sm btn-audio" onclick="playSingleAudio('${esc(item.audio)}','${esc(item.q)}','${esc(item.label || ('صوت تمرين ' + (qi+1)))}')">🎧 ${item.label || ('صوت ' + (qi+1))}</button>`
+        : '';
       return `
       <div class="qa-item ${done ? 'done' : ''}">
         <div style="font-weight:800;font-size:13px;">❓ ${item.q}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
+          ${qAudioBtn}
           <button class="btn btn-sm btn-soft" onclick="document.getElementById('bhint_${qi}').classList.toggle('hidden')">💡 تلميح</button>
           <button class="btn btn-sm btn-soft" onclick="document.getElementById('bqa_${qi}').classList.toggle('hidden')">✅ أظهر الحل</button>
-          <button class="btn btn-sm btn-soft" onclick="speak('${esc(item.a)}')">🔊</button>
-          <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(item.a)}')">🐢</button>
+          <button class="btn btn-sm btn-soft" onclick="stopAllAudio();speak('${esc(item.a)}')">🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="stopAllAudio();speakSlow('${esc(item.a)}')">🐢</button>
           <button class="btn btn-sm ${done ? 'btn-done' : 'btn-soft'}" onclick="toggleTaskDone('${tid}')">${done ? '✅ منجز' : '⬜ أنهيته'}</button>
         </div>
         <div id="bhint_${qi}" class="hint-box hidden">💡 ${hintTxt}</div>
@@ -1139,6 +1240,7 @@
           <span style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">${buildAudioButtons(p)}</div>
         </div>
+        <audio id="moeAudioPlayer" controls class="hidden" style="width:100%;margin-bottom:10px;"></audio>
         ${imgHtml}
         <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:8px;">
           <b>🧠 فكرة الصفحة:</b> ${p.explanation}
