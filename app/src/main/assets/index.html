@@ -225,10 +225,10 @@
   /* === المرافق التفاعلي المتحرك (رامي وريم) === */
   .floating-buddy {
     position: fixed;
-    bottom: 84px;
-    right: 14px;
-    width: 78px;
-    height: 78px;
+    bottom: 18px;
+    right: 16px;
+    width: 76px;
+    height: 76px;
     z-index: 860;
     cursor: grab;
     touch-action: none;
@@ -237,13 +237,8 @@
     animation: buddyFloat 3.2s ease-in-out infinite;
     transition: transform 0.15s ease;
   }
-  .floating-buddy:active {
-    cursor: grabbing;
-    transform: scale(1.08);
-  }
-  .floating-buddy.buddy-jump {
-    animation: buddyJump 0.55s ease;
-  }
+  .floating-buddy:active { cursor: grabbing; transform: scale(1.08); }
+  .floating-buddy.buddy-jump { animation: buddyJump 0.55s ease; }
   @keyframes buddyFloat {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
     50% { transform: translateY(-9px) rotate(2deg); }
@@ -268,16 +263,9 @@
     animation: popUp 0.22s ease-out;
   }
   .buddy-bubble .b-en {
-    font-weight: 800;
-    color: var(--primary-dark);
-    direction: ltr;
-    text-align: left;
-    margin-bottom: 2px;
+    font-weight: 800; color: var(--primary-dark); direction: ltr; text-align: left; margin-bottom: 2px;
   }
-  .buddy-bubble .b-ar {
-    color: var(--muted);
-    font-weight: 700;
-  }
+  .buddy-bubble .b-ar { color: var(--muted); font-weight: 700; }
   .sheet-bg {
     position: fixed; inset: 0; background: rgba(35,24,46,0.5); z-index: 950;
     display: flex; align-items: flex-end; justify-content: center;
@@ -605,40 +593,43 @@
   }
   function closeLightbox() { document.getElementById('imgLightbox').classList.add('hidden'); }
 
-  // === شخصيات ريم ورامي (بدون ملامح وجه إطلاقاً، بألوان باستيل ناعمة مع بريق) ===
-  const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="gbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f7e1ff"/><stop offset="100%" stop-color="#eabbf6"/></radialGradient>
-      <linearGradient id="gbHijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bc85ed"/><stop offset="55%" stop-color="#8e54c7"/><stop offset="100%" stop-color="#5d2d8e"/></linearGradient>
-      <radialGradient id="gbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
-      <linearGradient id="gbDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb5d5"/><stop offset="100%" stop-color="#dc6498"/></linearGradient>
-    </defs>
-    <circle cx="60" cy="60" r="55" fill="url(#gbHalo)" stroke="#fff" stroke-width="3.5"/>
-    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#gbDress)"/>
-    <path d="M26 58 Q26 18 60 18 Q94 18 94 58 L92 84 Q60 72 28 84 Z" fill="url(#gbHijab)"/>
-    <ellipse cx="60" cy="54" rx="23" ry="25" fill="url(#gbFace)"/>
-    <ellipse cx="47" cy="40" rx="8" ry="3.5" fill="#fff" opacity="0.38" transform="rotate(-18 47 40)"/>
-    <circle cx="20" cy="28" r="4" fill="#ffe180"/>
-    <circle cx="101" cy="34" r="3" fill="#fff"/>
-    <circle cx="96" cy="92" r="3.5" fill="#ffd3e6"/>
-  </svg>`;
-
-  const BOY_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="bbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#dcf2ff"/><stop offset="100%" stop-color="#b4ddf6"/></radialGradient>
-      <linearGradient id="bbShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60baf2"/><stop offset="100%" stop-color="#256ea3"/></linearGradient>
-      <linearGradient id="bbHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4384ad"/><stop offset="55%" stop-color="#235478"/><stop offset="100%" stop-color="#14324a"/></linearGradient>
-      <radialGradient id="bbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
-    </defs>
-    <circle cx="60" cy="60" r="55" fill="url(#bbHalo)" stroke="#fff" stroke-width="3.5"/>
-    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#bbShirt)"/>
-    <ellipse cx="60" cy="55" rx="24" ry="25" fill="url(#bbFace)"/>
-    <path d="M34 50 Q36 20 62 20 Q88 20 86 50 Q72 34 58 34 Q44 34 34 50 Z" fill="url(#bbHair)"/>
-    <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#fff" opacity="0.34" transform="rotate(-18 48 39)"/>
-    <circle cx="19" cy="32" r="4" fill="#ffe180"/>
-    <circle cx="101" cy="28" r="3" fill="#fff"/>
-    <circle cx="96" cy="90" r="3.5" fill="#b4f0df"/>
-  </svg>`;
+  // === دالة توليد شخصيتي ريم ورامي بمعرّفات فريدة لكل مكان (بدون ملامح وجه إطلاقاً) ===
+  function getBuddySVG(type, pfx = 'u') {
+    if (type === 'boy') {
+      return `<svg viewBox="0 0 120 120" width="100%" height="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="${pfx}_bbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#dcf2ff"/><stop offset="100%" stop-color="#b4ddf6"/></radialGradient>
+          <linearGradient id="${pfx}_bbShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60baf2"/><stop offset="100%" stop-color="#256ea3"/></linearGradient>
+          <linearGradient id="${pfx}_bbHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4384ad"/><stop offset="55%" stop-color="#235478"/><stop offset="100%" stop-color="#14324a"/></linearGradient>
+          <radialGradient id="${pfx}_bbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="55" fill="url(#${pfx}_bbHalo)" stroke="#fff" stroke-width="3.5"/>
+        <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#${pfx}_bbShirt)"/>
+        <ellipse cx="60" cy="55" rx="24" ry="25" fill="url(#${pfx}_bbFace)"/>
+        <path d="M34 50 Q36 20 62 20 Q88 20 86 50 Q72 34 58 34 Q44 34 34 50 Z" fill="url(#${pfx}_bbHair)"/>
+        <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#fff" opacity="0.34" transform="rotate(-18 48 39)"/>
+        <circle cx="19" cy="32" r="4" fill="#ffe180"/>
+        <circle cx="101" cy="28" r="3" fill="#fff"/>
+        <circle cx="96" cy="90" r="3.5" fill="#b4f0df"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 120 120" width="100%" height="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="${pfx}_gbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f7e1ff"/><stop offset="100%" stop-color="#eabbf6"/></radialGradient>
+        <linearGradient id="${pfx}_gbHijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bc85ed"/><stop offset="55%" stop-color="#8e54c7"/><stop offset="100%" stop-color="#5d2d8e"/></linearGradient>
+        <radialGradient id="${pfx}_gbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+        <linearGradient id="${pfx}_gbDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb5d5"/><stop offset="100%" stop-color="#dc6498"/></linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="55" fill="url(#${pfx}_gbHalo)" stroke="#fff" stroke-width="3.5"/>
+      <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#${pfx}_gbDress)"/>
+      <path d="M26 58 Q26 18 60 18 Q94 18 94 58 L92 84 Q60 72 28 84 Z" fill="url(#${pfx}_gbHijab)"/>
+      <ellipse cx="60" cy="54" rx="23" ry="25" fill="url(#${pfx}_gbFace)"/>
+      <ellipse cx="47" cy="40" rx="8" ry="3.5" fill="#fff" opacity="0.38" transform="rotate(-18 47 40)"/>
+      <circle cx="20" cy="28" r="4" fill="#ffe180"/>
+      <circle cx="101" cy="34" r="3" fill="#fff"/>
+      <circle cx="96" cy="92" r="3.5" fill="#ffd3e6"/>
+    </svg>`;
+  }
 
   const BUDDY_CHEERS = [
     { en: "You are doing amazing!", ar: "أنت تبلي بلاءً رائعاً!" },
@@ -746,7 +737,7 @@
       document.getElementById('buddyBubble').classList.add('hidden');
       return;
     }
-    el.innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
+    el.innerHTML = getBuddySVG(state.char, 'flt');
     el.classList.remove('hidden');
   }
 
@@ -872,7 +863,7 @@
     state.char = type;
     persistCurrentProfile();
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
-    document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
+    document.getElementById('companionAvatar').innerHTML = getBuddySVG(state.char, 'bar');
     document.getElementById('setGirlBtn').className = state.char === 'girl' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
     document.getElementById('setBoyBtn').className = state.char === 'boy' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
     updateFloatingBuddy();
@@ -1019,7 +1010,7 @@
     state.mistakes = Array.isArray(profile.mistakes) ? profile.mistakes : [];
     viewHistory = [];
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
-    document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
+    document.getElementById('companionAvatar').innerHTML = getBuddySVG(state.char, 'bar');
     document.getElementById('studentBadge').innerText = (state.char==='boy'?'👦 ':'👧 ') + name;
     ['studentBadge','settingsBtn','homeBtn','companionBar'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     updateScoreUI();
@@ -1626,8 +1617,8 @@
     else { btn.classList.add('wrong'); exp.innerText='❌ ' + q.exp; addMistake(q); gentleWrong(); }
   }
 
-  document.getElementById('girlPreview').innerHTML = GIRL_SVG;
-  document.getElementById('boyPreview').innerHTML = BOY_SVG;
+  document.getElementById('girlPreview').innerHTML = getBuddySVG('girl', 'lg');
+  document.getElementById('boyPreview').innerHTML = getBuddySVG('boy', 'lb');
   const lastActive = localStorage.getItem(ACTIVE_KEY);
   const allProfiles = loadProfiles();
   if (lastActive && allProfiles[lastActive]) applyStudentProfile(lastActive, allProfiles[lastActive]);
