@@ -47,6 +47,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 tts.setLanguage(Locale.US);
             }
             tts.setSpeechRate(0.85f);
+            tts.setPitch(1.1f);
             ttsReady = true;
         }
     }
@@ -54,9 +55,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     public class NativeTTSBridge {
         @JavascriptInterface
         public void speak(String text) {
+            speakWithOptions(text, 0.85f, 1.1f);
+        }
+
+        @JavascriptInterface
+        public void speakWithOptions(String text, float rate, float pitch) {
             runOnUiThread(() -> {
-                if (ttsReady && tts != null) {
+                if (ttsReady && tts != null && text != null) {
                     tts.stop();
+                    tts.setSpeechRate(Math.max(0.3f, Math.min(1.5f, rate)));
+                    tts.setPitch(Math.max(0.6f, Math.min(1.5f, pitch)));
                     tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lesson_tts");
                 }
             });
