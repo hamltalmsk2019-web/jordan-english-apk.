@@ -29,7 +29,7 @@
     --muted: #5a748b;
   }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; transition: background 0.3s; overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 96px; transition: background 0.3s; overflow-x: hidden; }
   header {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
@@ -123,6 +123,25 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--primary-soft);
   }
+  /* الكلمات التفاعلية (العدسة الذكية) */
+  .tap-word {
+    background: #fff3f8; color: var(--primary-dark); font-weight: 800;
+    padding: 1px 5px; border-radius: 7px; border-bottom: 2px dotted var(--accent);
+    cursor: pointer; transition: all 0.15s; display: inline-block; margin: 1px 0;
+  }
+  .tap-word:active, .tap-word.active { background: var(--primary); color: #fff; border-bottom-color: transparent; }
+  /* شريط الترجمة المنبثق */
+  .tooltip-bar {
+    position: fixed; bottom: 72px; left: 14px; right: 14px; max-width: 720px; margin: 0 auto;
+    background: #2c1e38; color: #fff; border-radius: 18px; padding: 11px 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3); z-index: 880; animation: popUp 0.2s ease-out;
+  }
+  @keyframes popUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .hint-box {
+    background: #fff9e6; border: 1px solid #f5d882; color: #7a5800;
+    border-radius: 12px; padding: 9px 12px; margin-top: 8px; font-size: 13px; font-weight: 700;
+  }
   .qa-item {
     background: var(--bg); border-radius: 13px; padding: 11px 12px; margin-top: 9px;
     border: 1px solid rgba(142,84,199,0.08);
@@ -170,9 +189,8 @@
     background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800;
     cursor: pointer; margin: 4px; border: 1px solid rgba(142,84,199,0.18);
   }
-  /* الزر العائم للمساعد التفاعلي */
   .fab-assistant {
-    position: fixed; bottom: 18px; left: 18px; z-index: 800;
+    position: fixed; bottom: 16px; left: 16px; z-index: 800;
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff; border: none; border-radius: 30px; padding: 12px 18px;
     font-size: 14px; font-weight: 800; cursor: pointer;
@@ -180,7 +198,6 @@
     display: flex; align-items: center; gap: 7px;
   }
   .fab-assistant:active { transform: scale(0.95); }
-  /* نافذة المساعد السفلية (Bottom Sheet) */
   .sheet-bg {
     position: fixed; inset: 0; background: rgba(35,24,46,0.5); z-index: 950;
     display: flex; align-items: flex-end; justify-content: center;
@@ -204,7 +221,7 @@
   }
   @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0; transform: translateY(180px) rotate(540deg); } }
   .toast {
-    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
     background: #23182e; color: #fff; padding: 10px 18px; border-radius: 30px;
     font-size: 14px; font-weight: 800; z-index: 1000;
   }
@@ -321,7 +338,7 @@
     </div>
   </div>
 
-  <!-- عرض الوحدة: وضع الكتاب صفحة بصفحة افتراضياً -->
+  <!-- عرض الوحدة -->
   <div id="unitView" class="hidden">
     <button class="btn btn-soft btn-sm" style="margin-bottom:10px;" onclick="backToUnits()">← العودة للوحدات</button>
     <h2 id="unitTitle" style="font-size:18px;margin:4px 0 12px;"></h2>
@@ -333,6 +350,20 @@
       <button class="tab" onclick="showStage('quiz')">♾️ اختبار</button>
     </div>
     <div id="stageContent"></div>
+  </div>
+</div>
+
+<!-- شريط العدسة الذكية للترجمة (يظهر عند لمس أي كلمة) -->
+<div id="tooltipBar" class="tooltip-bar hidden">
+  <div style="flex:1;">
+    <div id="ttEn" style="font-weight:800;font-size:16px;direction:ltr;text-align:left;color:#ffd3e6;"></div>
+    <div id="ttAr" style="font-size:13px;margin-top:2px;"></div>
+  </div>
+  <div style="display:flex;gap:5px;">
+    <button class="btn btn-sm btn-star" id="ttStarBtn" title="حفظ في كلماتي" onclick="toggleHardFromTooltip()">☆</button>
+    <button class="btn btn-sm" title="نطق عادي" onclick="speak(ttWord.en, 0.95)">🔊</button>
+    <button class="btn btn-sm btn-soft" title="نطق بطيء" onclick="speak(ttWord.en, 0.58)">🐢</button>
+    <button class="btn btn-sm btn-soft" onclick="closeTooltip()">✕</button>
   </div>
 </div>
 
@@ -417,6 +448,48 @@
     activeStage: 'book', activePage: 0, activeLesson: 1, activeGame: 1, flashFlip: false, gIdx: 0, quizPool: []
   };
 
+  // === العدسة الذكية للترجمة (Tap-to-Translate) ===
+  let ttWord = { en: '', ar: '', ex: '' };
+  function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function highlightVocab(text, vocabList) {
+    let html = String(text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (!Array.isArray(vocabList) || !vocabList.length) return html;
+    const sorted = [...vocabList].filter(v => v && v.en).sort((a, b) => b.en.length - a.en.length);
+    sorted.forEach(v => {
+      try {
+        const re = new RegExp(`\\b(${escapeRegex(v.en.trim())})\\b`, 'gi');
+        html = html.replace(re, `<span class="tap-word" onclick="tapWord(this,'${esc(v.en)}','${esc(v.ar)}','${esc(v.ex||'')}')">$1</span>`);
+      } catch (e) {}
+    });
+    return html;
+  }
+  function tapWord(el, en, ar, ex) {
+    document.querySelectorAll('.tap-word').forEach(w => w.classList.remove('active'));
+    el.classList.add('active');
+    ttWord = { en, ar, ex: ex || '' };
+    document.getElementById('ttEn').innerText = en;
+    document.getElementById('ttAr').innerText = 'المعنى: ' + ar;
+    document.getElementById('ttStarBtn').innerText = isHardWord(en) ? '⭐' : '☆';
+    document.getElementById('tooltipBar').classList.remove('hidden');
+    speak(en, 0.92);
+  }
+  function toggleHardFromTooltip() {
+    if (!ttWord.en) return;
+    toggleHardWord(ttWord.en, ttWord.ar, ttWord.ex);
+    document.getElementById('ttStarBtn').innerText = isHardWord(ttWord.en) ? '⭐' : '☆';
+  }
+  function closeTooltip() {
+    document.getElementById('tooltipBar').classList.add('hidden');
+    document.querySelectorAll('.tap-word').forEach(w => w.classList.remove('active'));
+  }
+  function makeHint(answer) {
+    const clean = String(answer || '').trim();
+    if (!clean) return 'اقرأ نص الصفحة جيداً ثم حاول مرة أخرى.';
+    const words = clean.split(/\s+/);
+    if (words.length <= 2) return `تلميح: تبدأ الإجابة بحرف (${clean[0]}) وعدد حروفها تقريباً ${clean.length}.`;
+    return `تلميح: تبدأ الإجابة بـ «${words.slice(0, Math.min(2, words.length - 1)).join(' ')} ...»`;
+  }
+
   function isTaskDone(taskId) { return state.doneTasks.includes(taskId); }
   function toggleTaskDone(taskId) {
     const idx = state.doneTasks.indexOf(taskId);
@@ -448,13 +521,14 @@
     if (!document.getElementById('wordBankView').classList.contains('hidden')) openWordBank();
   }
   function openWordBank() {
+    closeTooltip();
     ['homeView','unitsView','unitView','leaderboardView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('wordBankView').classList.remove('hidden');
     const el = document.getElementById('wordBankList');
     if (!state.hardWords.length) {
       el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px 0;">
         <div style="font-size:32px;margin-bottom:6px;">⭐</div>
-        لا توجد كلمات في قائمتك بعد!<br>اضغط على زر النجمة (☆) بجانب أي كلمة صعبة داخل الدروس أو المساعد لحفظها هنا.
+        لا توجد كلمات في قائمتك بعد!<br>اضغط على زر النجمة (☆) بجانب أي كلمة صعبة داخل الدروس أو العدسة الذكية لحفظها هنا.
       </div>`;
       return;
     }
@@ -514,6 +588,7 @@
     saveProfiles(profiles);
   }
   function logoutStudent() {
+    closeTooltip();
     localStorage.removeItem(ACTIVE_KEY); state.student = null;
     ['studentBadge','bankBtn','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView','wordBankView','fabAssistant']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -532,6 +607,7 @@
 
   // === لوحة الشرف ===
   function openLeaderboard() {
+    closeTooltip();
     const profiles = loadProfiles();
     const list = Object.keys(profiles).map(name => ({ name, score: profiles[name].score || 0, completed: (profiles[name].completed || []).length }))
       .sort((a, b) => b.score - a.score || b.completed - a.completed);
@@ -640,6 +716,7 @@
   }
 
   function goHome() {
+    closeTooltip();
     if (!state.student) { logoutStudent(); return; }
     updateScoreUI();
     ['unitsView','unitView','leaderboardView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -647,6 +724,7 @@
     document.getElementById('companionBar').classList.remove('hidden');
   }
   function openBook(key, title) {
+    closeTooltip();
     const units = window.CURRICULUM[key] || [];
     state.bookKey = key;
     const unlocked = isBookUnlocked(key);
@@ -675,6 +753,7 @@
   }
 
   function showStage(stage) {
+    closeTooltip();
     state.activeStage = stage;
     const order = ['book','lessons','workbook','games','quiz'];
     document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', order[i] === stage));
@@ -686,8 +765,9 @@
     else if (stage === 'quiz') renderInfiniteQuiz(box);
   }
 
-  // === وضع الكتاب المفتوح: صفحة واحدة في كل مرة ===
+  // === وضع الكتاب المفتوح + العدسة الذكية + التلميح المتدرج ===
   function pickPage(idx) {
+    closeTooltip();
     const pages = getBookPages(state.unit);
     state.activePage = Math.max(0, Math.min(pages.length - 1, idx));
     renderBookModeStage(document.getElementById('stageContent'));
@@ -719,17 +799,22 @@
     }).join('') + `</div>`;
 
     const imgHtml = p.img ? `<img src="${p.img}" style="width:100%;border-radius:14px;margin-bottom:10px;" alt="page ${p.num}">` : '';
+    const smartContent = highlightVocab(p.content, u.vocab || []);
+
     const qaHtml = (p.qa || []).map((item, qi) => {
       const tid = `${u.id}_p${state.activePage}_q${qi}`;
       const done = isTaskDone(tid);
+      const hintTxt = item.hint || makeHint(item.a);
       return `
       <div class="qa-item ${done ? 'done' : ''}">
         <div style="font-weight:800;font-size:13px;">❓ ${item.q}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
-          <button class="btn btn-sm btn-soft" onclick="document.getElementById('bqa_${qi}').classList.toggle('hidden')">💡 أظهر الحل</button>
+          <button class="btn btn-sm btn-soft" onclick="document.getElementById('bhint_${qi}').classList.toggle('hidden')">💡 تلميح</button>
+          <button class="btn btn-sm btn-soft" onclick="document.getElementById('bqa_${qi}').classList.toggle('hidden')">✅ أظهر الحل</button>
           <button class="btn btn-sm btn-soft" onclick="speak('${esc(item.a)}')">🔊 اسمع</button>
           <button class="btn btn-sm ${done ? 'btn-done' : 'btn-soft'}" onclick="toggleTaskDone('${tid}')">${done ? '✅ منجز' : '⬜ أنهيته'}</button>
         </div>
+        <div id="bhint_${qi}" class="hint-box hidden">💡 ${hintTxt}</div>
         <div id="bqa_${qi}" class="wb-ans hidden">✅ ${item.a}</div>
       </div>`;
     }).join('');
@@ -752,10 +837,13 @@
           </div>
         </div>
         ${imgHtml}
-        <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:10px;">
+        <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:8px;">
           <b>🧠 فكرة الصفحة:</b> ${p.explanation}
         </div>
-        <div style="background:var(--bg);padding:12px;border-radius:12px;font-size:13px;white-space:pre-line;margin-bottom:10px;line-height:1.6;">${p.content}</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+          ✨ <b>العدسة الذكية:</b> المس أي كلمة ملوّنة داخل النص لترجمتها ونطقها فوراً!
+        </div>
+        <div style="background:var(--bg);padding:12px;border-radius:12px;font-size:13px;white-space:pre-line;margin-bottom:10px;line-height:1.85;">${smartContent}</div>
         ${qaHtml || '<p style="color:var(--muted);font-size:13px;">لا توجد أسئلة مسجلة لهذه الصفحة.</p>'}
         <div class="page-nav-bar">
           <button class="btn btn-sm btn-soft" ${state.activePage===0?'disabled':''} onclick="pickPage(${state.activePage - 1})">◀ السابقة</button>
