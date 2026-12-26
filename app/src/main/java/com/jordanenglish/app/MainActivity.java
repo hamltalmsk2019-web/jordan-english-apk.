@@ -1,7 +1,10 @@
 package com.jordanenglish.app;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
@@ -30,6 +33,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         webView.setWebViewClient(new WebViewClient());
         webView.addJavascriptInterface(new NativeTTSBridge(), "AndroidTTS");
+        webView.addJavascriptInterface(new NativePrintBridge(), "AndroidPrint");
         webView.loadUrl("file:///android_asset/index.html");
 
         setContentView(webView);
@@ -63,6 +67,23 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             runOnUiThread(() -> {
                 if (tts != null) {
                     tts.stop();
+                }
+            });
+        }
+    }
+
+    public class NativePrintBridge {
+        @JavascriptInterface
+        public void printPage() {
+            runOnUiThread(() -> {
+                PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                String jobName = "ورقة_عمل_إنجليزي_الأردن";
+                if (printManager != null && webView != null) {
+                    printManager.print(
+                        jobName,
+                        webView.createPrintDocumentAdapter(jobName),
+                        new PrintAttributes.Builder().build()
+                    );
                 }
             });
         }
