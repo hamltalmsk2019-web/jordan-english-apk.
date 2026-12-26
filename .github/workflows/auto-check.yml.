@@ -1,0 +1,53 @@
+name: Auto Check & Fix App
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  check-and-fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JS syntax in all curriculum files
+        run: |
+          echo "=== فحص ملفات البيانات JS ==="
+          for f in app/src/main/assets/*.js; do
+            echo "Checking $f..."
+            node --check "$f" || echo "❌ خطأ برمجي في: $f"
+          done
+
+      - name: Check missing images & report
+        run: |
+          echo "=== فحص مجلدات صور الكتب ==="
+          for d in app/src/main/assets/pages_*; do
+            if [ -d "$d" ]; then
+              count=$(ls "$d"/*.jpg 2>/dev/null | wc -l)
+              echo "✅ $d يحتوي على $count صورة"
+            fi
+          done
+
+      - name: Auto-fix common HTML/JS formatting issues
+        run: |
+          npx --yes prettier --write "app/src/main/assets/index.html" "app/src/main/assets/*.js" || true
+
+      - name: Commit auto-fixes if any
+        run: |
+          git config --global user.name "Auto-Fix Bot"
+          git config --global user.email "bot@github.com"
+          if ! git diff --quiet; then
+            git add .
+            git commit -m "Auto-fix formatting"
+            git push
+          else
+            echo "لا توجد تعديلات شكلية مطلوبة."
+          fi
