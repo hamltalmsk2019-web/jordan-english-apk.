@@ -130,7 +130,15 @@
     background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800;
     cursor: pointer; margin: 4px; border: 1px solid rgba(142,84,199,0.18);
   }
-  .hidden { display: none; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(35,24,46,0.55); z-index: 900;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 22px; padding: 20px; width: 100%; max-width: 380px;
+    text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .hidden { display: none !important; }
   code { background: var(--primary-soft); padding: 2px 6px; border-radius: 6px; direction: ltr; display: inline-block; }
   .confetti-piece {
     position: fixed; width: 9px; height: 9px; border-radius: 3px; z-index: 9999; pointer-events: none;
@@ -152,6 +160,7 @@
     <span class="badge hidden" id="studentBadge">👤 طالب</span>
     <span class="badge" id="streakBadge">🔥 0</span>
     <span class="badge" id="scoreBadge">⭐ 0</span>
+    <button class="btn btn-sm btn-soft hidden" id="leaderBtn" onclick="openLeaderboard()">🏆 الشرف</button>
     <button class="btn btn-sm btn-soft hidden" id="switchBtn" onclick="logoutStudent()">تغيير</button>
     <button class="btn btn-sm btn-soft hidden" id="homeBtn" onclick="goHome()">الرئيسية</button>
   </div>
@@ -192,12 +201,15 @@
   <!-- الشاشة الرئيسية -->
   <div id="homeView" class="hidden">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
           <div style="font-weight:800;font-size:16px;" id="welcomeStudent">مرحباً!</div>
           <div style="font-size:13px;color:var(--muted);" id="progressSummary">الوحدات المكتملة: 0</div>
         </div>
-        <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);" id="homeStars">⭐ 0</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn btn-sm btn-soft" onclick="openUnlockModal(null)">🔑 تفعيل باقة</button>
+          <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);" id="homeStars">⭐ 0</span>
+        </div>
       </div>
     </div>
 
@@ -214,10 +226,24 @@
     </div>
   </div>
 
+  <!-- لوحة الشرف -->
+  <div id="leaderboardView" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">🏆 لوحة الشرف وترتيب الطلاب</h3>
+        <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+      </div>
+      <div id="leaderboardList"></div>
+    </div>
+  </div>
+
   <!-- قائمة الوحدات -->
   <div id="unitsView" class="hidden">
     <div class="card">
-      <h3 id="bookTitle" style="margin-top:0;"></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <h3 id="bookTitle" style="margin:0;"></h3>
+        <span id="bookStatusBadge" class="badge" style="background:var(--primary-soft);color:var(--primary-dark);"></span>
+      </div>
       <div id="unitsList"></div>
     </div>
   </div>
@@ -237,8 +263,81 @@
   </div>
 </div>
 
+<!-- نافذة كود التفعيل -->
+<div id="unlockModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <div style="font-size:36px;margin-bottom:6px;">🔐</div>
+    <h3 style="margin:0 0 6px;color:var(--primary-dark);">تفعيل الوحدات الكاملة</h3>
+    <p id="unlockDesc" style="font-size:13px;color:var(--muted);margin:0 0 12px;">
+      الوحدة الأولى مجانية للتجربة! أدخل كود التفعيل لفتح جميع الوحدات والـ 10 ألعاب والاختبارات اللا محدودة.
+    </p>
+    <input class="input-box ltr" id="codeInput" placeholder="مثال: G7S1-2026 أو ALL-VIP-2026" style="text-align:center;font-weight:800;" />
+    <div id="unlockMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn" onclick="verifyActivationCode()">تفعيل الآن ✅</button>
+      <button class="btn btn-soft" onclick="closeUnlockModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <script>
   window.CURRICULUM = window.CURRICULUM || {};
+
+  // === أكواد التفعيل الرسمية (تعمل بدون إنترنت — يمكنك تعديلها كما تشائين) ===
+  const ACTIVATION_CODES = {
+    "ALL-VIP-2026": "ALL",
+    "G5S1-2026": "g5_s1",
+    "G5S2-2026": "g5_s2",
+    "G6S1-2026": "g6_s1",
+    "G6S2-2026": "g6_s2",
+    "G7S1-2026": "g7_s1",
+    "G7S2-2026": "g7_s2"
+  };
+  const UNLOCK_STORAGE_KEY = "eng_unlocked_books_v1";
+  let pendingUnlockBook = null;
+
+  function getUnlockedBooks() {
+    try { return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+  function isBookUnlocked(bookKey) {
+    const list = getUnlockedBooks();
+    return list.includes("ALL") || list.includes(bookKey);
+  }
+  function openUnlockModal(bookKey) {
+    pendingUnlockBook = bookKey;
+    document.getElementById("codeInput").value = "";
+    document.getElementById("unlockMsg").innerText = "";
+    document.getElementById("unlockModal").classList.remove("hidden");
+  }
+  function closeUnlockModal() {
+    document.getElementById("unlockModal").classList.add("hidden");
+  }
+  function verifyActivationCode() {
+    const code = (document.getElementById("codeInput").value || "").trim().toUpperCase();
+    const msg = document.getElementById("unlockMsg");
+    const target = ACTIVATION_CODES[code];
+    if (!target) {
+      msg.style.color = "var(--bad)";
+      msg.innerText = "❌ الكود غير صحيح، تأكد من كتابته بشكل سليم.";
+      playChime('lose');
+      return;
+    }
+    const list = getUnlockedBooks();
+    if (!list.includes(target)) {
+      list.push(target);
+      localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(list));
+    }
+    msg.style.color = "var(--ok)";
+    msg.innerText = target === "ALL" ? "✅ تم تفعيل جميع الصفوف بنجاح!" : "✅ تم تفعيل هذا الفصل بنجاح!";
+    celebrate(20, "Congratulations! All units are now unlocked!");
+    setTimeout(() => {
+      closeUnlockModal();
+      if (state.bookKey && !document.getElementById("unitsView").classList.contains("hidden")) {
+        openBook(state.bookKey, document.getElementById("bookTitle").innerText);
+      }
+    }, 900);
+  }
 
   const GIRL_SVG = `
     <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -284,18 +383,9 @@
   function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
 
   let state = {
-    student: null,
-    char: 'girl',
-    score: 0,
-    streak: 0,
-    completed: [],
-    bookKey: null,
-    unit: null,
-    compEn: "Hello! Ready to learn and play?",
-    activeGame: 1,
-    flashFlip: false,
-    gIdx: 0,
-    quizPool: []
+    student: null, char: 'girl', score: 0, streak: 0, completed: [],
+    bookKey: null, unit: null, compEn: "Hello! Ready to learn and play?",
+    activeGame: 1, flashFlip: false, gIdx: 0, quizPool: []
   };
 
   function pickLoginChar(type) {
@@ -306,9 +396,7 @@
   }
 
   function renderSavedStudents() {
-    const profiles = loadProfiles();
-    const names = Object.keys(profiles);
-    const wrap = document.getElementById('savedStudentsWrap');
+    const profiles = loadProfiles(), names = Object.keys(profiles), wrap = document.getElementById('savedStudentsWrap');
     if (!names.length) { wrap.innerHTML = ''; return; }
     wrap.innerHTML = `<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">أو اختر اسماً مسجّلاً مسبقاً:</div>` +
       names.map(n => `<span class="student-chip" onclick="quickLogin('${esc(n)}')">👤 ${n} (${profiles[n].score || 0} ⭐)</span>`).join('');
@@ -325,11 +413,8 @@
     const raw = (document.getElementById('studentNameInput').value || '').trim();
     if (!raw) { showToast('يرجى كتابة اسم الطالب أولاً ✍️'); return; }
     const profiles = loadProfiles();
-    if (!profiles[raw]) {
-      profiles[raw] = { score: 0, char: loginCharChoice, streak: 0, completed: [] };
-    } else {
-      profiles[raw].char = profiles[raw].char || loginCharChoice;
-    }
+    if (!profiles[raw]) profiles[raw] = { score: 0, char: loginCharChoice, streak: 0, completed: [] };
+    else profiles[raw].char = profiles[raw].char || loginCharChoice;
     saveProfiles(profiles);
     localStorage.setItem(ACTIVE_KEY, raw);
     applyStudentProfile(raw, profiles[raw]);
@@ -341,15 +426,14 @@
     state.score = profile.score || 0;
     state.streak = profile.streak || 0;
     state.completed = Array.isArray(profile.completed) ? profile.completed : [];
-
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
     document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
     document.getElementById('studentBadge').innerText = '👤 ' + name;
     document.getElementById('studentBadge').classList.remove('hidden');
+    document.getElementById('leaderBtn').classList.remove('hidden');
     document.getElementById('switchBtn').classList.remove('hidden');
     document.getElementById('homeBtn').classList.remove('hidden');
     updateScoreUI();
-
     document.getElementById('loginView').classList.add('hidden');
     goHome();
     const msg = `Welcome ${name}! Let's learn English!`;
@@ -360,25 +444,15 @@
   function persistCurrentProfile() {
     if (!state.student) return;
     const profiles = loadProfiles();
-    profiles[state.student] = {
-      score: state.score,
-      char: state.char,
-      streak: state.streak,
-      completed: state.completed
-    };
+    profiles[state.student] = { score: state.score, char: state.char, streak: state.streak, completed: state.completed };
     saveProfiles(profiles);
   }
 
   function logoutStudent() {
     localStorage.removeItem(ACTIVE_KEY);
     state.student = null;
-    document.getElementById('studentBadge').classList.add('hidden');
-    document.getElementById('switchBtn').classList.add('hidden');
-    document.getElementById('homeBtn').classList.add('hidden');
-    document.getElementById('companionBar').classList.add('hidden');
-    document.getElementById('homeView').classList.add('hidden');
-    document.getElementById('unitsView').classList.add('hidden');
-    document.getElementById('unitView').classList.add('hidden');
+    ['studentBadge','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView']
+      .forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('loginView').classList.remove('hidden');
     renderSavedStudents();
   }
@@ -400,6 +474,36 @@
     }
   }
 
+  // === لوحة الشرف ===
+  function openLeaderboard() {
+    const profiles = loadProfiles();
+    const list = Object.keys(profiles).map(name => ({
+      name,
+      score: profiles[name].score || 0,
+      completed: (profiles[name].completed || []).length
+    })).sort((a, b) => b.score - a.score || b.completed - a.completed);
+
+    const medals = ['🥇', '🥈', '🥉'];
+    document.getElementById('leaderboardList').innerHTML = list.length
+      ? list.map((s, i) => `
+        <div class="vocab-item" style="border:${s.name === state.student ? '2px solid var(--primary)' : '1px solid rgba(142,84,199,0.08)'};">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;width:28px;text-align:center;">${medals[i] || (i + 1)}</span>
+            <div>
+              <div style="font-weight:800;">${s.name} ${s.name === state.student ? '<span style="font-size:11px;color:var(--primary);">(أنت)</span>' : ''}</div>
+              <div style="font-size:12px;color:var(--muted);">الوحدات المكتملة: ${s.completed}</div>
+            </div>
+          </div>
+          <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">⭐ ${s.score}</span>
+        </div>`).join('')
+      : '<p style="text-align:center;color:var(--muted);">لا يوجد طلاب مسجّلون بعد.</p>';
+
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('unitsView').classList.add('hidden');
+    document.getElementById('unitView').classList.add('hidden');
+    document.getElementById('leaderboardView').classList.remove('hidden');
+  }
+
   // === مؤثرات صوتية مدمجة تعمل بدون إنترنت ===
   let audioCtx = null;
   function getCtx() {
@@ -409,50 +513,39 @@
   }
   function playChime(type) {
     try {
-      const ctx = getCtx();
-      const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [260, 220];
+      const ctx = getCtx(), notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [260, 220];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = type === 'win' ? 'triangle' : 'sine';
-        osc.frequency.value = freq;
+        osc.type = type === 'win' ? 'triangle' : 'sine'; osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.08);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.08);
-        osc.stop(ctx.currentTime + i * 0.08 + 0.26);
+        osc.start(ctx.currentTime + i * 0.08); osc.stop(ctx.currentTime + i * 0.08 + 0.26);
       });
     } catch (e) {}
   }
   function launchConfetti() {
     const colors = ['#f08cb5', '#8e54c7', '#27a872', '#f5b942', '#3b8ec9'];
     for (let i = 0; i < 20; i++) {
-      const el = document.createElement('div');
-      el.className = 'confetti-piece';
-      el.style.left = (15 + Math.random() * 70) + 'vw';
-      el.style.top = (15 + Math.random() * 35) + 'vh';
-      el.style.background = colors[i % colors.length];
-      document.body.appendChild(el);
+      const el = document.createElement('div'); el.className = 'confetti-piece';
+      el.style.left = (15 + Math.random() * 70) + 'vw'; el.style.top = (15 + Math.random() * 35) + 'vh';
+      el.style.background = colors[i % colors.length]; document.body.appendChild(el);
       setTimeout(() => el.remove(), 1200);
     }
   }
   function showToast(msg) {
-    const t = document.createElement('div');
-    t.className = 'toast'; t.innerText = msg;
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 1800);
+    const t = document.createElement('div'); t.className = 'toast'; t.innerText = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
   }
   function celebrate(pts = 10, sayTxt = null) {
-    playChime('win'); launchConfetti();
-    state.streak++; state.score += pts;
+    playChime('win'); launchConfetti(); state.streak++; state.score += pts;
     persistCurrentProfile(); updateScoreUI();
     const i = Math.floor(Math.random() * PRAISE_EN.length);
-    setComp(PRAISE_EN[i], PRAISE_AR[i]);
-    showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`);
+    setComp(PRAISE_EN[i], PRAISE_AR[i]); showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`);
     speak(sayTxt || PRAISE_EN[i]);
   }
   function gentleWrong() {
-    playChime('lose'); state.streak = 0;
-    persistCurrentProfile(); updateScoreUI();
+    playChime('lose'); state.streak = 0; persistCurrentProfile(); updateScoreUI();
     setComp("Good try! Listen and try again.", "محاولة لطيفة! استمع وحاول مرة أخرى.");
   }
   function speak(text) {
@@ -463,11 +556,7 @@
       window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
     }
   }
-  function setComp(en, ar) {
-    state.compEn = en;
-    document.getElementById('compEn').innerText = en;
-    document.getElementById('compAr').innerText = ar;
-  }
+  function setComp(en, ar) { state.compEn = en; document.getElementById('compEn').innerText = en; document.getElementById('compAr').innerText = ar; }
   function speakComp() { speak(state.compEn); }
   function esc(s) { return String(s || '').replace(/'/g, "\\'"); }
 
@@ -488,8 +577,7 @@
         const opts = [v.en, ...others.map(o => o.en)].sort(() => Math.random() - 0.5);
         out.push({ q: `أكمل الجملة: ${v.ex.replace(new RegExp(v.en, 'i'), '________')}`, options: opts, correct: opts.indexOf(v.en), exp: v.ex, speakOnWin: v.ex });
       } else {
-        const isTrue = Math.random() > 0.5;
-        const shown = isTrue ? v.ar : (others[0] ? others[0].ar : v.ar);
+        const isTrue = Math.random() > 0.5, shown = isTrue ? v.ar : (others[0] ? others[0].ar : v.ar);
         out.push({ q: `صح أم خطأ: هل (${v.en}) تعني (${shown})؟`, options: ["صح (True)", "خطأ (False)"], correct: isTrue ? 0 : 1, exp: `المعنى الصحيح: ${v.ar}.`, speakOnWin: v.en });
       }
     }
@@ -502,21 +590,27 @@
     document.getElementById('homeView').classList.remove('hidden');
     document.getElementById('unitsView').classList.add('hidden');
     document.getElementById('unitView').classList.add('hidden');
+    document.getElementById('leaderboardView').classList.add('hidden');
     document.getElementById('companionBar').classList.remove('hidden');
   }
   function openBook(key, title) {
     const units = window.CURRICULUM[key] || [];
     state.bookKey = key;
+    const unlocked = isBookUnlocked(key);
     document.getElementById('bookTitle').innerText = title;
+    document.getElementById('bookStatusBadge').innerText = unlocked ? "🔓 مفعّل بالكامل" : "🎁 الوحدة 1 مجانية";
     document.getElementById('unitsList').innerHTML = units.length
       ? units.map((u, i) => {
+          const locked = !unlocked && i > 0;
           const done = state.completed.includes(u.id) ? ' <span style="color:var(--ok);">✅ مكتملة</span>' : '';
-          return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="openUnit(${i})"><span>📖 ${u.title}</span>${done}</button>`;
+          const status = locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : done;
+          return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i})`}"><span>${locked ? '🔒' : '📖'} ${u.title}</span>${status}</button>`;
         }).join('')
       : '<p>لا توجد وحدات متوفرة حالياً.</p>';
     document.getElementById('homeView').classList.add('hidden');
     document.getElementById('unitsView').classList.remove('hidden');
     document.getElementById('unitView').classList.add('hidden');
+    document.getElementById('leaderboardView').classList.add('hidden');
     setComp("Choose a unit to start!", "اختر وحدة لتبدأ التعلّم واللعب!");
   }
   function backToUnits() { openBook(state.bookKey, document.getElementById('bookTitle').innerText); }
@@ -689,7 +783,7 @@
     else { btn.classList.add('wrong'); exp.innerText = '❌ ' + q.exp; gentleWrong(); }
   }
 
-  // التهيئة الأولية والتحقق من وجود طالب مسجّل مسبقاً
+  // التهيئة الأولية
   document.getElementById('girlPreview').innerHTML = GIRL_SVG;
   document.getElementById('boyPreview').innerHTML = BOY_SVG;
   const lastActive = localStorage.getItem(ACTIVE_KEY);
