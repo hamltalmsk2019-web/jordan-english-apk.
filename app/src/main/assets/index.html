@@ -222,6 +222,62 @@
     box-shadow: 0 8px 24px rgba(142,84,199,0.38);
     display: flex; align-items: center; gap: 6px;
   }
+  /* === المرافق التفاعلي المتحرك (رامي وريم) === */
+  .floating-buddy {
+    position: fixed;
+    bottom: 84px;
+    right: 14px;
+    width: 78px;
+    height: 78px;
+    z-index: 860;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    filter: drop-shadow(0 8px 16px rgba(107, 56, 161, 0.28));
+    animation: buddyFloat 3.2s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+  .floating-buddy:active {
+    cursor: grabbing;
+    transform: scale(1.08);
+  }
+  .floating-buddy.buddy-jump {
+    animation: buddyJump 0.55s ease;
+  }
+  @keyframes buddyFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+  }
+  @keyframes buddyJump {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-24px) scale(1.14) rotate(-6deg); }
+    60% { transform: translateY(-6px) scale(0.96) rotate(4deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  .buddy-bubble {
+    position: fixed;
+    max-width: 210px;
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 9px 12px;
+    font-size: 12px;
+    box-shadow: 0 8px 22px rgba(80, 50, 110, 0.22);
+    z-index: 861;
+    animation: popUp 0.22s ease-out;
+  }
+  .buddy-bubble .b-en {
+    font-weight: 800;
+    color: var(--primary-dark);
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 2px;
+  }
+  .buddy-bubble .b-ar {
+    color: var(--muted);
+    font-weight: 700;
+  }
   .sheet-bg {
     position: fixed; inset: 0; background: rgba(35,24,46,0.5); z-index: 950;
     display: flex; align-items: flex-end; justify-content: center;
@@ -238,7 +294,6 @@
     background: #fff; border-radius: 22px; padding: 20px; width: 100%; max-width: 390px;
     text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.2);
   }
-  /* نافذة تكبير الصورة بأبعاد صحيحة */
   .img-lightbox {
     position: fixed; inset: 0; background: rgba(20,12,28,0.92); z-index: 1200;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px;
@@ -264,7 +319,7 @@
     font-size: 13px; font-weight: 800; z-index: 1000; text-align: center; max-width: 90vw;
   }
   @media print {
-    header, .tabs, .fab-assistant, #companionBar, .no-print, .copyright-footer { display: none !important; }
+    header, .tabs, .fab-assistant, #companionBar, .floating-buddy, .buddy-bubble, .no-print, .copyright-footer { display: none !important; }
     body { background: #fff; padding: 0; }
     .ws-sheet { border: none; padding: 0; }
   }
@@ -467,6 +522,13 @@
   <button class="btn btn-sm" style="margin-top:12px;" onclick="closeLightbox()">إغلاق الصورة ✕</button>
 </div>
 
+<!-- الشخصية المتحركة العائمة القابلة للسحب -->
+<div id="floatingBuddy" class="floating-buddy hidden no-print" title="اسحبني أو اضغط عليّ للتشجيع!"></div>
+<div id="buddyBubble" class="buddy-bubble hidden no-print">
+  <div class="b-en" id="buddyBubbleEn"></div>
+  <div class="b-ar" id="buddyBubbleAr"></div>
+</div>
+
 <!-- الزر العائم للمساعد التفاعلي -->
 <button id="fabAssistant" class="fab-assistant hidden no-print" onclick="openAssistant()">✨ اسأل المساعد</button>
 
@@ -543,46 +605,51 @@
   }
   function closeLightbox() { document.getElementById('imgLightbox').classList.add('hidden'); }
 
-  // === شخصيات ثلاثية الأبعاد (عيون فقط دون أي ملامح أخرى للوجه) ===
+  // === شخصيات ريم ورامي (بدون ملامح وجه إطلاقاً، بألوان باستيل ناعمة مع بريق) ===
   const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <radialGradient id="gHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f5ddff"/><stop offset="100%" stop-color="#e5b8f4"/></radialGradient>
-      <linearGradient id="gHijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b57ce8"/><stop offset="55%" stop-color="#8e54c7"/><stop offset="100%" stop-color="#5d2d8e"/></linearGradient>
-      <radialGradient id="gFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff2e8"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
-      <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffacd0"/><stop offset="100%" stop-color="#d85f93"/></linearGradient>
+      <radialGradient id="gbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f7e1ff"/><stop offset="100%" stop-color="#eabbf6"/></radialGradient>
+      <linearGradient id="gbHijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bc85ed"/><stop offset="55%" stop-color="#8e54c7"/><stop offset="100%" stop-color="#5d2d8e"/></linearGradient>
+      <radialGradient id="gbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+      <linearGradient id="gbDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb5d5"/><stop offset="100%" stop-color="#dc6498"/></linearGradient>
     </defs>
-    <circle cx="60" cy="60" r="56" fill="url(#gHalo)" stroke="#fff" stroke-width="3"/>
-    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#gDress)"/>
-    <path d="M26 58 Q26 18 60 18 Q94 18 94 58 L92 84 Q60 72 28 84 Z" fill="url(#gHijab)"/>
-    <ellipse cx="60" cy="54" rx="23" ry="25" fill="url(#gFace)"/>
-    <ellipse cx="47" cy="40" rx="8" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-18 47 40)"/>
-    <ellipse cx="50.5" cy="55" rx="4" ry="5" fill="#2e1842"/>
-    <ellipse cx="69.5" cy="55" rx="4" ry="5" fill="#2e1842"/>
-    <circle cx="52" cy="53" r="1.7" fill="#fff"/>
-    <circle cx="71" cy="53" r="1.7" fill="#fff"/>
-    <circle cx="49" cy="57.2" r="0.9" fill="#d9a6ff" opacity="0.9"/>
-    <circle cx="68" cy="57.2" r="0.9" fill="#d9a6ff" opacity="0.9"/>
+    <circle cx="60" cy="60" r="55" fill="url(#gbHalo)" stroke="#fff" stroke-width="3.5"/>
+    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#gbDress)"/>
+    <path d="M26 58 Q26 18 60 18 Q94 18 94 58 L92 84 Q60 72 28 84 Z" fill="url(#gbHijab)"/>
+    <ellipse cx="60" cy="54" rx="23" ry="25" fill="url(#gbFace)"/>
+    <ellipse cx="47" cy="40" rx="8" ry="3.5" fill="#fff" opacity="0.38" transform="rotate(-18 47 40)"/>
+    <circle cx="20" cy="28" r="4" fill="#ffe180"/>
+    <circle cx="101" cy="34" r="3" fill="#fff"/>
+    <circle cx="96" cy="92" r="3.5" fill="#ffd3e6"/>
   </svg>`;
 
   const BOY_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <radialGradient id="bHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#d8f0ff"/><stop offset="100%" stop-color="#b4dcf5"/></radialGradient>
-      <linearGradient id="bShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5ab4ee"/><stop offset="100%" stop-color="#256ea3"/></linearGradient>
-      <linearGradient id="bHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3c7aa3"/><stop offset="55%" stop-color="#235478"/><stop offset="100%" stop-color="#14324a"/></linearGradient>
-      <radialGradient id="bFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff2e8"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+      <radialGradient id="bbHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#dcf2ff"/><stop offset="100%" stop-color="#b4ddf6"/></radialGradient>
+      <linearGradient id="bbShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60baf2"/><stop offset="100%" stop-color="#256ea3"/></linearGradient>
+      <linearGradient id="bbHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4384ad"/><stop offset="55%" stop-color="#235478"/><stop offset="100%" stop-color="#14324a"/></linearGradient>
+      <radialGradient id="bbFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff4ec"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
     </defs>
-    <circle cx="60" cy="60" r="56" fill="url(#bHalo)" stroke="#fff" stroke-width="3"/>
-    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#bShirt)"/>
-    <ellipse cx="60" cy="55" rx="24" ry="25" fill="url(#bFace)"/>
-    <path d="M34 50 Q36 20 62 20 Q88 20 86 50 Q72 34 58 34 Q44 34 34 50 Z" fill="url(#bHair)"/>
-    <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#fff" opacity="0.3" transform="rotate(-18 48 39)"/>
-    <ellipse cx="50.5" cy="56" rx="4" ry="5" fill="#152b3d"/>
-    <ellipse cx="69.5" cy="56" rx="4" ry="5" fill="#152b3d"/>
-    <circle cx="52" cy="54" r="1.7" fill="#fff"/>
-    <circle cx="71" cy="54" r="1.7" fill="#fff"/>
-    <circle cx="49" cy="58.2" r="0.9" fill="#8fd3ff" opacity="0.9"/>
-    <circle cx="68" cy="58.2" r="0.9" fill="#8fd3ff" opacity="0.9"/>
+    <circle cx="60" cy="60" r="55" fill="url(#bbHalo)" stroke="#fff" stroke-width="3.5"/>
+    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#bbShirt)"/>
+    <ellipse cx="60" cy="55" rx="24" ry="25" fill="url(#bbFace)"/>
+    <path d="M34 50 Q36 20 62 20 Q88 20 86 50 Q72 34 58 34 Q44 34 34 50 Z" fill="url(#bbHair)"/>
+    <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#fff" opacity="0.34" transform="rotate(-18 48 39)"/>
+    <circle cx="19" cy="32" r="4" fill="#ffe180"/>
+    <circle cx="101" cy="28" r="3" fill="#fff"/>
+    <circle cx="96" cy="90" r="3.5" fill="#b4f0df"/>
   </svg>`;
+
+  const BUDDY_CHEERS = [
+    { en: "You are doing amazing!", ar: "أنت تبلي بلاءً رائعاً!" },
+    { en: "Keep going, superstar!", ar: "واصل التقدم يا بطل!" },
+    { en: "I'm so proud of you!", ar: "أنا فخور جداً بك!" },
+    { en: "English is fun with you!", ar: "الإنجليزية ممتعة معك!" },
+    { en: "Tap a word to hear it!", ar: "المس أي كلمة لتسمع نطقها!" },
+    { en: "You can do anything!", ar: "أنت تستطيع تحقيق أي شيء!" },
+    { en: "Every step makes you smarter!", ar: "كل خطوة تجعلك أذكى!" },
+    { en: "Ready for a quick game?", ar: "هل أنت مستعد للعبة سريعة؟" }
+  ];
 
   const PRAISE_EN = ["Brilliant! You nailed it!", "Amazing job! Keep shining!", "Awesome work! You are a star!", "Fantastic! Perfect answer!"];
   const PRAISE_AR = ["رائع جداً! إجابة متقنة!", "عمل مذهل! واصل التألق!", "ممتاز! أنت نجم الدرس!", "إجابة مثالية وصحيحة!"];
@@ -601,7 +668,7 @@
     flashFlip: false, gIdx: 0, quizPool: [], gramRuleIdx: 0
   };
 
-  // === مشغّل الصوت التسلسلي للملفات الصوتية (يدعم أكثر من باركود في نفس الصفحة) ===
+  // === مشغّل الصوت التسلسلي للملفات الصوتية ===
   let currentPageAudioTracks = [];
   let audioQueue = [];
   let queueIndex = 0;
@@ -616,9 +683,7 @@
       player.onended = null;
       player.classList.add('hidden');
     }
-    if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') {
-      window.AndroidTTS.stop();
-    }
+    if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') window.AndroidTTS.stop();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
@@ -671,6 +736,92 @@
     }
   }
 
+  // === نظام المرافق العائم المتحرك ===
+  let buddyBubbleTimer = null;
+  function updateFloatingBuddy() {
+    const el = document.getElementById('floatingBuddy');
+    if (!el) return;
+    if (!state.student || state.activeView === 'loginView') {
+      el.classList.add('hidden');
+      document.getElementById('buddyBubble').classList.add('hidden');
+      return;
+    }
+    el.innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
+    el.classList.remove('hidden');
+  }
+
+  function triggerBuddyCheer() {
+    const el = document.getElementById('floatingBuddy');
+    const bubble = document.getElementById('buddyBubble');
+    if (!el || !bubble) return;
+
+    el.classList.remove('buddy-jump');
+    void el.offsetWidth;
+    el.classList.add('buddy-jump');
+
+    const c = BUDDY_CHEERS[Math.floor(Math.random() * BUDDY_CHEERS.length)];
+    document.getElementById('buddyBubbleEn').innerText = c.en;
+    document.getElementById('buddyBubbleAr').innerText = c.ar;
+
+    const rect = el.getBoundingClientRect();
+    const leftPos = Math.max(10, Math.min(window.innerWidth - 220, rect.left - 60));
+    const topPos = Math.max(10, rect.top - 74);
+    bubble.style.left = leftPos + 'px';
+    bubble.style.top = topPos + 'px';
+    bubble.classList.remove('hidden');
+
+    speak(c.en);
+    clearTimeout(buddyBubbleTimer);
+    buddyBubbleTimer = setTimeout(() => bubble.classList.add('hidden'), 3800);
+  }
+
+  (function initDraggableBuddy() {
+    const el = document.getElementById('floatingBuddy');
+    if (!el) return;
+    let isDragging = false, hasMoved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    function onStart(e) {
+      const pt = e.touches ? e.touches[0] : e;
+      const rect = el.getBoundingClientRect();
+      isDragging = true;
+      hasMoved = false;
+      startX = pt.clientX;
+      startY = pt.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+      el.style.left = origLeft + 'px';
+      el.style.top = origTop + 'px';
+      document.getElementById('buddyBubble').classList.add('hidden');
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - startX;
+      const dy = pt.clientY - startY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) hasMoved = true;
+      const newLeft = Math.max(6, Math.min(window.innerWidth - 84, origLeft + dx));
+      const newTop = Math.max(54, Math.min(window.innerHeight - 86, origTop + dy));
+      el.style.left = newLeft + 'px';
+      el.style.top = newTop + 'px';
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!hasMoved) triggerBuddyCheer();
+    }
+
+    el.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onEnd);
+    el.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    el.addEventListener('touchend', onEnd);
+  })();
+
   // === نظام التنقل والرجوع للخلف من أي خطوة ===
   function showOnlyView(viewId, pushHist = true) {
     closeTooltip();
@@ -684,6 +835,7 @@
     const showFab = (viewId === 'unitView');
     document.getElementById('fabAssistant').classList.toggle('hidden', !showFab);
     document.getElementById('globalBackBtn').classList.toggle('hidden', viewId === 'loginView' || viewId === 'homeView');
+    updateFloatingBuddy();
   }
   function goBackStep() {
     if (viewHistory.length > 0) {
@@ -723,6 +875,7 @@
     document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
     document.getElementById('setGirlBtn').className = state.char === 'girl' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
     document.getElementById('setBoyBtn').className = state.char === 'boy' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
+    updateFloatingBuddy();
     showToast(type === 'boy' ? 'تم التحويل إلى صوت الولد (رامي) 👦' : 'تم التحويل إلى صوت البنت (ريم) 👧');
     speak(type === 'boy' ? 'Hello! I am Rami, ready to help you!' : 'Hello! I am Reem, ready to help you!');
   }
@@ -871,6 +1024,7 @@
     ['studentBadge','settingsBtn','homeBtn','companionBar'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     updateScoreUI();
     showOnlyView('homeView', false);
+    updateFloatingBuddy();
     const msg = `Welcome ${name}! Let's start your learning quest!`;
     setComp(msg, `أهلاً يا ${name}! هيا نبدأ رحلتك التعليمية!`);
     speak(msg);
@@ -888,6 +1042,7 @@
     ['studentBadge','settingsBtn','homeBtn','companionBar','fabAssistant','globalBackBtn']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
     showOnlyView('loginView', false);
+    updateFloatingBuddy();
     renderSavedStudents();
   }
   function markUnitCompleted(unitId) { if (!unitId || state.completed.includes(unitId)) return; state.completed.push(unitId); persistCurrentProfile(); updateScoreUI(); }
@@ -950,6 +1105,10 @@
   function showToast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1900); }
   function celebrate(pts = 10, sayTxt = null) {
     playChime('win'); launchConfetti(); state.streak++; state.score += pts; persistCurrentProfile(); updateScoreUI();
+    const buddy = document.getElementById('floatingBuddy');
+    if (buddy && !buddy.classList.contains('hidden')) {
+      buddy.classList.remove('buddy-jump'); void buddy.offsetWidth; buddy.classList.add('buddy-jump');
+    }
     const i = Math.floor(Math.random() * PRAISE_EN.length); setComp(PRAISE_EN[i], PRAISE_AR[i]); showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`); speak(sayTxt || PRAISE_EN[i]);
   }
   function gentleWrong() { playChime('lose'); state.streak = 0; persistCurrentProfile(); updateScoreUI(); setComp("Good try! Listen and try again.", "محاولة لطيفة! استمع وحاول مرة أخرى."); }
@@ -1138,7 +1297,6 @@
     else { markUnitCompleted(u.id); celebrate(20, "You finished the whole unit!"); renderBookModeStage(document.getElementById('stageContent')); }
   }
 
-  // === بناء أزرار الملفات الصوتية (يدعم عدة باركودات في نفس الصفحة + تشغيل متسلسل) ===
   function buildAudioButtons(p) {
     let tracks = [];
     if (Array.isArray(p.audios) && p.audios.length) {
@@ -1153,35 +1311,24 @@
       tracks = [{ label: 'ملف صوتي', url: p.audio, text: p.content || p.title }];
     }
 
-    // إضافة أي ملفات صوتية مرتبطة مباشرةً بالأسئلة داخل الصفحة
     if (Array.isArray(p.qa)) {
       p.qa.forEach((item, i) => {
         if (item && item.audio && String(item.audio).trim()) {
-          tracks.push({
-            label: item.label || `صوت تمرين ${i + 1}`,
-            url: item.audio,
-            text: item.q || p.content || p.title
-          });
+          tracks.push({ label: item.label || `صوت تمرين ${i + 1}`, url: item.audio, text: item.q || p.content || p.title });
         }
       });
     }
 
-    if (!tracks.length) {
-      tracks = [{ label: 'ملف صوتي', url: '', text: p.content || p.title }];
-    }
-
+    if (!tracks.length) tracks = [{ label: 'ملف صوتي', url: '', text: p.content || p.title }];
     currentPageAudioTracks = tracks;
 
     const playAllBtn = tracks.length > 1
       ? `<button class="btn btn-sm" onclick="playAllPageAudios()">▶️ تشغيل الكل (${tracks.length})</button>`
       : '';
-
     const trackBtns = tracks.map(t =>
       `<button class="btn btn-sm btn-audio" onclick="playSingleAudio('${esc(t.url)}','${esc(t.text)}','${esc(t.label)}')">🎧 ${t.label}</button>`
     ).join('');
-
-    return playAllBtn + trackBtns +
-      `<button class="btn btn-sm btn-soft" title="قراءة بطيئة" onclick="stopAllAudio();speakSlow('${esc(p.content || p.title)}')">🐢</button>`;
+    return playAllBtn + trackBtns + `<button class="btn btn-sm btn-soft" title="قراءة بطيئة" onclick="stopAllAudio();speakSlow('${esc(p.content || p.title)}')">🐢</button>`;
   }
 
   function renderBookModeStage(box) {
@@ -1304,7 +1451,6 @@
     }
   }
 
-  // === القواعد المصوّرة التفاعلية (ديناميكية حسب قاعدة كل وحدة مع لوحة إرشادية) ===
   function nextRuleExample(total) {
     state.gramRuleIdx = (state.gramRuleIdx + 1) % Math.max(1, total);
     renderLessonsStage(document.getElementById('stageContent'));
