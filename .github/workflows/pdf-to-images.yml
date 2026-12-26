@@ -1,4 +1,4 @@
-name: Generate App Icon
+name: Convert PDFs from Google Drive to Images
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  make-icon:
+  convert:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -16,72 +16,39 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y librsvg2-bin imagemagick
+          sudo apt-get install -y poppler-utils
+          pip install gdown
 
-      - name: Generate SVG and convert to Android icons
+      - name: Download PDFs and convert to JPG
         run: |
-          cat << 'EOF' > icon.svg
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-            <defs>
-              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8e54c7"/>
-                <stop offset="55%" stop-color="#c474c9"/>
-                <stop offset="100%" stop-color="#f08cb5"/>
-              </linearGradient>
-              <linearGradient id="book" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#f7ecfc"/>
-              </linearGradient>
-            </defs>
+          declare -A BOOKS=(
+            ["pages_g5s2"]="16fRJLV6IGX7qw1_Cf1fjlbKrh3qvR0f0"
+            ["pages_g6s1"]="1lERInwSh51lrR2FEgce99aXHENKhdLvT"
+            ["pages_g6s2"]="1IMJEWgs6HdX1DMpzJNJf-31qvAzo_-3h"
+            ["pages_g7s1"]="1d9azntaFNPxQGkNpo-QPPdcJU0dnBJ3o"
+            ["pages_g7s2"]="1dO_yu0M8PcbB2f7gM1CsK6ZTO4oFYYkj"
+          )
 
-            <!-- الخلفية الدائرية/المربعة بزوايا ناعمة -->
-            <rect width="512" height="512" rx="110" fill="url(#bg)"/>
-
-            <!-- نجوم وبريق ناعم -->
-            <circle cx="110" cy="120" r="10" fill="#ffe180" opacity="0.9"/>
-            <circle cx="410" cy="115" r="8" fill="#ffffff" opacity="0.85"/>
-            <circle cx="430" cy="210" r="6" fill="#ffe180" opacity="0.8"/>
-            <circle cx="85" cy="240" r="7" fill="#ffd3e6" opacity="0.85"/>
-
-            <!-- كتاب مفتوح -->
-            <path d="M256 175 C215 150, 145 145, 95 165 L95 345 C145 325, 215 330, 256 355 C297 330, 367 325, 417 345 L417 165 C367 145, 297 150, 256 175 Z" fill="url(#book)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
-            <line x1="256" y1="175" x2="256" y2="355" stroke="#d9c2ed" stroke-width="6"/>
-
-            <!-- خطوط الصفحات -->
-            <path d="M130 210 Q180 198 228 212" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
-            <path d="M130 248 Q180 236 228 250" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
-            <path d="M130 286 Q180 274 228 288" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
-
-            <path d="M284 212 Q332 198 382 210" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
-            <path d="M284 250 Q332 236 382 248" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
-            <path d="M284 288 Q332 274 382 286" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
-
-            <!-- نجمة ذهبية أعلى الكتاب -->
-            <polygon points="256,82 270,115 306,118 278,142 287,177 256,158 225,177 234,142 206,118 242,115" fill="#ffd966" stroke="#fff" stroke-width="3"/>
-          </svg>
-          EOF
-
-          # تحويل SVG إلى PNG عالية الدقة
-          rsvg-convert -w 512 -h 512 icon.svg -o app_icon.png
-
-          # حفظ الأيقونة في مجلد الأصول + مجلدات mipmap الخاصة بأندرويد
-          mkdir -p app/src/main/assets
-          cp app_icon.png app/src/main/assets/app_icon.png
-
-          for RES in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
-            DIR="${RES%%:*}"
-            SIZE="${RES##*:}"
-            mkdir -p "app/src/main/res/$DIR"
-            convert app_icon.png -resize "${SIZE}x${SIZE}" "app/src/main/res/$DIR/ic_launcher.png"
-            convert app_icon.png -resize "${SIZE}x${SIZE}" "app/src/main/res/$DIR/ic_launcher_round.png"
+          for DIR in "${!BOOKS[@]}"; do
+            FILE_ID="${BOOKS[$DIR]}"
+            TARGET="app/src/main/assets/$DIR"
+            echo "Processing $DIR (ID: $FILE_ID)..."
+            mkdir -p "$TARGET"
+            gdown "https://drive.google.com/uc?id=$FILE_ID" -O "/tmp/${DIR}.pdf"
+            pdftoppm -jpeg -r 110 "/tmp/${DIR}.pdf" "$TARGET/p"
+            # إزالة الأصفار الزائدة من أسماء الملفات (مثل p-01.jpg -> p1.jpg)
+            for f in "$TARGET"/p-*.jpg; do
+              [ -e "$f" ] || continue
+              num=$(echo "$f" | sed -E 's/.*p-0*([0-9]+)\.jpg/\1/')
+              mv "$f" "$TARGET/p${num}.jpg"
+            done
+            rm -f "/tmp/${DIR}.pdf"
           done
 
-          rm -f icon.svg app_icon.png
-
-      - name: Commit and push icons
+      - name: Commit and push generated images
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/app_icon.png app/src/main/res/mipmap-*
-          git diff --staged --quiet || git commit -m "Generate and apply custom app icon"
+          git add app/src/main/assets/pages_*
+          git diff --staged --quiet || git commit -m "Add converted book page images from Google Drive"
           git push
