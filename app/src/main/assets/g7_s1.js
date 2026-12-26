@@ -1,244 +1,254 @@
 window.CURRICULUM.g7_s1 = [
     {
-        id: "g7_s1_u1",
-        title: "Unit 1: Cultures & traditions (الثقافات والتقاليد)",
+        id: "g7_s1_welcome",
+        title: "Welcome: Let's get started! (الوحدة التمهيدية)",
         vocab: [
-            { en: "Tradition", ar: "تقليد / عادة موروثة", ph: "/trəˈdɪʃən/", ex: "Hospitality is an important tradition in Jordan." },
-            { en: "Respect", ar: "احترام / يحترم", ph: "/rɪˈspekt/", ex: "We should respect different cultures." },
-            { en: "Experience", ar: "تجربة / خبرة", ph: "/ɪkˈspɪəriəns/", ex: "Learning a new language is a great experience." },
-            { en: "Neighbour", ar: "جار (إملاء بريطاني بحرف u)", ph: "/ˈneɪbə/", ex: "Our neighbour is very kind and helpful." },
-            { en: "Neighbourhood", ar: "حي / منطقة سكنية", ph: "/ˈneɪbəhʊd/", ex: "We have lived in this neighbourhood for five years." },
-            { en: "Challenge", ar: "تحدٍّ", ph: "/ˈtʃælɪndʒ/", ex: "Studying every day is a good challenge." },
-            { en: "Routine", ar: "روتين يومي", ph: "/ruːˈtiːn/", ex: "I follow a healthy morning routine." },
-            { en: "Hospitality", ar: "كرم الضيافة", ph: "/ˌhɒspɪˈtæləti/", ex: "Jordan is famous for its warm hospitality." }
+            { en: "Hobby", ar: "هواية", ph: "/ˈhɒbi/", ex: "What is your favourite hobby?" },
+            { en: "Athletic", ar: "رياضي / نشيط", ph: "/æθˈletɪk/", ex: "Alex is very athletic because he loves outdoor sports." },
+            { en: "Outdoor activities", ar: "أنشطة خارجية", ph: "/ˌaʊtdɔː ækˈtɪvətiz/", ex: "I enjoy outdoor activities at the weekend." },
+            { en: "Protect nature", ar: "يحمي الطبيعة", ph: "/prəˈtekt ˈneɪtʃə/", ex: "We want to protect nature and the Earth." },
+            { en: "Fashion", ar: "موضة / أزياء", ph: "/ˈfæʃən/", ex: "She likes fashion and making things." }
         ],
         reading: [
-            { en: "People in Jordan have a rich tradition of hospitality.", ar: "الناس في الأردن لديهم تقليد عريق في كرم الضيافة." },
-            { en: "She has studied English since she was in grade five.", ar: "هي تدرس اللغة الإنجليزية منذ أن كانت في الصف الخامس." },
-            { en: "We have lived in this neighbourhood for five years.", ar: "نحن نسكن في هذا الحي منذ خمس سنوات." }
+            { en: "Where do you come from? I come from Jordan.", ar: "من أين أنت؟ أنا من الأردن." },
+            { en: "When were you born? I was born on 4th March.", ar: "متى وُلدت؟ وُلدت في الرابع من آذار." },
+            { en: "I love football because it's fun to be part of a team.", ar: "أحب كرة القدم لأنه من الممتع أن تكون جزءاً من فريق." }
         ],
         grammar: {
-            title: "المضارع التام مع (since / for)",
-            intro: "نستخدم <code>since</code> و <code>for</code> مع المضارع التام (<code>have/has + V3</code>) لبيان مدة استمرار الحدث من الماضي حتى الآن.",
+            title: "مراجعة صياغة الأسئلة (Question Words)",
+            intro: "نراجع أدوات الاستفهام الأساسية لتعريف أنفسنا وطرح الأسئلة عن الهوايات.",
             rules: [
                 {
-                    heading: "1. كلمة since (منذ + نقطة البداية):",
-                    desc: "تُستخدم مع بداية الوقت المحدد مثل سنة أو شهر أو يوم.",
-                    example: "I have lived here <b>since 2020</b>. / <b>since Monday</b>."
-                },
-                {
-                    heading: "2. كلمة for (لمدة + طول الفترة):",
-                    desc: "تُستخدم مع عدد السنوات أو الأشهر أو الأيام.",
-                    example: "I have lived here <b>for five years</b>. / <b>for two weeks</b>."
+                    heading: "أدوات الاستفهام:",
+                    desc: "<code>Where</code> (أين)، <code>When</code> (متى)، <code>How old</code> (كم العمر)، <code>Why</code> (لماذا)، <code>What</code> (ماذا).",
+                    example: "<b>Where</b> do you come from? / <b>Why</b> do you like football?"
                 }
             ]
         },
         builder: [
             {
-                ar: "نحن نسكن في هذا الحي منذ خمس سنوات.",
-                en: "We have lived in this neighbourhood for five years.",
-                words: ["We", "have", "lived", "in", "this", "neighbourhood", "for", "five", "years."]
+                ar: "من أين أنت؟",
+                en: "Where do you come from?",
+                words: ["Where", "do", "you", "come", "from?"]
             },
             {
-                ar: "يجب أن نحترم الثقافات المختلفة.",
-                en: "We should respect different cultures.",
-                words: ["We", "should", "respect", "different", "cultures."]
+                ar: "متى وُلدت؟",
+                en: "When were you born?",
+                words: ["When", "were", "you", "born?"]
             }
         ],
         quiz: [
             {
-                q: "1. He has played football ________ 2021.",
-                options: ["since", "for", "ago"],
+                q: "1. ________ were you born?",
+                options: ["Where", "When", "Who"],
+                correct: 1,
+                exp: "للسؤال عن تاريخ الميلاد نستخدم (When)."
+            },
+            {
+                q: "2. How ________ brothers and sisters do you have?",
+                options: ["much", "many", "old"],
+                correct: 1,
+                exp: "الإخوة والأخوات معدودون، فنستخدم (How many)."
+            }
+        ]
+    },
+    {
+        id: "g7_s1_u1",
+        title: "Unit 1: Travel, transport & city history (السفر والمواصلات وتاريخ المدن)",
+        vocab: [
+            { en: "Monument", ar: "معلم أثري / نصب تذكاري", ph: "/ˈmɒnjʊmənt/", ex: "We build a monument to remember historic events." },
+            { en: "Luggage", ar: "أمتعة السفر", ph: "/ˈlʌɡɪdʒ/", ex: "Luggage is a collection of bags for travelling." },
+            { en: "Tour guide", ar: "مرشد سياحي", ph: "/tʊə ɡaɪd/", ex: "A tour guide shows visitors around a city." },
+            { en: "Roundabout", ar: "دوّار", ph: "/ˈraʊndəbaʊt/", ex: "Drivers should slow down at a roundabout." },
+            { en: "Crossroads", ar: "تقاطع طرق", ph: "/ˈkrɒsrəʊdz/", ex: "A crossroads is where two streets meet." },
+            { en: "Railway station", ar: "محطة قطار", ph: "/ˈreɪlweɪ ˈsteɪʃən/", ex: "My train leaves the railway station in half an hour." },
+            { en: "Traffic lights", ar: "إشارات المرور", ph: "/ˈtræfɪk laɪts/", ex: "Cars must stop when traffic lights are red." },
+            { en: "Fire engine", ar: "سيارة إطفاء", ph: "/ˈfaɪər ˌendʒɪn/", ex: "Listen! Is that a fire engine?" },
+            { en: "Traffic jam", ar: "ازدحام مروري", ph: "/ˈtræfɪk dʒæm/", ex: "There is a big traffic jam on this road." },
+            { en: "Pavement", ar: "رصيف المشاة", ph: "/ˈpeɪvmənt/", ex: "Always walk on the pavement." },
+            { en: "Neighbourhood", ar: "حي سكنـي", ph: "/ˈneɪbəhʊd/", ex: "We are meeting at a café in our neighbourhood." }
+        ],
+        reading: [
+            { en: "My friends are doing a treasure hunt tomorrow.", ar: "سيقوم أصدقائي بلعبة البحث عن الكنز غداً." },
+            { en: "The treasure hunt starts at ten o'clock.", ar: "تبدأ لعبة البحث عن الكنز الساعة العاشرة." },
+            { en: "I didn't use to go camping, but now I go five times a year.", ar: "لم أعتد على التخييم، لكن الآن أذهب خمس مرات في السنة." }
+        ],
+        grammar: {
+            title: "قاعدة (used to) + الأسماء المركبة + المضارع للمستقبل",
+            intro: "تشمل الوحدة الأولى ثلاث قواعد رئيسية في المنهاج المحدّث.",
+            rules: [
+                {
+                    heading: "1. قاعدة (used to / didn't use to):",
+                    desc: "تُستخدم للحديث عن عادات في الماضي تغيرت الآن. بعد <code>used to / didn't use to</code> يأتي الفعل <b>مجرداً</b>.",
+                    example: "Many tourists <b>used to visit</b> our town. / I <b>didn't use to go</b> camping."
+                },
+                {
+                    heading: "2. الأسماء المركبة (Compound Nouns):",
+                    desc: "تتكون من كلمتين أو أكثر لتعطي معنى جديداً.",
+                    example: "air + port = <b>airport</b> | tour + guide = <b>tour guide</b>"
+                },
+                {
+                    heading: "3. المضارع للمستقبل (Timetables & Plans):",
+                    desc: "المضارع المستمر للخطط الشخصية، والمضارع البسيط للمواعيد الثابتة.",
+                    example: "My friends <b>are doing</b> a treasure hunt tomorrow. / The train <b>leaves</b> at 8:00."
+                }
+            ]
+        },
+        builder: [
+            {
+                ar: "سيقوم أصدقائي بلعبة البحث عن الكنز غداً.",
+                en: "My friends are doing a treasure hunt tomorrow.",
+                words: ["My", "friends", "are", "doing", "a", "treasure", "hunt", "tomorrow."]
+            },
+            {
+                ar: "يجب على السائقين التمهّل عند الدوار.",
+                en: "Drivers should slow down at a roundabout.",
+                words: ["Drivers", "should", "slow", "down", "at", "a", "roundabout."]
+            }
+        ],
+        quiz: [
+            {
+                q: "1. I didn't ________ to go camping, but now I love it.",
+                options: ["used", "use", "using"],
+                correct: 1,
+                exp: "بعد (didn't) نعود للمصدر المجرد: (use to)."
+            },
+            {
+                q: "2. Cars must stop when ________ are red.",
+                options: ["traffic lights", "luggage", "pavements"],
                 correct: 0,
-                exp: "كلمة 2021 تمثل نقطة بداية زمنية محددة، لذلك نستخدم (since)."
+                exp: "السيارات تتوقف عندما تكون إشارات المرور (traffic lights) حمراء."
             },
             {
-                q: "2. They have studied English ________ three years.",
-                options: ["since", "for", "yet"],
+                q: "3. The train ________ in half an hour.",
+                options: ["leave", "leaves", "leaving"],
                 correct: 1,
-                exp: "عبارة (three years) تمثل طول الفترة الزمنية، لذلك نستخدم (for)."
-            },
-            {
-                q: "3. أي كلمة مكتوبة بالإملاء البريطاني الصحيح؟",
-                options: ["Neighbor", "Neighbour", "Neghbor"],
-                correct: 1,
-                exp: "في الإنجليزية البريطانية نكتب Neighbour بحرف u."
+                exp: "المواعيد الثابتة نستخدم لها المضارع البسيط (leaves)."
             }
         ]
     },
     {
         id: "g7_s1_u2",
-        title: "Unit 2: Climate & environment (المناخ والبيئة)",
+        title: "Unit 2: Mysteries & historic places (الغموض والأماكن الأثرية)",
         vocab: [
-            { en: "Climate", ar: "مناخ", ph: "/ˈklaɪmət/", ex: "The climate in Jordan is sunny in summer." },
-            { en: "Environment", ar: "البيئة", ph: "/ɪnˈvaɪrənmənt/", ex: "We must protect our environment." },
-            { en: "Solution", ar: "حل", ph: "/səˈluːʃən/", ex: "Solar power is a clean solution." },
-            { en: "Reduce", ar: "يقلل / يخفض", ph: "/rɪˈdjuːs/", ex: "We should reduce plastic waste." },
-            { en: "Drought", ar: "جفاف", ph: "/draʊt/", ex: "A long drought harms crops and trees." },
-            { en: "Global", ar: "عالمي", ph: "/ˈɡləʊbəl/", ex: "Climate change is a global issue." },
-            { en: "Reserve", ar: "محمية طبيعية", ph: "/rɪˈzɜːv/", ex: "Dana is a famous nature reserve." },
-            { en: "Protect", ar: "يحمي", ph: "/prəˈtekt/", ex: "We must protect rare animals." }
+            { en: "Detective story", ar: "قصة بوليسية / تحرٍّ", ph: "/dɪˈtektɪv ˈstɔːri/", ex: "I enjoy reading a good detective story." },
+            { en: "Tiny", ar: "صغير جداً", ph: "/ˈtaɪni/", ex: "We found a tiny key near the door." },
+            { en: "Huge", ar: "ضخم جداً", ph: "/hjuːdʒ/", ex: "There is a huge statue in the square." },
+            { en: "Secret", ar: "سِرّي / سِرّ", ph: "/ˈsiːkrət/", ex: "They discovered a secret room." },
+            { en: "Strange", ar: "غريب", ph: "/streɪndʒ/", ex: "We heard a strange sound last night." },
+            { en: "Gorgeous", ar: "رائع / جميل جداً", ph: "/ˈɡɔːdʒəs/", ex: "The view from the tower is gorgeous." },
+            { en: "Charming", ar: "ساحر / جذّاب", ph: "/ˈtʃɑːmɪŋ/", ex: "It is a charming old village." },
+            { en: "Empty", ar: "فارغ", ph: "/ˈempti/", ex: "The house looked dark and empty." },
+            { en: "Popular", ar: "شعبي / مشهور", ph: "/ˈpɒpjʊlə/", ex: "The tower is popular with tourists." }
         ],
         reading: [
-            { en: "Climate change affects people all around the world.", ar: "التغير المناخي يؤثر على الناس في جميع أنحاء العالم." },
-            { en: "This is the reserve where rare animals live safely.", ar: "هذه هي المحمية التي تعيش فيها الحيوانات النادرة بأمان." },
-            { en: "Solar energy is a clean solution which reduces pollution.", ar: "الطاقة الشمسية حل نظيف يقلل التلوث." }
+            { en: "The tower is visited by many tourists every year.", ar: "يُزار البرج من قِبل العديد من السياح كل عام." },
+            { en: "The tower was built a long time ago.", ar: "بُني البرج منذ زمن طويل." },
+            { en: "A huge stone statue stands in front of the ancient temple.", ar: "يقف تمثال حجري ضخم أمام المعبد القديم." }
         ],
         grammar: {
-            title: "ضمائر الوصل (who / which / where)",
-            intro: "نستخدم ضمائر الوصل لربط جملتين معاً وتوضيح الشخص أو الشيء أو المكان.",
+            title: "المبني للمجهول (Present & Past Simple Passive)",
+            intro: "تُركّز هذه الوحدة على الفرق بين المبني للمجهول في المضارع والماضي.",
             rules: [
                 {
-                    heading: "1. who (للأشخاص):",
-                    desc: "نستخدمها عندما نتحدث عن إنسان.",
-                    example: "A scientist is a person <b>who</b> studies nature."
+                    heading: "1. المضارع البسيط المبني للمجهول:",
+                    desc: "المفعول به + <code>is / are</code> + التصريف الثالث (<code>V3</code>).",
+                    example: "The tower <b>is visited</b> by many tourists every year."
                 },
                 {
-                    heading: "2. which (للأشياء والحيوانات):",
-                    desc: "نستخدمها مع غير العاقل.",
-                    example: "Solar energy is power <b>which</b> comes from the sun."
-                },
-                {
-                    heading: "3. where (للأماكن):",
-                    desc: "نستخدمها عندما نذكر مكاناً.",
-                    example: "This is the park <b>where</b> we planted trees."
+                    heading: "2. الماضي البسيط المبني للمجهول:",
+                    desc: "المفعول به + <code>was / were</code> + التصريف الثالث (<code>V3</code>).",
+                    example: "The tower <b>was built</b> a long time ago."
                 }
             ]
         },
         builder: [
             {
-                ar: "يجب أن نحمي بيئتنا.",
-                en: "We must protect our environment.",
-                words: ["We", "must", "protect", "our", "environment."]
+                ar: "بُني البرج منذ زمن طويل.",
+                en: "The tower was built a long time ago.",
+                words: ["The", "tower", "was", "built", "a", "long", "time", "ago."]
             },
             {
-                ar: "الطاقة الشمسية حل نظيف.",
-                en: "Solar power is a clean solution.",
-                words: ["Solar", "power", "is", "a", "clean", "solution."]
+                ar: "يُزار البرج من قبل العديد من السياح.",
+                en: "The tower is visited by many tourists.",
+                words: ["The", "tower", "is", "visited", "by", "many", "tourists."]
             }
         ],
         quiz: [
             {
-                q: "1. This is the reserve ________ rare animals live.",
-                options: ["who", "which", "where"],
-                correct: 2,
-                exp: "كلمة reserve (محمية) مكان، لذلك نستخدم ضمير الوصل (where)."
+                q: "1. The tower ________ visited by many tourists every year.",
+                options: ["is", "was", "are"],
+                correct: 0,
+                exp: "كلمة (every year) تدل على المضارع البسيط، والمفرد يأخذ (is visited)."
             },
             {
-                q: "2. The teacher ________ taught us yesterday is very kind.",
-                options: ["who", "which", "where"],
-                correct: 0,
-                exp: "كلمة teacher (معلم) عاقل، لذلك نستخدم (who)."
+                q: "2. The ancient castle ________ built 500 years ago.",
+                options: ["is", "was", "were"],
+                correct: 1,
+                exp: "عبارة (500 years ago) تدل على الماضي، والمفرد يأخذ (was built)."
             }
         ]
     },
     {
         id: "g7_s1_u3",
-        title: "Unit 3: Historic sites & tourism (المواقع الأثرية والسياحة)",
+        title: "Unit 3: Environment & extreme weather (البيئة والطقس القاسي)",
         vocab: [
-            { en: "Archaeologist", ar: "عالِم آثار", ph: "/ˌɑːkiˈɒlədʒɪst/", ex: "The archaeologist discovered ancient coins." },
-            { en: "Monument", ar: "معلم أثري / نصب تذكاري", ph: "/ˈmɒnjʊmənt/", ex: "Petra is a world-famous monument." },
-            { en: "Civilisation", ar: "حضارة (إملاء بريطاني بحرف s)", ph: "/ˌsɪvəlaɪˈzeɪʃən/", ex: "The Nabataean civilisation built Petra." },
-            { en: "Carve", ar: "ينحت", ph: "/kɑːv/", ex: "They carved buildings into the pink rock." },
-            { en: "Tourist", ar: "سائح", ph: "/ˈtʊərɪst/", ex: "Thousands of tourists visit Jerash every year." },
-            { en: "Preserve", ar: "يحافظ على / يصون", ph: "/prɪˈzɜːv/", ex: "We must preserve our historic sites." },
-            { en: "Ancient", ar: "قديم جداً / أثري", ph: "/ˈeɪnʃənt/", ex: "We visited the ancient city of Jerash." },
-            { en: "Discover", ar: "يكتشف", ph: "/dɪsˈkʌvə/", ex: "Historians discover stories from the past." }
+            { en: "Waste energy", ar: "يهدر الطاقة", ph: "/weɪst ˈenədʒi/", ex: "Don't waste energy; turn off the lights." },
+            { en: "Recycle", ar: "يعيد التدوير", ph: "/ˌriːˈsaɪkəl/", ex: "We should recycle paper and plastic." },
+            { en: "Pollution", ar: "تلوث", ph: "/pəˈluːʃən/", ex: "Pollution harms our planet." },
+            { en: "Destroy", ar: "يدمّر", ph: "/dɪˈstrɔɪ/", ex: "Forest fires destroy animal homes." },
+            { en: "Hurricane", ar: "إعصار مداري", ph: "/ˈhʌrɪkən/", ex: "A hurricane brings very strong winds." },
+            { en: "Tornado", ar: "إعصار قمعي", ph: "/tɔːˈneɪdəʊ/", ex: "The tornado moved quickly across the field." },
+            { en: "Drought", ar: "جفاف", ph: "/draʊt/", ex: "A drought happens when there is no rain." },
+            { en: "Heatwave", ar: "موجة حر", ph: "/ˈhiːtweɪv/", ex: "Drink lots of water during a heatwave." },
+            { en: "Volcano", ar: "بركان", ph: "/vɒlˈkeɪnəʊ/", ex: "Smoke came out of the volcano." },
+            { en: "Tsunami", ar: "تسونامي / موجات مد", ph: "/tsuːˈnɑːmi/", ex: "A tsunami causes huge ocean waves." }
         ],
         reading: [
-            { en: "Petra was carved into the rose-red rock thousands of years ago.", ar: "نُحتت البتراء في الصخر الوردي قبل آلاف السنين." },
-            { en: "Many ancient monuments were built by great civilisations.", ar: "بُنيت العديد من المعالم الأثرية على يد حضارات عظيمة." },
-            { en: "Archaeologists work carefully to preserve history.", ar: "يعمل علماء الآثار بعناية للحفاظ على التاريخ." }
+            { en: "We must close doors so we don't waste energy.", ar: "يجب أن نغلق الأبواب حتى لا نهدر الطاقة." },
+            { en: "I asked my dad what a drought was.", ar: "سألتُ أبي ما هو الجفاف." },
+            { en: "People should recycle plastic and stop pollution.", ar: "ينبغي على الناس إعادة تدوير البلاستيك ووقف التلوث." }
         ],
         grammar: {
-            title: "المبني للمجهول في الماضي البسيط (Past Passive)",
-            intro: "نستخدمه للحديث عن إنجازات أو مبانٍ تاريخية أُنجزت في الماضي.",
+            title: "الأوامر والأسئلة المنقولة (Reported Questions & Commands)",
+            intro: "تتناول الوحدة الثالثة نقل الأوامر والأسئلة عن الطقس والبيئة.",
             rules: [
                 {
-                    heading: "التكوين:",
-                    desc: "المفعول به + <code>was / were</code> + التصريف الثالث للفعل (<code>V3</code>).",
-                    example: "Petra <b>was carved</b> in rock. / The walls <b>were built</b> of stone."
+                    heading: "1. الأسئلة المنقولة:",
+                    desc: "نحوّل ترتيب السؤال إلى جملة عادية ونحوّل الفعل للماضي.",
+                    example: "“What is a drought?” → I asked my dad <b>what a drought was</b>."
+                },
+                {
+                    heading: "2. الإلزام والنصيحة للبيئة:",
+                    desc: "نستخدم <code>must / ought to</code> مع الفعل المجرد.",
+                    example: "We <b>must close</b> doors to save energy."
                 }
             ]
         },
         builder: [
             {
-                ar: "نُحتت البتراء في الصخر الوردي.",
-                en: "Petra was carved into the pink rock.",
-                words: ["Petra", "was", "carved", "into", "the", "pink", "rock."]
+                ar: "يجب أن نغلق الأبواب حتى لا نهدر الطاقة.",
+                en: "We must close doors to save energy.",
+                words: ["We", "must", "close", "doors", "to", "save", "energy."]
             },
             {
-                ar: "يجب أن نحافظ على مواقعنا التاريخية.",
-                en: "We must preserve our historic sites.",
-                words: ["We", "must", "preserve", "our", "historic", "sites."]
+                ar: "سألتُ أبي ما هو الجفاف.",
+                en: "I asked my dad what a drought was.",
+                words: ["I", "asked", "my", "dad", "what", "a", "drought", "was."]
             }
         ],
         quiz: [
             {
-                q: "1. Jerash ________ built by the Romans long ago.",
-                options: ["is", "was", "were"],
-                correct: 1,
-                exp: "المدينة مفرد والحدث في الماضي (long ago)، لذلك نستخدم (was built)."
+                q: "1. A ________ happens when there is no rain for a long time.",
+                options: ["drought", "tsunami", "volcano"],
+                correct: 0,
+                exp: "الجفاف (drought) يحدث عند انقطاع المطر لفترة طويلة."
             },
             {
-                q: "2. ما معنى كلمة Archaeologist؟",
-                options: ["سائح", "عالِم آثار", "مهندس"],
+                q: "2. I asked my dad what a tornado ________.",
+                options: ["is", "was", "are"],
                 correct: 1,
-                exp: "Archaeologist تعني عالِم آثار."
-            }
-        ]
-    },
-    {
-        id: "g7_s1_u4",
-        title: "Unit 4: Communication & language (التواصل واللغة)",
-        vocab: [
-            { en: "Message", ar: "رسالة", ph: "/ˈmesɪdʒ/", ex: "She sent a polite message to her friend." },
-            { en: "Polite", ar: "مهذّب / مؤدّب", ph: "/pəˈlaɪt/", ex: "It is important to be polite when speaking." },
-            { en: "Translate", ar: "يترجم", ph: "/trænsˈleɪt/", ex: "Can you translate this sentence into Arabic?" },
-            { en: "Fluent", ar: "طليق (في اللغة)", ph: "/ˈfluːənt/", ex: "Practice helps you become fluent in English." },
-            { en: "Pronunciation", ar: "النطق / اللفظ", ph: "/prəˌnʌnsiˈeɪʃən/", ex: "Listening improves your pronunciation." },
-            { en: "Conversation", ar: "محادثة", ph: "/ˌkɒnvəˈseɪʃən/", ex: "We had a useful conversation in class." }
-        ],
-        reading: [
-            { en: "Listening carefully helps you improve your pronunciation.", ar: "الاستماع بعناية يساعدك على تحسين نطقك." },
-            { en: "He said that he enjoyed the English conversation.", ar: "قال إنه استمتع بالمحادثة باللغة الإنجليزية." },
-            { en: "She is polite whenever she speaks to others.", ar: "هي مهذبة كلما تحدثت إلى الآخرين." }
-        ],
-        grammar: {
-            title: "الكلام المنقول البسيط (Reported Speech)",
-            intro: "عند نقل كلام شخص آخر، نحوّل الفعل عادةً من المضارع إلى الماضي.",
-            rules: [
-                {
-                    heading: "التحويل الأساسي:",
-                    desc: "<code>am / is → was</code> | <code>are → were</code> | <code>enjoy → enjoyed</code>.",
-                    example: "“I <b>am</b> happy.” → He said that he <b>was</b> happy."
-                }
-            ]
-        },
-        builder: [
-            {
-                ar: "الاستماع بعناية يحسّن نطقك.",
-                en: "Listening carefully improves your pronunciation.",
-                words: ["Listening", "carefully", "improves", "your", "pronunciation."]
-            },
-            {
-                ar: "أرسلت رسالة مهذبة لصديقتها.",
-                en: "She sent a polite message to her friend.",
-                words: ["She", "sent", "a", "polite", "message", "to", "her", "friend."]
-            }
-        ],
-        quiz: [
-            {
-                q: "1. “I like reading.” → She said that she ________ reading.",
-                options: ["like", "liked", "liking"],
-                correct: 1,
-                exp: "في الكلام المنقول نحوّل المضارع (like) إلى الماضي (liked)."
-            },
-            {
-                q: "2. ما معنى كلمة Pronunciation؟",
-                options: ["محادثة", "النطق", "رسالة"],
-                correct: 1,
-                exp: "Pronunciation تعني النطق أو اللفظ."
+                exp: "في السؤال المنقول نحوّل (is) إلى الماضي (was)."
             }
         ]
     }
