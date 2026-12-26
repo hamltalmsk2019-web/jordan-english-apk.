@@ -69,6 +69,7 @@
   .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 12px; font-size: 15px; flex-shrink: 0; }
   .btn-star { background: #fff7e0; color: #c78b00; border: 1px solid #f5d882; box-shadow: none; }
   .btn-done { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); box-shadow: none; }
+  .btn-moe { background: linear-gradient(135deg, #27a872, #38c29e); color: #fff; box-shadow: 0 4px 10px rgba(39,168,114,0.25); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .lesson-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
   .lesson-pill {
@@ -187,6 +188,33 @@
     background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800;
     cursor: pointer; margin: 4px; border: 1px solid rgba(142,84,199,0.18);
   }
+  /* خريطة الرحلة */
+  .quest-step {
+    display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px;
+    background: #fff; border: 2px solid var(--primary-soft); margin-bottom: 10px; cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .quest-step:active { transform: scale(0.98); }
+  .quest-num {
+    width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  /* ورقة العمل القابلة للطباعة */
+  .ws-sheet {
+    background: #fff; border: 2px solid #e7d8f5; border-radius: 16px; padding: 18px;
+  }
+  .ws-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .ws-box {
+    border: 1.5px dashed #d5c1e8; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fdfaff;
+  }
+  /* دفتر القواعد المصوّر */
+  .gram-block { display: inline-block; padding: 6px 12px; border-radius: 10px; font-weight: 800; color: #fff; margin: 3px; }
+  .gb-subj { background: #e0576e; }
+  .gb-verb { background: #8e54c7; }
+  .gb-obj  { background: #27a872; }
   .fab-assistant {
     position: fixed; bottom: 16px; left: 16px; z-index: 800;
     background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -195,7 +223,6 @@
     box-shadow: 0 8px 24px rgba(142,84,199,0.38);
     display: flex; align-items: center; gap: 7px;
   }
-  .fab-assistant:active { transform: scale(0.95); }
   .sheet-bg {
     position: fixed; inset: 0; background: rgba(35,24,46,0.5); z-index: 950;
     display: flex; align-items: flex-end; justify-content: center;
@@ -223,16 +250,22 @@
     background: #23182e; color: #fff; padding: 10px 18px; border-radius: 30px;
     font-size: 14px; font-weight: 800; z-index: 1000;
   }
+  @media print {
+    header, .tabs, .fab-assistant, #companionBar, .no-print { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .ws-sheet { border: none; padding: 0; }
+  }
 </style>
 </head>
 <body>
 
-<header>
+<header class="no-print">
   <h1>✨ منهاج الإنجليزية التفاعلي</h1>
   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
     <span class="badge hidden" id="studentBadge">👤 طالب</span>
     <span class="badge" id="streakBadge">🔥 0</span>
     <span class="badge" id="scoreBadge">⭐ 0</span>
+    <button class="btn btn-sm btn-soft hidden" id="mistakesBtn" onclick="openMistakeJournal()">📓 أخطائي</button>
     <button class="btn btn-sm btn-soft hidden" id="bankBtn" onclick="openWordBank()">⭐ كلماتي</button>
     <button class="btn btn-sm btn-soft hidden" id="leaderBtn" onclick="openLeaderboard()">🏆 الشرف</button>
     <button class="btn btn-sm btn-soft hidden" id="switchBtn" onclick="logoutStudent()">تغيير</button>
@@ -241,11 +274,11 @@
 </header>
 
 <div class="container">
-  <!-- شاشة تسجيل الدخول باسم الطالب -->
+  <!-- شاشة تسجيل الدخول -->
   <div id="loginView">
     <div class="card" style="text-align:center;">
       <h2 style="margin-top:0;color:var(--primary-dark);">أهلاً بك في رحلة تعلّم الإنجليزية 🌟</h2>
-      <p style="color:var(--muted);font-size:14px;margin-top:0;">سجّل دخولك باسمك ليتم حفظ نقاطك وكلماتك الصعبة وتقدمك الدراسي تلقائياً.</p>
+      <p style="color:var(--muted);font-size:14px;margin-top:0;">سجّل دخولك باسمك ليتم حفظ نقاطك وكلماتك الصعبة وأخطائك وتقدمك الدراسي تلقائياً.</p>
       <input class="input-box" id="studentNameInput" placeholder="اكتب اسم الطالب هنا (مثال: آصال، عمر، سارة...)" />
       <h4 style="margin:12px 0 8px;">اختر شخصيتك المرافقة ✨</h4>
       <div class="grid-2" style="margin-bottom:14px;">
@@ -263,7 +296,7 @@
     </div>
   </div>
 
-  <div id="companionBar" class="companion-bar hidden">
+  <div id="companionBar" class="companion-bar hidden no-print">
     <div class="avatar-wrap" id="companionAvatar"></div>
     <div class="speech">
       <div class="en" id="compEn">Hello! Ready to learn and play?</div>
@@ -284,8 +317,9 @@
           <div style="font-size:13px;color:var(--muted);" id="progressSummary">الوحدات المكتملة: 0</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-sm btn-star" onclick="openWordBank()">⭐ كلماتي الصعبة (<span id="bankCount">0</span>)</button>
-          <button class="btn btn-sm btn-soft" onclick="openUnlockModal(null)">🔑 تفعيل باقة</button>
+          <button class="btn btn-sm btn-soft" onclick="openMistakeJournal()">📓 أخطائي (<span id="mistakeCount">0</span>)</button>
+          <button class="btn btn-sm btn-star" onclick="openWordBank()">⭐ كلماتي (<span id="bankCount">0</span>)</button>
+          <button class="btn btn-sm btn-soft" onclick="openUnlockModal(null)">🔑 تفعيل</button>
         </div>
       </div>
     </div>
@@ -300,6 +334,17 @@
         <button class="btn" onclick="openBook('g7_s1','الصف السابع – فصل 1')">💜 السابع – فصل 1</button>
         <button class="btn" onclick="openBook('g7_s2','الصف السابع – فصل 2')">💙 السابع – فصل 2</button>
       </div>
+    </div>
+  </div>
+
+  <!-- دفتر الأخطاء الذكي -->
+  <div id="mistakesView" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+        <h3 style="margin:0;">📓 دفتري الذكي للأخطاء (المُختبِر الذاتي)</h3>
+        <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+      </div>
+      <div id="mistakesList"></div>
     </div>
   </div>
 
@@ -338,11 +383,13 @@
 
   <!-- عرض الوحدة -->
   <div id="unitView" class="hidden">
-    <button class="btn btn-soft btn-sm" style="margin-bottom:10px;" onclick="backToUnits()">← العودة للوحدات</button>
-    <h2 id="unitTitle" style="font-size:18px;margin:4px 0 12px;"></h2>
-    <div class="tabs" id="stageTabs">
-      <button class="tab active" onclick="showStage('book')">📖 الكتاب (صفحة بصفحة)</button>
-      <button class="tab" onclick="showStage('lessons')">📚 المراجعة (كلمات/قواعد)</button>
+    <button class="btn btn-soft btn-sm no-print" style="margin-bottom:10px;" onclick="backToUnits()">← العودة للوحدات</button>
+    <h2 id="unitTitle" class="no-print" style="font-size:18px;margin:4px 0 12px;"></h2>
+    <div class="tabs no-print" id="stageTabs">
+      <button class="tab active" onclick="showStage('quest')">🗺️ خريطة الرحلة</button>
+      <button class="tab" onclick="showStage('book')">📖 الكتاب (صفحة بصفحة)</button>
+      <button class="tab" onclick="showStage('worksheet')">📄 ورقة عمل للطباعة</button>
+      <button class="tab" onclick="showStage('lessons')">🧠 القواعد المصوّرة</button>
       <button class="tab" onclick="showStage('workbook')">📘 التمارين والحلول</button>
       <button class="tab" onclick="showStage('games')">🎮 الألعاب (10)</button>
       <button class="tab" onclick="showStage('quiz')">♾️ اختبار</button>
@@ -351,8 +398,8 @@
   </div>
 </div>
 
-<!-- شريط العدسة الذكية للترجمة (يظهر عند لمس أي كلمة) -->
-<div id="tooltipBar" class="tooltip-bar hidden">
+<!-- شريط العدسة الذكية للترجمة -->
+<div id="tooltipBar" class="tooltip-bar hidden no-print">
   <div style="flex:1;">
     <div id="ttEn" style="font-weight:800;font-size:16px;direction:ltr;text-align:left;color:#ffd3e6;"></div>
     <div id="ttAr" style="font-size:13px;margin-top:2px;"></div>
@@ -366,12 +413,12 @@
 </div>
 
 <!-- الزر العائم للمساعد التفاعلي -->
-<button id="fabAssistant" class="fab-assistant hidden" onclick="openAssistant()">
+<button id="fabAssistant" class="fab-assistant hidden no-print" onclick="openAssistant()">
   ✨ اسأل المساعد
 </button>
 
 <!-- نافذة المساعد السفلية -->
-<div id="assistantSheet" class="sheet-bg hidden" onclick="if(event.target===this)closeAssistant()">
+<div id="assistantSheet" class="sheet-bg hidden no-print" onclick="if(event.target===this)closeAssistant()">
   <div class="sheet-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h3 style="margin:0;color:var(--primary-dark);">✨ المساعد التفاعلي للصفحة</h3>
@@ -388,12 +435,12 @@
 </div>
 
 <!-- نافذة كود التفعيل -->
-<div id="unlockModal" class="modal-bg hidden">
+<div id="unlockModal" class="modal-bg hidden no-print">
   <div class="modal-card">
     <div style="font-size:36px;margin-bottom:6px;">🔐</div>
     <h3 style="margin:0 0 6px;color:var(--primary-dark);">تفعيل الوحدات الكاملة</h3>
     <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
-      الوحدة الأولى مجانية للتجربة! أدخل كود التفعيل لفتح جميع الوحدات وصفحات الكتاب وكتاب التمارين والألعاب الـ 10.
+      الوحدة الأولى مجانية للتجربة! أدخل كود التفعيل لفتح جميع الوحدات وصفحات الكتاب وأوراق العمل والألعاب الـ 10.
     </p>
     <input class="input-box ltr" id="codeInput" placeholder="مثال: G7S1-2026 أو ALL-VIP-2026" style="text-align:center;font-weight:800;" />
     <div id="unlockMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;"></div>
@@ -407,7 +454,6 @@
 <script>
   window.CURRICULUM = window.CURRICULUM || {};
 
-  // === أكواد التفعيل الرسمية ===
   const ACTIVATION_CODES = {
     "ALL-VIP-2026": "ALL",
     "G5S1-2026": "g5_s1", "G5S2-2026": "g5_s2",
@@ -433,7 +479,6 @@
   const PRAISE_EN = ["Brilliant! You nailed it!", "Amazing job! Keep shining!", "Awesome work! You are a star!", "Fantastic! Perfect answer!"];
   const PRAISE_AR = ["رائع جداً! إجابة متقنة!", "عمل مذهل! واصل التألق!", "ممتاز! أنت نجم الدرس!", "إجابة مثالية وصحيحة!"];
 
-  // === إدارة حسابات الطلاب + بنك الكلمات الصعبة + تتبع الأسئلة ===
   const PROFILES_KEY = 'eng_student_profiles_v1';
   const ACTIVE_KEY = 'eng_active_student_v1';
   let loginCharChoice = 'girl';
@@ -441,12 +486,57 @@
   function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
 
   let state = {
-    student: null, char: 'girl', score: 0, streak: 0, completed: [], hardWords: [], doneTasks: [],
+    student: null, char: 'girl', score: 0, streak: 0, completed: [], hardWords: [], doneTasks: [], mistakes: [],
     bookKey: null, unit: null, compEn: "Hello! Ready to learn and play?",
-    activeStage: 'book', activePage: 0, activeLesson: 1, activeGame: 1, flashFlip: false, gIdx: 0, quizPool: []
+    activeStage: 'quest', activePage: 0, activeLesson: 1, activeGame: 1, flashFlip: false, gIdx: 0, quizPool: [], gramSubjIdx: 0
   };
 
-  // === العدسة الذكية للترجمة (Tap-to-Translate) ===
+  // === دفتر الأخطاء الذكي ===
+  function addMistake(qObj) {
+    if (!qObj || !qObj.q) return;
+    if (!state.mistakes.some(m => m.q === qObj.q)) {
+      state.mistakes.push({ q: qObj.q, options: qObj.options || [], correct: qObj.correct || 0, exp: qObj.exp || '' });
+      persistCurrentProfile();
+      updateScoreUI();
+    }
+  }
+  function removeMistake(idx) {
+    state.mistakes.splice(idx, 1);
+    persistCurrentProfile();
+    updateScoreUI();
+    openMistakeJournal();
+  }
+  function openMistakeJournal() {
+    closeTooltip();
+    ['homeView','unitsView','unitView','leaderboardView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('mistakesView').classList.remove('hidden');
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) {
+      el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px 0;">
+        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
+        دفتـر الأخطاء فارغ تماماً! أحسنت يا بطل.<br>أي سؤال تخطئ فيه في الألعاب أو الاختبار سيُحفظ هنا لتراجعه لاحقاً.
+      </div>`;
+      return;
+    }
+    el.innerHTML = state.mistakes.map((m, i) => `
+      <div class="qa-item" style="margin-bottom:10px;">
+        <div style="font-weight:800;margin-bottom:6px;">${i+1}. ${m.q}</div>
+        ${(m.options || []).map((op, oi) => `<button class="opt-btn" onclick="checkMistakeRetry(this,${oi===m.correct},${i})">${op}</button>`).join('')}
+        ${m.exp ? `<div style="font-size:12px;color:var(--primary-dark);margin-top:4px;">💡 ${m.exp}</div>` : ''}
+      </div>`).join('');
+  }
+  function checkMistakeRetry(btn, ok, idx) {
+    if (ok) {
+      btn.classList.add('correct');
+      celebrate(10, "Great job fixing your mistake!");
+      setTimeout(() => removeMistake(idx), 900);
+    } else {
+      btn.classList.add('wrong');
+      gentleWrong();
+    }
+  }
+
+  // === العدسة الذكية للترجمة ===
   let ttWord = { en: '', ar: '', ex: '' };
   function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function highlightVocab(text, vocabList) {
@@ -491,21 +581,9 @@
   function isTaskDone(taskId) { return state.doneTasks.includes(taskId); }
   function toggleTaskDone(taskId) {
     const idx = state.doneTasks.indexOf(taskId);
-    if (idx >= 0) {
-      state.doneTasks.splice(idx, 1);
-      persistCurrentProfile();
-    } else {
-      state.doneTasks.push(taskId);
-      state.score += 5;
-      playChime('win');
-      persistCurrentProfile();
-      updateScoreUI();
-      showToast('أحسنت! تم إنجاز السؤال (+5 ⭐)');
-    }
-    if (!document.getElementById('unitView').classList.contains('hidden')) {
-      if (state.activeStage === 'book') renderBookModeStage(document.getElementById('stageContent'));
-      else if (state.activeStage === 'lessons') renderLessonsStage(document.getElementById('stageContent'));
-    }
+    if (idx >= 0) { state.doneTasks.splice(idx, 1); persistCurrentProfile(); }
+    else { state.doneTasks.push(taskId); state.score += 5; playChime('win'); persistCurrentProfile(); updateScoreUI(); showToast('أحسنت! تم إنجاز السؤال (+5 ⭐)'); }
+    if (!document.getElementById('unitView').classList.contains('hidden') && state.activeStage === 'book') renderBookModeStage(document.getElementById('stageContent'));
   }
 
   function isHardWord(en) { return state.hardWords.some(w => w.en.toLowerCase() === String(en).toLowerCase()); }
@@ -520,13 +598,13 @@
   }
   function openWordBank() {
     closeTooltip();
-    ['homeView','unitsView','unitView','leaderboardView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['homeView','unitsView','unitView','leaderboardView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('wordBankView').classList.remove('hidden');
     const el = document.getElementById('wordBankList');
     if (!state.hardWords.length) {
       el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px 0;">
         <div style="font-size:32px;margin-bottom:6px;">⭐</div>
-        لا توجد كلمات في قائمتك بعد!<br>اضغط على زر النجمة (☆) بجانب أي كلمة صعبة داخل الدروس أو العدسة الذكية لحفظها هنا.
+        لا توجد كلمات في قائمتك بعد!<br>اضغط على زر النجمة (☆) بجانب أي كلمة صعبة لحفظها هنا.
       </div>`;
       return;
     }
@@ -538,9 +616,9 @@
           ${w.ex ? `<div class="en-text" style="font-size:12px;color:var(--muted);margin-top:2px;">${w.ex}</div>` : ''}
         </div>
         <div style="display:flex;gap:5px;">
-          <button class="btn btn-icon" title="نطق عادي" onclick="speak('${esc(w.en)}')">🔊</button>
-          <button class="btn btn-icon btn-soft" title="نطق بطيء" onclick="speakSlow('${esc(w.en)}')">🐢</button>
-          <button class="btn btn-icon btn-star" title="إزالة بعد الحفظ" onclick="toggleHardWord('${esc(w.en)}','${esc(w.ar)}','${esc(w.ex)}')">⭐</button>
+          <button class="btn btn-icon" onclick="speak('${esc(w.en)}')">🔊</button>
+          <button class="btn btn-icon btn-soft" onclick="speakSlow('${esc(w.en)}')">🐢</button>
+          <button class="btn btn-icon btn-star" onclick="toggleHardWord('${esc(w.en)}','${esc(w.ar)}','${esc(w.ex)}')">⭐</button>
         </div>
       </div>`).join('');
   }
@@ -562,7 +640,7 @@
     const raw = (document.getElementById('studentNameInput').value || '').trim();
     if (!raw) { showToast('يرجى كتابة اسم الطالب أولاً ✍️'); return; }
     const profiles = loadProfiles();
-    if (!profiles[raw]) profiles[raw] = { score: 0, char: loginCharChoice, streak: 0, completed: [], hardWords: [], doneTasks: [] };
+    if (!profiles[raw]) profiles[raw] = { score: 0, char: loginCharChoice, streak: 0, completed: [], hardWords: [], doneTasks: [], mistakes: [] };
     saveProfiles(profiles); localStorage.setItem(ACTIVE_KEY, raw); applyStudentProfile(raw, profiles[raw]);
   }
   function applyStudentProfile(name, profile) {
@@ -571,24 +649,25 @@
     state.completed = Array.isArray(profile.completed) ? profile.completed : [];
     state.hardWords = Array.isArray(profile.hardWords) ? profile.hardWords : [];
     state.doneTasks = Array.isArray(profile.doneTasks) ? profile.doneTasks : [];
+    state.mistakes = Array.isArray(profile.mistakes) ? profile.mistakes : [];
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
     document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
     document.getElementById('studentBadge').innerText = '👤 ' + name;
-    ['studentBadge','bankBtn','leaderBtn','switchBtn','homeBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    ['studentBadge','mistakesBtn','bankBtn','leaderBtn','switchBtn','homeBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     updateScoreUI(); document.getElementById('loginView').classList.add('hidden'); goHome();
-    const msg = `Welcome ${name}! Let's study page by page!`;
-    setComp(msg, `أهلاً يا ${name}! هيا ندرس الكتاب صفحةً صفحة معاً!`); speak(msg);
+    const msg = `Welcome ${name}! Let's start your learning quest!`;
+    setComp(msg, `أهلاً يا ${name}! هيا نبدأ رحلتك التعليمية الذكية!`); speak(msg);
   }
   function persistCurrentProfile() {
     if (!state.student) return;
     const profiles = loadProfiles();
-    profiles[state.student] = { score: state.score, char: state.char, streak: state.streak, completed: state.completed, hardWords: state.hardWords, doneTasks: state.doneTasks };
+    profiles[state.student] = { score: state.score, char: state.char, streak: state.streak, completed: state.completed, hardWords: state.hardWords, doneTasks: state.doneTasks, mistakes: state.mistakes };
     saveProfiles(profiles);
   }
   function logoutStudent() {
     closeTooltip();
     localStorage.removeItem(ACTIVE_KEY); state.student = null;
-    ['studentBadge','bankBtn','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView','wordBankView','fabAssistant']
+    ['studentBadge','mistakesBtn','bankBtn','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('loginView').classList.remove('hidden'); renderSavedStudents();
   }
@@ -597,13 +676,13 @@
     document.getElementById('scoreBadge').innerText = '⭐ ' + state.score;
     document.getElementById('streakBadge').innerText = '🔥 ' + state.streak;
     if (document.getElementById('bankCount')) document.getElementById('bankCount').innerText = state.hardWords.length;
+    if (document.getElementById('mistakeCount')) document.getElementById('mistakeCount').innerText = state.mistakes.length;
     if (document.getElementById('welcomeStudent') && state.student) {
       document.getElementById('welcomeStudent').innerText = `مرحباً يا ${state.student} 👋`;
       document.getElementById('progressSummary').innerText = `الوحدات المكتملة: ${state.completed.length} • الأسئلة المنجزة: ${state.doneTasks.length}`;
     }
   }
 
-  // === لوحة الشرف ===
   function openLeaderboard() {
     closeTooltip();
     const profiles = loadProfiles();
@@ -623,11 +702,10 @@
           <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">⭐ ${s.score}</span>
         </div>`).join('')
       : '<p style="text-align:center;color:var(--muted);">لا يوجد طلاب مسجّلون بعد.</p>';
-    ['homeView','unitsView','unitView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['homeView','unitsView','unitView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('leaderboardView').classList.remove('hidden');
   }
 
-  // === الصوت والاحتفال ===
   let audioCtx = null;
   function getCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
   function playChime(type) {
@@ -652,7 +730,7 @@
       setTimeout(() => el.remove(), 1200);
     }
   }
-  function showToast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
+  function showToast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1900); }
   function celebrate(pts = 10, sayTxt = null) {
     playChime('win'); launchConfetti(); state.streak++; state.score += pts; persistCurrentProfile(); updateScoreUI();
     const i = Math.floor(Math.random() * PRAISE_EN.length); setComp(PRAISE_EN[i], PRAISE_AR[i]); showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`); speak(sayTxt || PRAISE_EN[i]);
@@ -667,6 +745,15 @@
     }
   }
   function speakSlow(text) { speak(text, 0.58); }
+  function playMoeAudio(audioUrl, fallbackText) {
+    if (audioUrl && String(audioUrl).trim().startsWith('http')) {
+      window.open(audioUrl, '_blank');
+      showToast('🎧 جاري فتح التسجيل الصوتي الرسمي لوزارة التربية...');
+    } else {
+      speak(fallbackText, 0.88);
+      showToast('🎧 قراءة صوتية ذكية لنص الصفحة بالنطق البريطاني');
+    }
+  }
   function setComp(en, ar) { state.compEn = en; document.getElementById('compEn').innerText = en; document.getElementById('compAr').innerText = ar; }
   function speakComp() { speak(state.compEn); }
   function esc(s) { return String(s || '').replace(/'/g, "\\'").replace(/\n/g, ' '); }
@@ -717,7 +804,7 @@
     closeTooltip();
     if (!state.student) { logoutStudent(); return; }
     updateScoreUI();
-    ['unitsView','unitView','leaderboardView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['unitsView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('homeView').classList.remove('hidden');
     document.getElementById('companionBar').classList.remove('hidden');
   }
@@ -735,35 +822,114 @@
           return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i})`}"><span>${locked ? '🔒' : '📖'} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : done}</button>`;
         }).join('')
       : '<p>لا توجد وحدات متوفرة حالياً.</p>';
-    ['homeView','unitView','leaderboardView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['homeView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('unitsView').classList.remove('hidden');
   }
   function backToUnits() { openBook(state.bookKey, document.getElementById('bookTitle').innerText); }
   function openUnit(idx) {
     state.unit = window.CURRICULUM[state.bookKey][idx];
-    state.activePage = 0;
-    state.activeLesson = 1;
+    state.activePage = 0; state.activeLesson = 1;
     document.getElementById('unitTitle').innerText = state.unit.title;
     document.getElementById('unitsView').classList.add('hidden');
     document.getElementById('unitView').classList.remove('hidden');
     document.getElementById('fabAssistant').classList.remove('hidden');
-    showStage('book');
+    showStage('quest');
   }
 
   function showStage(stage) {
     closeTooltip();
     state.activeStage = stage;
-    const order = ['book','lessons','workbook','games','quiz'];
+    const order = ['quest','book','worksheet','lessons','workbook','games','quiz'];
     document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', order[i] === stage));
     const box = document.getElementById('stageContent');
-    if (stage === 'book') renderBookModeStage(box);
+    if (stage === 'quest') renderQuestMap(box);
+    else if (stage === 'book') renderBookModeStage(box);
+    else if (stage === 'worksheet') renderWorksheetStage(box);
     else if (stage === 'lessons') renderLessonsStage(box);
     else if (stage === 'workbook') renderWorkbookStage(box);
     else if (stage === 'games') renderGamesHub(box);
     else if (stage === 'quiz') renderInfiniteQuiz(box);
   }
 
-  // === وضع الكتاب المفتوح + ضبط رقم الصفحة (+2) لكتاب الخامس فصل 1 + العدسة الذكية ===
+  // === 1. خريطة الرحلة التفاعلية ===
+  function renderQuestMap(box) {
+    const u = state.unit, pages = getBookPages(u);
+    let totalQ = 0, doneQ = 0;
+    pages.forEach((pg, pi) => (pg.qa || []).forEach((_, qi) => { totalQ++; if (isTaskDone(`${u.id}_p${pi}_q${qi}`)) doneQ++; }));
+    const pct = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
+    box.innerHTML = `
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--primary-dark);">🗺️ خريطة التعلم الذاتي للوحدة</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">اتبع المحطات بالترتيب لتتقن الوحدة كاملةً بسهولة وبدون معلم:</p>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div style="font-size:12px;font-weight:800;color:var(--ok);margin-bottom:14px;">نسبة إنجاز أسئلة الكتاب: ${pct}% (${doneQ}/${totalQ})</div>
+
+        <div class="quest-step" onclick="showStage('book')">
+          <div class="quest-num">1</div>
+          <div style="flex:1;"><div style="font-weight:800;">📖 الكتاب الحقيقي + صوت الوزارة</div><div style="font-size:12px;color:var(--muted);">تصفّح الصفحات مع العدسة الذكية للترجمة والتسجيلات الصوتية</div></div>
+          <span>◀</span>
+        </div>
+        <div class="quest-step" onclick="showStage('lessons')">
+          <div class="quest-num">2</div>
+          <div style="flex:1;"><div style="font-weight:800;">🧠 دفتر القواعد المصوّر والمفردات</div><div style="font-size:12px;color:var(--muted);">بطاقات ألوان تفاعلية + زر تبديل الفاعل (I / She / They)</div></div>
+          <span>◀</span>
+        </div>
+        <div class="quest-step" onclick="showStage('worksheet')">
+          <div class="quest-num">3</div>
+          <div style="flex:1;"><div style="font-weight:800;">📄 ورقة عمل جاهزة للطباعة</div><div style="font-size:12px;color:var(--muted);">ورقة عمل منسقة باسمك مع نموذج الحل</div></div>
+          <span>◀</span>
+        </div>
+        <div class="quest-step" onclick="showStage('games')">
+          <div class="quest-num">4</div>
+          <div style="flex:1;"><div style="font-weight:800;">🎮 تحدي الألعاب (10 ألعاب)</div><div style="font-size:12px;color:var(--muted);">ثبّت الحفظ باللعب وجمع النجوم</div></div>
+          <span>◀</span>
+        </div>
+        <div class="quest-step" onclick="showStage('quiz')">
+          <div class="quest-num">5</div>
+          <div style="flex:1;"><div style="font-weight:800;">🏆 البوابة النهائية (الاختبار الذاتي)</div><div style="font-size:12px;color:var(--muted);">أسئلة متجددة وتحفظ الأخطاء تلقائياً في دفترك</div></div>
+          <span>◀</span>
+        </div>
+      </div>`;
+  }
+
+  // === 2. مولّد أوراق العمل القابلة للطباعة ===
+  function renderWorksheetStage(box) {
+    const u = state.unit, vSample = (u.vocab || []).slice(0, 5), today = new Date().toLocaleDateString('ar-JO');
+    const bSample = (u.builder || [])[0];
+    box.innerHTML = `
+      <div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button class="btn btn-sm btn-soft" onclick="document.getElementById('wsAnswerKey').classList.toggle('hidden')">👁️ إظهار / إخفاء نموذج الإجابة</button>
+      </div>
+      <div class="ws-sheet">
+        <div class="ws-head">
+          <div>
+            <h3 style="margin:0;color:var(--primary-dark);">ورقة عمل تفاعلية – ${u.title}</h3>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">الاسم: <b>${state.student || '__________'}</b> | التاريخ: ${today}</div>
+          </div>
+          <div style="font-size:12px;font-weight:800;color:var(--primary);">منهاج الإنجليزية التفاعلي ✨</div>
+        </div>
+
+        <div class="ws-box">
+          <div style="font-weight:800;margin-bottom:6px;">السؤال الأول: اكتب معنى الكلمات التالية باللغة العربية:</div>
+          ${vSample.map((v, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted #e7d8f5;"><span class="en-text" style="font-weight:800;">${i+1}. ${v.en}</span><span style="color:var(--muted);">____________________</span></div>`).join('')}
+        </div>
+
+        ${bSample ? `<div class="ws-box">
+          <div style="font-weight:800;margin-bottom:6px;">السؤال الثاني: رتّب الكلمات لتكوين جملة صحيحة (${bSample.ar}):</div>
+          <div class="en-text" style="background:#fff;padding:8px;border-radius:8px;font-weight:700;margin-bottom:8px;">${[...bSample.words].sort(()=>Math.random()-0.5).join('  /  ')}</div>
+          <div style="color:var(--muted);">الإجابة: ________________________________________________</div>
+        </div>` : ''}
+
+        <div id="wsAnswerKey" class="wb-ans hidden">
+          <div style="font-weight:800;margin-bottom:4px;">✅ نموذج الإجابة للمراجعة الذاتية:</div>
+          <div>${vSample.map(v => `${v.en} = ${v.ar}`).join(' • ')}</div>
+          ${bSample ? `<div class="en-text" style="margin-top:6px;"><b>Sentence:</b> ${bSample.en}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  // === 3. وضع الكتاب المفتوح + مطابقة الأرقام (+2 لـ g5_s1) + صوت الوزارة (QR) ===
   function pickPage(idx) {
     closeTooltip();
     const pages = getBookPages(state.unit);
@@ -832,8 +998,8 @@
       <div class="page-sheet">
         <div class="page-header">
           <span style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
-          <div style="display:flex;gap:5px;">
-            <button class="btn btn-sm btn-soft" onclick="speak('${esc(p.title)}')">🔊</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-moe" onclick="playMoeAudio('${esc(p.audio||'')}','${esc(p.content||p.title)}')">🎧 صوت الوزارة (QR)</button>
             <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p.title)}')">🐢</button>
           </div>
         </div>
@@ -854,7 +1020,6 @@
     `;
   }
 
-  // === المساعد التفاعلي (Bottom Sheet) ===
   function openAssistant() {
     if (!state.unit) return;
     document.getElementById('assistantSheet').classList.remove('hidden');
@@ -905,12 +1070,26 @@
     }
   }
 
+  // === 4. دفتر القواعد المصوّر + المفردات ===
+  const GRAM_SWAP = [
+    { s: 'I', v: 'have got', o: 'curly hair.' },
+    { s: 'She', v: 'has got', o: 'long dark hair.' },
+    { s: 'He', v: 'has got', o: 'short hair.' },
+    { s: 'They', v: 'have got', o: 'a nice garden.' }
+  ];
+  function swapGramSubj() {
+    state.gramSubjIdx = (state.gramSubjIdx + 1) % GRAM_SWAP.length;
+    const item = GRAM_SWAP[state.gramSubjIdx];
+    renderLessonsStage(document.getElementById('stageContent'));
+    speak(`${item.s} ${item.v} ${item.o}`);
+  }
   function pickLesson(num) { state.activeLesson = num; renderLessonsStage(document.getElementById('stageContent')); }
   function renderLessonsStage(box) {
     const u = state.unit, g = u.grammar || { title:'', intro:'', rules:[] };
+    const gs = GRAM_SWAP[state.gramSubjIdx];
     const tabs = [
       { n: 1, label: "🎧 المعاني" }, { n: 2, label: "📖 القراءة" },
-      { n: 3, label: "🧠 القواعد" }, { n: 4, label: "🧩 الجمل" }
+      { n: 3, label: "🧠 القواعد المصوّرة" }, { n: 4, label: "🧩 الجمل" }
     ];
     let body = `<div class="lesson-pills">` + tabs.map(l => `<button class="lesson-pill ${state.activeLesson===l.n?'active':''}" onclick="pickLesson(${l.n})">${l.label}</button>`).join('') + `</div>`;
 
@@ -918,15 +1097,14 @@
       body += `<div class="card"><h3 style="margin-top:0;">🎧 مفردات الوحدة (🔊 عادي • 🐢 بطيء • ☆ حفظ)</h3>` +
         u.vocab.map(v => {
           const star = isHardWord(v.en) ? '⭐' : '☆';
-          const imgHtml = v.img ? `<img class="vocab-img" src="${v.img}" alt="${esc(v.en)}">` : '';
-          return `<div class="vocab-item">${imgHtml}<div style="flex:1;">
+          return `<div class="vocab-item"><div style="flex:1;">
             <div class="en-text" style="font-weight:800;font-size:16px;">${v.en} <span style="font-weight:400;font-size:12px;color:var(--muted);">${v.ph || ''}</span></div>
             <div style="font-size:14px;color:var(--primary-dark);font-weight:700;">${v.ar}</div>
             ${v.ex ? `<div class="en-text" style="font-size:12px;color:var(--muted);margin-top:2px;">${v.ex}</div>` : ''}
-          </div><div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
-            <button class="btn btn-icon btn-star" title="حفظ في كلماتي الصعبة" onclick="toggleHardWord('${esc(v.en)}','${esc(v.ar)}','${esc(v.ex||'')}')">${star}</button>
-            <button class="btn btn-icon" title="نطق عادي" onclick="speak('${esc(v.en)}')">🔊</button>
-            <button class="btn btn-icon btn-soft" title="نطق بطيء" onclick="speakSlow('${esc(v.en)}')">🐢</button>
+          </div><div style="display:flex;gap:5px;">
+            <button class="btn btn-icon btn-star" onclick="toggleHardWord('${esc(v.en)}','${esc(v.ar)}','${esc(v.ex||'')}')">${star}</button>
+            <button class="btn btn-icon" onclick="speak('${esc(v.en)}')">🔊</button>
+            <button class="btn btn-icon btn-soft" onclick="speakSlow('${esc(v.en)}')">🐢</button>
           </div></div>`;
         }).join('') + `</div>`;
     } else if (state.activeLesson === 2) {
@@ -941,7 +1119,23 @@
         </div>` +
         u.reading.map(r => `<div class="vocab-item"><div style="flex:1;"><div class="en-text" style="font-weight:800;">${r.en}</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${r.ar}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-icon" onclick="speak('${esc(r.en)}')">🔊</button><button class="btn btn-icon btn-soft" onclick="speakSlow('${esc(r.en)}')">🐢</button></div></div>`).join('') + `</div>`;
     } else if (state.activeLesson === 3) {
-      body += `<div class="card"><h3 style="margin-top:0;">🧠 ${g.title}</h3><p>${g.intro}</p>` +
+      body += `<div class="card">
+        <h3 style="margin-top:0;">🎨 دفتر القواعد المصوّر (${g.title})</h3>
+        <div style="background:var(--primary-soft);padding:14px;border-radius:16px;text-align:center;margin-bottom:12px;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+            <span style="color:#e0576e;font-weight:800;">● الفاعل</span> &nbsp;
+            <span style="color:#8e54c7;font-weight:800;">● الفعل</span> &nbsp;
+            <span style="color:#27a872;font-weight:800;">● التكملة</span>
+          </div>
+          <div class="en-text" style="text-align:center;margin-bottom:10px;">
+            <span class="gram-block gb-subj">${gs.s}</span>
+            <span class="gram-block gb-verb">${gs.v}</span>
+            <span class="gram-block gb-obj">${gs.o}</span>
+          </div>
+          <button class="btn btn-sm" onclick="swapGramSubj()">🔄 جرّب تبديل الفاعل</button>
+          <button class="btn btn-sm btn-soft" onclick="speak('${gs.s} ${gs.v} ${gs.o}')">🔊 اسمع</button>
+        </div>
+        <p>${g.intro}</p>` +
         g.rules.map(rl => `<div style="background:var(--bg);padding:12px;border-radius:14px;margin-bottom:8px;">
           <div style="font-weight:800;">${rl.heading}</div>
           <div style="font-size:13px;margin:4px 0;">${rl.desc}</div>
@@ -986,7 +1180,7 @@
   function renderInfiniteQuiz(box) {
     state.quizPool = generateInfiniteQuestions(state.unit, 8);
     box.innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-      <div><div style="font-weight:800;">♾️ اختبار لا محدود متجدد</div><div style="font-size:12px;color:var(--muted);">الطالب: ${state.student}</div></div>
+      <div><div style="font-weight:800;">♾️ اختبار لا محدود متجدد</div><div style="font-size:12px;color:var(--muted);">الطالب: ${state.student} • أي خطأ يُحفظ تلقائياً في 📓 أخطائي</div></div>
       <button class="btn btn-sm" onclick="renderInfiniteQuiz(document.getElementById('stageContent'))">🔄 أسئلة جديدة</button>
     </div>` + state.quizPool.map((q, qi) => `
       <div class="card"><div style="font-weight:800;margin-bottom:8px;">${qi+1}. ${q.q}</div>
@@ -1040,9 +1234,12 @@
   function checkSpell(ans) { const val = (document.getElementById('spellIn').value || '').trim().toLowerCase(), res = document.getElementById('spellRes'); if (val === ans.trim().toLowerCase()) { res.style.color='var(--ok)'; res.innerText='ممتاز! إملاء صحيح 🎉 (+15 ⭐)'; celebrate(15, ans); } else { res.style.color='var(--bad)'; res.innerText='الإجابة الصحيحة: ' + ans; gentleWrong(); } }
   function gPick(el, w) { el.classList.add('used'); window._gArr.push(w); document.getElementById('gAns').innerText = window._gArr.join(' '); speak(w); }
   function gCheck(target) { const got = (window._gArr || []).join(' ').trim().toLowerCase(), res = document.getElementById('gRes'); if (got === target.trim().toLowerCase()) { res.style.color='var(--ok)'; res.innerText='رائع! جملة صحيحة (+15 ⭐)'; markUnitCompleted(state.unit.id); celebrate(15, target); } else { res.style.color='var(--bad)'; res.innerText='الجملة الصحيحة: ' + target; gentleWrong(); } }
-  function ansQuiz(qi, oi) { const q = state.quizPool[qi], btn = document.getElementById(`q_${qi}_${oi}`), exp = document.getElementById(`qexp_${qi}`); if (oi === q.correct) { btn.classList.add('correct'); exp.innerText='✅ ' + q.exp; markUnitCompleted(state.unit.id); celebrate(10, q.speakOnWin || null); } else { btn.classList.add('wrong'); exp.innerText='❌ ' + q.exp; gentleWrong(); } }
+  function ansQuiz(qi, oi) {
+    const q = state.quizPool[qi], btn = document.getElementById(`q_${qi}_${oi}`), exp = document.getElementById(`qexp_${qi}`);
+    if (oi === q.correct) { btn.classList.add('correct'); exp.innerText='✅ ' + q.exp; markUnitCompleted(state.unit.id); celebrate(10, q.speakOnWin || null); }
+    else { btn.classList.add('wrong'); exp.innerText='❌ ' + q.exp; addMistake(q); gentleWrong(); }
+  }
 
-  // التهيئة الأولية
   document.getElementById('girlPreview').innerHTML = GIRL_SVG;
   document.getElementById('boyPreview').innerHTML = BOY_SVG;
   const lastActive = localStorage.getItem(ACTIVE_KEY);
