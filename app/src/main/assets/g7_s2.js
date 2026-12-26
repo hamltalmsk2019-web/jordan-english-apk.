@@ -1,31 +1,33 @@
 window.CURRICULUM.g7_s2 = [
     {
-        id: "g7_s2_u1",
-        title: "الوحدة 1: الريادة والمشاريع الشبابية",
+        id: "g7_s2_u5",
+        title: "Unit 5: Leadership & youth projects (الريادة والمشاريع الشبابية)",
         vocab: [
             { en: "Leader", ar: "قائد", ph: "/ˈliːdə/", ex: "A good leader listens to the team." },
             { en: "Goal", ar: "هدف", ph: "/ɡəʊl/", ex: "My goal is to speak English fluently." },
             { en: "Success", ar: "نجاح", ph: "/səkˈses/", ex: "Hard work leads to success." },
             { en: "Creative", ar: "مبدع / خلّاق", ph: "/kriˈeɪtɪv/", ex: "She has creative ideas for the project." },
             { en: "Organise", ar: "ينظّم (إملاء بريطاني بحرف s)", ph: "/ˈɔːɡənaɪz/", ex: "Let's organise our study timetable." },
-            { en: "Confidence", ar: "ثقة بالنفس", ph: "/ˈkɒnfɪdəns/", ex: "Practising every day builds confidence." }
+            { en: "Confidence", ar: "ثقة بالنفس", ph: "/ˈkɒnfɪdəns/", ex: "Practising every day builds confidence." },
+            { en: "Achieve", ar: "يحقق / ينجز", ph: "/əˈtʃiːv/", ex: "You can achieve your goals with effort." },
+            { en: "Teamwork", ar: "العمل الجماعي", ph: "/ˈtiːmwɜːk/", ex: "Teamwork helps us finish faster." }
         ],
         reading: [
-            { en: "If you organise your time well, you will achieve your goals.", ar: "إذا نظّمتَ وقتك جيداً، فسوف تحقق أهدافك." },
+            { en: "If you organised your time well, you would achieve your goals easily.", ar: "لو نظّمتَ وقتك جيداً، لحققتَ أهدافك بسهولة." },
             { en: "Creative thinking helps us solve difficult problems.", ar: "التفكير الإبداعي يساعدنا على حل المشكلات الصعبة." },
             { en: "She speaks with confidence during class presentations.", ar: "هي تتحدث بثقة أثناء العروض التقديمية في الصف." }
         ],
         grammar: {
             title: "الجملة الشرطية الثانية (Second Conditional)",
-            intro: "نستخدمها للحديث عن مواقف <b>خيالية أو غير محتملة</b> في الحاضر أو المستقبل.",
+            intro: "نستخدمها للحديث عن مواقف <b>خيالية أو افتراضية</b> في الحاضر أو المستقبل.",
             rules: [
                 {
-                    heading: "التكوين:",
-                    desc: "<code>If</code> + ماضي بسيط ، <code>would</code> + الفعل المجرد.",
+                    heading: "1. التكوين الأساسي:",
+                    desc: "<code>If</code> + ماضي بسيط ، <code>would</code> + الفعل <b>المجرد</b>.",
                     example: "If I <b>had</b> more time, I <b>would learn</b> a new skill."
                 },
                 {
-                    heading: "ملاحظة مهمة مع be:",
+                    heading: "2. ملاحظة مهمة مع be:",
                     desc: "في الشرط الثاني نستخدم عادةً <code>were</code> مع جميع الضمائر.",
                     example: "If I <b>were</b> you, I <b>would organise</b> my notes."
                 }
@@ -59,23 +61,25 @@ window.CURRICULUM.g7_s2 = [
         ]
     },
     {
-        id: "g7_s2_u2",
-        title: "الوحدة 2: التعلّم الذاتي والمهارات الرقمية",
+        id: "g7_s2_u6",
+        title: "Unit 6: Independent learning & digital skills (التعلّم الذاتي والمهارات الرقمية)",
         vocab: [
             { en: "Skill", ar: "مهارة", ph: "/skɪl/", ex: "Reading is an essential life skill." },
             { en: "Focus", ar: "يركّز / تركيز", ph: "/ˈfəʊkəs/", ex: "Try to focus on one lesson at a time." },
             { en: "Progress", ar: "تقدّم / تطور", ph: "/ˈprəʊɡres/", ex: "You are making great progress!" },
             { en: "Practice", ar: "ممارسة / تدريب (اسم)", ph: "/ˈpræktɪs/", ex: "Daily practice improves your memory." },
             { en: "Review", ar: "يراجع / مراجعة", ph: "/rɪˈvjuː/", ex: "Always review your notes before the test." },
-            { en: "Independent", ar: "مستقل / يعتمد على نفسه", ph: "/ˌɪndɪˈpendənt/", ex: "Apps help you become an independent learner." }
+            { en: "Independent", ar: "مستقل / يعتمد على نفسه", ph: "/ˌɪndɪˈpendənt/", ex: "Apps help you become an independent learner." },
+            { en: "Strategy", ar: "استراتيجية / طريقة", ph: "/ˈstrætədʒi/", ex: "Find a study strategy that works for you." },
+            { en: "Resource", ar: "مورد / مصدر تعليمي", ph: "/rɪˈzɔːs/", ex: "This app is a great learning resource." }
         ],
         reading: [
             { en: "You can become an independent learner by practising daily.", ar: "يمكنك أن تصبح متعلماً مستقلاً بالممارسة اليومية." },
             { en: "We should keep reviewing our vocabulary every weekend.", ar: "يجب أن نستمر في مراجعة مفرداتنا كل عطلة نهاية أسبوع." },
-            { en: "Making steady progress gives you more motivation.", ar: "تحقيق تقدم مستمر يمنحك حافزاً أكبر." }
+            { en: "She decided to study harder and focus on her reading skills.", ar: "قررت أن تدرس بجد أكثر وتركّز على مهارات القراءة لديها." }
         ],
         grammar: {
-            title: "الأفعال المتبوعة بـ (Gerund: verb + ing) أو (to + verb)",
+            title: "الأفعال المتبوعة بـ (verb + ing) أو (to + verb)",
             intro: "بعض الأفعال يتبعها دائماً فعل ينتهي بـ <code>ing</code>، وبعضها يتبعه <code>to + الفعل المجرد</code>.",
             rules: [
                 {
@@ -118,19 +122,21 @@ window.CURRICULUM.g7_s2 = [
         ]
     },
     {
-        id: "g7_s2_u3",
-        title: "الوحدة 3: الصحة والغذاء المتوازن",
+        id: "g7_s2_u7",
+        title: "Unit 7: Health & balanced diet (الصحة والغذاء المتوازن)",
         vocab: [
             { en: "Balanced", ar: "متوازن", ph: "/ˈbælənst/", ex: "Eat a balanced diet every day." },
             { en: "Vitamin", ar: "فيتامين", ph: "/ˈvɪtəmɪn/", ex: "Oranges are rich in vitamin C." },
             { en: "Habit", ar: "عادة", ph: "/ˈhæbɪt/", ex: "Sleeping early is a healthy habit." },
             { en: "Active", ar: "نشيط", ph: "/ˈæktɪv/", ex: "Walking keeps your body active." },
             { en: "Avoid", ar: "يتجنب", ph: "/əˈvɔɪd/", ex: "Avoid eating too much sugar." },
-            { en: "Strength", ar: "قوة", ph: "/streŋθ/", ex: "Good food gives you strength." }
+            { en: "Strength", ar: "قوة", ph: "/streŋθ/", ex: "Good food gives you strength." },
+            { en: "Energy", ar: "طاقة", ph: "/ˈenədʒi/", ex: "A good breakfast gives you energy." },
+            { en: "Sleep", ar: "نوم / ينام", ph: "/sliːp/", ex: "Students need enough sleep every night." }
         ],
         reading: [
             { en: "A balanced diet gives your body energy and strength.", ar: "الغذاء المتوازن يمنح جسمك الطاقة والقوة." },
-            { en: "By the time we finished lunch, everyone felt much better.", ar: "بحلول الوقت الذي أنهينا فيه الغداء، شعر الجميع بتحسن كبير." },
+            { en: "He has been walking in the park for thirty minutes.", ar: "هو يمشي في الحديقة منذ ثلاثين دقيقة وما زال مستمراً." },
             { en: "Staying active is just as important as eating well.", ar: "البقاء نشيطاً لا يقل أهمية عن الأكل الجيد." }
         ],
         grammar: {
@@ -172,24 +178,24 @@ window.CURRICULUM.g7_s2 = [
         ]
     },
     {
-        id: "g7_s2_u4",
-        title: "الوحدة 4: استكشاف المستقبل (The Future)",
+        id: "g7_s2_u8",
+        title: "Unit 8: Looking to the future (استكشاف المستقبل)",
         vocab: [
             { en: "Future", ar: "المستقبل", ph: "/ˈfjuːtʃə/", ex: "We are preparing for a bright future." },
-            { en: "Achieve", ar: "يحقق / ينجز", ph: "/əˈtʃiːv/", ex: "You can achieve anything with effort." },
             { en: "Opportunity", ar: "فرصة", ph: "/ˌɒpəˈtjuːnɪti/", ex: "Education opens every opportunity." },
             { en: "Dream", ar: "حلم", ph: "/driːm/", ex: "Follow your dream and never give up." },
             { en: "Knowledge", ar: "معرفة", ph: "/ˈnɒlɪdʒ/", ex: "Reading increases your knowledge." },
-            { en: "Bright", ar: "مشرق", ph: "/braɪt/", ex: "She has a bright future ahead." }
+            { en: "Bright", ar: "مشرق", ph: "/braɪt/", ex: "She has a bright future ahead." },
+            { en: "Patience", ar: "صبر", ph: "/ˈpeɪʃəns/", ex: "Learning requires patience and practice." }
         ],
         reading: [
             { en: "Knowledge is the key to a bright and successful future.", ar: "المعرفة هي مفتاح مستقبل مشرق وناجح." },
             { en: "Never stop learning because every day brings a new opportunity.", ar: "لا تتوقف أبداً عن التعلم لأن كل يوم يحمل فرصة جديدة." },
-            { en: "You can achieve your dreams with patience and hard work.", ar: "يمكنك تحقيق أحلامك بالصبر والعمل الجاد." }
+            { en: "I am going to revise all units carefully before the final exam.", ar: "سأراجع جميع الوحدات بعناية قبل الامتحان النهائي." }
         ],
         grammar: {
             title: "مراجعة شاملة لأزمنة المستقبل (will / going to)",
-            intro: "تذكّر الفرق البسيط بين الطريقتين الأكثر استخداماً للمستقبل.",
+            intro: "تذكّر الفرق البسيط بين الطريقتين الأكثر استخداماً للحديث عن المستقبل.",
             rules: [
                 {
                     heading: "1. will (توقع أو قرار لحظي أو وعد):",
