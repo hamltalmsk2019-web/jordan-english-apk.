@@ -1,14 +1,16 @@
 window.CURRICULUM.g7_s1 = [
     {
         id: "g7_s1_u1",
-        title: "الوحدة 1: استكشاف الثقافات والحياة اليومية",
+        title: "Unit 1: Cultures & traditions (الثقافات والتقاليد)",
         vocab: [
             { en: "Tradition", ar: "تقليد / عادة موروثة", ph: "/trəˈdɪʃən/", ex: "Hospitality is an important tradition in Jordan." },
             { en: "Respect", ar: "احترام / يحترم", ph: "/rɪˈspekt/", ex: "We should respect different cultures." },
             { en: "Experience", ar: "تجربة / خبرة", ph: "/ɪkˈspɪəriəns/", ex: "Learning a new language is a great experience." },
             { en: "Neighbour", ar: "جار (إملاء بريطاني بحرف u)", ph: "/ˈneɪbə/", ex: "Our neighbour is very kind and helpful." },
+            { en: "Neighbourhood", ar: "حي / منطقة سكنية", ph: "/ˈneɪbəhʊd/", ex: "We have lived in this neighbourhood for five years." },
             { en: "Challenge", ar: "تحدٍّ", ph: "/ˈtʃælɪndʒ/", ex: "Studying every day is a good challenge." },
-            { en: "Routine", ar: "روتين يومي", ph: "/ruːˈtiːn/", ex: "I follow a healthy morning routine." }
+            { en: "Routine", ar: "روتين يومي", ph: "/ruːˈtiːn/", ex: "I follow a healthy morning routine." },
+            { en: "Hospitality", ar: "كرم الضيافة", ph: "/ˌhɒspɪˈtæləti/", ex: "Jordan is famous for its warm hospitality." }
         ],
         reading: [
             { en: "People in Jordan have a rich tradition of hospitality.", ar: "الناس في الأردن لديهم تقليد عريق في كرم الضيافة." },
@@ -66,19 +68,21 @@ window.CURRICULUM.g7_s1 = [
     },
     {
         id: "g7_s1_u2",
-        title: "الوحدة 2: التغيّر المناخي وحماية الأرض",
+        title: "Unit 2: Climate & environment (المناخ والبيئة)",
         vocab: [
             { en: "Climate", ar: "مناخ", ph: "/ˈklaɪmət/", ex: "The climate in Jordan is sunny in summer." },
             { en: "Environment", ar: "البيئة", ph: "/ɪnˈvaɪrənmənt/", ex: "We must protect our environment." },
             { en: "Solution", ar: "حل", ph: "/səˈluːʃən/", ex: "Solar power is a clean solution." },
             { en: "Reduce", ar: "يقلل / يخفض", ph: "/rɪˈdjuːs/", ex: "We should reduce plastic waste." },
             { en: "Drought", ar: "جفاف", ph: "/draʊt/", ex: "A long drought harms crops and trees." },
-            { en: "Global", ar: "عالمي", ph: "/ˈɡləʊbəl/", ex: "Climate change is a global issue." }
+            { en: "Global", ar: "عالمي", ph: "/ˈɡləʊbəl/", ex: "Climate change is a global issue." },
+            { en: "Reserve", ar: "محمية طبيعية", ph: "/rɪˈzɜːv/", ex: "Dana is a famous nature reserve." },
+            { en: "Protect", ar: "يحمي", ph: "/prəˈtekt/", ex: "We must protect rare animals." }
         ],
         reading: [
             { en: "Climate change affects people all around the world.", ar: "التغير المناخي يؤثر على الناس في جميع أنحاء العالم." },
-            { en: "If people used public transport, there would be less pollution.", ar: "لو استخدم الناس وسائل النقل العام، لكان هناك تلوث أقل." },
-            { en: "We can find smart solutions to reduce waste.", ar: "يمكننا إيجاد حلول ذكية لتقليل النفايات." }
+            { en: "This is the reserve where rare animals live safely.", ar: "هذه هي المحمية التي تعيش فيها الحيوانات النادرة بأمان." },
+            { en: "Solar energy is a clean solution which reduces pollution.", ar: "الطاقة الشمسية حل نظيف يقلل التلوث." }
         ],
         grammar: {
             title: "ضمائر الوصل (who / which / where)",
@@ -108,7 +112,7 @@ window.CURRICULUM.g7_s1 = [
                 words: ["We", "must", "protect", "our", "environment."]
             },
             {
-                ar: "الطاقة الشمسية هي حل نظيف.",
+                ar: "الطاقة الشمسية حل نظيف.",
                 en: "Solar power is a clean solution.",
                 words: ["Solar", "power", "is", "a", "clean", "solution."]
             }
@@ -130,14 +134,16 @@ window.CURRICULUM.g7_s1 = [
     },
     {
         id: "g7_s1_u3",
-        title: "الوحدة 3: المواقع الأثرية والسياحة",
+        title: "Unit 3: Historic sites & tourism (المواقع الأثرية والسياحة)",
         vocab: [
             { en: "Archaeologist", ar: "عالِم آثار", ph: "/ˌɑːkiˈɒlədʒɪst/", ex: "The archaeologist discovered ancient coins." },
             { en: "Monument", ar: "معلم أثري / نصب تذكاري", ph: "/ˈmɒnjʊmənt/", ex: "Petra is a world-famous monument." },
             { en: "Civilisation", ar: "حضارة (إملاء بريطاني بحرف s)", ph: "/ˌsɪvəlaɪˈzeɪʃən/", ex: "The Nabataean civilisation built Petra." },
             { en: "Carve", ar: "ينحت", ph: "/kɑːv/", ex: "They carved buildings into the pink rock." },
             { en: "Tourist", ar: "سائح", ph: "/ˈtʊərɪst/", ex: "Thousands of tourists visit Jerash every year." },
-            { en: "Preserve", ar: "يحافظ على / يصون", ph: "/prɪˈzɜːv/", ex: "We must preserve our historic sites." }
+            { en: "Preserve", ar: "يحافظ على / يصون", ph: "/prɪˈzɜːv/", ex: "We must preserve our historic sites." },
+            { en: "Ancient", ar: "قديم جداً / أثري", ph: "/ˈeɪnʃənt/", ex: "We visited the ancient city of Jerash." },
+            { en: "Discover", ar: "يكتشف", ph: "/dɪsˈkʌvə/", ex: "Historians discover stories from the past." }
         ],
         reading: [
             { en: "Petra was carved into the rose-red rock thousands of years ago.", ar: "نُحتت البتراء في الصخر الوردي قبل آلاف السنين." },
@@ -184,7 +190,7 @@ window.CURRICULUM.g7_s1 = [
     },
     {
         id: "g7_s1_u4",
-        title: "الوحدة 4: التواصل واللغة (Communication)",
+        title: "Unit 4: Communication & language (التواصل واللغة)",
         vocab: [
             { en: "Message", ar: "رسالة", ph: "/ˈmesɪdʒ/", ex: "She sent a polite message to her friend." },
             { en: "Polite", ar: "مهذّب / مؤدّب", ph: "/pəˈlaɪt/", ex: "It is important to be polite when speaking." },
