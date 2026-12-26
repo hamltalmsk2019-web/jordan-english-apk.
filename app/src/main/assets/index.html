@@ -763,7 +763,7 @@
     else if (stage === 'quiz') renderInfiniteQuiz(box);
   }
 
-  // === وضع الكتاب المفتوح + الربط التلقائي للصور + العدسة الذكية + التلميح المتدرج ===
+  // === وضع الكتاب المفتوح + ضبط رقم الصفحة (+2) لكتاب الخامس فصل 1 + العدسة الذكية ===
   function pickPage(idx) {
     closeTooltip();
     const pages = getBookPages(state.unit);
@@ -796,7 +796,9 @@
       return `<button class="lesson-pill ${i===state.activePage?'active':''} ${pDone?'done-pill':''}" onclick="pickPage(${i})">${pDone?'✅ ':''}ص ${pg.num}</button>`;
     }).join('') + `</div>`;
 
-    const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace('_','')}/p${p.num}.jpg` : '');
+    const pageOffset = state.bookKey === 'g5_s1' ? 2 : 0;
+    const imgNum = parseInt(p.num, 10) + pageOffset;
+    const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace('_','')}/p${imgNum}.jpg` : '');
     const imgHtml = autoImg ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;border-radius:14px;margin-bottom:10px;cursor:pointer;" onclick="window.open(this.src,'_blank')" alt="page ${p.num}">` : '';
     const smartContent = highlightVocab(p.content, u.vocab || []);
 
