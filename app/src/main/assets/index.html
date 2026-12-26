@@ -474,6 +474,15 @@
     setTimeout(() => { closeUnlockModal(); if (state.bookKey && !document.getElementById("unitsView").classList.contains("hidden")) openBook(state.bookKey, document.getElementById("bookTitle").innerText); }, 850);
   }
 
+  // === دالة الطباعة الرسمية لأندرويد PDF ===
+  function printWorksheet() {
+    if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
+      window.AndroidPrint.printPage();
+    } else {
+      window.print();
+    }
+  }
+
   const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e9ff"/><stop offset="100%" stop-color="#ffe5f1"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#gBg)" stroke="#e4c6f5" stroke-width="3"/><path d="M26 90 Q60 66 94 90 L94 106 Q60 116 26 106 Z" fill="#f08cb5"/><path d="M30 56 Q30 20 60 20 Q90 20 90 56 L90 74 Q60 62 30 74 Z" fill="#8e54c7"/><circle cx="60" cy="54" r="24" fill="#ffe8db"/><path d="M36 48 Q60 26 84 48 Q74 28 60 28 Q46 28 36 48 Z" fill="#703ea3"/><ellipse cx="51" cy="55" rx="3.2" ry="4" fill="#3a2352"/><ellipse cx="69" cy="55" rx="3.2" ry="4" fill="#3a2352"/><circle cx="52.2" cy="53.5" r="1.2" fill="#fff"/><circle cx="70.2" cy="53.5" r="1.2" fill="#fff"/></svg>`;
   const BOY_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f3ff"/><stop offset="100%" stop-color="#e1f8f0"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#bBg)" stroke="#bfe0f7" stroke-width="3"/><path d="M26 90 Q60 66 94 90 L94 106 Q60 116 26 106 Z" fill="#3b8ec9"/><circle cx="60" cy="54" r="24" fill="#ffe8db"/><path d="M34 48 Q38 22 62 22 Q86 22 86 50 Q72 34 58 34 Q44 34 34 48 Z" fill="#235478"/><ellipse cx="51" cy="55" rx="3.2" ry="4" fill="#18344a"/><ellipse cx="69" cy="55" rx="3.2" ry="4" fill="#18344a"/><circle cx="52.2" cy="53.5" r="1.2" fill="#fff"/><circle cx="70.2" cy="53.5" r="1.2" fill="#fff"/></svg>`;
   const PRAISE_EN = ["Brilliant! You nailed it!", "Amazing job! Keep shining!", "Awesome work! You are a star!", "Fantastic! Perfect answer!"];
@@ -898,7 +907,7 @@
     const bSample = (u.builder || [])[0];
     box.innerHTML = `
       <div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <button class="btn btn-sm" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة / حفظ PDF</button>
         <button class="btn btn-sm btn-soft" onclick="document.getElementById('wsAnswerKey').classList.toggle('hidden')">👁️ إظهار / إخفاء نموذج الإجابة</button>
       </div>
       <div class="ws-sheet">
