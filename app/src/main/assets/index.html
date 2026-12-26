@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>منهاج الإنجليزية التفاعلي – الأردن</title>
+<title>منهاج الإنجليزية التفاعلي – عائشة الحريري</title>
 <style>
   :root {
     --primary: #8e54c7;
@@ -29,20 +29,20 @@
     --muted: #5a748b;
   }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 96px; transition: background 0.3s; overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 110px; transition: background 0.3s; overflow-x: hidden; }
   header {
     background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 16px rgba(0,0,0,0.1); gap: 8px; flex-wrap: wrap;
+    color: #fff; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 16px rgba(0,0,0,0.12); gap: 6px; flex-wrap: wrap;
   }
-  header h1 { margin: 0; font-size: 15px; font-weight: 800; }
+  header h1 { margin: 0; font-size: 14px; font-weight: 800; }
   .badge {
-    background: rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 20px;
-    font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.28); padding: 4px 9px; border-radius: 20px;
+    font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
   }
   .container { max-width: 760px; margin: 0 auto; padding: 14px; }
   .card {
-    background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px;
+    background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 14px;
     box-shadow: 0 6px 20px rgba(80,50,110,0.07); border: 1px solid rgba(142,84,199,0.08);
   }
   .companion-bar {
@@ -50,26 +50,31 @@
     background: linear-gradient(135deg, var(--primary-soft), #fff);
     border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
     border: 1px solid rgba(142,84,199,0.12);
+    box-shadow: 0 6px 18px rgba(142,84,199,0.08);
   }
-  .avatar-wrap { width: 64px; height: 64px; flex-shrink: 0; animation: floaty 3s ease-in-out infinite; }
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .avatar-wrap {
+    width: 68px; height: 68px; flex-shrink: 0;
+    filter: drop-shadow(0 8px 10px rgba(107,56,161,0.22));
+    animation: floaty 3s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
   .speech { flex: 1; }
   .speech .en { font-weight: 800; font-size: 14px; direction: ltr; text-align: left; color: var(--primary-dark); }
   .speech .ar { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .btn {
-    border: none; border-radius: 14px; padding: 11px 16px; font-size: 14px; font-weight: 800;
+    border: none; border-radius: 14px; padding: 10px 15px; font-size: 13px; font-weight: 800;
     cursor: pointer; background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff; transition: transform 0.12s; box-shadow: 0 4px 12px rgba(142,84,199,0.22);
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
   .btn:active { transform: scale(0.95); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-soft { background: var(--primary-soft); color: var(--primary-dark); box-shadow: none; border: 1px solid rgba(142,84,199,0.12); }
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-  .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 12px; font-size: 15px; flex-shrink: 0; }
+  .btn-icon { width: 35px; height: 35px; padding: 0; border-radius: 11px; font-size: 15px; flex-shrink: 0; }
   .btn-star { background: #fff7e0; color: #c78b00; border: 1px solid #f5d882; box-shadow: none; }
   .btn-done { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); box-shadow: none; }
-  .btn-moe { background: linear-gradient(135deg, #27a872, #38c29e); color: #fff; box-shadow: 0 4px 10px rgba(39,168,114,0.25); }
+  .btn-audio { background: linear-gradient(135deg, #27a872, #38c29e); color: #fff; box-shadow: 0 4px 10px rgba(39,168,114,0.25); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .lesson-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
   .lesson-pill {
@@ -96,7 +101,7 @@
     background: #fff; border: 2.5px solid #efe7f7; border-radius: 20px; padding: 14px 10px; text-align: center;
     cursor: pointer; transition: all 0.2s;
   }
-  .char-card.selected { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+  .char-card.selected { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(142,84,199,0.16); }
   .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
   .tab {
     flex-shrink: 0; padding: 9px 14px; border-radius: 13px; background: #fff; color: var(--muted);
@@ -107,7 +112,6 @@
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 12px 14px; border-radius: 15px; background: var(--bg); margin-bottom: 8px;
   }
-  .vocab-img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--primary-soft); }
   .wb-card {
     background: var(--bg); border-radius: 15px; padding: 14px; margin-bottom: 10px;
     border-right: 4px solid var(--primary);
@@ -140,6 +144,10 @@
   .hint-box {
     background: #fff9e6; border: 1px solid #f5d882; color: #7a5800;
     border-radius: 12px; padding: 9px 12px; margin-top: 8px; font-size: 13px; font-weight: 700;
+  }
+  .guide-board {
+    background: linear-gradient(135deg, #fff9ec, #f7efff);
+    border: 2px solid #e7d4f8; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
   }
   .qa-item {
     background: var(--bg); border-radius: 13px; padding: 11px 12px; margin-top: 9px;
@@ -179,7 +187,7 @@
   .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #9c2539; }
   .input-box {
     width: 100%; padding: 12px 14px; border-radius: 13px; border: 2px solid var(--primary-soft);
-    font-size: 16px; margin: 8px 0; outline: none;
+    font-size: 15px; margin: 8px 0; outline: none;
   }
   .input-box.ltr { direction: ltr; text-align: left; }
   .input-box:focus { border-color: var(--primary); }
@@ -188,29 +196,20 @@
     background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 800;
     cursor: pointer; margin: 4px; border: 1px solid rgba(142,84,199,0.18);
   }
-  /* خريطة الرحلة */
   .quest-step {
     display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px;
     background: #fff; border: 2px solid var(--primary-soft); margin-bottom: 10px; cursor: pointer;
-    transition: transform 0.12s;
   }
-  .quest-step:active { transform: scale(0.98); }
   .quest-num {
     width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  /* ورقة العمل القابلة للطباعة */
-  .ws-sheet {
-    background: #fff; border: 2px solid #e7d8f5; border-radius: 16px; padding: 18px;
-  }
+  .ws-sheet { background: #fff; border: 2px solid #e7d8f5; border-radius: 16px; padding: 18px; }
   .ws-head {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px;
   }
-  .ws-box {
-    border: 1.5px dashed #d5c1e8; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fdfaff;
-  }
-  /* دفتر القواعد المصوّر */
+  .ws-box { border: 1.5px dashed #d5c1e8; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fdfaff; }
   .gram-block { display: inline-block; padding: 6px 12px; border-radius: 10px; font-weight: 800; color: #fff; margin: 3px; }
   .gb-subj { background: #e0576e; }
   .gb-verb { background: #8e54c7; }
@@ -218,17 +217,17 @@
   .fab-assistant {
     position: fixed; bottom: 16px; left: 16px; z-index: 800;
     background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff; border: none; border-radius: 30px; padding: 12px 18px;
-    font-size: 14px; font-weight: 800; cursor: pointer;
+    color: #fff; border: none; border-radius: 30px; padding: 11px 16px;
+    font-size: 13px; font-weight: 800; cursor: pointer;
     box-shadow: 0 8px 24px rgba(142,84,199,0.38);
-    display: flex; align-items: center; gap: 7px;
+    display: flex; align-items: center; gap: 6px;
   }
   .sheet-bg {
     position: fixed; inset: 0; background: rgba(35,24,46,0.5); z-index: 950;
     display: flex; align-items: flex-end; justify-content: center;
   }
   .sheet-card {
-    background: #fff; width: 100%; max-width: 760px; max-height: 82vh; overflow-y: auto;
+    background: #fff; width: 100%; max-width: 760px; max-height: 85vh; overflow-y: auto;
     border-radius: 24px 24px 0 0; padding: 18px; box-shadow: 0 -8px 28px rgba(0,0,0,0.18);
   }
   .modal-bg {
@@ -236,8 +235,22 @@
     display: flex; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-card {
-    background: #fff; border-radius: 22px; padding: 20px; width: 100%; max-width: 380px;
+    background: #fff; border-radius: 22px; padding: 20px; width: 100%; max-width: 390px;
     text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  /* نافذة تكبير الصورة بأبعاد صحيحة */
+  .img-lightbox {
+    position: fixed; inset: 0; background: rgba(20,12,28,0.92); z-index: 1200;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px;
+  }
+  .img-lightbox img {
+    max-width: 96vw; max-height: 84vh; width: auto; height: auto;
+    object-fit: contain; border-radius: 12px; background: #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .copyright-footer {
+    text-align: center; font-size: 12px; color: var(--muted); font-weight: 700;
+    margin-top: 18px; padding: 10px;
   }
   .hidden { display: none !important; }
   .confetti-piece {
@@ -248,10 +261,10 @@
   .toast {
     position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
     background: #23182e; color: #fff; padding: 10px 18px; border-radius: 30px;
-    font-size: 14px; font-weight: 800; z-index: 1000;
+    font-size: 13px; font-weight: 800; z-index: 1000; text-align: center; max-width: 90vw;
   }
   @media print {
-    header, .tabs, .fab-assistant, #companionBar, .no-print { display: none !important; }
+    header, .tabs, .fab-assistant, #companionBar, .no-print, .copyright-footer { display: none !important; }
     body { background: #fff; padding: 0; }
     .ws-sheet { border: none; padding: 0; }
   }
@@ -260,42 +273,43 @@
 <body>
 
 <header class="no-print">
-  <h1>✨ منهاج الإنجليزية التفاعلي</h1>
-  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:6px;">
+    <button class="btn btn-sm btn-soft hidden" id="globalBackBtn" onclick="goBackStep()">← رجوع</button>
+    <h1>✨ منهاج الإنجليزية التفاعلي</h1>
+  </div>
+  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
     <span class="badge hidden" id="studentBadge">👤 طالب</span>
     <span class="badge" id="streakBadge">🔥 0</span>
     <span class="badge" id="scoreBadge">⭐ 0</span>
-    <button class="btn btn-sm btn-soft hidden" id="mistakesBtn" onclick="openMistakeJournal()">📓 أخطائي</button>
-    <button class="btn btn-sm btn-soft hidden" id="bankBtn" onclick="openWordBank()">⭐ كلماتي</button>
-    <button class="btn btn-sm btn-soft hidden" id="leaderBtn" onclick="openLeaderboard()">🏆 الشرف</button>
-    <button class="btn btn-sm btn-soft hidden" id="switchBtn" onclick="logoutStudent()">تغيير</button>
+    <button class="btn btn-sm btn-soft hidden" id="settingsBtn" onclick="openSettings()">⚙️ الإعدادات</button>
     <button class="btn btn-sm btn-soft hidden" id="homeBtn" onclick="goHome()">الرئيسية</button>
   </div>
 </header>
 
 <div class="container">
-  <!-- شاشة تسجيل الدخول -->
+  <!-- شاشة تسجيل الدخول / إضافة مستخدم -->
   <div id="loginView">
     <div class="card" style="text-align:center;">
       <h2 style="margin-top:0;color:var(--primary-dark);">أهلاً بك في رحلة تعلّم الإنجليزية 🌟</h2>
-      <p style="color:var(--muted);font-size:14px;margin-top:0;">سجّل دخولك باسمك ليتم حفظ نقاطك وكلماتك الصعبة وأخطائك وتقدمك الدراسي تلقائياً.</p>
-      <input class="input-box" id="studentNameInput" placeholder="اكتب اسم الطالب هنا (مثال: آصال، عمر، سارة...)" />
-      <h4 style="margin:12px 0 8px;">اختر شخصيتك المرافقة ✨</h4>
+      <p style="color:var(--muted);font-size:13px;margin-top:0;">أضف اسمك أو بدّل بين المستخدمين بنقرة واحدة بدون كلمة مرور لحفظ تقدّم كل طالب منفصلاً.</p>
+      <input class="input-box" id="studentNameInput" placeholder="اكتب اسم الطالب/ة هنا (مثال: آصال، عمر، سارة...)" />
+      <h4 style="margin:12px 0 8px;">اختر شخصيتك المساعدة ✨</h4>
       <div class="grid-2" style="margin-bottom:14px;">
         <div class="char-card selected" id="loginGirl" onclick="pickLoginChar('girl')">
-          <div style="width:74px;height:74px;margin:0 auto 6px;" id="girlPreview"></div>
-          <div style="font-weight:800;color:#8e54c7;">ريم (للبنات)</div>
+          <div style="width:76px;height:76px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(142,84,199,0.22));" id="girlPreview"></div>
+          <div style="font-weight:800;color:#8e54c7;">ريم (صوت بنت)</div>
         </div>
         <div class="char-card" id="loginBoy" onclick="pickLoginChar('boy')">
-          <div style="width:74px;height:74px;margin:0 auto 6px;" id="boyPreview"></div>
-          <div style="font-weight:800;color:#3b8ec9;">رامي (للأولاد)</div>
+          <div style="width:76px;height:76px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(59,142,201,0.22));" id="boyPreview"></div>
+          <div style="font-weight:800;color:#3b8ec9;">رامي (صوت ولد)</div>
         </div>
       </div>
-      <button class="btn" style="width:100%;font-size:16px;padding:13px;" onclick="loginStudent()">دخول وحفظ التقدم 🚀</button>
+      <button class="btn" style="width:100%;font-size:15px;padding:12px;" onclick="loginStudent()">دخول وحفظ التقدم 🚀</button>
       <div id="savedStudentsWrap" style="margin-top:16px;"></div>
     </div>
   </div>
 
+  <!-- شريط الشخصية المساعدة -->
   <div id="companionBar" class="companion-bar hidden no-print">
     <div class="avatar-wrap" id="companionAvatar"></div>
     <div class="speech">
@@ -304,7 +318,7 @@
     </div>
     <div style="display:flex;gap:5px;">
       <button class="btn btn-icon" title="نطق عادي" onclick="speakComp()">🔊</button>
-      <button class="btn btn-icon btn-soft" title="نطق بطيء" onclick="speakSlow(state.compEn)">🐢</button>
+      <button class="btn btn-icon btn-soft" title="نطق بطيء جداً" onclick="speakSlow(state.compEn)">🐢</button>
     </div>
   </div>
 
@@ -319,7 +333,8 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button class="btn btn-sm btn-soft" onclick="openMistakeJournal()">📓 أخطائي (<span id="mistakeCount">0</span>)</button>
           <button class="btn btn-sm btn-star" onclick="openWordBank()">⭐ كلماتي (<span id="bankCount">0</span>)</button>
-          <button class="btn btn-sm btn-soft" onclick="openUnlockModal(null)">🔑 تفعيل</button>
+          <button class="btn btn-sm btn-soft" onclick="openLeaderboard()">🏆 الشرف</button>
+          <button class="btn btn-sm btn-soft" onclick="openUnlockModal()">🔑 تفعيل</button>
         </div>
       </div>
     </div>
@@ -337,12 +352,42 @@
     </div>
   </div>
 
+  <!-- قائمة الإعدادات -->
+  <div id="settingsView" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">⚙️ إعدادات التطبيق</h3>
+        <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
+      </div>
+      <div class="wb-card">
+        <div style="font-weight:800;margin-bottom:6px;">👤 المستخدم الحالي والصوت المساعد</div>
+        <div class="grid-2">
+          <button class="btn btn-sm ${state.char==='girl'?'':'btn-soft'}" id="setGirlBtn" onclick="switchCharInSettings('girl')">ريم (صوت بنت)</button>
+          <button class="btn btn-sm ${state.char==='boy'?'':'btn-soft'}" id="setBoyBtn" onclick="switchCharInSettings('boy')">رامي (صوت ولد)</button>
+        </div>
+      </div>
+      <div class="wb-card">
+        <div style="font-weight:800;margin-bottom:6px;">🐢 سرعة القراءة الصوتية</div>
+        <label style="font-size:12px;color:var(--muted);">سرعة النطق العادي: <b id="lblNormalRate">0.88</b></label>
+        <input type="range" id="normalRateRange" min="0.7" max="1.15" step="0.02" value="0.88" style="width:100%;" oninput="updateAudioSettings()" />
+        <label style="font-size:12px;color:var(--muted);display:block;margin-top:8px;">سرعة النطق البطيء (🐢): <b id="lblSlowRate">0.48</b></label>
+        <input type="range" id="slowRateRange" min="0.32" max="0.65" step="0.02" value="0.48" style="width:100%;" oninput="updateAudioSettings()" />
+        <button class="btn btn-sm btn-soft" style="margin-top:8px;" onclick="speakSlow('Hello, welcome to your English lesson!')">🔊 جرّب النطق البطيء الآن</button>
+      </div>
+      <div class="wb-card">
+        <div style="font-weight:800;margin-bottom:6px;">👨‍👩‍👧‍👦 إدارة المستخدمين (بدون كلمة مرور)</div>
+        <div id="settingsUsersList" style="margin-bottom:8px;"></div>
+        <button class="btn btn-sm" style="width:100%;" onclick="logoutStudent()">➕ إضافة مستخدم جديد / تبديل الحساب</button>
+      </div>
+    </div>
+  </div>
+
   <!-- دفتر الأخطاء الذكي -->
   <div id="mistakesView" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;">📓 دفتري الذكي للأخطاء (المُختبِر الذاتي)</h3>
-        <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+        <h3 style="margin:0;">📓 دفتري الذكي للأخطاء</h3>
+        <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
       </div>
       <div id="mistakesList"></div>
     </div>
@@ -352,8 +397,8 @@
   <div id="wordBankView" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;">⭐ بنك الكلمات الصعبة (مراجعتي الخاصة)</h3>
-        <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+        <h3 style="margin:0;">⭐ بنك الكلمات الصعبة</h3>
+        <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
       </div>
       <div id="wordBankList"></div>
     </div>
@@ -364,7 +409,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h3 style="margin:0;">🏆 لوحة الشرف وترتيب الطلاب</h3>
-        <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+        <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
       </div>
       <div id="leaderboardList"></div>
     </div>
@@ -396,6 +441,10 @@
     </div>
     <div id="stageContent"></div>
   </div>
+
+  <div class="copyright-footer no-print">
+    جميع الحقوق محفوظة © إعداد وتطوير: <b>عائشة الحريري</b>
+  </div>
 </div>
 
 <!-- شريط العدسة الذكية للترجمة -->
@@ -405,17 +454,21 @@
     <div id="ttAr" style="font-size:13px;margin-top:2px;"></div>
   </div>
   <div style="display:flex;gap:5px;">
-    <button class="btn btn-sm btn-star" id="ttStarBtn" title="حفظ في كلماتي" onclick="toggleHardFromTooltip()">☆</button>
-    <button class="btn btn-sm" title="نطق عادي" onclick="speak(ttWord.en, 0.95)">🔊</button>
-    <button class="btn btn-sm btn-soft" title="نطق بطيء" onclick="speak(ttWord.en, 0.58)">🐢</button>
+    <button class="btn btn-sm btn-star" id="ttStarBtn" onclick="toggleHardFromTooltip()">☆</button>
+    <button class="btn btn-sm" onclick="speak(ttWord.en)">🔊</button>
+    <button class="btn btn-sm btn-soft" onclick="speakSlow(ttWord.en)">🐢</button>
     <button class="btn btn-sm btn-soft" onclick="closeTooltip()">✕</button>
   </div>
 </div>
 
+<!-- نافذة تكبير الصورة بأبعادها الصحيحة -->
+<div id="imgLightbox" class="img-lightbox hidden no-print" onclick="if(event.target===this)closeLightbox()">
+  <img id="lightboxImg" src="" alt="صفحة الكتاب" />
+  <button class="btn btn-sm" style="margin-top:12px;" onclick="closeLightbox()">إغلاق الصورة ✕</button>
+</div>
+
 <!-- الزر العائم للمساعد التفاعلي -->
-<button id="fabAssistant" class="fab-assistant hidden no-print" onclick="openAssistant()">
-  ✨ اسأل المساعد
-</button>
+<button id="fabAssistant" class="fab-assistant hidden no-print" onclick="openAssistant()">✨ اسأل المساعد</button>
 
 <!-- نافذة المساعد السفلية -->
 <div id="assistantSheet" class="sheet-bg hidden no-print" onclick="if(event.target===this)closeAssistant()">
@@ -461,6 +514,11 @@
     "G7S1-2026": "g7_s1", "G7S2-2026": "g7_s2"
   };
   const UNLOCK_STORAGE_KEY = "eng_unlocked_books_v1";
+  const SETTINGS_KEY = "eng_app_settings_v1";
+  function loadSettings() { try { return Object.assign({ normalRate: 0.88, slowRate: 0.48 }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); } catch(e) { return { normalRate: 0.88, slowRate: 0.48 }; } }
+  function saveSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+  let appSettings = loadSettings();
+
   function getUnlockedBooks() { try { return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"); } catch (e) { return []; } }
   function isBookUnlocked(bookKey) { const l = getUnlockedBooks(); return l.includes("ALL") || l.includes(bookKey); }
   function openUnlockModal() { document.getElementById("codeInput").value=""; document.getElementById("unlockMsg").innerText=""; document.getElementById("unlockModal").classList.remove("hidden"); }
@@ -474,17 +532,58 @@
     setTimeout(() => { closeUnlockModal(); if (state.bookKey && !document.getElementById("unitsView").classList.contains("hidden")) openBook(state.bookKey, document.getElementById("bookTitle").innerText); }, 850);
   }
 
-  // === دالة الطباعة الرسمية لأندرويد PDF ===
   function printWorksheet() {
-    if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
-      window.AndroidPrint.printPage();
-    } else {
-      window.print();
-    }
+    if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') window.AndroidPrint.printPage();
+    else window.print();
   }
 
-  const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e9ff"/><stop offset="100%" stop-color="#ffe5f1"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#gBg)" stroke="#e4c6f5" stroke-width="3"/><path d="M26 90 Q60 66 94 90 L94 106 Q60 116 26 106 Z" fill="#f08cb5"/><path d="M30 56 Q30 20 60 20 Q90 20 90 56 L90 74 Q60 62 30 74 Z" fill="#8e54c7"/><circle cx="60" cy="54" r="24" fill="#ffe8db"/><path d="M36 48 Q60 26 84 48 Q74 28 60 28 Q46 28 36 48 Z" fill="#703ea3"/><ellipse cx="51" cy="55" rx="3.2" ry="4" fill="#3a2352"/><ellipse cx="69" cy="55" rx="3.2" ry="4" fill="#3a2352"/><circle cx="52.2" cy="53.5" r="1.2" fill="#fff"/><circle cx="70.2" cy="53.5" r="1.2" fill="#fff"/></svg>`;
-  const BOY_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f3ff"/><stop offset="100%" stop-color="#e1f8f0"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#bBg)" stroke="#bfe0f7" stroke-width="3"/><path d="M26 90 Q60 66 94 90 L94 106 Q60 116 26 106 Z" fill="#3b8ec9"/><circle cx="60" cy="54" r="24" fill="#ffe8db"/><path d="M34 48 Q38 22 62 22 Q86 22 86 50 Q72 34 58 34 Q44 34 34 48 Z" fill="#235478"/><ellipse cx="51" cy="55" rx="3.2" ry="4" fill="#18344a"/><ellipse cx="69" cy="55" rx="3.2" ry="4" fill="#18344a"/><circle cx="52.2" cy="53.5" r="1.2" fill="#fff"/><circle cx="70.2" cy="53.5" r="1.2" fill="#fff"/></svg>`;
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('imgLightbox').classList.remove('hidden');
+  }
+  function closeLightbox() { document.getElementById('imgLightbox').classList.add('hidden'); }
+
+  // === شخصيات ثلاثية الأبعاد (عيون فقط دون أي ملامح أخرى للوجه) ===
+  const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f5ddff"/><stop offset="100%" stop-color="#e5b8f4"/></radialGradient>
+      <linearGradient id="gHijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b57ce8"/><stop offset="55%" stop-color="#8e54c7"/><stop offset="100%" stop-color="#5d2d8e"/></linearGradient>
+      <radialGradient id="gFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff2e8"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+      <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffacd0"/><stop offset="100%" stop-color="#d85f93"/></linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="56" fill="url(#gHalo)" stroke="#fff" stroke-width="3"/>
+    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#gDress)"/>
+    <path d="M26 58 Q26 18 60 18 Q94 18 94 58 L92 84 Q60 72 28 84 Z" fill="url(#gHijab)"/>
+    <ellipse cx="60" cy="54" rx="23" ry="25" fill="url(#gFace)"/>
+    <ellipse cx="47" cy="40" rx="8" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-18 47 40)"/>
+    <ellipse cx="50.5" cy="55" rx="4" ry="5" fill="#2e1842"/>
+    <ellipse cx="69.5" cy="55" rx="4" ry="5" fill="#2e1842"/>
+    <circle cx="52" cy="53" r="1.7" fill="#fff"/>
+    <circle cx="71" cy="53" r="1.7" fill="#fff"/>
+    <circle cx="49" cy="57.2" r="0.9" fill="#d9a6ff" opacity="0.9"/>
+    <circle cx="68" cy="57.2" r="0.9" fill="#d9a6ff" opacity="0.9"/>
+  </svg>`;
+
+  const BOY_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bHalo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#d8f0ff"/><stop offset="100%" stop-color="#b4dcf5"/></radialGradient>
+      <linearGradient id="bShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5ab4ee"/><stop offset="100%" stop-color="#256ea3"/></linearGradient>
+      <linearGradient id="bHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3c7aa3"/><stop offset="55%" stop-color="#235478"/><stop offset="100%" stop-color="#14324a"/></linearGradient>
+      <radialGradient id="bFace" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="#fff2e8"/><stop offset="70%" stop-color="#f8d8c6"/><stop offset="100%" stop-color="#e8bba2"/></radialGradient>
+    </defs>
+    <circle cx="60" cy="60" r="56" fill="url(#bHalo)" stroke="#fff" stroke-width="3"/>
+    <ellipse cx="60" cy="96" rx="34" ry="18" fill="url(#bShirt)"/>
+    <ellipse cx="60" cy="55" rx="24" ry="25" fill="url(#bFace)"/>
+    <path d="M34 50 Q36 20 62 20 Q88 20 86 50 Q72 34 58 34 Q44 34 34 50 Z" fill="url(#bHair)"/>
+    <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#fff" opacity="0.3" transform="rotate(-18 48 39)"/>
+    <ellipse cx="50.5" cy="56" rx="4" ry="5" fill="#152b3d"/>
+    <ellipse cx="69.5" cy="56" rx="4" ry="5" fill="#152b3d"/>
+    <circle cx="52" cy="54" r="1.7" fill="#fff"/>
+    <circle cx="71" cy="54" r="1.7" fill="#fff"/>
+    <circle cx="49" cy="58.2" r="0.9" fill="#8fd3ff" opacity="0.9"/>
+    <circle cx="68" cy="58.2" r="0.9" fill="#8fd3ff" opacity="0.9"/>
+  </svg>`;
+
   const PRAISE_EN = ["Brilliant! You nailed it!", "Amazing job! Keep shining!", "Awesome work! You are a star!", "Fantastic! Perfect answer!"];
   const PRAISE_AR = ["رائع جداً! إجابة متقنة!", "عمل مذهل! واصل التألق!", "ممتاز! أنت نجم الدرس!", "إجابة مثالية وصحيحة!"];
 
@@ -494,37 +593,83 @@
   function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}'); } catch (e) { return {}; } }
   function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
 
+  let viewHistory = [];
   let state = {
     student: null, char: 'girl', score: 0, streak: 0, completed: [], hardWords: [], doneTasks: [], mistakes: [],
     bookKey: null, unit: null, compEn: "Hello! Ready to learn and play?",
-    activeStage: 'quest', activePage: 0, activeLesson: 1, activeGame: 1, flashFlip: false, gIdx: 0, quizPool: [], gramSubjIdx: 0
+    activeView: 'loginView', activeStage: 'quest', activePage: 0, activeLesson: 1, activeGame: 1,
+    flashFlip: false, gIdx: 0, quizPool: [], gramRuleIdx: 0
   };
+
+  // === نظام التنقل والرجوع للخلف من أي خطوة ===
+  function showOnlyView(viewId, pushHist = true) {
+    closeTooltip();
+    if (pushHist && state.activeView && state.activeView !== viewId && state.activeView !== 'loginView') {
+      viewHistory.push(state.activeView);
+    }
+    state.activeView = viewId;
+    ['loginView','homeView','unitsView','unitView','leaderboardView','wordBankView','mistakesView','settingsView']
+      .forEach(id => document.getElementById(id).classList.toggle('hidden', id !== viewId));
+    const showFab = (viewId === 'unitView');
+    document.getElementById('fabAssistant').classList.toggle('hidden', !showFab);
+    document.getElementById('globalBackBtn').classList.toggle('hidden', viewId === 'loginView' || viewId === 'homeView');
+  }
+  function goBackStep() {
+    if (viewHistory.length > 0) {
+      const prev = viewHistory.pop();
+      showOnlyView(prev, false);
+      if (prev === 'homeView') updateScoreUI();
+    } else if (state.student) {
+      goHome();
+    }
+  }
+
+  // === قائمة الإعدادات ===
+  function openSettings() {
+    document.getElementById('normalRateRange').value = appSettings.normalRate;
+    document.getElementById('slowRateRange').value = appSettings.slowRate;
+    document.getElementById('lblNormalRate').innerText = appSettings.normalRate;
+    document.getElementById('lblSlowRate').innerText = appSettings.slowRate;
+    document.getElementById('setGirlBtn').className = state.char === 'girl' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
+    document.getElementById('setBoyBtn').className = state.char === 'boy' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
+    const profiles = loadProfiles();
+    document.getElementById('settingsUsersList').innerHTML = Object.keys(profiles).map(n =>
+      `<span class="student-chip" onclick="quickLogin('${esc(n)}')">${n===state.student?'✅ ':'👤 '}${n} (${profiles[n].char==='boy'?'ولد':'بنت'})</span>`
+    ).join('');
+    showOnlyView('settingsView');
+  }
+  function updateAudioSettings() {
+    appSettings.normalRate = parseFloat(document.getElementById('normalRateRange').value);
+    appSettings.slowRate = parseFloat(document.getElementById('slowRateRange').value);
+    document.getElementById('lblNormalRate').innerText = appSettings.normalRate.toFixed(2);
+    document.getElementById('lblSlowRate').innerText = appSettings.slowRate.toFixed(2);
+    saveSettings(appSettings);
+  }
+  function switchCharInSettings(type) {
+    state.char = type;
+    persistCurrentProfile();
+    document.body.className = state.char === 'boy' ? 'theme-boy' : '';
+    document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
+    document.getElementById('setGirlBtn').className = state.char === 'girl' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
+    document.getElementById('setBoyBtn').className = state.char === 'boy' ? 'btn btn-sm' : 'btn btn-sm btn-soft';
+    showToast(type === 'boy' ? 'تم التحويل إلى صوت الولد (رامي) 👦' : 'تم التحويل إلى صوت البنت (ريم) 👧');
+    speak(type === 'boy' ? 'Hello! I am Rami, ready to help you!' : 'Hello! I am Reem, ready to help you!');
+  }
 
   // === دفتر الأخطاء الذكي ===
   function addMistake(qObj) {
     if (!qObj || !qObj.q) return;
     if (!state.mistakes.some(m => m.q === qObj.q)) {
       state.mistakes.push({ q: qObj.q, options: qObj.options || [], correct: qObj.correct || 0, exp: qObj.exp || '' });
-      persistCurrentProfile();
-      updateScoreUI();
+      persistCurrentProfile(); updateScoreUI();
     }
   }
-  function removeMistake(idx) {
-    state.mistakes.splice(idx, 1);
-    persistCurrentProfile();
-    updateScoreUI();
-    openMistakeJournal();
-  }
+  function removeMistake(idx) { state.mistakes.splice(idx, 1); persistCurrentProfile(); updateScoreUI(); openMistakeJournal(); }
   function openMistakeJournal() {
-    closeTooltip();
-    ['homeView','unitsView','unitView','leaderboardView','wordBankView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('mistakesView').classList.remove('hidden');
+    showOnlyView('mistakesView');
     const el = document.getElementById('mistakesList');
     if (!state.mistakes.length) {
-      el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px 0;">
-        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
-        دفتـر الأخطاء فارغ تماماً! أحسنت يا بطل.<br>أي سؤال تخطئ فيه في الألعاب أو الاختبار سيُحفظ هنا لتراجعه لاحقاً.
-      </div>`;
+      el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px 0;"><div style="font-size:36px;margin-bottom:6px;">🎉</div>دفتر الأخطاء فارغ تماماً!</div>`;
       return;
     }
     el.innerHTML = state.mistakes.map((m, i) => `
@@ -535,14 +680,8 @@
       </div>`).join('');
   }
   function checkMistakeRetry(btn, ok, idx) {
-    if (ok) {
-      btn.classList.add('correct');
-      celebrate(10, "Great job fixing your mistake!");
-      setTimeout(() => removeMistake(idx), 900);
-    } else {
-      btn.classList.add('wrong');
-      gentleWrong();
-    }
+    if (ok) { btn.classList.add('correct'); celebrate(10, "Great job fixing your mistake!"); setTimeout(() => removeMistake(idx), 900); }
+    else { btn.classList.add('wrong'); gentleWrong(); }
   }
 
   // === العدسة الذكية للترجمة ===
@@ -568,7 +707,7 @@
     document.getElementById('ttAr').innerText = 'المعنى: ' + ar;
     document.getElementById('ttStarBtn').innerText = isHardWord(en) ? '⭐' : '☆';
     document.getElementById('tooltipBar').classList.remove('hidden');
-    speak(en, 0.92);
+    speak(en);
   }
   function toggleHardFromTooltip() {
     if (!ttWord.en) return;
@@ -592,7 +731,7 @@
     const idx = state.doneTasks.indexOf(taskId);
     if (idx >= 0) { state.doneTasks.splice(idx, 1); persistCurrentProfile(); }
     else { state.doneTasks.push(taskId); state.score += 5; playChime('win'); persistCurrentProfile(); updateScoreUI(); showToast('أحسنت! تم إنجاز السؤال (+5 ⭐)'); }
-    if (!document.getElementById('unitView').classList.contains('hidden') && state.activeStage === 'book') renderBookModeStage(document.getElementById('stageContent'));
+    if (state.activeView === 'unitView' && state.activeStage === 'book') renderBookModeStage(document.getElementById('stageContent'));
   }
 
   function isHardWord(en) { return state.hardWords.some(w => w.en.toLowerCase() === String(en).toLowerCase()); }
@@ -601,20 +740,15 @@
     if (idx >= 0) { state.hardWords.splice(idx, 1); showToast('تمت إزالة الكلمة من قائمة المراجعة ✅'); }
     else { state.hardWords.push({ en, ar, ex: ex || '' }); showToast('أُضيفت إلى ⭐ بنك الكلمات الصعبة'); }
     persistCurrentProfile(); updateScoreUI();
-    if (!document.getElementById('unitView').classList.contains('hidden') && state.activeStage === 'lessons') renderLessonsStage(document.getElementById('stageContent'));
+    if (state.activeView === 'unitView' && state.activeStage === 'lessons') renderLessonsStage(document.getElementById('stageContent'));
     if (!document.getElementById('assistantSheet').classList.contains('hidden')) assistantAction('vocab');
-    if (!document.getElementById('wordBankView').classList.contains('hidden')) openWordBank();
+    if (state.activeView === 'wordBankView') openWordBank();
   }
   function openWordBank() {
-    closeTooltip();
-    ['homeView','unitsView','unitView','leaderboardView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('wordBankView').classList.remove('hidden');
+    showOnlyView('wordBankView');
     const el = document.getElementById('wordBankList');
     if (!state.hardWords.length) {
-      el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px 0;">
-        <div style="font-size:32px;margin-bottom:6px;">⭐</div>
-        لا توجد كلمات في قائمتك بعد!<br>اضغط على زر النجمة (☆) بجانب أي كلمة صعبة لحفظها هنا.
-      </div>`;
+      el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px 0;"><div style="font-size:32px;margin-bottom:6px;">⭐</div>لا توجد كلمات في قائمتك بعد!</div>`;
       return;
     }
     el.innerHTML = state.hardWords.map(w => `
@@ -641,8 +775,8 @@
   function renderSavedStudents() {
     const profiles = loadProfiles(), names = Object.keys(profiles), wrap = document.getElementById('savedStudentsWrap');
     if (!names.length) { wrap.innerHTML = ''; return; }
-    wrap.innerHTML = `<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">أو اختر اسماً مسجّلاً مسبقاً:</div>` +
-      names.map(n => `<span class="student-chip" onclick="quickLogin('${esc(n)}')">👤 ${n} (${profiles[n].score || 0} ⭐)</span>`).join('');
+    wrap.innerHTML = `<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">التبديل السريع بين المستخدمين (بدون كلمة مرور):</div>` +
+      names.map(n => `<span class="student-chip" onclick="quickLogin('${esc(n)}')">${profiles[n].char==='boy'?'👦':'👧'} ${n} (${profiles[n].score || 0} ⭐)</span>`).join('');
   }
   function quickLogin(name) { document.getElementById('studentNameInput').value = name; const p = loadProfiles()[name]; if (p && p.char) pickLoginChar(p.char); loginStudent(); }
   function loginStudent() {
@@ -659,13 +793,16 @@
     state.hardWords = Array.isArray(profile.hardWords) ? profile.hardWords : [];
     state.doneTasks = Array.isArray(profile.doneTasks) ? profile.doneTasks : [];
     state.mistakes = Array.isArray(profile.mistakes) ? profile.mistakes : [];
+    viewHistory = [];
     document.body.className = state.char === 'boy' ? 'theme-boy' : '';
     document.getElementById('companionAvatar').innerHTML = state.char === 'boy' ? BOY_SVG : GIRL_SVG;
-    document.getElementById('studentBadge').innerText = '👤 ' + name;
-    ['studentBadge','mistakesBtn','bankBtn','leaderBtn','switchBtn','homeBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
-    updateScoreUI(); document.getElementById('loginView').classList.add('hidden'); goHome();
+    document.getElementById('studentBadge').innerText = (state.char==='boy'?'👦 ':'👧 ') + name;
+    ['studentBadge','settingsBtn','homeBtn','companionBar'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    updateScoreUI();
+    showOnlyView('homeView', false);
     const msg = `Welcome ${name}! Let's start your learning quest!`;
-    setComp(msg, `أهلاً يا ${name}! هيا نبدأ رحلتك التعليمية الذكية!`); speak(msg);
+    setComp(msg, `أهلاً يا ${name}! هيا نبدأ رحلتك التعليمية!`);
+    speak(msg);
   }
   function persistCurrentProfile() {
     if (!state.student) return;
@@ -675,10 +812,11 @@
   }
   function logoutStudent() {
     closeTooltip();
-    localStorage.removeItem(ACTIVE_KEY); state.student = null;
-    ['studentBadge','mistakesBtn','bankBtn','leaderBtn','switchBtn','homeBtn','companionBar','homeView','unitsView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant']
+    localStorage.removeItem(ACTIVE_KEY); state.student = null; viewHistory = [];
+    ['studentBadge','settingsBtn','homeBtn','companionBar','fabAssistant','globalBackBtn']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('loginView').classList.remove('hidden'); renderSavedStudents();
+    showOnlyView('loginView', false);
+    renderSavedStudents();
   }
   function markUnitCompleted(unitId) { if (!unitId || state.completed.includes(unitId)) return; state.completed.push(unitId); persistCurrentProfile(); updateScoreUI(); }
   function updateScoreUI() {
@@ -693,7 +831,6 @@
   }
 
   function openLeaderboard() {
-    closeTooltip();
     const profiles = loadProfiles();
     const list = Object.keys(profiles).map(name => ({ name, score: profiles[name].score || 0, completed: (profiles[name].completed || []).length }))
       .sort((a, b) => b.score - a.score || b.completed - a.completed);
@@ -711,8 +848,7 @@
           <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">⭐ ${s.score}</span>
         </div>`).join('')
       : '<p style="text-align:center;color:var(--muted);">لا يوجد طلاب مسجّلون بعد.</p>';
-    ['homeView','unitsView','unitView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('leaderboardView').classList.remove('hidden');
+    showOnlyView('leaderboardView');
   }
 
   let audioCtx = null;
@@ -745,22 +881,34 @@
     const i = Math.floor(Math.random() * PRAISE_EN.length); setComp(PRAISE_EN[i], PRAISE_AR[i]); showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`); speak(sayTxt || PRAISE_EN[i]);
   }
   function gentleWrong() { playChime('lose'); state.streak = 0; persistCurrentProfile(); updateScoreUI(); setComp("Good try! Listen and try again.", "محاولة لطيفة! استمع وحاول مرة أخرى."); }
-  function speak(text, rate = 0.95) {
+
+  // === نظام النطق الذكي (يدعم صوت ولد/بنت وسرعة بطيئة حقيقية) ===
+  function speak(text, customRate = null) {
     if (!text) return;
-    if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') window.AndroidTTS.speak(text);
-    else if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate;
-      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    const rate = customRate !== null ? customRate : (appSettings.normalRate || 0.88);
+    const pitch = state.char === 'boy' ? 0.78 : 1.18;
+    if (window.AndroidTTS && typeof window.AndroidTTS.speakWithOptions === 'function') {
+      window.AndroidTTS.speakWithOptions(text, rate, pitch);
+    } else if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+      window.AndroidTTS.speak(text);
+    } else if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = rate; u.pitch = pitch;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
     }
   }
-  function speakSlow(text) { speak(text, 0.58); }
-  function playMoeAudio(audioUrl, fallbackText) {
+  function speakSlow(text) {
+    const slow = appSettings.slowRate || 0.48;
+    speak(text, slow);
+  }
+  function playAudioTrack(audioUrl, fallbackText, label) {
     if (audioUrl && String(audioUrl).trim().startsWith('http')) {
       window.open(audioUrl, '_blank');
-      showToast('🎧 جاري فتح التسجيل الصوتي الرسمي لوزارة التربية...');
+      showToast(`🎧 جاري فتح ${label || 'الملف الصوتي'}...`);
     } else {
-      speak(fallbackText, 0.88);
-      showToast('🎧 قراءة صوتية ذكية لنص الصفحة بالنطق البريطاني');
+      speak(fallbackText);
+      showToast(`🎧 تشغيل ${label || 'الملف الصوتي'} بالنطق البريطاني`);
     }
   }
   function setComp(en, ar) { state.compEn = en; document.getElementById('compEn').innerText = en; document.getElementById('compAr').innerText = ar; }
@@ -810,15 +958,12 @@
   }
 
   function goHome() {
-    closeTooltip();
     if (!state.student) { logoutStudent(); return; }
+    viewHistory = [];
     updateScoreUI();
-    ['unitsView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('homeView').classList.remove('hidden');
-    document.getElementById('companionBar').classList.remove('hidden');
+    showOnlyView('homeView', false);
   }
   function openBook(key, title) {
-    closeTooltip();
     const units = window.CURRICULUM[key] || [];
     state.bookKey = key;
     const unlocked = isBookUnlocked(key);
@@ -831,17 +976,14 @@
           return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i})`}"><span>${locked ? '🔒' : '📖'} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : done}</button>`;
         }).join('')
       : '<p>لا توجد وحدات متوفرة حالياً.</p>';
-    ['homeView','unitView','leaderboardView','wordBankView','mistakesView','fabAssistant'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    document.getElementById('unitsView').classList.remove('hidden');
+    showOnlyView('unitsView');
   }
   function backToUnits() { openBook(state.bookKey, document.getElementById('bookTitle').innerText); }
   function openUnit(idx) {
     state.unit = window.CURRICULUM[state.bookKey][idx];
-    state.activePage = 0; state.activeLesson = 1;
+    state.activePage = 0; state.activeLesson = 1; state.gramRuleIdx = 0;
     document.getElementById('unitTitle').innerText = state.unit.title;
-    document.getElementById('unitsView').classList.add('hidden');
-    document.getElementById('unitView').classList.remove('hidden');
-    document.getElementById('fabAssistant').classList.remove('hidden');
+    showOnlyView('unitView');
     showStage('quest');
   }
 
@@ -860,7 +1002,6 @@
     else if (stage === 'quiz') renderInfiniteQuiz(box);
   }
 
-  // === 1. خريطة الرحلة التفاعلية ===
   function renderQuestMap(box) {
     const u = state.unit, pages = getBookPages(u);
     let totalQ = 0, doneQ = 0;
@@ -869,39 +1010,16 @@
     box.innerHTML = `
       <div class="card">
         <h3 style="margin-top:0;color:var(--primary-dark);">🗺️ خريطة التعلم الذاتي للوحدة</h3>
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">اتبع المحطات بالترتيب لتتقن الوحدة كاملةً بسهولة وبدون معلم:</p>
         <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
         <div style="font-size:12px;font-weight:800;color:var(--ok);margin-bottom:14px;">نسبة إنجاز أسئلة الكتاب: ${pct}% (${doneQ}/${totalQ})</div>
-
-        <div class="quest-step" onclick="showStage('book')">
-          <div class="quest-num">1</div>
-          <div style="flex:1;"><div style="font-weight:800;">📖 الكتاب الحقيقي + صوت الوزارة</div><div style="font-size:12px;color:var(--muted);">تصفّح الصفحات مع العدسة الذكية للترجمة والتسجيلات الصوتية</div></div>
-          <span>◀</span>
-        </div>
-        <div class="quest-step" onclick="showStage('lessons')">
-          <div class="quest-num">2</div>
-          <div style="flex:1;"><div style="font-weight:800;">🧠 دفتر القواعد المصوّر والمفردات</div><div style="font-size:12px;color:var(--muted);">بطاقات ألوان تفاعلية + زر تبديل الفاعل (I / She / They)</div></div>
-          <span>◀</span>
-        </div>
-        <div class="quest-step" onclick="showStage('worksheet')">
-          <div class="quest-num">3</div>
-          <div style="flex:1;"><div style="font-weight:800;">📄 ورقة عمل جاهزة للطباعة</div><div style="font-size:12px;color:var(--muted);">ورقة عمل منسقة باسمك مع نموذج الحل</div></div>
-          <span>◀</span>
-        </div>
-        <div class="quest-step" onclick="showStage('games')">
-          <div class="quest-num">4</div>
-          <div style="flex:1;"><div style="font-weight:800;">🎮 تحدي الألعاب (10 ألعاب)</div><div style="font-size:12px;color:var(--muted);">ثبّت الحفظ باللعب وجمع النجوم</div></div>
-          <span>◀</span>
-        </div>
-        <div class="quest-step" onclick="showStage('quiz')">
-          <div class="quest-num">5</div>
-          <div style="flex:1;"><div style="font-weight:800;">🏆 البوابة النهائية (الاختبار الذاتي)</div><div style="font-size:12px;color:var(--muted);">أسئلة متجددة وتحفظ الأخطاء تلقائياً في دفترك</div></div>
-          <span>◀</span>
-        </div>
+        <div class="quest-step" onclick="showStage('book')"><div class="quest-num">1</div><div style="flex:1;"><div style="font-weight:800;">📖 الكتاب + ملف صوتي</div><div style="font-size:12px;color:var(--muted);">تصفّح الصفحات مع العدسة الذكية للترجمة والملفات الصوتية</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('lessons')"><div class="quest-num">2</div><div style="flex:1;"><div style="font-weight:800;">🧠 القواعد المصوّرة والمفردات</div><div style="font-size:12px;color:var(--muted);">لوحة إرشادية وتمارين تفاعلية حسب قاعدة الوحدة</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('worksheet')"><div class="quest-num">3</div><div style="flex:1;"><div style="font-weight:800;">📄 ورقة عمل جاهزة للطباعة</div><div style="font-size:12px;color:var(--muted);">ورقة عمل منسقة باسمك مع نموذج الحل</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('games')"><div class="quest-num">4</div><div style="flex:1;"><div style="font-weight:800;">🎮 تحدي الألعاب (10 ألعاب)</div><div style="font-size:12px;color:var(--muted);">ثبّت الحفظ باللعب وجمع النجوم</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('quiz')"><div class="quest-num">5</div><div style="flex:1;"><div style="font-weight:800;">🏆 البوابة النهائية (الاختبار الذاتي)</div><div style="font-size:12px;color:var(--muted);">أسئلة متجددة وتحفظ الأخطاء تلقائياً في دفترك</div></div><span>◀</span></div>
       </div>`;
   }
 
-  // === 2. مولّد أوراق العمل القابلة للطباعة ===
   function renderWorksheetStage(box) {
     const u = state.unit, vSample = (u.vocab || []).slice(0, 5), today = new Date().toLocaleDateString('ar-JO');
     const bSample = (u.builder || [])[0];
@@ -916,20 +1034,17 @@
             <h3 style="margin:0;color:var(--primary-dark);">ورقة عمل تفاعلية – ${u.title}</h3>
             <div style="font-size:12px;color:var(--muted);margin-top:3px;">الاسم: <b>${state.student || '__________'}</b> | التاريخ: ${today}</div>
           </div>
-          <div style="font-size:12px;font-weight:800;color:var(--primary);">منهاج الإنجليزية التفاعلي ✨</div>
+          <div style="font-size:11px;font-weight:800;color:var(--primary);">إعداد: عائشة الحريري ✨</div>
         </div>
-
         <div class="ws-box">
           <div style="font-weight:800;margin-bottom:6px;">السؤال الأول: اكتب معنى الكلمات التالية باللغة العربية:</div>
           ${vSample.map((v, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted #e7d8f5;"><span class="en-text" style="font-weight:800;">${i+1}. ${v.en}</span><span style="color:var(--muted);">____________________</span></div>`).join('')}
         </div>
-
         ${bSample ? `<div class="ws-box">
           <div style="font-weight:800;margin-bottom:6px;">السؤال الثاني: رتّب الكلمات لتكوين جملة صحيحة (${bSample.ar}):</div>
           <div class="en-text" style="background:#fff;padding:8px;border-radius:8px;font-weight:700;margin-bottom:8px;">${[...bSample.words].sort(()=>Math.random()-0.5).join('  /  ')}</div>
           <div style="color:var(--muted);">الإجابة: ________________________________________________</div>
         </div>` : ''}
-
         <div id="wsAnswerKey" class="wb-ans hidden">
           <div style="font-weight:800;margin-bottom:4px;">✅ نموذج الإجابة للمراجعة الذاتية:</div>
           <div>${vSample.map(v => `${v.en} = ${v.ar}`).join(' • ')}</div>
@@ -938,7 +1053,6 @@
       </div>`;
   }
 
-  // === 3. وضع الكتاب المفتوح + مطابقة الأرقام (+2 لـ g5_s1) + صوت الوزارة (QR) ===
   function pickPage(idx) {
     closeTooltip();
     const pages = getBookPages(state.unit);
@@ -958,6 +1072,21 @@
     if (pi < pages.length - 1) pickPage(pi + 1);
     else { markUnitCompleted(u.id); celebrate(20, "You finished the whole unit!"); renderBookModeStage(document.getElementById('stageContent')); }
   }
+
+  // === بناء أزرار الملفات الصوتية (يدعم ملف صوتي واحد أو عدة ملفات في نفس الصفحة) ===
+  function buildAudioButtons(p) {
+    let tracks = [];
+    if (Array.isArray(p.audios) && p.audios.length) {
+      tracks = p.audios.map((a, i) => typeof a === 'string' ? { label: `ملف صوتي ${i+1}`, url: a } : { label: a.label || `ملف صوتي ${i+1}`, url: a.url || '' });
+    } else if (Array.isArray(p.audio) && p.audio.length) {
+      tracks = p.audio.map((a, i) => ({ label: `ملف صوتي ${i+1}`, url: a }));
+    } else {
+      tracks = [{ label: 'ملف صوتي', url: p.audio || '' }];
+    }
+    return tracks.map(t => `<button class="btn btn-sm btn-audio" onclick="playAudioTrack('${esc(t.url)}','${esc(p.content||p.title)}','${esc(t.label)}')">🎧 ${t.label}</button>`).join('') +
+      `<button class="btn btn-sm btn-soft" title="قراءة بطيئة" onclick="speakSlow('${esc(p.content||p.title)}')">🐢</button>`;
+  }
+
   function renderBookModeStage(box) {
     const u = state.unit, pages = getBookPages(u);
     if (state.activePage >= pages.length) state.activePage = 0;
@@ -974,7 +1103,7 @@
     const pageOffset = state.bookKey === 'g5_s1' ? 2 : 0;
     const imgNum = parseInt(p.num, 10) + pageOffset;
     const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace('_','')}/p${imgNum}.jpg` : '');
-    const imgHtml = autoImg ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;border-radius:14px;margin-bottom:10px;cursor:pointer;" onclick="window.open(this.src,'_blank')" alt="page ${p.num}">` : '';
+    const imgHtml = autoImg ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">` : '';
     const smartContent = highlightVocab(p.content, u.vocab || []);
 
     const qaHtml = (p.qa || []).map((item, qi) => {
@@ -987,7 +1116,8 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
           <button class="btn btn-sm btn-soft" onclick="document.getElementById('bhint_${qi}').classList.toggle('hidden')">💡 تلميح</button>
           <button class="btn btn-sm btn-soft" onclick="document.getElementById('bqa_${qi}').classList.toggle('hidden')">✅ أظهر الحل</button>
-          <button class="btn btn-sm btn-soft" onclick="speak('${esc(item.a)}')">🔊 اسمع</button>
+          <button class="btn btn-sm btn-soft" onclick="speak('${esc(item.a)}')">🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(item.a)}')">🐢</button>
           <button class="btn btn-sm ${done ? 'btn-done' : 'btn-soft'}" onclick="toggleTaskDone('${tid}')">${done ? '✅ منجز' : '⬜ أنهيته'}</button>
         </div>
         <div id="bhint_${qi}" class="hint-box hidden">💡 ${hintTxt}</div>
@@ -1007,10 +1137,7 @@
       <div class="page-sheet">
         <div class="page-header">
           <span style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-moe" onclick="playMoeAudio('${esc(p.audio||'')}','${esc(p.content||p.title)}')">🎧 صوت الوزارة (QR)</button>
-            <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p.title)}')">🐢</button>
-          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${buildAudioButtons(p)}</div>
         </div>
         ${imgHtml}
         <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:8px;">
@@ -1057,45 +1184,35 @@
           <div style="display:flex;gap:4px;">
             <button class="btn btn-icon btn-star" onclick="toggleHardWord('${esc(v.en)}','${esc(v.ar)}','${esc(v.ex||'')}')">${star}</button>
             <button class="btn btn-icon" onclick="speak('${esc(v.en)}')">🔊</button>
+            <button class="btn btn-icon btn-soft" onclick="speakSlow('${esc(v.en)}')">🐢</button>
           </div>
         </div>`;
       }).join('');
     } else if (mode === 'solutions') {
       body.innerHTML = (p.qa || []).length
-        ? (p.qa || []).map((item, i) => `
-          <div class="qa-item done" style="margin-top:6px;">
-            <div style="font-weight:800;font-size:13px;">${i+1}. ${item.q}</div>
-            <div style="margin-top:4px;color:#196947;font-weight:700;">✅ ${item.a}</div>
-          </div>`).join('')
+        ? (p.qa || []).map((item, i) => `<div class="qa-item done" style="margin-top:6px;"><div style="font-weight:800;font-size:13px;">${i+1}. ${item.q}</div><div style="margin-top:4px;color:#196947;font-weight:700;">✅ ${item.a}</div></div>`).join('')
         : '<p style="color:var(--muted);">لا توجد تمارين مسجلة في هذه الصفحة.</p>';
     } else {
       const q = generateInfiniteQuestions(u, 1)[0];
-      body.innerHTML = `
-        <div class="card" style="background:var(--bg);padding:14px;margin-bottom:0;">
-          <div style="font-weight:800;margin-bottom:8px;">🎯 ${q.q}</div>
-          ${q.options.map((op, oi) => `<button class="opt-btn" onclick="checkSimple(this,${oi===q.correct},'${esc(q.speakOnWin||'')}')">${op}</button>`).join('')}
-          <button class="btn btn-sm btn-soft" style="margin-top:8px;" onclick="assistantAction('quickquiz')">🔄 سؤال آخر</button>
-        </div>`;
+      body.innerHTML = `<div class="card" style="background:var(--bg);padding:14px;margin-bottom:0;">
+        <div style="font-weight:800;margin-bottom:8px;">🎯 ${q.q}</div>
+        ${q.options.map((op, oi) => `<button class="opt-btn" onclick="checkSimple(this,${oi===q.correct},'${esc(q.speakOnWin||'')}')">${op}</button>`).join('')}
+        <button class="btn btn-sm btn-soft" style="margin-top:8px;" onclick="assistantAction('quickquiz')">🔄 سؤال آخر</button>
+      </div>`;
     }
   }
 
-  // === 4. دفتر القواعد المصوّر + المفردات ===
-  const GRAM_SWAP = [
-    { s: 'I', v: 'have got', o: 'curly hair.' },
-    { s: 'She', v: 'has got', o: 'long dark hair.' },
-    { s: 'He', v: 'has got', o: 'short hair.' },
-    { s: 'They', v: 'have got', o: 'a nice garden.' }
-  ];
-  function swapGramSubj() {
-    state.gramSubjIdx = (state.gramSubjIdx + 1) % GRAM_SWAP.length;
-    const item = GRAM_SWAP[state.gramSubjIdx];
+  // === القواعد المصوّرة التفاعلية (ديناميكية حسب قاعدة كل وحدة مع لوحة إرشادية) ===
+  function nextRuleExample(total) {
+    state.gramRuleIdx = (state.gramRuleIdx + 1) % Math.max(1, total);
     renderLessonsStage(document.getElementById('stageContent'));
-    speak(`${item.s} ${item.v} ${item.o}`);
   }
   function pickLesson(num) { state.activeLesson = num; renderLessonsStage(document.getElementById('stageContent')); }
   function renderLessonsStage(box) {
-    const u = state.unit, g = u.grammar || { title:'', intro:'', rules:[] };
-    const gs = GRAM_SWAP[state.gramSubjIdx];
+    const u = state.unit, g = u.grammar || { title:'قواعد الوحدة', intro:'شرح مبسّط للقاعدة الأساسية.', rules:[] };
+    const rules = Array.isArray(g.rules) && g.rules.length ? g.rules : [{ heading: g.title || 'Rule', desc: g.intro || '', example: 'I read English every day.' }];
+    const activeRule = rules[state.gramRuleIdx % rules.length];
+    const exWords = String(activeRule.example || '').split(/\s+/).filter(Boolean);
     const tabs = [
       { n: 1, label: "🎧 المعاني" }, { n: 2, label: "📖 القراءة" },
       { n: 3, label: "🧠 القواعد المصوّرة" }, { n: 4, label: "🧩 الجمل" }
@@ -1128,29 +1245,39 @@
         </div>` +
         u.reading.map(r => `<div class="vocab-item"><div style="flex:1;"><div class="en-text" style="font-weight:800;">${r.en}</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${r.ar}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-icon" onclick="speak('${esc(r.en)}')">🔊</button><button class="btn btn-icon btn-soft" onclick="speakSlow('${esc(r.en)}')">🐢</button></div></div>`).join('') + `</div>`;
     } else if (state.activeLesson === 3) {
+      const coloredBlocks = exWords.map((w, i) => {
+        const cls = i === 0 ? 'gb-subj' : (i === 1 ? 'gb-verb' : 'gb-obj');
+        return `<span class="gram-block ${cls}">${w}</span>`;
+      }).join('');
+      const grammarQuiz = (u.quiz || []).slice(0, 2);
       body += `<div class="card">
-        <h3 style="margin-top:0;">🎨 دفتر القواعد المصوّر (${g.title})</h3>
-        <div style="background:var(--primary-soft);padding:14px;border-radius:16px;text-align:center;margin-bottom:12px;">
-          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
-            <span style="color:#e0576e;font-weight:800;">● الفاعل</span> &nbsp;
-            <span style="color:#8e54c7;font-weight:800;">● الفعل</span> &nbsp;
-            <span style="color:#27a872;font-weight:800;">● التكملة</span>
-          </div>
-          <div class="en-text" style="text-align:center;margin-bottom:10px;">
-            <span class="gram-block gb-subj">${gs.s}</span>
-            <span class="gram-block gb-verb">${gs.v}</span>
-            <span class="gram-block gb-obj">${gs.o}</span>
-          </div>
-          <button class="btn btn-sm" onclick="swapGramSubj()">🔄 جرّب تبديل الفاعل</button>
-          <button class="btn btn-sm btn-soft" onclick="speak('${gs.s} ${gs.v} ${gs.o}')">🔊 اسمع</button>
+        <h3 style="margin-top:0;">🎨 القواعد المصوّرة – ${g.title}</h3>
+        <div class="guide-board">
+          <div style="font-weight:800;color:var(--primary-dark);margin-bottom:4px;">📌 لوحة إرشادية للقاعدة:</div>
+          <div style="font-size:13px;line-height:1.6;">${g.intro || 'تأمل تركيب الجملة الملوّنة أدناه: الكلمة الأولى (الفاعل)، الثانية (الفعل)، وبقية الجملة (التكملة).'}</div>
         </div>
-        <p>${g.intro}</p>` +
-        g.rules.map(rl => `<div style="background:var(--bg);padding:12px;border-radius:14px;margin-bottom:8px;">
+        <div style="background:var(--primary-soft);padding:14px;border-radius:16px;text-align:center;margin-bottom:12px;">
+          <div style="font-weight:800;font-size:13px;color:var(--primary-dark);margin-bottom:4px;">${activeRule.heading} (${(state.gramRuleIdx % rules.length)+1}/${rules.length})</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${activeRule.desc}</div>
+          <div class="en-text" style="text-align:center;margin-bottom:10px;">${coloredBlocks}</div>
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="nextRuleExample(${rules.length})">🔄 عرض قاعدة/مثال آخر</button>
+            <button class="btn btn-sm btn-soft" onclick="speak('${esc(activeRule.example)}')">🔊 عادي</button>
+            <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(activeRule.example)}')">🐢 بطيء</button>
+          </div>
+        </div>
+        ${grammarQuiz.length ? `<div style="margin-top:10px;"><div style="font-weight:800;margin-bottom:6px;">🎯 تدريب تطبيقي على قاعدة الوحدة:</div>` +
+          grammarQuiz.map((q, qi) => `<div class="qa-item"><div style="font-weight:700;font-size:13px;">${qi+1}. ${q.q}</div>${q.options.map((op, oi) => `<button class="opt-btn" onclick="checkSimple(this,${oi===q.correct},'${esc(q.speakOnWin||'')}')">${op}</button>`).join('')}</div>`).join('') + `</div>` : ''}
+        <h4 style="margin:14px 0 6px;">ملخص القواعد في هذه الوحدة:</h4>` +
+        rules.map(rl => `<div style="background:var(--bg);padding:11px;border-radius:13px;margin-bottom:8px;">
           <div style="font-weight:800;">${rl.heading}</div>
           <div style="font-size:13px;margin:4px 0;">${rl.desc}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div class="en-text" style="font-size:13px;color:var(--primary-dark);font-weight:700;">${rl.example}</div>
-            <button class="btn btn-icon btn-sm" onclick="speak('${esc(rl.example)}')">🔊</button>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-icon btn-sm" onclick="speak('${esc(rl.example)}')">🔊</button>
+              <button class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(rl.example)}')">🐢</button>
+            </div>
           </div>
         </div>`).join('') + `</div>`;
     } else {
@@ -1160,7 +1287,8 @@
           <div>${[...b.words].sort(()=>Math.random()-0.5).map((w, wi) => `<span class="word-chip" id="ch_${bi}_${wi}" onclick="pickWord(${bi},${wi},'${esc(w)}')">${w}</span>`).join('')}</div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm" onclick="checkBuild(${bi})">تحقق ✅</button>
-            <button class="btn btn-sm btn-soft" onclick="speak('${esc(b.en)}')">🔊 اسمع الجملة</button>
+            <button class="btn btn-sm btn-soft" onclick="speak('${esc(b.en)}')">🔊 عادي</button>
+            <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(b.en)}')">🐢 بطيء</button>
             <button class="btn btn-sm btn-soft" onclick="resetBuild(${bi})">إعادة 🔄</button>
           </div>
           <div id="bres_${bi}" style="margin-top:8px;font-weight:800;font-size:13px;"></div>
@@ -1179,7 +1307,8 @@
           <div class="en-text" style="background:#fff;padding:8px 10px;border-radius:10px;font-weight:700;margin:6px 0;">${ex.prompt}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-soft" onclick="document.getElementById('wb_ans_${i}').classList.toggle('hidden')">👁️ إظهار / إخفاء الحل</button>
-            <button class="btn btn-sm btn-soft" onclick="speak('${esc(ex.answer)}')">🔊 اسمع الحل</button>
+            <button class="btn btn-sm btn-soft" onclick="speak('${esc(ex.answer)}')">🔊</button>
+            <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(ex.answer)}')">🐢</button>
           </div>
           <div id="wb_ans_${i}" class="wb-ans hidden"><div>✅ ${ex.answer}</div><div style="font-size:12px;color:#275f47;margin-top:4px;">💡 ${ex.tip}</div></div>
         </div>`).join('')}
