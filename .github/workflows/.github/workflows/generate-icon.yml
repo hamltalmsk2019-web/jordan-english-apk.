@@ -1,4 +1,4 @@
-name: Generate App Icon & Logo
+name: Generate App Icon
 
 on:
   workflow_dispatch:
@@ -13,106 +13,75 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Pillow
-        run: pip install Pillow
-
-      - name: Generate High-Res App Icon & Logo
+      - name: Install tools
         run: |
-          python - << 'EOF'
-          import os, math
-          from PIL import Image, ImageDraw, ImageFilter
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin imagemagick
 
-          SIZE = 1024
-          img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-          draw = ImageDraw.Draw(img)
+      - name: Generate SVG and convert to Android icons
+        run: |
+          cat << 'EOF' > icon.svg
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+            <defs>
+              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8e54c7"/>
+                <stop offset="55%" stop-color="#c474c9"/>
+                <stop offset="100%" stop-color="#f08cb5"/>
+              </linearGradient>
+              <linearGradient id="book" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#f7ecfc"/>
+              </linearGradient>
+            </defs>
 
-          # 1. خلفية متدرجة ناعمة (بنفسجي إلى وردي باستيل)
-          bg = Image.new("RGBA", (SIZE, SIZE))
-          bd = ImageDraw.Draw(bg)
-          for y in range(SIZE):
-              t = y / (SIZE - 1)
-              r = int(142 + (240 - 142) * t)
-              g = int(84 + (140 - 84) * t)
-              b = int(199 + (181 - 199) * t)
-              bd.line([(0, y), (SIZE, y)], fill=(r, g, b, 255))
+            <!-- الخلفية الدائرية/المربعة بزوايا ناعمة -->
+            <rect width="512" height="512" rx="110" fill="url(#bg)"/>
 
-          # قناع زوايا دائرية أنيقة
-          mask = Image.new("L", (SIZE, SIZE), 0)
-          md = ImageDraw.Draw(mask)
-          md.rounded_rectangle([24, 24, SIZE - 24, SIZE - 24], radius=220, fill=255)
-          img.paste(bg, (0, 0), mask)
+            <!-- نجوم وبريق ناعم -->
+            <circle cx="110" cy="120" r="10" fill="#ffe180" opacity="0.9"/>
+            <circle cx="410" cy="115" r="8" fill="#ffffff" opacity="0.85"/>
+            <circle cx="430" cy="210" r="6" fill="#ffe180" opacity="0.8"/>
+            <circle cx="85" cy="240" r="7" fill="#ffd3e6" opacity="0.85"/>
 
-          # 2. هالة ضوئية ناعمة في المنتصف
-          glow = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-          gd = ImageDraw.Draw(glow)
-          gd.ellipse([180, 180, 844, 844], fill=(255, 255, 255, 65))
-          glow = glow.filter(ImageFilter.GaussianBlur(70))
-          img = Image.alpha_composite(img, glow)
-          draw = ImageDraw.Draw(img)
+            <!-- كتاب مفتوح -->
+            <path d="M256 175 C215 150, 145 145, 95 165 L95 345 C145 325, 215 330, 256 355 C297 330, 367 325, 417 345 L417 165 C367 145, 297 150, 256 175 Z" fill="url(#book)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <line x1="256" y1="175" x2="256" y2="355" stroke="#d9c2ed" stroke-width="6"/>
 
-          # 3. ظل الكتاب
-          shadow = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-          sd = ImageDraw.Draw(shadow)
-          sd.rounded_rectangle([210, 355, 814, 770], radius=60, fill=(75, 35, 115, 95))
-          shadow = shadow.filter(ImageFilter.GaussianBlur(28))
-          img = Image.alpha_composite(img, shadow)
-          draw = ImageDraw.Draw(img)
+            <!-- خطوط الصفحات -->
+            <path d="M130 210 Q180 198 228 212" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M130 248 Q180 236 228 250" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M130 286 Q180 274 228 288" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
 
-          # 4. غلاف الكتاب المفتوح
-          draw.rounded_rectangle([200, 340, 824, 745], radius=55, fill=(255, 245, 252, 255), outline=(255, 255, 255, 255), width=8)
-          # الصفحة اليسرى
-          draw.rounded_rectangle([226, 360, 504, 712], radius=32, fill=(255, 255, 255, 255))
-          # الصفحة اليمنى
-          draw.rounded_rectangle([520, 360, 798, 712], radius=32, fill=(252, 246, 255, 255))
-          # خطوط السطور الأنيقة
-          for i in range(4):
-              yy = 435 + i * 56
-              draw.rounded_rectangle([268, yy, 462, yy + 16], radius=8, fill=(226, 204, 245, 255))
-              draw.rounded_rectangle([562, yy, 756, yy + 16], radius=8, fill=(246, 200, 224, 255))
+            <path d="M284 212 Q332 198 382 210" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M284 250 Q332 236 382 248" fill="none" stroke="#c8a8e8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M284 288 Q332 274 382 286" fill="none" stroke="#f0a8c8" stroke-width="8" stroke-linecap="round"/>
 
-          # 5. نجوم بريق ذهبية وبيضاء حول الكتاب
-          def draw_star(cx, cy, r_out, r_in, color):
-              pts = []
-              for i in range(8):
-                  ang = i * math.pi / 4 - math.pi / 2
-                  r = r_out if i % 2 == 0 else r_in
-                  pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
-              draw.polygon(pts, fill=color)
-
-          draw_star(300, 240, 52, 18, (255, 230, 128, 255))
-          draw_star(735, 235, 42, 15, (255, 255, 255, 245))
-          draw_star(512, 195, 62, 21, (255, 255, 255, 255))
-          draw_star(195, 515, 28, 10, (255, 235, 160, 235))
-          draw_star(830, 505, 30, 11, (255, 255, 255, 235))
-
-          # 6. حفظ الشعار داخل assets
-          os.makedirs("app/src/main/assets", exist_ok=True)
-          img.save("app/src/main/assets/logo.png", "PNG")
-
-          # 7. حفظ الأيقونة بمقاسات أندرويد القياسية
-          icon_sizes = {
-              "app/src/main/res/mipmap-mdpi": 48,
-              "app/src/main/res/mipmap-hdpi": 72,
-              "app/src/main/res/mipmap-xhdpi": 96,
-              "app/src/main/res/mipmap-xxhdpi": 144,
-              "app/src/main/res/mipmap-xxxhdpi": 192,
-          }
-          for folder, sz in icon_sizes.items():
-              os.makedirs(folder, exist_ok=True)
-              resized = img.resize((sz, sz), Image.Resampling.LANCZOS)
-              resized.save(os.path.join(folder, "ic_launcher.png"), "PNG")
-
-          print("✅ Generated logo.png and all Android ic_launcher.png sizes!")
+            <!-- نجمة ذهبية أعلى الكتاب -->
+            <polygon points="256,82 270,115 306,118 278,142 287,177 256,158 225,177 234,142 206,118 242,115" fill="#ffd966" stroke="#fff" stroke-width="3"/>
+          </svg>
           EOF
 
-      - name: Commit generated images
+          # تحويل SVG إلى PNG عالية الدقة
+          rsvg-convert -w 512 -h 512 icon.svg -o app_icon.png
+
+          # حفظ الأيقونة في مجلد الأصول + مجلدات mipmap الخاصة بأندرويد
+          mkdir -p app/src/main/assets
+          cp app_icon.png app/src/main/assets/app_icon.png
+
+          for RES in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+            DIR="${RES%%:*}"
+            SIZE="${RES##*:}"
+            mkdir -p "app/src/main/res/$DIR"
+            convert app_icon.png -resize "${SIZE}x${SIZE}" "app/src/main/res/$DIR/ic_launcher.png"
+            convert app_icon.png -resize "${SIZE}x${SIZE}" "app/src/main/res/$DIR/ic_launcher_round.png"
+          done
+
+          rm -f icon.svg app_icon.png
+
+      - name: Commit and push icons
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/logo.png app/src/main/res/mipmap-*/ic_launcher.png
-          git diff --staged --quiet || (git commit -m "Add generated app logo and icons" && git push)
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/app_icon.png app/src/main/res/mipmap-*
+          git diff --staged --quiet || git commit -m "Generate and apply custom app icon"
+          git push
