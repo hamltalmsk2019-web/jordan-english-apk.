@@ -1,93 +1,86 @@
 window.CURRICULUM.g6_s1 = [
     {
         id: "g6_s1_u1",
-        title: "الوحدة 1: التخطيط والخطط المستقبلية",
+        title: "Unit 1: Free-time activities (أنشطة وقت الفراغ)",
         vocab: [
-            { en: "Journey", ar: "رحلة طويلة", ph: "/ˈdʒɜːni/", ex: "Our journey to Aqaba was amazing." },
-            { en: "Exciting", ar: "مثير / مشوّق", ph: "/ɪkˈsaɪtɪŋ/", ex: "Reading adventure stories is exciting." },
-            { en: "Collect", ar: "يجمع", ph: "/kəˈlekt/", ex: "I like to collect old coins." },
-            { en: "Prepare", ar: "يُحضّر / يجهّز", ph: "/prɪˈpeə/", ex: "We prepare our bags for the trip." },
-            { en: "Tomorrow", ar: "غداً", ph: "/təˈmɒrəʊ/", ex: "We are going to travel tomorrow." },
-            { en: "Festival", ar: "مهرجان", ph: "/ˈfestɪvəl/", ex: "Jerash festival is famous in Jordan." }
+            { en: "Go hiking", ar: "يذهب للتنزه والمشي في الطبيعة", ph: "/ɡəʊ ˈhaɪkɪŋ/", ex: "We go hiking in Ajloun at the weekend." },
+            { en: "Collect coins", ar: "يجمع العملات المعدنية", ph: "/kəˈlekt kɔɪnz/", ex: "My brother likes to collect coins." },
+            { en: "Play chess", ar: "يلعب الشطرنج", ph: "/pleɪ tʃes/", ex: "They play chess in the afternoon." },
+            { en: "Go sailing", ar: "يذهب للإبحار", ph: "/ɡəʊ ˈseɪlɪŋ/", ex: "You can go sailing in Aqaba." },
+            { en: "Creative", ar: "مبدع / خلّاق", ph: "/kriˈeɪtɪv/", ex: "Painting is a creative hobby." },
+            { en: "Relaxing", ar: "مريح / باعث على الاسترخاء", ph: "/rɪˈlæksɪŋ/", ex: "Reading books is very relaxing." },
+            { en: "Exciting", ar: "مثير / مشوّق", ph: "/ɪkˈsaɪtɪŋ/", ex: "Going hiking is exciting." },
+            { en: "Championship", ar: "بطولة رياضية", ph: "/ˈtʃæmpiənʃɪp/", ex: "He won the school chess championship." }
         ],
         reading: [
-            { en: "We are going to visit the Jerash festival tomorrow.", ar: "نحن سنزور مهرجان جرش غداً." },
-            { en: "She is going to prepare a nice presentation.", ar: "هي ستحضّر عرضاً تقديمياً جميلاً." },
-            { en: "Our journey to the Dead Sea is going to be exciting.", ar: "رحلتنا إلى البحر الميت ستكون مشوقة." }
+            { en: "I enjoy going hiking in the mountains with my family.", ar: "أنا أستمتع بالمشي والتنزه في الجبال مع عائلتي." },
+            { en: "She is good at playing chess and wants to enter the championship.", ar: "هي بارعة في لعب الشطرنج وتريد المشاركة في البطولة." },
+            { en: "Reading stories before bed is a relaxing habit.", ar: "قراءة القصص قبل النوم عادة مريحة." }
         ],
         grammar: {
-            title: "المستقبل باستخدام (be going to)",
-            intro: "نستخدم (<code>am / is / are + going to + الفعل المجرد</code>) للتحدث عن خطة قررنا فعلها في المستقبل.",
+            title: "الأفعال المتبوعة بـ (verb + ing) للتعبير عن الهوايات",
+            intro: "عندما نتحدث عن الأشياء التي نحبها أو نستمتع بها أو نبرع فيها، يأتي الفعل بعدها مضافاً إليه <code>ing</code>.",
             rules: [
                 {
-                    heading: "1. التكوين:",
-                    desc: "الفاعل + <code>am / is / are</code> + <code>going to</code> + الفعل المجرد (بدون إضافات).",
-                    example: "I <b>am going to travel</b>. / He <b>is going to study</b>."
-                },
-                {
-                    heading: "2. الكلمات الدالة:",
-                    desc: "<code>tomorrow</code> (غداً)، <code>next week</code> (الأسبوع القادم).",
-                    example: "They <b>are going to visit</b> Petra next week."
+                    heading: "التعبيرات الشائعة:",
+                    desc: "<code>enjoy / love / like / good at / interested in</code> + الفعل + <code>ing</code>.",
+                    example: "I <b>enjoy collecting</b> coins. / She is <b>good at playing</b> chess."
                 }
             ]
         },
         builder: [
             {
-                ar: "نحن سنزور مهرجان جرش غداً.",
-                en: "We are going to visit Jerash festival tomorrow.",
-                words: ["We", "are", "going", "to", "visit", "Jerash", "festival", "tomorrow."]
+                ar: "أنا أستمتع بالمشي والتنزه في الجبال.",
+                en: "I enjoy going hiking in the mountains.",
+                words: ["I", "enjoy", "going", "hiking", "in", "the", "mountains."]
             },
             {
-                ar: "هي ستحضّر عرضاً جميلاً.",
-                en: "She is going to prepare a nice presentation.",
-                words: ["She", "is", "going", "to", "prepare", "a", "nice", "presentation."]
+                ar: "هي بارعة في لعب الشطرنج.",
+                en: "She is good at playing chess.",
+                words: ["She", "is", "good", "at", "playing", "chess."]
             }
         ],
         quiz: [
             {
-                q: "1. Tomorrow, we ________ going to visit the museum.",
-                options: ["is", "are", "am"],
+                q: "1. My sister enjoys ________ coins from different countries.",
+                options: ["collect", "collecting", "collected"],
                 correct: 1,
-                exp: "مع الضمير (We) نستخدم (are)."
+                exp: "بعد الفعل (enjoy) يأتي الفعل مضافاً إليه (ing)."
             },
             {
-                q: "2. She is going to ________ a cake for the party.",
-                options: ["bake", "baked", "baking"],
-                correct: 0,
-                exp: "بعد (going to) يأتي الفعل مجرداً دائماً بدون أي إضافة."
-            },
-            {
-                q: "3. ما معنى كلمة Journey؟",
-                options: ["رحلة طويلة", "مكتبة", "مادة دراسية"],
-                correct: 0,
-                exp: "Journey تعني رحلة طويلة."
+                q: "2. He is very good at ________ chess.",
+                options: ["play", "plays", "playing"],
+                correct: 2,
+                exp: "بعد التعبير (good at) يأتي الفعل مضافاً إليه (ing)."
             }
         ]
     },
     {
         id: "g6_s1_u2",
-        title: "الوحدة 2: التكنولوجيا والحاسوب (Technology)",
+        title: "Unit 2: Technology & communication (التكنولوجيا والتواصل)",
         vocab: [
-            { en: "Keyboard", ar: "لوحة المفاتيح", ph: "/ˈkiːbɔːd/", ex: "I type words using the keyboard." },
-            { en: "Screen", ar: "شاشة", ph: "/skriːn/", ex: "Do not sit too close to the screen." },
-            { en: "Website", ar: "موقع إلكتروني", ph: "/ˈwebsaɪt/", ex: "This website helps us study English." },
-            { en: "Password", ar: "كلمة المرور", ph: "/ˈpɑːswɜːd/", ex: "Keep your password safe." },
-            { en: "Useful", ar: "مفيد", ph: "/ˈjuːsfəl/", ex: "The internet is very useful for learning." },
-            { en: "Search", ar: "يبحث", ph: "/sɜːtʃ/", ex: "Let's search for information online." }
+            { en: "Smartphone", ar: "هاتف ذكي", ph: "/ˈsmɑːtfəʊn/", ex: "A smartphone is useful for studying." },
+            { en: "Keyboard", ar: "لوحة مفاتيح", ph: "/ˈkiːbɔːd/", ex: "Type your password on the keyboard." },
+            { en: "Screen", ar: "شاشة", ph: "/skriːn/", ex: "Rest your eyes from the screen." },
+            { en: "Website", ar: "موقع إلكتروني", ph: "/ˈwebsaɪt/", ex: "This website has great English games." },
+            { en: "Password", ar: "كلمة مرور", ph: "/ˈpɑːswɜːd/", ex: "Keep your password secret." },
+            { en: "Search", ar: "يبحث", ph: "/sɜːtʃ/", ex: "Let's search for information online." },
+            { en: "Download", ar: "يحمّل (من الإنترنت)", ph: "/ˌdaʊnˈləʊd/", ex: "You can download the app for free." },
+            { en: "Safe", ar: "آمن", ph: "/seɪf/", ex: "Always stay safe online." }
         ],
         reading: [
-            { en: "You should keep your password secret and safe.", ar: "يجب أن تحافظ على كلمة المرور الخاصة بك سرية وآمنة." },
-            { en: "You shouldn't spend too many hours in front of the screen.", ar: "لا ينبغي لك أن تقضي ساعات طويلة أمام الشاشة." },
-            { en: "This website is very useful for students.", ar: "هذا الموقع الإلكتروني مفيد جداً للطلاب." }
+            { en: "You should keep your password safe and never share it.", ar: "يجب أن تحافظ على كلمة المرور آمنة ولا تشاركها أبداً." },
+            { en: "You shouldn't spend too much time looking at a screen.", ar: "لا ينبغي أن تقضي وقتاً طويلاً في النظر إلى الشاشة." },
+            { en: "We can download useful apps to learn new languages.", ar: "يمكننا تحميل تطبيقات مفيدة لتعلم لغات جديدة." }
         ],
         grammar: {
-            title: "إعطاء النصيحة باستخدام (Should / Shouldn't)",
-            intro: "نستخدم <code>should</code> (ينبغي أن) لإعطاء نصيحة إيجابية، و <code>shouldn't</code> (لا ينبغي أن) للنهي عن شيء ضار.",
+            title: "النصيحة والأمان الرقمي باستخدام (should / shouldn't)",
+            intro: "نستخدم <code>should</code> للنصيحة الإيجابية، و <code>shouldn't</code> لتجنب الأخطاء عند استخدام الإنترنت.",
             rules: [
                 {
                     heading: "القاعدة الثابتة:",
-                    desc: "بعد <code>should</code> أو <code>shouldn't</code> يأتي الفعل <b>مجرداً</b> دائماً.",
-                    example: "You <b>should study</b> hard. / You <b>shouldn't play</b> too much."
+                    desc: "الفاعل + <code>should / shouldn't</code> + الفعل <b>المجرد</b>.",
+                    example: "You <b>should ask</b> your parents. / You <b>shouldn't talk</b> to strangers online."
                 }
             ]
         },
@@ -98,9 +91,9 @@ window.CURRICULUM.g6_s1 = [
                 words: ["You", "should", "keep", "your", "password", "safe."]
             },
             {
-                ar: "هذا الموقع مفيد جداً للطلاب.",
-                en: "This website is very useful for students.",
-                words: ["This", "website", "is", "very", "useful", "for", "students."]
+                ar: "يمكننا تحميل تطبيقات مفيدة.",
+                en: "We can download useful apps.",
+                words: ["We", "can", "download", "useful", "apps."]
             }
         ],
         quiz: [
@@ -108,64 +101,58 @@ window.CURRICULUM.g6_s1 = [
                 q: "1. You ________ share your password with strangers.",
                 options: ["should", "shouldn't", "must"],
                 correct: 1,
-                exp: "لا ينبغي مشاركة كلمة المرور مع الغرباء، فنستخدم shouldn't."
+                exp: "مشاركة كلمة المرور خطأ، فنستخدم (shouldn't)."
             },
             {
-                q: "2. You should ________ your homework before playing.",
-                options: ["do", "did", "doing"],
-                correct: 0,
-                exp: "بعد should يأتي الفعل مجرداً دائماً (do)."
-            },
-            {
-                q: "3. ما معنى كلمة Useful؟",
-                options: ["خطير", "مفيد", "بطيء"],
+                q: "2. ما معنى كلمة Download؟",
+                options: ["يبحث", "يحمّل من الإنترنت", "يكتب"],
                 correct: 1,
-                exp: "Useful تعني مفيد."
+                exp: "Download تعني يحمّل أو ينزّل من الإنترنت."
             }
         ]
     },
     {
         id: "g6_s1_u3",
-        title: "الوحدة 3: الكون والفضاء (Space & Science)",
+        title: "Unit 3: Space & exploration (الفضاء والاستكشاف)",
         vocab: [
-            { en: "Planet", ar: "كوكب", ph: "/ˈplænɪt/", ex: "Earth is a beautiful planet." },
-            { en: "Astronaut", ar: "رائد فضاء", ph: "/ˈæstrənɔːt/", ex: "An astronaut travels into space." },
-            { en: "Telescope", ar: "تلسكوب / مقراب", ph: "/ˈtelɪskəʊp/", ex: "We can see stars with a telescope." },
-            { en: "Bright", ar: "ساطع / لامع", ph: "/braɪt/", ex: "The sun is the brightest star in our sky." },
-            { en: "Far", ar: "بعيد", ph: "/fɑː/", ex: "Mars is far from Earth." },
-            { en: "Rocket", ar: "صاروخ", ph: "/ˈrɒkɪt/", ex: "The rocket flew to the moon." }
+            { en: "Planet", ar: "كوكب", ph: "/ˈplænɪt/", ex: "Mars is called the red planet." },
+            { en: "Astronaut", ar: "رائد فضاء", ph: "/ˈæstrənɔːt/", ex: "Astronauts live on the space station." },
+            { en: "Telescope", ar: "تلسكوب / مقراب", ph: "/ˈtelɪskəʊp/", ex: "We can see Saturn with a telescope." },
+            { en: "Galaxy", ar: "مجرة", ph: "/ˈɡæləksi/", ex: "Our galaxy is the Milky Way." },
+            { en: "Rocket", ar: "/ˈrɒkɪt/", ar: "صاروخ", ex: "The rocket travelled into space." },
+            { en: "Bright", ar: "ساطع", ph: "/braɪt/", ex: "Venus is the brightest planet." }
         ],
         reading: [
             { en: "Jupiter is the biggest planet in our solar system.", ar: "المشتري هو أكبر كوكب في مجموعتنا الشمسية." },
-            { en: "Astronauts use a rocket to travel into space.", ar: "رواد الفضاء يستخدمون الصاروخ للسفر إلى الفضاء." },
-            { en: "We looked at the bright moon through the telescope.", ar: "نظرنا إلى القمر الساطع عبر التلسكوب." }
+            { en: "Mercury is the closest planet to the Sun.", ar: "عطارد هو أقرب كوكب إلى الشمس." },
+            { en: "Astronauts use a rocket to reach the space station.", ar: "يستخدم رواد الفضاء الصاروخ للوصول إلى محطة الفضاء." }
         ],
         grammar: {
             title: "التفضيل (Superlatives)",
-            intro: "نستخدم التفضيل لنقارن بين واحد ومجموعة كاملة (مثل: الأكبر في المجموعة).",
+            intro: "نستخدم التفضيل لمقارنة شيء واحد بمجموعة كاملة (مثل: الأكبر، الأقرب، الأبعد).",
             rules: [
                 {
                     heading: "1. الصفات القصيرة:",
-                    desc: "نضع <code>the</code> قبل الصفة ونضيف <code>est</code> لنهايتها.",
-                    example: "big → <b>the biggest</b> / bright → <b>the brightest</b>."
+                    desc: "<code>the</code> + الصفة + <code>est</code>.",
+                    example: "big → <b>the biggest</b> / close → <b>the closest</b>."
                 },
                 {
                     heading: "2. الصفات الطويلة:",
-                    desc: "نضع <code>the most</code> قبل الصفة.",
+                    desc: "<code>the most</code> + الصفة.",
                     example: "exciting → <b>the most exciting</b>."
                 }
             ]
         },
         builder: [
             {
-                ar: "الأرض كوكب جميل.",
-                en: "Earth is a beautiful planet.",
-                words: ["Earth", "is", "a", "beautiful", "planet."]
+                ar: "المشتري هو أكبر كوكب في مجموعتنا الشمسية.",
+                en: "Jupiter is the biggest planet in our solar system.",
+                words: ["Jupiter", "is", "the", "biggest", "planet", "in", "our", "solar", "system."]
             },
             {
-                ar: "رواد الفضاء يسافرون إلى الفضاء بالصاروخ.",
-                en: "Astronauts travel into space by rocket.",
-                words: ["Astronauts", "travel", "into", "space", "by", "rocket."]
+                ar: "عطارد هو أقرب كوكب إلى الشمس.",
+                en: "Mercury is the closest planet to the Sun.",
+                words: ["Mercury", "is", "the", "closest", "planet", "to", "the", "Sun."]
             }
         ],
         quiz: [
@@ -173,78 +160,67 @@ window.CURRICULUM.g6_s1 = [
                 q: "1. Jupiter is ________ planet in the solar system.",
                 options: ["bigger", "the biggest", "big"],
                 correct: 1,
-                exp: "مقارنة كوكب واحد بكل الكواكب (تفضيل)، فنستخدم the + الصفة + est."
+                exp: "هذا تفضيل (واحد مقابل الجميع)، فنستخدم (the + الصفة + est)."
             },
             {
-                q: "2. ما معنى كلمة Astronaut؟",
-                options: ["طبيب", "رائد فضاء", "مهندس"],
+                q: "2. ما معنى كلمة Telescope؟",
+                options: ["مجرة", "تلسكوب / مقراب", "كوكب"],
                 correct: 1,
-                exp: "Astronaut تعني رائد فضاء."
-            },
-            {
-                q: "3. صح أم خطأ: We can see stars with a telescope.",
-                options: ["صح", "خطأ"],
-                correct: 0,
-                exp: "صحيحة! نستخدم التلسكوب لرؤية النجوم والكواكب."
+                exp: "Telescope تعني تلسكوب أو مقراب."
             }
         ]
     },
     {
         id: "g6_s1_u4",
-        title: "الوحدة 4: التجارب والإنجازات (Experiences)",
+        title: "Unit 4: Life experiences (التجارب والمغامرات)",
         vocab: [
-            { en: "Adventure", ar: "مغامرة", ph: "/ədˈventʃə/", ex: "Hiking in Dana was a great adventure." },
-            { en: "Discover", ar: "يكتشف", ph: "/dɪsˈkʌvə/", ex: "Scientists discover new things every day." },
+            { en: "Adventure", ar: "مغامرة", ph: "/ədˈventʃə/", ex: "Visiting Wadi Rum was a great adventure." },
+            { en: "Desert", ar: "صحراء", ph: "/ˈdezət/", ex: "We camped in the desert under the stars." },
             { en: "Valley", ar: "وادي", ph: "/ˈvæli/", ex: "The Jordan Valley is warm in winter." },
-            { en: "Bridge", ar: "جسر", ph: "/brɪdʒ/", ex: "We walked over the stone bridge." },
-            { en: "Photo", ar: "صورة فوتوغرافية", ph: "/ˈfəʊtəʊ/", ex: "She took a lovely photo of the sunset." },
-            { en: "Nature", ar: "الطبيعة", ph: "/ˈneɪtʃə/", ex: "I love spending time in nature." }
+            { en: "Discover", ar: "يكتشف", ph: "/dɪsˈkʌvə/", ex: "Scientists discover new fossils." },
+            { en: "Journey", ar: "رحلة", ph: "/ˈdʒɜːni/", ex: "It was a long but fun journey." },
+            { en: "Nature", ar: "الطبيعة", ph: "/ˈneɪtʃə/", ex: "We love exploring nature." }
         ],
         reading: [
-            { en: "I have visited the Jordan Valley with my family.", ar: "لقد زرتُ غور الأردن مع عائلتي." },
-            { en: "Have you ever taken a photo of a sunset?", ar: "هل سبق لك وأن التقطتَ صورة لغروب الشمس؟" },
-            { en: "She has never walked across that old bridge.", ar: "هي لم تعبر ذلك الجسر القديم من قبل." }
+            { en: "I have visited Wadi Rum and slept in the desert.", ar: "لقد زرتُ وادي رم ونمتُ في الصحراء." },
+            { en: "Have you ever camped in a nature reserve?", ar: "هل سبق لك وأن خيّمتَ في محمية طبيعية؟" },
+            { en: "She has never travelled on a plane before.", ar: "هي لم تسافر بالطائرة من قبل." }
         ],
         grammar: {
             title: "المضارع التام للتجارب (Present Perfect)",
-            intro: "نستخدم المضارع التام للحديث عن تجارب حدثت في حياتنا بدون تحديد وقتها الدقيق.",
+            intro: "نستخدمه للحديث عن تجارب مررنا بها في حياتنا دون تحديد وقتها الدقيق.",
             rules: [
                 {
                     heading: "التكوين:",
-                    desc: "الفاعل + <code>have / has</code> + التصريف الثالث للفعل (<code>V3</code>).",
-                    example: "I <b>have visited</b> Petra. / She <b>has taken</b> a photo."
-                },
-                {
-                    heading: "مع ever و never:",
-                    desc: "<code>ever</code> للسؤال (هل سبق)، و <code>never</code> للنفي (أبداً).",
-                    example: "<b>Have</b> you <b>ever</b> seen snow? / I have <b>never</b> tried it."
+                    desc: "الفاعل + <code>have / has</code> + التصريف الثالث (<code>V3</code>).",
+                    example: "I <b>have visited</b> Petra. / She <b>has never seen</b> snow."
                 }
             ]
         },
         builder: [
             {
-                ar: "لقد زرتُ غور الأردن مع عائلتي.",
-                en: "I have visited the Jordan Valley with my family.",
-                words: ["I", "have", "visited", "the", "Jordan", "Valley", "with", "my", "family."]
+                ar: "لقد زرتُ وادي رم مع عائلتي.",
+                en: "I have visited Wadi Rum with my family.",
+                words: ["I", "have", "visited", "Wadi", "Rum", "with", "my", "family."]
             },
             {
-                ar: "هي التقطت صورة جميلة.",
-                en: "She has taken a lovely photo.",
-                words: ["She", "has", "taken", "a", "lovely", "photo."]
+                ar: "هل سبق لك وأن خيّمتَ في محمية طبيعية؟",
+                en: "Have you ever camped in a nature reserve?",
+                words: ["Have", "you", "ever", "camped", "in", "a", "nature", "reserve?"]
             }
         ],
         quiz: [
             {
-                q: "1. Have you ________ visited Wadi Rum?",
-                options: ["ever", "never", "yesterday"],
+                q: "1. Have you ________ travelled to Aqaba?",
+                options: ["ever", "never", "ago"],
                 correct: 0,
                 exp: "في السؤال عن التجارب الحياتية نستخدم (ever)."
             },
             {
-                q: "2. She ________ visited the nature reserve twice.",
+                q: "2. He ________ visited the Dead Sea twice.",
                 options: ["have", "has", "is"],
                 correct: 1,
-                exp: "الفاعل المفرد (She) يأخذ (has) في المضارع التام."
+                exp: "الفاعل المفرد (He) يأخذ (has) في المضارع التام."
             }
         ]
     }
