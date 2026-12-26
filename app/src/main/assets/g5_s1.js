@@ -1,4 +1,6 @@
-window.G5_S1 = [
+window.CURRICULUM = window.CURRICULUM || {};
+window.CURRICULUM["g5_s1"] = [
+
   // ==========================================
   // Welcome back (Pages 4–7)
   // ==========================================
