@@ -123,14 +123,12 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--primary-soft);
   }
-  /* الكلمات التفاعلية (العدسة الذكية) */
   .tap-word {
     background: #fff3f8; color: var(--primary-dark); font-weight: 800;
     padding: 1px 5px; border-radius: 7px; border-bottom: 2px dotted var(--accent);
     cursor: pointer; transition: all 0.15s; display: inline-block; margin: 1px 0;
   }
   .tap-word:active, .tap-word.active { background: var(--primary); color: #fff; border-bottom-color: transparent; }
-  /* شريط الترجمة المنبثق */
   .tooltip-bar {
     position: fixed; bottom: 72px; left: 14px; right: 14px; max-width: 720px; margin: 0 auto;
     background: #2c1e38; color: #fff; border-radius: 18px; padding: 11px 14px;
@@ -765,7 +763,7 @@
     else if (stage === 'quiz') renderInfiniteQuiz(box);
   }
 
-  // === وضع الكتاب المفتوح + العدسة الذكية + التلميح المتدرج ===
+  // === وضع الكتاب المفتوح + الربط التلقائي للصور + العدسة الذكية + التلميح المتدرج ===
   function pickPage(idx) {
     closeTooltip();
     const pages = getBookPages(state.unit);
@@ -798,7 +796,8 @@
       return `<button class="lesson-pill ${i===state.activePage?'active':''} ${pDone?'done-pill':''}" onclick="pickPage(${i})">${pDone?'✅ ':''}ص ${pg.num}</button>`;
     }).join('') + `</div>`;
 
-    const imgHtml = p.img ? `<img src="${p.img}" style="width:100%;border-radius:14px;margin-bottom:10px;" alt="page ${p.num}">` : '';
+    const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace('_','')}/p${p.num}.jpg` : '');
+    const imgHtml = autoImg ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;border-radius:14px;margin-bottom:10px;cursor:pointer;" onclick="window.open(this.src,'_blank')" alt="page ${p.num}">` : '';
     const smartContent = highlightVocab(p.content, u.vocab || []);
 
     const qaHtml = (p.qa || []).map((item, qi) => {
