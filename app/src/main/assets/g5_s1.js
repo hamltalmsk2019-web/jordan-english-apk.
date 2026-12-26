@@ -85,6 +85,18 @@ window.CURRICULUM["g5_s1"] = [
         num: "6",
         title: "Lesson 2: Grammar – before / after / when",
         explanation: "التمييز بين استخدام (before / after / when) في الجمل الروتينية.",
+        audios: [
+          {
+            label: "صوت تمرين 2 (Listen and repeat)",
+            url: "",
+            text: "I have a shower before I go to school. When Jameela gets home, she plays with her cat. After Raed and his family have dinner, they watch TV."
+          },
+          {
+            label: "صوت تمرين 3 (Listen and check)",
+            url: "",
+            text: "1. Before I go swimming, I have a shower. 2. After I do my homework, I watch TV. 3. When we get home from school, we have a sandwich. 4. Dad always makes dinner before Granny arrives."
+          }
+        ],
         content:
           "• I have a shower before I go to school.\n" +
           "• When Jameela gets home, she plays with her cat.\n" +
