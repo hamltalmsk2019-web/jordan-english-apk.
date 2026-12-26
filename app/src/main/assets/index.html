@@ -1129,14 +1129,25 @@
   function esc(s) { return String(s || '').replace(/'/g, "\\'").replace(/\n/g, ' '); }
 
   function getBookPages(u) {
-    if (Array.isArray(u.pages) && u.pages.length) return u.pages;
+    if (Array.isArray(u.pages) && u.pages.length > 4) return u.pages;
     const g = u.grammar || { title:'', intro:'', rules:[] };
-    return [
+    const base = [
       { num: "1", title: "Vocabulary & Listen", explanation: "تقدّم هذه الصفحة الكلمات الجديدة للوحدة مع النطق البريطاني والأمثلة.", content: (u.vocab || []).map(v => `${v.en} = ${v.ar}`).join("  •  "), qa: (u.vocab || []).slice(0, 2).map(v => ({ q: `ما معنى (${v.en})؟`, a: v.ar })) },
       { num: "2", title: "Reading & Translation", explanation: "اقرأ جمل القصة أو الحوار بصوت عالٍ ثم قارن فهمك بالترجمة العربية.", content: (u.reading || []).map(r => `${r.en} — (${r.ar})`).join("\n"), qa: (u.quiz || []).slice(0, 1).map(q => ({ q: q.q, a: `${q.options[q.correct]} (${q.exp})` })) },
       { num: "3", title: g.title || "Grammar Focus", explanation: g.intro || "شرح القاعدة الأساسية للوحدة.", content: (g.rules || []).map(rl => `• ${rl.heading}: ${rl.desc} (${rl.example})`).join("\n"), qa: (u.quiz || []).slice(1, 3).map(q => ({ q: q.q, a: `${q.options[q.correct]} (${q.exp})` })) },
       { num: "4", title: "Speaking & Writing", explanation: "تدرّب على ترتيب الكلمات لتكوين جمل صحيحة.", content: (u.builder || []).map(b => `${b.ar}: ${b.en}`).join("\n"), qa: (u.builder || []).slice(0, 2).map(b => ({ q: `كيف نكتب: (${b.ar})؟`, a: b.en })) }
     ];
+    // إضافة باقي صفحات الكتاب تلقائياً من الصور المحلية (من ص 5 إلى ص 120)
+    for (let p = 5; p <= 120; p++) {
+      base.push({
+        num: String(p),
+        title: `صفحة ${p}`,
+        explanation: "تصفّح صفحة الكتاب واستخدم القواعد والمفردات للمراجعة.",
+        content: "",
+        qa: []
+      });
+    }
+    return base;
   }
 
   function getWorkbookExercises(u) {
