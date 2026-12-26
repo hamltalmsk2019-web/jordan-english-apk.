@@ -1,4 +1,4 @@
-name: Convert PDF from Drive to Images
+name: Convert PDFs from Google Drive to Images
 
 on:
   workflow_dispatch:
@@ -13,34 +13,42 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
       - name: Install tools
-        run: pip install pymupdf gdown
-
-      - name: Download PDF and convert to JPG
         run: |
-          gdown "1X6xhHA2Ok5e_T1GNY5DIEcgkW1_Rbv92" -O temp.pdf
-          python3 - << 'EOF'
-          import fitz, os
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pip install gdown
 
-          out_dir = "app/src/main/assets/pages_g5s1"
-          os.makedirs(out_dir, exist_ok=True)
-          doc = fitz.open("temp.pdf")
-          for i, page in enumerate(doc):
-              pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5))
-              pix.save(os.path.join(out_dir, f"p{i+1}.jpg"), jpg_quality=75)
-          print(f"Converted {len(doc)} pages -> {out_dir}")
-          EOF
-          rm temp.pdf
-
-      - name: Commit generated images
+      - name: Download PDFs and convert to JPG
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/pages_g5s1
-          git commit -m "Auto-convert PDF pages from Drive to JPG" || echo "No changes"
+          declare -A BOOKS=(
+            ["pages_g5s2"]="16fRJLV6IGX7qw1_Cf1fjlbKrh3qvR0f0"
+            ["pages_g6s1"]="1lERInwSh51lrR2FEgce99aXHENKhdLvT"
+            ["pages_g6s2"]="1IMJEWgs6HdX1DMpzJNJf-31qvAzo_-3h"
+            ["pages_g7s1"]="1d9azntaFNPxQGkNpo-QPPdcJU0dnBJ3o"
+            ["pages_g7s2"]="1dO_yu0M8PcbB2f7gM1CsK6ZTO4oFYYkj"
+          )
+
+          for DIR in "${!BOOKS[@]}"; do
+            FILE_ID="${BOOKS[$DIR]}"
+            TARGET="app/src/main/assets/$DIR"
+            echo "Processing $DIR (ID: $FILE_ID)..."
+            mkdir -p "$TARGET"
+            gdown "https://drive.google.com/uc?id=$FILE_ID" -O "/tmp/${DIR}.pdf"
+            pdftoppm -jpeg -r 110 "/tmp/${DIR}.pdf" "$TARGET/p"
+            # إزالة الأصفار الزائدة من أسماء الملفات (مثل p-01.jpg -> p1.jpg)
+            for f in "$TARGET"/p-*.jpg; do
+              [ -e "$f" ] || continue
+              num=$(echo "$f" | sed -E 's/.*p-0*([0-9]+)\.jpg/\1/')
+              mv "$f" "$TARGET/p${num}.jpg"
+            done
+            rm -f "/tmp/${DIR}.pdf"
+          done
+
+      - name: Commit and push generated images
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/pages_*
+          git diff --staged --quiet || git commit -m "Add converted book page images from Google Drive"
           git push
