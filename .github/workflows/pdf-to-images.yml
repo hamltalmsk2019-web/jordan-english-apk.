@@ -1,0 +1,46 @@
+name: Convert PDF from Drive to Images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: pip install pymupdf gdown
+
+      - name: Download PDF and convert to JPG
+        run: |
+          gdown "1X6xhHA2Ok5e_T1GNY5DIEcgkW1_Rbv92" -O temp.pdf
+          python3 - << 'EOF'
+          import fitz, os
+
+          out_dir = "app/src/main/assets/pages_g5s1"
+          os.makedirs(out_dir, exist_ok=True)
+          doc = fitz.open("temp.pdf")
+          for i, page in enumerate(doc):
+              pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5))
+              pix.save(os.path.join(out_dir, f"p{i+1}.jpg"), jpg_quality=75)
+          print(f"Converted {len(doc)} pages -> {out_dir}")
+          EOF
+          rm temp.pdf
+
+      - name: Commit generated images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/pages_g5s1
+          git commit -m "Auto-convert PDF pages from Drive to JPG" || echo "No changes"
+          git push
