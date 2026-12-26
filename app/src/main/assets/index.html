@@ -557,15 +557,6 @@
 <script>
   window.CURRICULUM = window.CURRICULUM || {};
 
-  // روابط كتب Google Drive بصيغة التضمين (preview)
-  const DRIVE_PDFS = {
-    "g5_s2": "https://drive.google.com/file/d/16fRJLV6IGX7qw1_Cf1fjlbKrh3qvR0f0/preview",
-    "g6_s1": "https://drive.google.com/file/d/1lERInwSh51lrR2FEgce99aXHENKhdLvT/preview",
-    "g6_s2": "https://drive.google.com/file/d/1IMJEWgs6HdX1DMpzJNJf-31qvAzo_-3h/preview",
-    "g7_s1": "https://drive.google.com/file/d/1d9azntaFNPxQGkNpo-QPPdcJU0dnBJ3o/preview",
-    "g7_s2": "https://drive.google.com/file/d/1dO_yu0M8PcbB2f7gM1CsK6ZTO4oFYYkj/preview"
-  };
-
   const ACTIVATION_CODES = {
     "ALL-VIP-2026": "ALL",
     "G5S1-2026": "g5_s1", "G5S2-2026": "g5_s2",
@@ -1348,16 +1339,10 @@
     const imgNum = parseInt(p.num, 10) + pageOffset;
     const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace('_','')}/p${imgNum}.jpg` : '');
 
-    // عرض ملف PDF من Google Drive إن وُجد رابط لهذا الكتاب، وإلا عرض الصورة المحلية
-    const drivePdfUrl = DRIVE_PDFS[state.bookKey];
-    const imgHtml = drivePdfUrl
-      ? `<div style="margin-bottom:10px;">
-           <iframe src="${drivePdfUrl}" style="width:100%;height:480px;border:1px solid #e7d8f5;border-radius:14px;background:#fff;" allow="autoplay"></iframe>
-           <div style="text-align:center;margin-top:6px;">
-             <button class="btn btn-sm btn-soft" onclick="window.open('${drivePdfUrl}','_blank')">🔗 فتح الكتاب بملء الشاشة</button>
-           </div>
-         </div>`
-      : (autoImg ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">` : '');
+    // عرض صورة الصفحة المحلية مباشرةً (بدون Google Drive)
+    const imgHtml = autoImg
+      ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">`
+      : '';
 
     const smartContent = highlightVocab(p.content, u.vocab || []);
 
