@@ -1,3 +1,5 @@
+window.CURRICULUM = window.CURRICULUM || {};
+
 window.CURRICULUM.g5_s2 = [
   {
     id: "g5_s2_u5",
@@ -107,6 +109,113 @@ window.CURRICULUM.g5_s2 = [
         en: "We must protect endangered animals.",
         words: ["We", "must", "protect", "endangered", "animals."],
       },
+      {
+        ar: "الحيوانات البرية تعيش في الغابة والمحيط.",
+        en: "Wild animals live in the forest and ocean.",
+        words: ["Wild", "animals", "live", "in", "the", "forest", "and", "ocean."],
+      },
+    ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Endangered  •  Habitat  •  Protect  •  Whale",
+        answer:
+          "Endangered: مهدد بالانقراض | Habitat: موطن طبيعي | Protect: يحمي | Whale: حوت",
+        tip: "اربط كل كلمة بحيوان أو بيئة طبيعية لتتذكرها بسرعة.",
+      },
+      {
+        lesson: "Lesson 2 – Complete with was / were",
+        task: "أكمل الفراغ باستخدام (was) أو (were):",
+        prompt: "1. She ________ watching the koala.   2. They ________ swimming in the ocean.",
+        answer: "1. was (لأن الفاعل مفرد She) | 2. were (لأن الفاعل جمع They)",
+        tip: "المفرد يأخذ was والجمع يأخذ were.",
+      },
+      {
+        lesson: "Lesson 3 – when / while",
+        task: "اختر الكلمة الصحيحة (when / while):",
+        prompt: "________ I was walking in the forest, I saw a camel.",
+        answer: "While — لأنه جاء بعدها ماضي مستمر (was walking).",
+        tip: "بعد while يأتي was/were + ing، وبعد when يأتي ماضي بسيط.",
+      },
+      {
+        lesson: "Lesson 4 – Word Order",
+        task: "رتّب الكلمات لتكوين جملة صحيحة:",
+        prompt: "protect / must / habitats. / We / animal",
+        answer: "We must protect animal habitats.",
+        tip: "ابدأ بالفاعل (We) ثم الفعل المساعد (must).",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Animals in danger",
+        explanation:
+          "تعرّف على أسماء الحيوانات المهددة بالانقراض ومواطنها الطبيعية مع النطق الصحيح.",
+        content:
+          "A camel can live in the desert. Koalas live in trees in Australia. Giant pandas eat bamboo. The blue whale is the biggest animal in the ocean. We must protect animal habitats and never feed wild animals.",
+        qa: [
+          {
+            q: "ما معنى كلمة Endangered؟",
+            a: "مهدد بالانقراض",
+            hint: "تصف الحيوانات التي قلّ عددها وتحتاج إلى حماية.",
+          },
+          {
+            q: "أين يعيش الحوت الأزرق (blue whale)؟",
+            a: "In the ocean (في المحيط).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Watching Wildlife",
+        explanation:
+          "اقرأ جمل القراءة بصوت عالٍ والمس أي كلمة ملوّنة لتسمع نطقها وترجمتها.",
+        content:
+          "They were swimming in the ocean when we saw a whale.\nWhile the scientist was watching the panda, it was eating bamboo.\nWe must protect the habitats of endangered animals.",
+        qa: [
+          {
+            q: "ماذا كان يفعل الباندا عندما كان العالم يراقبه؟",
+            a: "It was eating bamboo (كان يأكل الخيزران).",
+          },
+          {
+            q: "ما معنى كلمة Forest؟",
+            a: "غابة",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – Past Continuous",
+        explanation:
+          "نتعلّم في هذه الصفحة الفرق بين الماضي المستمر والماضي البسيط عند استخدام when و while.",
+        content:
+          "Past Continuous: was / were + verb-ing.\nWe were walking in the forest when it started to rain.\nWhile I was reading, my friend called.",
+        qa: [
+          {
+            q: "While she ________ walking in the forest, she saw a deer.",
+            a: "was (مع الفاعل المفرد she نستخدم was).",
+          },
+          {
+            q: "They were playing when the bell ________ (ring / rang).",
+            a: "rang (بعد when نستخدم الماضي البسيط).",
+          },
+        ],
+      },
+      {
+        num: "4",
+        title: "Speaking & Writing – Protect Animals",
+        explanation:
+          "تدرّب على تكوين جمل تتحدث عن حماية الحيوانات ومواطنها الطبيعية.",
+        content:
+          "We must protect endangered animals.\nWe must protect animal habitats.\nDon't feed the wild animals.",
+        qa: [
+          {
+            q: "كيف نقول بالإنجليزية: يجب أن نحمي الحيوانات المهددة بالانقراض؟",
+            a: "We must protect endangered animals.",
+          },
+        ],
+      },
     ],
     quiz: [
       {
@@ -126,6 +235,12 @@ window.CURRICULUM.g5_s2 = [
         options: ["ring", "rang", "ringing"],
         correct: 1,
         exp: "بعد (when) نستخدم الماضي البسيط (rang).",
+      },
+      {
+        q: "4. We ________ protect endangered animals.",
+        options: ["must", "mustn't", "was"],
+        correct: 0,
+        exp: "نستخدم must للإلزام بشيء مهم وإيجابي.",
       },
     ],
   },
@@ -232,6 +347,84 @@ window.CURRICULUM.g5_s2 = [
         en: "You shouldn't eat too many sweets.",
         words: ["You", "shouldn't", "eat", "too", "many", "sweets."],
       },
+      {
+        ar: "ينبغي أن تأخذ قسطاً من الراحة.",
+        en: "You should get some rest.",
+        words: ["You", "should", "get", "some", "rest."],
+      },
+    ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Health Vocabulary",
+        task: "اكتب معنى الكلمات الصحية التالية بالعربية:",
+        prompt: "Headache  •  Toothache  •  Medicine  •  Dentist",
+        answer:
+          "Headache: صداع | Toothache: ألم أسنان | Medicine: دواء | Dentist: طبيب أسنان",
+        tip: "المقطع ache يعني ألم.",
+      },
+      {
+        lesson: "Lesson 2 – should / shouldn't",
+        task: "أكمل الجملة بـ (should) أو (shouldn't):",
+        prompt: "1. You ________ do exercise every day.   2. You ________ eat too many sweets.",
+        answer: "1. should | 2. shouldn't",
+        tip: "should للنصيحة المفيدة، shouldn't للتحذير من العادة الضارة.",
+      },
+      {
+        lesson: "Lesson 3 – Verb Form",
+        task: "صحّح الفعل بين القوسين:",
+        prompt: "She should (takes) her medicine twice a day.",
+        answer: "take — لأن بعد should يأتي الفعل مجرداً دائماً.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Staying Healthy",
+        explanation:
+          "تعرّف على أسماء الأمراض البسيطة والنصائح الصحية الأساسية.",
+        content:
+          "I have got a bad headache. Go to the dentist if you have toothache. He got a stomachache. Take your medicine twice a day. Fruit and vegetables are healthy.",
+        qa: [
+          {
+            q: "ما معنى كلمة Toothache؟",
+            a: "ألم أسنان",
+          },
+          {
+            q: "من الذي نزوره إذا كان لدينا ألم في الأسنان؟",
+            a: "The dentist (طبيب الأسنان).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Good Advice",
+        explanation: "اقرأ النصائح الصحية والمس الكلمات الملوّنة للترجمة والنطق.",
+        content:
+          "You should drink plenty of water when you have a cold.\nYou shouldn't eat too many sweets because they are bad for your teeth.\nIf you have a toothache, you should visit the dentist.",
+        qa: [
+          {
+            q: "لماذا لا ينبغي أكل الكثير من الحلويات؟",
+            a: "Because they are bad for your teeth (لأنها ضارة بأسنانك).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – should / shouldn't",
+        explanation: "تدرّب على إعطاء النصائح باستخدام should و shouldn't.",
+        content:
+          "You should get some rest.\nYou should do exercise.\nHe shouldn't sleep late at night.",
+        qa: [
+          {
+            q: "You ________ go to the dentist if you have a toothache.",
+            a: "should",
+          },
+          {
+            q: "He shouldn't ________ (sleep / sleeps) late.",
+            a: "sleep (الفعل المجرد بعد shouldn't).",
+          },
+        ],
+      },
     ],
     quiz: [
       {
@@ -251,6 +444,12 @@ window.CURRICULUM.g5_s2 = [
         options: ["زكام", "صداع", "سعال"],
         correct: 1,
         exp: "Headache تعني صداع (ألم في الرأس).",
+      },
+      {
+        q: "4. Take your ________ twice a day.",
+        options: ["medicine", "dentist", "cough"],
+        correct: 0,
+        exp: "نقول take medicine بمعنى يتناول الدواء.",
       },
     ],
   },
@@ -361,6 +560,74 @@ window.CURRICULUM.g5_s2 = [
         words: ["We", "have", "just", "finished", "reading", "the", "script."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Theatre Vocabulary",
+        task: "اكتب معنى كلمات المسرح التالية بالعربية:",
+        prompt: "Stage  •  Curtain  •  Audience  •  Script",
+        answer:
+          "Stage: خشبة المسرح | Curtain: ستارة المسرح | Audience: جمهور | Script: نص المسرحية",
+        tip: "تخيّل نفسك داخل مسرح المدرسة لربط الكلمات.",
+      },
+      {
+        lesson: "Lesson 2 – have / has",
+        task: "أكمل الفراغ بـ (have) أو (has):",
+        prompt: "1. She ________ just arrived.   2. We ________ already read the script.",
+        answer: "1. has (مفرد) | 2. have (جمع)",
+        tip: "He/She/It تأخذ has، وباقي الضمائر تأخذ have.",
+      },
+      {
+        lesson: "Lesson 3 – ever / never",
+        task: "اختر (ever) أو (never):",
+        prompt: "Have you ________ been on stage?",
+        answer: "ever — لأنها جملة سؤال.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Curtain up!",
+        explanation: "تعرّف على مفردات المسرح والأداء المسرحي.",
+        content:
+          "The actors stood on the stage. The red curtain opened slowly. The audience clapped loudly. She wore a colourful costume and read the script carefully.",
+        qa: [
+          {
+            q: "ما معنى كلمة Curtain؟",
+            a: "ستارة المسرح",
+          },
+          {
+            q: "ماذا يفعل الجمهور (audience) في نهاية المسرحية؟",
+            a: "They clap loudly (يصفّقون بحرارة).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – School Play",
+        explanation: "اقرأ الجمل وتدرّب على المضارع التام داخل السياق.",
+        content:
+          "Have you ever performed in a school play?\nWe have just finished reading the script.\nThe audience has already sat down and the curtain is opening.",
+        qa: [
+          {
+            q: "ما معنى كلمة just في جملة We have just finished؟",
+            a: "للتو / قبل قليل.",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – Present Perfect",
+        explanation: "تذكّر استخدام ever للسؤال و never للنفي.",
+        content:
+          "She has just put on her costume.\nHave you ever watched a live play?\nI have never been on stage.",
+        qa: [
+          {
+            q: "Have you ________ watched a live play? (ever / never)",
+            a: "ever",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. Have you ________ watched a live play?",
@@ -398,7 +665,12 @@ window.CURRICULUM.g5_s2 = [
         ph: "/ˈplæstɪk/",
         ex: "We should recycle plastic bottles.",
       },
-      { en: "Wood", ar: "خشب", ph: "/wʊd/", ex: "The table is made of wood." },
+      {
+        en: "Wood",
+        ar: "خشب",
+        ph: "/wʊd/",
+        ex: "The table is made of wood.",
+      },
       {
         en: "Metal",
         ar: "معدن",
@@ -470,6 +742,72 @@ window.CURRICULUM.g5_s2 = [
         ar: "العملات مصنوعة من المعدن.",
         en: "Coins are made of metal.",
         words: ["Coins", "are", "made", "of", "metal."],
+      },
+    ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Materials",
+        task: "اكتب معنى المواد التالية بالعربية:",
+        prompt: "Paper  •  Plastic  •  Wood  •  Metal  •  Glass  •  Cardboard",
+        answer:
+          "Paper: ورق | Plastic: بلاستيك | Wood: خشب | Metal: معدن | Glass: زجاج | Cardboard: كرتون مقوّى",
+        tip: "انظر حولك في الغرفة وحدد مادة صنع كل شيء.",
+      },
+      {
+        lesson: "Lesson 2 – is made of / are made of",
+        task: "أكمل الفراغ بـ (is) أو (are):",
+        prompt: "1. The window ________ made of glass.   2. These bags ________ made of paper.",
+        answer: "1. is (مفرد) | 2. are (جمع)",
+        tip: "انظر إلى الاسم قبل الفراغ: هل هو مفرد أم جمع؟",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Materials & Crafts",
+        explanation: "تعرّف على أسماء المواد وإعادة التدوير.",
+        content:
+          "This book is made of paper. The table is made of wood. Coins are made of metal. The window is made of glass. We should recycle plastic bottles and cardboard.",
+        qa: [
+          {
+            q: "ممَّ تُصنع العملات المعدنية (coins)؟",
+            a: "They are made of metal (من المعدن).",
+          },
+          {
+            q: "ما معنى كلمة Recycle؟",
+            a: "يعيد التدوير",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Creative Recycling",
+        explanation: "اقرأ النص وتدرّب على نطق الكلمات الملوّنة.",
+        content:
+          "This beautiful box is made of recycled cardboard.\nGlass bottles are used to hold juice and water.\nWe can make creative crafts from old plastic and paper.",
+        qa: [
+          {
+            q: "ممَّ صُنع الصندوق الجميل؟",
+            a: "From recycled cardboard (من الكرتون المعاد تدويره).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – is / are made of",
+        explanation: "تدرّب على وصف المادة المصنوع منها الشيء للمفرد والجمع.",
+        content:
+          "The chair is made of wood.\nThese bottles are made of glass.\nCoins are made of metal.",
+        qa: [
+          {
+            q: "The window ________ made of glass.",
+            a: "is",
+          },
+          {
+            q: "These bags ________ made of paper.",
+            a: "are",
+          },
+        ],
       },
     ],
     quiz: [
