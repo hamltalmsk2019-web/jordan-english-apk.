@@ -3234,22 +3234,12 @@
       else renderSavedStudents();
     </script>
 
-    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.json (سريع وبدون أخطاء جوال) -->
+    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js (سريع وبدون أخطاء جوال) -->
     <script>
-      window.ocrCachePrefix = "ocr_json_v1_";
-      window._ocrDataPromise = null;
+      window.ocrCachePrefix = "ocr_js_v1_";
 
       function loadOcrDatabase() {
-        if (!window._ocrDataPromise) {
-          window._ocrDataPromise = fetch("ocr_data.json?v=" + Date.now()).then(
-            (res) => {
-              if (!res.ok)
-                throw new Error("لم يتم العثور على ملف ocr_data.json بعد");
-              return res.json();
-            },
-          );
-        }
-        return window._ocrDataPromise;
+        return Promise.resolve(window.OCR_DATA || {});
       }
 
       window.renderOcrButton = function (imgSrc, pageKey) {
@@ -3282,7 +3272,7 @@
 
           if (!text || text.trim().length < 5) {
             statusEl.innerText =
-              "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.json بعد.";
+              "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
             return;
           }
 
