@@ -91,6 +91,26 @@
         box-shadow: 0 6px 20px rgba(80, 50, 110, 0.07);
         border: 1px solid rgba(142, 84, 199, 0.08);
       }
+      .resume-card {
+        background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+        border: 2px solid var(--primary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .book-btn-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .book-prog-mini {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 700;
+      }
       .drill-card {
         background: linear-gradient(135deg, #fbf6ff, #fff5fa);
         border: 2px dashed var(--primary);
@@ -899,6 +919,12 @@
 
       <!-- الشاشة الرئيسية -->
       <div id="homeView" class="hidden">
+        <!-- بطاقة أكمل دراستك (تظهر تلقائياً عند وجود تقدم سابق) -->
+        <div id="resumeCardWrap"></div>
+
+        <!-- تنبيه لطيف لدفتر الأخطاء -->
+        <div id="mistakeAlertWrap"></div>
+
         <div class="card">
           <div
             style="
@@ -952,44 +978,7 @@
 
         <div class="card">
           <h3 style="margin-top: 0">اختر الصف والفصل الدراسي 📚</h3>
-          <div class="grid-2">
-            <button
-              class="btn"
-              onclick="openBook('g5_s1', 'الصف الخامس – فصل 1')"
-            >
-              📘 الخامس – فصل 1
-            </button>
-            <button
-              class="btn"
-              onclick="openBook('g5_s2', 'الصف الخامس – فصل 2')"
-            >
-              📙 الخامس – فصل 2
-            </button>
-            <button
-              class="btn"
-              onclick="openBook('g6_s1', 'الصف السادس – فصل 1')"
-            >
-              📗 السادس – فصل 1
-            </button>
-            <button
-              class="btn"
-              onclick="openBook('g6_s2', 'الصف السادس – فصل 2')"
-            >
-              📕 السادس – فصل 2
-            </button>
-            <button
-              class="btn"
-              onclick="openBook('g7_s1', 'الصف السابع – فصل 1')"
-            >
-              💜 السابع – فصل 1
-            </button>
-            <button
-              class="btn"
-              onclick="openBook('g7_s2', 'الصف السابع – فصل 2')"
-            >
-              💙 السابع – فصل 2
-            </button>
-          </div>
+          <div class="grid-2" id="booksGridHome"></div>
         </div>
       </div>
 
@@ -1202,9 +1191,6 @@
           <button class="tab" onclick="showStage('book')">
             📖 الكتاب (صفحة بصفحة)
           </button>
-          <button class="tab" onclick="showStage('worksheet')">
-            📄 ورقة عمل للطباعة
-          </button>
           <button class="tab" onclick="showStage('lessons')">
             🧠 القواعد المصوّرة
           </button>
@@ -1213,6 +1199,9 @@
           </button>
           <button class="tab" onclick="showStage('games')">
             🎮 الألعاب (10)
+          </button>
+          <button class="tab" onclick="showStage('worksheet')">
+            📄 ورقة عمل للطباعة
           </button>
           <button class="tab" onclick="showStage('quiz')">♾️ اختبار</button>
         </div>
@@ -1367,6 +1356,15 @@
     <script>
       window.CURRICULUM = window.CURRICULUM || {};
 
+      const BOOKS_META = [
+        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
+        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
+        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
+        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
+        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
+        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
+      ];
+
       // جميع الكتب (خامس/سادس/سابع – الفصلين 1 و2) تبدأ أول صفحة درس فيها من الصفحة 4
       const PAGE_OFFSETS = {
         g5_s1: 2,
@@ -1475,7 +1473,6 @@
         document.getElementById("imgLightbox").classList.add("hidden");
       }
 
-      // شخصيات ريم ورامي بألوان ثابتة وبدون ملامح وجه
       const GIRL_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <circle cx="60" cy="60" r="56" fill="#f3e1fc" stroke="#ffffff" stroke-width="4"/>
     <ellipse cx="60" cy="96" rx="34" ry="18" fill="#f08cb5"/>
@@ -1529,6 +1526,8 @@
         hardWords: [],
         doneTasks: [],
         mistakes: [],
+        lastStudy: null,
+        hideBookImg: false,
         bookKey: null,
         unit: null,
         compEn: "Hello! Ready to learn and play?",
@@ -1585,6 +1584,76 @@
           if (prev === "homeView") updateScoreUI();
         } else if (state.student) {
           goHome();
+        }
+      }
+
+      function saveLastStudy(bookKey, unitIdx, unitTitle, pageIdx, pageNum) {
+        state.lastStudy = { bookKey, unitIdx, unitTitle, pageIdx, pageNum };
+        persistCurrentProfile();
+      }
+      function resumeLastStudy() {
+        const ls = state.lastStudy;
+        if (!ls || !window.CURRICULUM[ls.bookKey]) return;
+        const units = window.CURRICULUM[ls.bookKey];
+        if (!units[ls.unitIdx]) return;
+        state.bookKey = ls.bookKey;
+        const meta = BOOKS_META.find((b) => b.key === ls.bookKey);
+        if (meta) document.getElementById("bookTitle").innerText = meta.title;
+        state.unit = units[ls.unitIdx];
+        state.activePage = ls.pageIdx || 0;
+        state.activeLesson = 1;
+        state.gramRuleIdx = 0;
+        document.getElementById("unitTitle").innerText = state.unit.title;
+        showOnlyView("unitView");
+        showStage("book");
+      }
+
+      function renderHomeBooksAndAlerts() {
+        const grid = document.getElementById("booksGridHome");
+        if (grid) {
+          grid.innerHTML = BOOKS_META.map((b) => {
+            const units = window.CURRICULUM[b.key] || [];
+            const doneCount = units.filter((u) =>
+              state.completed.includes(u.id),
+            ).length;
+            const total = units.length;
+            return `<div class="book-btn-wrap">
+              <button class="btn" style="width:100%;" onclick="openBook('${b.key}', '${b.title}')">${b.label}</button>
+              <div class="book-prog-mini">${total ? `أنجزت ${doneCount} من ${total} وحدات` : "قريباً"}</div>
+            </div>`;
+          }).join("");
+        }
+
+        const rWrap = document.getElementById("resumeCardWrap");
+        if (rWrap) {
+          const ls = state.lastStudy;
+          if (ls && window.CURRICULUM[ls.bookKey] && window.CURRICULUM[ls.bookKey][ls.unitIdx]) {
+            const meta = BOOKS_META.find((b) => b.key === ls.bookKey);
+            rWrap.innerHTML = `
+              <div class="card resume-card">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:var(--primary-dark);">⏱️ أكمل دراستك من حيث توقفت</div>
+                  <div style="font-weight:800;font-size:14px;margin-top:2px;">${meta ? meta.title : ""} — ${ls.unitTitle}</div>
+                  <div style="font-size:12px;color:var(--muted);">صفحة ${ls.pageNum || ls.pageIdx + 1}</div>
+                </div>
+                <button class="btn btn-sm" onclick="resumeLastStudy()">متابعة الآن ▶</button>
+              </div>`;
+          } else {
+            rWrap.innerHTML = "";
+          }
+        }
+
+        const mWrap = document.getElementById("mistakeAlertWrap");
+        if (mWrap) {
+          if (state.mistakes.length > 0) {
+            mWrap.innerHTML = `
+              <div class="card" style="background:#fff7ed;border:1.5px solid #fdba74;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:13px;font-weight:800;color:#9a3412;">💡 لديك ${state.mistakes.length} سؤال في دفتر الأخطاء للمراجعة قبل الاختبار</span>
+                <button class="btn btn-sm btn-soft" onclick="openMistakeJournal()">مراجعة الآن</button>
+              </div>`;
+          } else {
+            mWrap.innerHTML = "";
+          }
         }
       }
 
@@ -1693,7 +1762,6 @@
         }
       }
 
-      // العدسة الذكية للترجمة
       let ttWord = { en: "", ar: "", ex: "" };
       function escapeRegex(s) {
         return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1888,6 +1956,7 @@
             hardWords: [],
             doneTasks: [],
             mistakes: [],
+            lastStudy: null,
           };
         saveProfiles(profiles);
         localStorage.setItem(ACTIVE_KEY, raw);
@@ -1910,6 +1979,7 @@
         state.mistakes = Array.isArray(profile.mistakes)
           ? profile.mistakes
           : [];
+        state.lastStudy = profile.lastStudy || null;
         viewHistory = [];
         document.body.className = state.char === "boy" ? "theme-boy" : "";
         document.getElementById("companionAvatar").innerHTML =
@@ -1935,6 +2005,7 @@
           hardWords: state.hardWords,
           doneTasks: state.doneTasks,
           mistakes: state.mistakes,
+          lastStudy: state.lastStudy,
         };
         saveProfiles(profiles);
       }
@@ -1975,6 +2046,7 @@
           document.getElementById("progressSummary").innerText =
             `الوحدات المكتملة: ${state.completed.length} • الأسئلة المنجزة: ${state.doneTasks.length}`;
         }
+        renderHomeBooksAndAlerts();
       }
 
       function openLeaderboard() {
@@ -2235,7 +2307,6 @@
         return out;
       }
 
-      // مولّد الأسئلة المتجدد واللا محدود
       function generateInfiniteQuestions(unit, count = 8, mode = "all") {
         const out = [],
           vocab = unit.vocab || [],
@@ -2423,8 +2494,14 @@
         openBook(state.bookKey, document.getElementById("bookTitle").innerText);
       }
       function openUnit(idx) {
-        state.unit = window.CURRICULUM[state.bookKey][idx];
-        state.activePage = 0;
+        const u = window.CURRICULUM[state.bookKey][idx];
+        state.unit = u;
+        const ls = state.lastStudy;
+        if (ls && ls.bookKey === state.bookKey && ls.unitIdx === idx) {
+          state.activePage = ls.pageIdx || 0;
+        } else {
+          state.activePage = 0;
+        }
         state.activeLesson = 1;
         state.gramRuleIdx = 0;
         document.getElementById("unitTitle").innerText = state.unit.title;
@@ -2438,10 +2515,10 @@
         const order = [
           "quest",
           "book",
-          "worksheet",
           "lessons",
           "workbook",
           "games",
+          "worksheet",
           "quiz",
         ];
         document
@@ -2450,10 +2527,10 @@
         const box = document.getElementById("stageContent");
         if (stage === "quest") renderQuestMap(box);
         else if (stage === "book") renderBookModeStage(box);
-        else if (stage === "worksheet") renderWorksheetStage(box);
         else if (stage === "lessons") renderLessonsStage(box);
         else if (stage === "workbook") renderWorkbookStage(box);
         else if (stage === "games") renderGamesHub(box);
+        else if (stage === "worksheet") renderWorksheetStage(box);
         else if (stage === "quiz") renderInfiniteQuiz(box);
       }
 
@@ -2476,9 +2553,10 @@
         <div style="font-size:12px;font-weight:800;color:var(--ok);margin-bottom:14px;">نسبة إنجاز أسئلة الكتاب: ${pct}% (${doneQ}/${totalQ})</div>
         <div class="quest-step" onclick="showStage('book')"><div class="quest-num">1</div><div style="flex:1;"><div style="font-weight:800;">📖 الكتاب + ملف صوتي</div><div style="font-size:12px;color:var(--muted);">تصفّح الصفحات مع العدسة الذكية للترجمة والملفات الصوتية</div></div><span>◀</span></div>
         <div class="quest-step" onclick="showStage('lessons')"><div class="quest-num">2</div><div style="flex:1;"><div style="font-weight:800;">🧠 القواعد المصوّرة والمفردات</div><div style="font-size:12px;color:var(--muted);">لوحة إرشادية وتمارين متجددة حسب قاعدة الوحدة</div></div><span>◀</span></div>
-        <div class="quest-step" onclick="showStage('worksheet')"><div class="quest-num">3</div><div style="flex:1;"><div style="font-weight:800;">📄 ورقة عمل جاهزة للطباعة</div><div style="font-size:12px;color:var(--muted);">ورقة عمل منسقة باسمك بنماذج متجددة مع نموذج الحل</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('workbook')"><div class="quest-num">3</div><div style="flex:1;"><div style="font-weight:800;">📘 التمارين والحلول</div><div style="font-size:12px;color:var(--muted);">أفكار وحلول كتاب التمارين (Activity Book)</div></div><span>◀</span></div>
         <div class="quest-step" onclick="showStage('games')"><div class="quest-num">4</div><div style="flex:1;"><div style="font-weight:800;">🎮 تحدي الألعاب (10 ألعاب)</div><div style="font-size:12px;color:var(--muted);">ثبّت الحفظ باللعب وجمع النجوم</div></div><span>◀</span></div>
-        <div class="quest-step" onclick="showStage('quiz')"><div class="quest-num">5</div><div style="flex:1;"><div style="font-weight:800;">🏆 البوابة النهائية (الاختبار الذاتي)</div><div style="font-size:12px;color:var(--muted);">أسئلة متجددة ولا محدودة تحفظ الأخطاء تلقائياً في دفترك</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('worksheet')"><div class="quest-num">5</div><div style="flex:1;"><div style="font-weight:800;">📄 ورقة عمل جاهزة للطباعة</div><div style="font-size:12px;color:var(--muted);">ورقة عمل منسقة باسمك بنماذج متجددة مع نموذج الحل</div></div><span>◀</span></div>
+        <div class="quest-step" onclick="showStage('quiz')"><div class="quest-num">6</div><div style="flex:1;"><div style="font-weight:800;">🏆 البوابة النهائية (الاختبار الذاتي)</div><div style="font-size:12px;color:var(--muted);">أسئلة متجددة ولا محدودة تحفظ الأخطاء تلقائياً في دفترك</div></div><span>◀</span></div>
       </div>`;
       }
 
@@ -2532,6 +2610,10 @@
       </div>`;
       }
 
+      function toggleBookImg() {
+        state.hideBookImg = !state.hideBookImg;
+        renderBookModeStage(document.getElementById("stageContent"));
+      }
       function pickPage(idx) {
         closeTooltip();
         const pages = getBookPages(state.unit);
@@ -2597,6 +2679,19 @@
         const u = state.unit,
           pages = getBookPages(u);
         if (state.activePage >= pages.length) state.activePage = 0;
+
+        // حفظ آخر صفحة درسها الطالب
+        const unitIdx = (window.CURRICULUM[state.bookKey] || []).indexOf(u);
+        if (unitIdx >= 0) {
+          saveLastStudy(
+            state.bookKey,
+            unitIdx,
+            u.title,
+            state.activePage,
+            pages[state.activePage].num,
+          );
+        }
+
         let totalQ = 0,
           doneQ = 0;
         pages.forEach((pg, pi) =>
@@ -2633,9 +2728,13 @@
           (state.bookKey
             ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg`
             : "");
-        const imgHtml = autoImg
-          ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">`
+        const imgToggleBtn = autoImg
+          ? `<button class="btn btn-sm btn-soft" onclick="toggleBookImg()">${state.hideBookImg ? "👁️ إظهار صورة الصفحة" : "🙈 إخفاء الصورة مؤقتاً"}</button>`
           : "";
+        const imgHtml =
+          autoImg && !state.hideBookImg
+            ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">`
+            : "";
         const smartContent = highlightVocab(p.content, u.vocab || []);
 
         const qaHtml = (p.qa || [])
@@ -2671,7 +2770,7 @@
       <div class="page-sheet">
         <div class="page-header">
           <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">${buildAudioButtons(p)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}${buildAudioButtons(p)}</div>
         </div>
         ${imgHtml}
         ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(autoImg, `${u.id}_p${p.num}`) : ""}
@@ -3234,7 +3333,7 @@
       else renderSavedStudents();
     </script>
 
-    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js (سريع وبدون أخطاء جوال) -->
+    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js مع تقسيم ذكي للترجمة -->
     <script>
       window.ocrCachePrefix = "ocr_js_v1_";
 
@@ -3286,37 +3385,66 @@
         }
       }
 
-      function splitIntoParagraphs(text) {
-        let parts = text
-          .split(/\n{2,}/)
-          .map((p) => p.replace(/\n/g, " ").trim())
-          .filter((p) => p.length > 20);
-
-        if (parts.length <= 1) {
-          const sentences = text
-            .replace(/\n/g, " ")
-            .match(/[^.!?]+[.!?]+/g) || [text];
-          parts = [];
-          for (let i = 0; i < sentences.length; i += 3) {
-            const chunk = sentences
-              .slice(i, i + 3)
-              .join(" ")
-              .trim();
-            if (chunk.length > 10) parts.push(chunk);
+      // تقسيم ذكي يضمن ألا تتجاوز أي فقرة 380 حرفاً لتعمل الترجمة بدون أي خطأ
+      function splitIntoParagraphs(text, maxChars = 380) {
+        const clean = String(text || "")
+          .replace(/\r/g, "")
+          .replace(/\s*\n\s*/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+        if (!clean) return [];
+        const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+        const chunks = [];
+        let current = "";
+        for (const rawS of sentences) {
+          const s = rawS.trim();
+          if (!s) continue;
+          if ((current + " " + s).trim().length <= maxChars) {
+            current = (current + " " + s).trim();
+          } else {
+            if (current) chunks.push(current);
+            if (s.length <= maxChars) {
+              current = s;
+            } else {
+              // في حال كانت جملة واحدة طويلة جداً تُقسّم بالكلمات
+              const words = s.split(/\s+/);
+              let part = "";
+              for (const w of words) {
+                if ((part + " " + w).trim().length <= maxChars) {
+                  part = (part + " " + w).trim();
+                } else {
+                  if (part) chunks.push(part);
+                  part = w;
+                }
+              }
+              current = part;
+            }
           }
         }
-        return parts;
+        if (current) chunks.push(current);
+        return chunks;
+      }
+
+      function copyOcrText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast("تم نسخ الفقرة ✅"))
+            .catch(() => showToast("تعذّر النسخ على هذا الجهاز"));
+        } else {
+          showToast("ميزة النسخ غير مدعومة في هذا المتصفح");
+        }
       }
 
       function renderOcrLessonUI(container, fullText, safeKey) {
-        const paragraphs = splitIntoParagraphs(fullText);
+        const paragraphs = splitIntoParagraphs(fullText, 380);
         const questions = buildQuestionsFromText(fullText);
 
         const parasHtml = paragraphs
           .map(
             (p, i) => `
           <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0;">
-            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">الفقرة ${i + 1} من ${paragraphs.length}</div>
+            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">الفقرة ${i + 1} من ${paragraphs.length} (${p.length} حرف)</div>
             <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.8;font-size:14px;margin-bottom:8px;">
               ${p}
             </div>
@@ -3327,6 +3455,7 @@
               </button>
               <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
               <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="copyOcrText(${JSON.stringify(p).replace(/"/g, "&quot;")})">📋 نسخ</button>
             </div>
             <div id="${safeKey}_tr_${i}" class="hidden"
               style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;">
