@@ -5,7 +5,7 @@ import re
 from PIL import Image
 import pytesseract
 
-OUTPUT_FILE = "ocr_data.json"
+OUTPUT_FILE = "ocr_data.js"
 
 
 def clean_text(raw: str) -> str:
@@ -15,14 +15,23 @@ def clean_text(raw: str) -> str:
     return text.strip()
 
 
+def load_existing_data():
+    if not os.path.exists(OUTPUT_FILE):
+        return {}
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            content = f.read().strip()
+        if content.startswith("window.OCR_DATA ="):
+            content = content[len("window.OCR_DATA ="):].strip()
+        if content.endswith(";"):
+            content = content[:-1].strip()
+        return json.loads(content)
+    except Exception:
+        return {}
+
+
 def main():
-    data = {}
-    if os.path.exists(OUTPUT_FILE):
-        try:
-            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-        except Exception:
-            data = {}
+    data = load_existing_data()
 
     patterns = ["pages_*/*.jpg", "pages_*/*.jpeg", "pages_*/*.png", "pages_*/*.webp"]
     image_paths = []
@@ -48,7 +57,9 @@ def main():
             print(f"ERR: {key} -> {e}")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write("window.OCR_DATA = ")
         json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write(";\n")
 
     print(f"Saved {len(data)} entries to {OUTPUT_FILE}")
 
