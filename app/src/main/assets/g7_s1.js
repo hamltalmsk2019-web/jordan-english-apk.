@@ -1,3 +1,5 @@
+window.CURRICULUM = window.CURRICULUM || {};
+
 window.CURRICULUM.g7_s1 = [
   {
     id: "g7_s1_welcome",
@@ -73,6 +75,56 @@ window.CURRICULUM.g7_s1 = [
         words: ["When", "were", "you", "born?"],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Hobby  •  Athletic  •  Outdoor activities  •  Fashion",
+        answer:
+          "Hobby: هواية | Athletic: رياضي / نشيط | Outdoor activities: أنشطة خارجية | Fashion: موضة / أزياء",
+        tip: "استخدم هذه الكلمات عند تعريف نفسك والتحدث عن هواياتك.",
+      },
+      {
+        lesson: "Lesson 2 – Question Words",
+        task: "اختر أداة الاستفهام المناسبة (Where / When / Why):",
+        prompt: "1. ________ were you born?   2. ________ do you come from?",
+        answer: "1. When (للزمان) | 2. Where (للمكان)",
+        tip: "تذكّر: When للوقت، Where للمكان، Why للسبب.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Welcome – About Me",
+        explanation:
+          "تعرّف على مفردات الهوايات وكيفية طرح الأسئلة الأساسية للتعارف.",
+        content:
+          "What is your favourite hobby? Alex is very athletic because he loves outdoor sports. I enjoy outdoor activities at the weekend. We want to protect nature and the Earth. She likes fashion and making things.",
+        qa: [
+          {
+            q: "ما معنى كلمة Athletic؟",
+            a: "رياضي / نشيط",
+          },
+          {
+            q: "ما معنى عبارة Protect nature؟",
+            a: "يحمي الطبيعة",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading & Questions",
+        explanation: "اقرأ الأسئلة والأجوبة وتدرّب على نطق الكلمات الملوّنة.",
+        content:
+          "Where do you come from? I come from Jordan.\nWhen were you born? I was born on 4th March.\nI love football because it's fun to be part of a team.",
+        qa: [
+          {
+            q: "________ were you born? (Where / When)",
+            a: "When (لأن السؤال عن تاريخ الميلاد).",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. ________ were you born?",
@@ -85,6 +137,12 @@ window.CURRICULUM.g7_s1 = [
         options: ["much", "many", "old"],
         correct: 1,
         exp: "الإخوة والأخوات معدودون، فنستخدم (How many).",
+      },
+      {
+        q: "3. ما معنى كلمة Hobby؟",
+        options: ["موضة", "هواية", "نشاط خارجي"],
+        correct: 1,
+        exp: "Hobby تعني هواية.",
       },
     ],
   },
@@ -155,7 +213,7 @@ window.CURRICULUM.g7_s1 = [
       },
       {
         en: "Neighbourhood",
-        ar: "حي سكنـي",
+        ar: "حي سكني",
         ph: "/ˈneɪbəhʊd/",
         ex: "We are meeting at a café in our neighbourhood.",
       },
@@ -217,6 +275,73 @@ window.CURRICULUM.g7_s1 = [
         ar: "يجب على السائقين التمهّل عند الدوار.",
         en: "Drivers should slow down at a roundabout.",
         words: ["Drivers", "should", "slow", "down", "at", "a", "roundabout."],
+      },
+    ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Travel & City Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Monument  •  Luggage  •  Roundabout  •  Pavement",
+        answer:
+          "Monument: معلم أثري | Luggage: أمتعة السفر | Roundabout: دوّار | Pavement: رصيف المشاة",
+      },
+      {
+        lesson: "Lesson 2 – used to / didn't use to",
+        task: "صحّح الفعل بين القوسين:",
+        prompt: "I didn't (used) to go camping, but now I go five times a year.",
+        answer: "use — لأن بعد didn't يعود الفعل للمصدر المجرد (use to).",
+      },
+      {
+        lesson: "Lesson 3 – Timetables & Plans",
+        task: "اختر الصيغة الصحيحة للمواعيد الثابتة:",
+        prompt: "The train ________ (leave / leaves) in half an hour.",
+        answer: "leaves — لأن المواعيد الثابتة تُصاغ بالمضارع البسيط.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – City & Transport",
+        explanation:
+          "تعرّف على مفردات السفر والمدينة والأسماء المركبة مثل traffic lights و tour guide.",
+        content:
+          "A tour guide shows visitors around a monument. Luggage is a collection of bags for travelling. Drivers should slow down at a roundabout and stop at traffic lights. Always walk on the pavement in your neighbourhood.",
+        qa: [
+          {
+            q: "ما معنى كلمة Crossroads؟",
+            a: "تقاطع طرق (حيث يلتقي شارعان).",
+          },
+          {
+            q: "ما معنى كلمة Luggage؟",
+            a: "أمتعة السفر.",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Plans & Past Habits",
+        explanation: "اقرأ النص ولاحظ استخدام المضارع للمستقبل و قاعدة used to.",
+        content:
+          "My friends are doing a treasure hunt tomorrow.\nThe treasure hunt starts at ten o'clock.\nI didn't use to go camping, but now I go five times a year.",
+        qa: [
+          {
+            q: "متى تبدأ لعبة البحث عن الكنز؟",
+            a: "At ten o'clock (الساعة العاشرة).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – used to & Future Timetables",
+        explanation: "تذكّر الفرق بين used to في الإثبات و didn't use to في النفي.",
+        content:
+          "Many tourists used to visit our town.\nI didn't use to go camping.\nThe train leaves at 8:00.",
+        qa: [
+          {
+            q: "I didn't ________ (used / use) to go camping.",
+            a: "use",
+          },
+        ],
       },
     ],
     quiz: [
@@ -341,6 +466,54 @@ window.CURRICULUM.g7_s1 = [
         words: ["The", "tower", "is", "visited", "by", "many", "tourists."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Adjectives & Mysteries",
+        task: "اكتب معنى الصفات التالية بالعربية:",
+        prompt: "Tiny  •  Huge  •  Gorgeous  •  Charming  •  Empty",
+        answer:
+          "Tiny: صغير جداً | Huge: ضخم جداً | Gorgeous: رائع / جميل جداً | Charming: ساحر | Empty: فارغ",
+      },
+      {
+        lesson: "Lesson 2 – Present vs Past Passive",
+        task: "اختر الإجابة الصحيحة (is / was):",
+        prompt: "1. The tower ________ visited every year.   2. The castle ________ built 500 years ago.",
+        answer: "1. is (مضارع) | 2. was (ماضي)",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Mysteries & Places",
+        explanation:
+          "تعرّف على الصفات القوية المستخدمة في وصف الأماكن الأثرية والقصص البوليسية.",
+        content:
+          "I enjoy reading a good detective story. We found a tiny key near the door. There is a huge statue in the square. They discovered a secret room. The view from the tower is gorgeous.",
+        qa: [
+          {
+            q: "ما عكس كلمة Tiny (صغير جداً)؟",
+            a: "Huge (ضخم جداً).",
+          },
+          {
+            q: "ما معنى كلمة Gorgeous؟",
+            a: "رائع / جميل جداً.",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Historic Towers",
+        explanation: "لاحظ الفرق بين المبني للمجهول في المضارع والماضي.",
+        content:
+          "The tower is visited by many tourists every year.\nThe tower was built a long time ago.\nA huge stone statue stands in front of the ancient temple.",
+        qa: [
+          {
+            q: "The ancient castle ________ (is / was) built 500 years ago.",
+            a: "was",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. The tower ________ visited by many tourists every year.",
@@ -353,6 +526,12 @@ window.CURRICULUM.g7_s1 = [
         options: ["is", "was", "were"],
         correct: 1,
         exp: "عبارة (500 years ago) تدل على الماضي، والمفرد يأخذ (was built).",
+      },
+      {
+        q: "3. ما معنى كلمة Tiny؟",
+        options: ["ضخم جداً", "صغير جداً", "فارغ"],
+        correct: 1,
+        exp: "Tiny تعني صغير جداً.",
       },
     ],
   },
@@ -464,6 +643,53 @@ window.CURRICULUM.g7_s1 = [
         words: ["I", "asked", "my", "dad", "what", "a", "drought", "was."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Extreme Weather",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Hurricane  •  Drought  •  Heatwave  •  Volcano  •  Tsunami",
+        answer:
+          "Hurricane: إعصار مداري | Drought: جفاف | Heatwave: موجة حر | Volcano: بركان | Tsunami: تسونامي",
+      },
+      {
+        lesson: "Lesson 2 – Reported Questions",
+        task: "أكمل السؤال المنقول:",
+        prompt: "I asked my dad what a tornado ________ (is / was).",
+        answer: "was — لأن الفعل يتحول إلى الماضي في السؤال المنقول.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Environment & Weather",
+        explanation: "تعرّف على مفردات حماية البيئة والظواهر الجوية القاسية.",
+        content:
+          "Don't waste energy; turn off the lights. We should recycle paper and plastic. A hurricane brings very strong winds. A drought happens when there is no rain. Smoke came out of the volcano.",
+        qa: [
+          {
+            q: "ما معنى كلمة Drought؟",
+            a: "جفاف (يحدث عند انقطاع المطر لفترة طويلة).",
+          },
+          {
+            q: "ما معنى كلمة Heatwave؟",
+            a: "موجة حر.",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Saving Energy",
+        explanation: "اقرأ النص وتدرّب على الأسئلة المنقولة.",
+        content:
+          "We must close doors so we don't waste energy.\nI asked my dad what a drought was.\nPeople should recycle plastic and stop pollution.",
+        qa: [
+          {
+            q: "I asked my dad what a drought ________ (is / was).",
+            a: "was",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. A ________ happens when there is no rain for a long time.",
@@ -476,6 +702,12 @@ window.CURRICULUM.g7_s1 = [
         options: ["is", "was", "are"],
         correct: 1,
         exp: "في السؤال المنقول نحوّل (is) إلى الماضي (was).",
+      },
+      {
+        q: "3. Drink lots of water during a ________.",
+        options: ["heatwave", "recycle", "pollution"],
+        correct: 0,
+        exp: "نشرب الكثير من الماء أثناء موجة الحر (heatwave).",
       },
     ],
   },
