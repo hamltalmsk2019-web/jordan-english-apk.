@@ -288,7 +288,8 @@ window.CURRICULUM.g7_s1 = [
       {
         lesson: "Lesson 2 – used to / didn't use to",
         task: "صحّح الفعل بين القوسين:",
-        prompt: "I didn't (used) to go camping, but now I go five times a year.",
+        prompt:
+          "I didn't (used) to go camping, but now I go five times a year.",
         answer: "use — لأن بعد didn't يعود الفعل للمصدر المجرد (use to).",
       },
       {
@@ -320,7 +321,8 @@ window.CURRICULUM.g7_s1 = [
       {
         num: "2",
         title: "Reading – Plans & Past Habits",
-        explanation: "اقرأ النص ولاحظ استخدام المضارع للمستقبل و قاعدة used to.",
+        explanation:
+          "اقرأ النص ولاحظ استخدام المضارع للمستقبل و قاعدة used to.",
         content:
           "My friends are doing a treasure hunt tomorrow.\nThe treasure hunt starts at ten o'clock.\nI didn't use to go camping, but now I go five times a year.",
         qa: [
@@ -333,7 +335,8 @@ window.CURRICULUM.g7_s1 = [
       {
         num: "3",
         title: "Grammar – used to & Future Timetables",
-        explanation: "تذكّر الفرق بين used to في الإثبات و didn't use to في النفي.",
+        explanation:
+          "تذكّر الفرق بين used to في الإثبات و didn't use to في النفي.",
         content:
           "Many tourists used to visit our town.\nI didn't use to go camping.\nThe train leaves at 8:00.",
         qa: [
@@ -477,7 +480,8 @@ window.CURRICULUM.g7_s1 = [
       {
         lesson: "Lesson 2 – Present vs Past Passive",
         task: "اختر الإجابة الصحيحة (is / was):",
-        prompt: "1. The tower ________ visited every year.   2. The castle ________ built 500 years ago.",
+        prompt:
+          "1. The tower ________ visited every year.   2. The castle ________ built 500 years ago.",
         answer: "1. is (مضارع) | 2. was (ماضي)",
       },
     ],
