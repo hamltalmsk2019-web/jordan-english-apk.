@@ -125,7 +125,8 @@ window.CURRICULUM.g6_s2 = [
       {
         lesson: "Lesson 2 – Past Continuous (was / were)",
         task: "أكمل الفراغ باستخدام (was) أو (were):",
-        prompt: "1. While we ________ planting trees, it started to rain.   2. I ________ helping my neighbour.",
+        prompt:
+          "1. While we ________ planting trees, it started to rain.   2. I ________ helping my neighbour.",
         answer: "1. were (جمع) | 2. was (مفرد)",
         tip: "الفاعل we يأخذ were، والفاعل I يأخذ was.",
       },
@@ -134,8 +135,7 @@ window.CURRICULUM.g6_s2 = [
       {
         num: "1",
         title: "Vocabulary – Helping the community",
-        explanation:
-          "تعرّف على مفردات العمل التطوعي ومساعدة المجتمع المحلي.",
+        explanation: "تعرّف على مفردات العمل التطوعي ومساعدة المجتمع المحلي.",
         content:
           "She is a volunteer at the local charity. We donate old clothes and books to help our community. Kindness makes people smile. Always support your friends and respect your elders.",
         qa: [
@@ -300,7 +300,8 @@ window.CURRICULUM.g6_s2 = [
       {
         lesson: "Lesson 2 – Present Passive",
         task: "أكمل الفراغ بـ (is) أو (are):",
-        prompt: "1. Paper ________ made from wood.   2. Cars ________ made in factories.",
+        prompt:
+          "1. Paper ________ made from wood.   2. Cars ________ made in factories.",
         answer: "1. is (مفرد/غير معدود) | 2. are (جمع)",
       },
     ],
@@ -471,15 +472,18 @@ window.CURRICULUM.g6_s2 = [
       {
         lesson: "Lesson 1 – Environment Vocabulary",
         task: "اكتب معنى الكلمات التالية بالعربية:",
-        prompt: "Recycle  •  Solar energy  •  Pollution  •  Reuse  •  Environment",
+        prompt:
+          "Recycle  •  Solar energy  •  Pollution  •  Reuse  •  Environment",
         answer:
           "Recycle: يعيد التدوير | Solar energy: الطاقة الشمسية | Pollution: تلوث | Reuse: يعيد الاستخدام | Environment: البيئة",
       },
       {
         lesson: "Lesson 2 – First Conditional",
         task: "أكمل الجملة الشرطية الأولى:",
-        prompt: "If we save water, we ________ (will / did) protect our planet.",
-        answer: "will — لأن جواب الشرط في النوع الأول يأخذ will + الفعل المجرد.",
+        prompt:
+          "If we save water, we ________ (will / did) protect our planet.",
+        answer:
+          "will — لأن جواب الشرط في النوع الأول يأخذ will + الفعل المجرد.",
       },
     ],
     pages: [
@@ -635,7 +639,8 @@ window.CURRICULUM.g6_s2 = [
       {
         lesson: "Lesson 2 – have to / has to",
         task: "أكمل الفراغ باستخدام (have to) أو (has to):",
-        prompt: "1. She ________ train twice a week.   2. We ________ work as a team.",
+        prompt:
+          "1. She ________ train twice a week.   2. We ________ work as a team.",
         answer: "1. has to (مفرد) | 2. have to (جمع)",
       },
     ],
