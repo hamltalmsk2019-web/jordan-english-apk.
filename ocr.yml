@@ -1,0 +1,39 @@
+name: Auto Extract OCR from Book Pages
+
+on:
+  push:
+    paths:
+      - "pages_*/**"
+      - "extract_ocr.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Tesseract and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          pip install pillow pytesseract
+
+      - name: Run OCR script
+        run: python extract_ocr.py
+
+      - name: Commit ocr_data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ocr_data.json
+          git diff --cached --quiet || (git commit -m "Update ocr_data.json automatically" && git push)
