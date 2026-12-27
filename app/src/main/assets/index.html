@@ -2639,12 +2639,6 @@
           : "";
         const smartContent = highlightVocab(p.content, u.vocab || []);
 
-        // استدعاء المحرّك التلقائي لصفحات القراءة والمقالات إن كان الملف محمّلاً
-        const smartPageHtml =
-          typeof window.renderSmartPage === "function"
-            ? window.renderSmartPage(p, u, `${u.id}_p${p.num}`)
-            : `<div class="en-text" style="background:var(--bg);padding:12px;border-radius:12px;font-size:13.5px;white-space:pre-line;margin-bottom:10px;line-height:1.9;">${smartContent}</div>`;
-
         const qaHtml = (p.qa || [])
           .map((item, qi) => {
             const tid = `${u.id}_p${state.activePage}_q${qi}`;
@@ -2681,13 +2675,14 @@
           <div style="display:flex;gap:5px;flex-wrap:wrap;">${buildAudioButtons(p)}</div>
         </div>
         ${imgHtml}
+        ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(autoImg, `${u.id}_p${p.num}`) : ""}
         <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:8px;">
           <b>🧠 فكرة الصفحة:</b> ${p.explanation}
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
           ✨ <b>العدسة الذكية:</b> المس أي كلمة ملوّنة داخل النص لترجمتها ونطقها فوراً!
         </div>
-        ${smartPageHtml}
+        <div class="en-text" style="background:var(--bg);padding:12px;border-radius:12px;font-size:13.5px;white-space:pre-line;margin-bottom:10px;line-height:1.9;">${smartContent}</div>
         ${qaHtml || '<p style="color:var(--muted);font-size:13px;">لا توجد أسئلة مسجلة لهذه الصفحة.</p>'}
         <div id="pageInfiniteDrill"></div>
         <div class="page-nav-bar">
@@ -3240,8 +3235,267 @@
       else renderSavedStudents();
     </script>
 
-    <!-- محرّك القراءة والترجمة التلقائي -->
-    <script src="auto_article_engine.js"></script>
+    <!-- مكتبة قراءة النصوص من الصور (OCR) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <!-- محرّك قراءة الصور + تقسيم الفقرات + الترجمة + استخراج الأسئلة الشاملة -->
+    <script>
+      window.ocrCachePrefix = "ocr_page_v1_";
+
+      window.renderOcrButton = function (imgSrc, pageKey) {
+        if (!imgSrc) return "";
+        const safeKey = String(pageKey || "p").replace(/[^a-zA-Z0-9_-]/g, "_");
+        return `
+          <div style="margin:10px 0 12px;">
+            <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
+              onclick="readImageAndBuildLesson('${imgSrc}', '${safeKey}', this)">
+              🔍 قراءة النص الكامل من الصورة + تقسيم وترجمة + أسئلة
+            </button>
+            <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
+            <div id="ocr_result_${safeKey}"></div>
+          </div>
+        `;
+      };
+
+      async function readImageAndBuildLesson(imgSrc, safeKey, btn) {
+        const statusEl = document.getElementById("ocr_status_" + safeKey);
+        const resultEl = document.getElementById("ocr_result_" + safeKey);
+        if (!statusEl || !resultEl) return;
+
+        const savedRaw = localStorage.getItem(window.ocrCachePrefix + safeKey);
+        if (savedRaw) {
+          statusEl.innerText = "✅ تم استرجاع النص المحفوظ لهذه الصفحة فوراً.";
+          renderOcrLessonUI(resultEl, savedRaw, safeKey);
+          return;
+        }
+
+        if (typeof Tesseract === "undefined") {
+          statusEl.innerText =
+            "⚠️ تعذر تحميل أداة قراءة الصور. تأكدي من الاتصال بالإنترنت.";
+          return;
+        }
+
+        btn.disabled = true;
+        statusEl.innerText = "⏳ جاري تجهيز قارئ الصور...";
+
+        try {
+          const worker = await Tesseract.createWorker("eng", 1, {
+            logger: (m) => {
+              if (m.status === "recognizing text") {
+                const pct = Math.round((m.progress || 0) * 100);
+                statusEl.innerText = `📖 جاري قراءة النص من الصورة... ${pct}%`;
+              }
+            },
+          });
+
+          const {
+            data: { text },
+          } = await worker.recognize(imgSrc);
+          await worker.terminate();
+
+          const cleaned = cleanOcrText(text);
+          if (!cleaned || cleaned.length < 15) {
+            statusEl.innerText = "لم يتم العثور على نص واضح كافٍ في هذه الصورة.";
+            btn.disabled = false;
+            return;
+          }
+
+          localStorage.setItem(window.ocrCachePrefix + safeKey, cleaned);
+          statusEl.innerText = "✅ اكتملت القراءة الكاملة بنجاح!";
+          renderOcrLessonUI(resultEl, cleaned, safeKey);
+        } catch (err) {
+          console.error(err);
+          statusEl.innerText = "❌ حدث خطأ أثناء قراءة الصورة.";
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function cleanOcrText(raw) {
+        return String(raw || "")
+          .replace(/[|]/g, "I")
+          .replace(/\r/g, "")
+          .replace(/[ \t]+/g, " ")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      function splitIntoParagraphs(text) {
+        let parts = text
+          .split(/\n{2,}/)
+          .map((p) => p.replace(/\n/g, " ").trim())
+          .filter((p) => p.length > 20);
+
+        if (parts.length <= 1) {
+          const sentences = text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [
+            text,
+          ];
+          parts = [];
+          for (let i = 0; i < sentences.length; i += 3) {
+            const chunk = sentences.slice(i, i + 3).join(" ").trim();
+            if (chunk.length > 10) parts.push(chunk);
+          }
+        }
+        return parts;
+      }
+
+      function renderOcrLessonUI(container, fullText, safeKey) {
+        const paragraphs = splitIntoParagraphs(fullText);
+        const questions = buildQuestionsFromText(fullText);
+
+        const parasHtml = paragraphs
+          .map(
+            (p, i) => `
+          <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0;">
+            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">الفقرة ${i + 1} من ${paragraphs.length}</div>
+            <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.8;font-size:14px;margin-bottom:8px;">
+              ${p}
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-soft"
+                onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">
+                إظهار الترجمة
+              </button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
+            </div>
+            <div id="${safeKey}_tr_${i}" class="hidden"
+              style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;">
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+
+        const qaHtml = questions
+          .map(
+            (item, qi) => `
+          <div class="qa-item" style="margin-top:8px;">
+            <div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div>
+            <div style="margin-top:6px;">
+              <button type="button" class="btn btn-sm btn-soft"
+                onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">
+                ✅ إظهار / إخفاء الإجابة
+              </button>
+            </div>
+            <div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div>
+          </div>
+        `,
+          )
+          .join("");
+
+        container.innerHTML = `
+          <div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <strong style="color:#6b21a8;">📄 النص الكامل المستخرج من الصورة (${paragraphs.length} فقرات)</strong>
+              <button type="button" class="btn btn-sm"
+                onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">
+                🌐 ترجمة كل الفقرات
+              </button>
+            </div>
+            ${parasHtml}
+            <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
+              <strong style="color:#6b21a8;font-size:14px;">📝 أسئلة فهم شاملة مستخرجة من القطعة:</strong>
+              ${qaHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      async function toggleOcrTranslate(id, btn, text) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        if (!box.classList.contains("hidden")) {
+          box.classList.add("hidden");
+          btn.textContent = "إظهار الترجمة";
+          return;
+        }
+        box.classList.remove("hidden");
+        btn.textContent = "إخفاء الترجمة";
+        if (box.dataset.loaded === "true") return;
+
+        const cacheKey = "tr_ar_" + text.slice(0, 60);
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          box.textContent = cached;
+          box.dataset.loaded = "true";
+          return;
+        }
+
+        box.textContent = "جاري الترجمة...";
+        try {
+          const res = await fetch(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
+          );
+          const data = await res.json();
+          const tr =
+            (data && data.responseData && data.responseData.translatedText) ||
+            "تعذرت الترجمة حالياً.";
+          box.textContent = tr;
+          box.dataset.loaded = "true";
+          localStorage.setItem(cacheKey, tr);
+        } catch (e) {
+          box.textContent = "تحقق من اتصال الإنترنت لإظهار الترجمة.";
+        }
+      }
+
+      function translateAllOcr(safeKey, count) {
+        for (let i = 0; i < count; i++) {
+          const box = document.getElementById(`${safeKey}_tr_${i}`);
+          if (box && box.classList.contains("hidden")) {
+            const btn = box.previousElementSibling.querySelector("button");
+            if (btn) btn.click();
+          }
+        }
+      }
+
+      function buildQuestionsFromText(text) {
+        const sentences = (text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [])
+          .map((s) => s.trim())
+          .filter((s) => s.length > 25);
+
+        const qs = [];
+        qs.push({
+          q: "ما هي الفكرة الرئيسية للقطعة؟ (What is the main idea of the text?)",
+          a: sentences[0]
+            ? `تتحدث القطعة حول: "${sentences[0]}"`
+            : "اقرأ الفقرة الأولى لتحديد الفكرة الرئيسية للدرس.",
+        });
+
+        const words = [
+          ...new Set(text.toLowerCase().match(/\b[a-z]{6,}\b/g) || []),
+        ].slice(0, 6);
+        if (words.length >= 3) {
+          qs.push({
+            q: "استخرج من القطعة 3 كلمات جديدة أو مهمة ثم اذكر معانيها:",
+            a: `أمثلة من النص: ${words.slice(0, 5).join(" • ")}`,
+          });
+        }
+
+        sentences.slice(0, 3).forEach((s) => {
+          const longWord = (s.match(/\b[a-zA-Z]{5,}\b/g) || [])[0];
+          if (longWord) {
+            const blanked = s.replace(
+              new RegExp(`\\b${longWord}\\b`, "i"),
+              "________",
+            );
+            qs.push({
+              q: `أكمل الجملة التالية من النص: "${blanked}"`,
+              a: `الكلمة الناقصة: (${longWord})`,
+            });
+          }
+        });
+
+        if (sentences.length >= 2) {
+          qs.push({
+            q: `صح أم خطأ (True / False) حسب النص: "${sentences[1]}"`,
+            a: "صح (True) — لأن الجملة مذكورة مباشرةً في النص.",
+          });
+        }
+
+        return qs;
+      }
+    </script>
 
     <script src="g5_s1.js"></script>
     <script src="g5_s2.js"></script>
