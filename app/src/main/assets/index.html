@@ -3266,7 +3266,8 @@
             try {
               const canvas = document.createElement("canvas");
               const maxW = 1600;
-              const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+              const scale =
+                img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
               canvas.width = Math.round(img.naturalWidth * scale);
               canvas.height = Math.round(img.naturalHeight * scale);
               const ctx = canvas.getContext("2d");
@@ -3276,7 +3277,8 @@
               reject(e);
             }
           };
-          img.onerror = () => reject(new Error("تعذّر تحميل صورة الصفحة: " + url));
+          img.onerror = () =>
+            reject(new Error("تعذّر تحميل صورة الصفحة: " + url));
           img.src = new URL(url, window.location.href).href;
         });
       }
@@ -3295,7 +3297,8 @@
         }
 
         if (typeof Tesseract === "undefined") {
-          statusEl.innerText = "⚠️ تعذّر تحميل محرّك القراءة. تأكدي من الاتصال بالإنترنت.";
+          statusEl.innerText =
+            "⚠️ تعذّر تحميل محرّك القراءة. تأكدي من الاتصال بالإنترنت.";
           return;
         }
 
@@ -3312,12 +3315,15 @@
                 const pct = Math.round((m.progress || 0) * 100);
                 statusEl.innerText = `📖 جاري قراءة النص من الصورة... ${pct}%`;
               } else if (m.status === "loading language traineddata") {
-                statusEl.innerText = "⏳ جاري تحميل ملف اللغة الإنجليزية (مرة واحدة فقط)...";
+                statusEl.innerText =
+                  "⏳ جاري تحميل ملف اللغة الإنجليزية (مرة واحدة فقط)...";
               }
             },
           });
 
-          const cleaned = cleanOcrText(result && result.data ? result.data.text : "");
+          const cleaned = cleanOcrText(
+            result && result.data ? result.data.text : "",
+          );
           if (!cleaned || cleaned.length < 10) {
             statusEl.innerText = "لم يتم العثور على نص واضح كافٍ في هذه الصورة.";
             return;
@@ -3329,7 +3335,8 @@
         } catch (err) {
           console.error("OCR Error:", err);
           statusEl.innerText =
-            "❌ تعذّرت قراءة الصورة: " + (err && err.message ? err.message : "خطأ غير معروف");
+            "❌ تعذّرت قراءة الصورة: " +
+            (err && err.message ? err.message : "خطأ غير معروف");
         } finally {
           btn.disabled = false;
         }
@@ -3351,10 +3358,15 @@
           .filter((p) => p.length > 20);
 
         if (parts.length <= 1) {
-          const sentences = text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [text];
+          const sentences = text
+            .replace(/\n/g, " ")
+            .match(/[^.!?]+[.!?]+/g) || [text];
           parts = [];
           for (let i = 0; i < sentences.length; i += 3) {
-            const chunk = sentences.slice(i, i + 3).join(" ").trim();
+            const chunk = sentences
+              .slice(i, i + 3)
+              .join(" ")
+              .trim();
             if (chunk.length > 10) parts.push(chunk);
           }
         }
@@ -3472,7 +3484,9 @@
       }
 
       function buildQuestionsFromText(text) {
-        const sentences = (text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [])
+        const sentences = (
+          text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || []
+        )
           .map((s) => s.trim())
           .filter((s) => s.length > 25);
 
@@ -3484,7 +3498,9 @@
             : "اقرأ الفقرة الأولى لتحديد الفكرة الرئيسية للدرس.",
         });
 
-        const words = [...new Set(text.toLowerCase().match(/\b[a-z]{6,}\b/g) || [])].slice(0, 6);
+        const words = [
+          ...new Set(text.toLowerCase().match(/\b[a-z]{6,}\b/g) || []),
+        ].slice(0, 6);
         if (words.length >= 3) {
           qs.push({
             q: "استخرج من القطعة 3 كلمات جديدة أو مهمة ثم اذكر معانيها:",
@@ -3495,7 +3511,10 @@
         sentences.slice(0, 3).forEach((s) => {
           const longWord = (s.match(/\b[a-zA-Z]{5,}\b/g) || [])[0];
           if (longWord) {
-            const blanked = s.replace(new RegExp(`\\b${longWord}\\b`, "i"), "________");
+            const blanked = s.replace(
+              new RegExp(`\\b${longWord}\\b`, "i"),
+              "________",
+            );
             qs.push({
               q: `أكمل الجملة التالية من النص: "${blanked}"`,
               a: `الكلمة الناقصة: (${longWord})`,
