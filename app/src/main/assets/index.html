@@ -3234,12 +3234,23 @@
       else renderSavedStudents();
     </script>
 
-    <!-- مكتبة قراءة النصوص من الصور (OCR) -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
-    <!-- محرّك قراءة الصور من مستودع GitHub مباشرة (بدون canvas وبدون cacheMethod المسبب لـ Failed to fetch) -->
+    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.json (سريع وبدون أخطاء جوال) -->
     <script>
-      window.ocrCachePrefix = "ocr_img_v5_";
+      window.ocrCachePrefix = "ocr_json_v1_";
+      window._ocrDataPromise = null;
+
+      function loadOcrDatabase() {
+        if (!window._ocrDataPromise) {
+          window._ocrDataPromise = fetch("ocr_data.json?v=" + Date.now()).then(
+            (res) => {
+              if (!res.ok)
+                throw new Error("لم يتم العثور على ملف ocr_data.json بعد");
+              return res.json();
+            },
+          );
+        }
+        return window._ocrDataPromise;
+      }
 
       window.renderOcrButton = function (imgSrc, pageKey) {
         if (!imgSrc) return "";
@@ -3261,65 +3272,28 @@
         const resultEl = document.getElementById("ocr_result_" + safeKey);
         if (!statusEl || !resultEl) return;
 
-        const savedRaw = localStorage.getItem(window.ocrCachePrefix + safeKey);
-        if (savedRaw) {
-          statusEl.innerText = "✅ تم استرجاع النص المحفوظ من الصورة فوراً.";
-          renderOcrLessonUI(resultEl, savedRaw, safeKey);
-          return;
-        }
-
-        if (typeof Tesseract === "undefined") {
-          statusEl.innerText =
-            "⚠️ تعذّر تحميل محرّك القراءة. تأكدي من الاتصال بالإنترنت.";
-          return;
-        }
-
         btn.disabled = true;
-        statusEl.innerText = "⏳ جاري تشغيل قارئ النصوص...";
+        statusEl.innerText = "⏳ جاري جلب نص الصفحة...";
 
         try {
-          const source = imgSrc;
+          const db = await loadOcrDatabase();
+          const key = String(imgSrc).replace(/^\/+/, "");
+          const text = db[key];
 
-          const result = await Tesseract.recognize(source, "eng", {
-            cacheMethod: "none",
-            logger: (m) => {
-              if (m.status === "recognizing text") {
-                const pct = Math.round((m.progress || 0) * 100);
-                statusEl.innerText = `📖 جاري قراءة النص من الصورة... ${pct}%`;
-              } else if (m.status === "loading language traineddata") {
-                statusEl.innerText =
-                  "⏳ جاري تحميل ملف اللغة الإنجليزية (مرة واحدة فقط)...";
-              }
-            },
-          });
-
-          const cleaned = cleanOcrText(
-            result && result.data ? result.data.text : "",
-          );
-          if (!cleaned || cleaned.length < 10) {
-            statusEl.innerText = "لم يتم العثور على نص واضح كافٍ في هذه الصورة.";
+          if (!text || text.trim().length < 5) {
+            statusEl.innerText =
+              "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.json بعد.";
             return;
           }
 
-          localStorage.setItem(window.ocrCachePrefix + safeKey, cleaned);
-          statusEl.innerText = "✅ تمت قراءة الصورة وحفظ النص بنجاح!";
-          renderOcrLessonUI(resultEl, cleaned, safeKey);
+          statusEl.innerText = "✅ تم جلب نص الصفحة الكامل بنجاح!";
+          renderOcrLessonUI(resultEl, text, safeKey);
         } catch (err) {
-          console.error("OCR Error:", err);
-          const msg = err && err.message ? err.message : "خطأ غير معروف";
-          statusEl.innerText = "❌ تعذّرت قراءة الصورة: " + msg;
+          statusEl.innerText =
+            "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
         } finally {
           btn.disabled = false;
         }
-      }
-
-      function cleanOcrText(raw) {
-        return String(raw || "")
-          .replace(/[|]/g, "I")
-          .replace(/\r/g, "")
-          .replace(/[ \t]+/g, " ")
-          .replace(/\n{3,}/g, "\n\n")
-          .trim();
       }
 
       function splitIntoParagraphs(text) {
@@ -3329,15 +3303,12 @@
           .filter((p) => p.length > 20);
 
         if (parts.length <= 1) {
-          const sentences = text
-            .replace(/\n/g, " ")
-            .match(/[^.!?]+[.!?]+/g) || [text];
+          const sentences = text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [
+            text,
+          ];
           parts = [];
           for (let i = 0; i < sentences.length; i += 3) {
-            const chunk = sentences
-              .slice(i, i + 3)
-              .join(" ")
-              .trim();
+            const chunk = sentences.slice(i, i + 3).join(" ").trim();
             if (chunk.length > 10) parts.push(chunk);
           }
         }
