@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - "pages_*/**"
+      - "app/pages_*/**"
       - "extract_ocr.py"
+      - "app/extract_ocr.py"
   workflow_dispatch:
 
 permissions:
@@ -29,11 +31,11 @@ jobs:
           pip install pillow pytesseract
 
       - name: Run OCR script
-        run: python extract_ocr.py
+        run: python app/extract_ocr.py
 
       - name: Commit ocr_data.json if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ocr_data.json
+          git add ocr_data.json app/ocr_data.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Update ocr_data.json automatically" && git push)
