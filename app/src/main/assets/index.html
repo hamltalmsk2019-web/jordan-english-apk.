@@ -1,931 +1,1713 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>منهاج الإنجليزية التفاعلي – عائشة الحريري</title>
-  <style>
-    :root {
-      --bg: #fdf7fc;
-      --surface: #ffffff;
-      --surface-soft: #f7eefb;
-      --primary: #8b5cf6;
-      --primary-dark: #6d28d9;
-      --accent: #ec4899;
-      --accent-soft: #fce7f3;
-      --text: #2e1f3d;
-      --muted: #6b5b7b;
-      --border: #eadcf5;
-      --success: #10b981;
-      --success-bg: #ecfdf5;
-      --danger: #ef4444;
-      --danger-bg: #fef2f2;
-      --warn: #f59e0b;
-      --warn-bg: #fef3c7;
-      --shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
-      --radius: 18px;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>منهاج الإنجليزية التفاعلي – عائشة الحريري</title>
+    <style>
+      :root {
+        --bg: #fdf7fc;
+        --surface: #ffffff;
+        --surface-soft: #f7eefb;
+        --primary: #8b5cf6;
+        --primary-dark: #6d28d9;
+        --accent: #ec4899;
+        --accent-soft: #fce7f3;
+        --text: #2e1f3d;
+        --muted: #6b5b7b;
+        --border: #eadcf5;
+        --success: #10b981;
+        --success-bg: #ecfdf5;
+        --danger: #ef4444;
+        --danger-bg: #fef2f2;
+        --warn: #f59e0b;
+        --warn-bg: #fef3c7;
+        --shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
+        --radius: 18px;
+      }
 
-    body.dark {
-      --bg: #161020;
-      --surface: #221930;
-      --surface-soft: #2e2240;
-      --text: #f6effb;
-      --muted: #c2b2d6;
-      --border: #3d2f54;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+      body.dark {
+        --bg: #161020;
+        --surface: #221930;
+        --surface-soft: #2e2240;
+        --text: #f6effb;
+        --muted: #c2b2d6;
+        --border: #3d2f54;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg), #f4eafa 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 24px;
-    }
-    body.dark { background: var(--bg); }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+        background: linear-gradient(180deg, var(--bg), #f4eafa 100%);
+        color: var(--text);
+        min-height: 100vh;
+        padding-bottom: 24px;
+      }
+      body.dark {
+        background: var(--bg);
+      }
 
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; padding: 12px 16px;
-      box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: rgba(255,255,255,0.22);
-      display: grid; place-items: center; padding: 6px;
-    }
-    .brand h1 { margin: 0; font-size: 16px; line-height: 1.25; }
-    .brand small { opacity: 0.92; font-size: 11px; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        padding: 12px 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.22);
+        display: grid;
+        place-items: center;
+        padding: 6px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+      .brand small {
+        opacity: 0.92;
+        font-size: 11px;
+      }
 
-    .header-stats { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .pill {
-      background: rgba(255,255,255,0.22); color: #fff;
-      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
-    }
-    .hdr-btn {
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.18); color: #fff;
-      border-radius: 12px; padding: 6px 10px; font-size: 13px; cursor: pointer; font-weight: 700;
-    }
+      .header-stats {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .hdr-btn {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        border-radius: 12px;
+        padding: 6px 10px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 700;
+      }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 14px;
+      }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
-    }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
 
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .between { justify-content: space-between; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    .grid-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+      }
+      .grid-games {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 8px;
+      }
 
-    select, input[type="text"], input[type="number"] {
-      background: var(--surface-soft); color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 12px; font-size: 14px; font-family: inherit; outline: none; width: 100%;
-    }
-    select:focus, input:focus { border-color: var(--primary); }
+      select,
+      input[type="text"],
+      input[type="number"] {
+        background: var(--surface-soft);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 9px 12px;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        width: 100%;
+      }
+      select:focus,
+      input:focus {
+        border-color: var(--primary);
+      }
 
-    .btn {
-      border: none; border-radius: 12px; padding: 9px 14px;
-      font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
-      display: inline-flex; align-items: center; gap: 6px; transition: transform 0.12s;
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn-soft { background: var(--surface-soft); color: var(--primary-dark); border: 1px solid var(--border); }
-    body.dark .btn-soft { color: #e9d5ff; }
-    .btn-ok { background: var(--success); }
-    .btn-danger { background: var(--danger); }
-    .btn-warn { background: var(--warn); color: #2e1f3d; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+      .btn {
+        border: none;
+        border-radius: 12px;
+        padding: 9px 14px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.12s;
+      }
+      .btn:active {
+        transform: scale(0.96);
+      }
+      .btn-soft {
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+        border: 1px solid var(--border);
+      }
+      body.dark .btn-soft {
+        color: #e9d5ff;
+      }
+      .btn-ok {
+        background: var(--success);
+      }
+      .btn-danger {
+        background: var(--danger);
+      }
+      .btn-warn {
+        background: var(--warn);
+        color: #2e1f3d;
+      }
+      .btn-sm {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
 
-    #cheerToast {
-      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) scale(0.8);
-      background: linear-gradient(135deg, #10b981, #8b5cf6);
-      color: #fff; padding: 12px 22px; border-radius: 999px;
-      font-size: 16px; font-weight: 800; z-index: 200;
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.35);
-      opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(.18,.89,.32,1.28);
-      white-space: nowrap;
-    }
-    #cheerToast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+      #cheerToast {
+        position: fixed;
+        top: 76px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.8);
+        background: linear-gradient(135deg, #10b981, #8b5cf6);
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 800;
+        z-index: 200;
+        box-shadow: 0 12px 30px rgba(139, 92, 246, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        white-space: nowrap;
+      }
+      #cheerToast.show {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
 
-    /* Reem & Rami Banner (Strictly NO facial features / NO eyes) */
-    .companions {
-      display: flex; align-items: center; gap: 12px;
-      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px 14px; margin-bottom: 14px;
-    }
-    body.dark .companions { background: linear-gradient(135deg, #2c1e42, #3c1f37); }
-    .avatars { display: flex; gap: 6px; flex-shrink: 0; }
-    .avatar-box {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #fff; border: 2px solid #e9d5ff;
-      display: grid; place-items: center; cursor: pointer; overflow: hidden;
-    }
-    .speech-bubble { font-size: 13.5px; line-height: 1.5; flex: 1; }
-    .speech-bubble strong { color: var(--primary-dark); }
-    body.dark .speech-bubble strong { color: #d8b4fe; }
+      /* Reem & Rami Banner (Strictly NO facial features / NO eyes) */
+      .companions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+      body.dark .companions {
+        background: linear-gradient(135deg, #2c1e42, #3c1f37);
+      }
+      .avatars {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .avatar-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #e9d5ff;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .speech-bubble {
+        font-size: 13.5px;
+        line-height: 1.5;
+        flex: 1;
+      }
+      .speech-bubble strong {
+        color: var(--primary-dark);
+      }
+      body.dark .speech-bubble strong {
+        color: #d8b4fe;
+      }
 
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      white-space: nowrap; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted);
-      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; border-color: transparent; box-shadow: var(--shadow);
-    }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        white-space: nowrap;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: var(--shadow);
+      }
 
-    .progress-bar {
-      width: 100%; height: 10px; border-radius: 999px;
-      background: var(--surface-soft); overflow: hidden; border: 1px solid var(--border); margin-top: 6px;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.35s ease; }
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-top: 6px;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        transition: width 0.35s ease;
+      }
 
-    .unit-card {
-      border: 1px solid var(--border); background: var(--surface-soft);
-      border-radius: 16px; padding: 14px; cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .unit-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .unit-card.locked { opacity: 0.88; background: linear-gradient(135deg, var(--surface-soft), #f3e8ff); }
+      .unit-card {
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        border-radius: 16px;
+        padding: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          border-color 0.15s;
+      }
+      .unit-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary);
+      }
+      .unit-card.locked {
+        opacity: 0.88;
+        background: linear-gradient(135deg, var(--surface-soft), #f3e8ff);
+      }
 
-    .lesson-box {
-      border: 1px solid var(--border); border-radius: 16px; padding: 12px;
-      margin-bottom: 12px; background: var(--surface-soft);
-    }
-    .page-chip {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 13px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .page-chip.done { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+      .lesson-box {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+        margin-bottom: 12px;
+        background: var(--surface-soft);
+      }
+      .page-chip {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 9px 12px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .page-chip.done {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: #065f46;
+      }
 
-    .barcode-bar {
-      background: linear-gradient(135deg, #ede9fe, #fce7f3);
-      border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
-    }
-    body.dark .barcode-bar { background: rgba(139, 92, 246, 0.18); }
+      .barcode-bar {
+        background: linear-gradient(135deg, #ede9fe, #fce7f3);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      body.dark .barcode-bar {
+        background: rgba(139, 92, 246, 0.18);
+      }
 
-    .page-img {
-      width: 100%; max-height: 520px; object-fit: contain;
-      border-radius: 14px; border: 1px solid var(--border); background: #fff; margin-bottom: 12px;
-    }
+      .page-img {
+        width: 100%;
+        max-height: 520px;
+        object-fit: contain;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: #fff;
+        margin-bottom: 12px;
+      }
 
-    .lens-word {
-      background: var(--accent-soft); color: #9d174d;
-      padding: 0 5px; border-radius: 6px; font-weight: 700; cursor: pointer; display: inline-block;
-    }
-    body.dark .lens-word { background: rgba(236, 72, 153, 0.28); color: #fbcfe8; }
+      .lens-word {
+        background: var(--accent-soft);
+        color: #9d174d;
+        padding: 0 5px;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-block;
+      }
+      body.dark .lens-word {
+        background: rgba(236, 72, 153, 0.28);
+        color: #fbcfe8;
+      }
 
-    .en-text { direction: ltr; text-align: left; font-size: 15.5px; line-height: 1.7; font-weight: 600; }
-    .ar-text { font-size: 14px; color: var(--muted); margin-top: 4px; }
+      .en-text {
+        direction: ltr;
+        text-align: left;
+        font-size: 15.5px;
+        line-height: 1.7;
+        font-weight: 600;
+      }
+      .ar-text {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
 
-    .item-box {
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-      margin-bottom: 10px; background: var(--surface-soft);
-    }
-    .drill-box {
-      border: 2px dashed var(--primary); border-radius: 14px; padding: 14px;
-      margin: 14px 0; background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(236,72,153,0.06));
-    }
-    .answer-box {
-      margin-top: 8px; padding: 9px 11px; border-radius: 10px;
-      background: var(--success-bg); color: #065f46; font-size: 13.5px; display: none;
-    }
-    .answer-box.show { display: block; }
-    .tip-box {
-      margin-top: 6px; padding: 8px 10px; border-radius: 10px;
-      background: var(--warn-bg); color: #78350f; font-size: 13px; display: none;
-    }
-    .tip-box.show { display: block; }
+      .item-box {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: var(--surface-soft);
+      }
+      .drill-box {
+        border: 2px dashed var(--primary);
+        border-radius: 14px;
+        padding: 14px;
+        margin: 14px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.06),
+          rgba(236, 72, 153, 0.06)
+        );
+      }
+      .answer-box {
+        margin-top: 8px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--success-bg);
+        color: #065f46;
+        font-size: 13.5px;
+        display: none;
+      }
+      .answer-box.show {
+        display: block;
+      }
+      .tip-box {
+        margin-top: 6px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--warn-bg);
+        color: #78350f;
+        font-size: 13px;
+        display: none;
+      }
+      .tip-box.show {
+        display: block;
+      }
 
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: var(--accent-soft); color: #9d174d;
-    }
-    .badge-free { background: var(--success-bg); color: #065f46; }
-    .badge-pro { background: #fef3c7; color: #92400e; }
+      .badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--accent-soft);
+        color: #9d174d;
+      }
+      .badge-free {
+        background: var(--success-bg);
+        color: #065f46;
+      }
+      .badge-pro {
+        background: #fef3c7;
+        color: #92400e;
+      }
 
-    .opt-btn {
-      width: 100%; text-align: right; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); padding: 10px 12px;
-      border-radius: 12px; margin-top: 6px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
-    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+      .opt-btn {
+        width: 100%;
+        text-align: right;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-top: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .opt-btn.correct {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: #065f46;
+      }
+      .opt-btn.wrong {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+        color: #991b1b;
+      }
 
-    .word-chip {
-      border: 1px solid var(--primary); background: var(--surface); color: var(--primary-dark);
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; cursor: pointer; direction: ltr;
-    }
-    .build-zone {
-      min-height: 46px; border: 2px dashed var(--border); border-radius: 12px;
-      padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; margin: 8px 0;
-    }
+      .word-chip {
+        border: 1px solid var(--primary);
+        background: var(--surface);
+        color: var(--primary-dark);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        cursor: pointer;
+        direction: ltr;
+      }
+      .build-zone {
+        min-height: 46px;
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        direction: ltr;
+        margin: 8px 0;
+      }
 
-    .leader-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px; border-radius: 14px; border: 1px solid var(--border);
-      background: var(--surface-soft); margin-bottom: 8px;
-    }
-    .leader-row.me { border: 2px solid var(--primary); background: linear-gradient(135deg, #f3e8ff, #fce7f3); }
-    body.dark .leader-row.me { background: rgba(139, 92, 246, 0.25); }
-    .rank-num { font-size: 20px; width: 34px; text-align: center; font-weight: 800; }
+      .leader-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        margin-bottom: 8px;
+      }
+      .leader-row.me {
+        border: 2px solid var(--primary);
+        background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      }
+      body.dark .leader-row.me {
+        background: rgba(139, 92, 246, 0.25);
+      }
+      .rank-num {
+        font-size: 20px;
+        width: 34px;
+        text-align: center;
+        font-weight: 800;
+      }
 
-    .stat-card {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; text-align: center;
-    }
-    .stat-num { font-size: 24px; font-weight: 800; color: var(--primary-dark); }
-    body.dark .stat-num { color: #d8b4fe; }
+      .stat-card {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary-dark);
+      }
+      body.dark .stat-num {
+        color: #d8b4fe;
+      }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(22, 16, 32, 0.58);
-      display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      width: 100%; max-width: 400px; background: var(--surface);
-      border-radius: 20px; padding: 18px; border: 1px solid var(--border);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
-    }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(22, 16, 32, 0.58);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 120;
+        padding: 16px;
+      }
+      .modal-backdrop.show {
+        display: flex;
+      }
+      .modal {
+        width: 100%;
+        max-width: 400px;
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      }
 
-    .cert-box {
-      border: 3px double var(--primary); border-radius: 18px; padding: 24px;
-      text-align: center; background: linear-gradient(180deg, #fff, #faf5ff); color: #2e1f3d;
-    }
+      .cert-box {
+        border: 3px double var(--primary);
+        border-radius: 18px;
+        padding: 24px;
+        text-align: center;
+        background: linear-gradient(180deg, #fff, #faf5ff);
+        color: #2e1f3d;
+      }
 
-    footer {
-      text-align: center; padding: 18px 14px; font-size: 13px;
-      color: var(--muted); font-weight: 700;
-    }
-    footer strong { color: var(--primary-dark); }
-    body.dark footer strong { color: #d8b4fe; }
+      footer {
+        text-align: center;
+        padding: 18px 14px;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      footer strong {
+        color: var(--primary-dark);
+      }
+      body.dark footer strong {
+        color: #d8b4fe;
+      }
 
-    @media print {
-      header, .tabs, .companions, .no-print, #topControls, footer, #cheerToast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0; }
-      .card { box-shadow: none !important; border: 1px solid #ddd !important; }
-    }
-  </style>
-</head>
-<body>
+      @media print {
+        header,
+        .tabs,
+        .companions,
+        .no-print,
+        #topControls,
+        footer,
+        #cheerToast {
+          display: none !important;
+        }
+        body {
+          background: #fff !important;
+          color: #000 !important;
+          padding: 0;
+        }
+        .card {
+          box-shadow: none !important;
+          border: 1px solid #ddd !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cheerToast"></div>
 
-  <div id="cheerToast"></div>
-
-  <header>
-    <div class="brand">
-      <div class="brand-icon" aria-label="شعار التطبيق">
-        <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
-          <path d="M8 15C13.5 13 19 14.5 24 18C29 14.5 34.5 13 40 15V34C34.5 32 29 33.5 24 37C19 33.5 13.5 32 8 34V15Z" fill="#FFFFFF"/>
-          <path d="M24 18V37" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M24 6L25.8 10.2L30 12L25.8 13.8L24 18L22.2 13.8L18 12L22.2 10.2L24 6Z" fill="#fde047"/>
-        </svg>
-      </div>
-      <div>
-        <h1>منهاج الإنجليزية التفاعلي</h1>
-        <small>إعداد وتطوير: عائشة الحريري</small>
-      </div>
-    </div>
-    <div class="header-stats">
-      <span class="pill" id="scorePill">⭐ 0</span>
-      <span class="pill" id="streakPill">🔥 0</span>
-      <button class="hdr-btn" onclick="switchTab('settings')" title="الإعدادات">⚙️</button>
-      <button class="hdr-btn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌓</button>
-    </div>
-  </header>
-
-  <div class="container">
-    <!-- Top Controls -->
-    <div class="card" id="topControls">
-      <div class="grid-3">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-label="شعار التطبيق">
+          <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
+            <path
+              d="M8 15C13.5 13 19 14.5 24 18C29 14.5 34.5 13 40 15V34C34.5 32 29 33.5 24 37C19 33.5 13.5 32 8 34V15Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M24 18V37"
+              stroke="#8b5cf6"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M24 6L25.8 10.2L30 12L25.8 13.8L24 18L22.2 13.8L18 12L22.2 10.2L24 6Z"
+              fill="#fde047"
+            />
+          </svg>
+        </div>
         <div>
-          <label style="font-size:12px;color:var(--muted);font-weight:700;">الطالب الحالي (بدون كلمة مرور)</label>
-          <div class="row" style="flex-wrap:nowrap;margin-top:4px;">
-            <select id="studentSelect" onchange="switchStudent(this.value)"></select>
-            <button class="btn btn-sm" onclick="addStudentPrompt()" title="إضافة طالب جديد">➕</button>
+          <h1>منهاج الإنجليزية التفاعلي</h1>
+          <small>إعداد وتطوير: عائشة الحريري</small>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span class="pill" id="scorePill">⭐ 0</span>
+        <span class="pill" id="streakPill">🔥 0</span>
+        <button
+          class="hdr-btn"
+          onclick="switchTab('settings')"
+          title="الإعدادات"
+        >
+          ⚙️
+        </button>
+        <button
+          class="hdr-btn"
+          onclick="toggleTheme()"
+          title="الوضع الليلي/النهاري"
+        >
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Top Controls -->
+      <div class="card" id="topControls">
+        <div class="grid-3">
+          <div>
+            <label
+              style="font-size: 12px; color: var(--muted); font-weight: 700"
+              >الطالب الحالي (بدون كلمة مرور)</label
+            >
+            <div class="row" style="flex-wrap: nowrap; margin-top: 4px">
+              <select
+                id="studentSelect"
+                onchange="switchStudent(this.value)"
+              ></select>
+              <button
+                class="btn btn-sm"
+                onclick="addStudentPrompt()"
+                title="إضافة طالب جديد"
+              >
+                ➕
+              </button>
+            </div>
+          </div>
+          <div>
+            <label
+              style="font-size: 12px; color: var(--muted); font-weight: 700"
+              >الصف والفصل</label
+            >
+            <select
+              id="gradeSelect"
+              style="margin-top: 4px"
+              onchange="onGradeChange()"
+            >
+              <option value="g5_s1">الصف الخامس – الفصل 1</option>
+              <option value="g5_s2">الصف الخامس – الفصل 2</option>
+              <option value="g6_s1">الصف السادس – الفصل 1</option>
+              <option value="g6_s2">الصف السادس – الفصل 2</option>
+              <option value="g7_s1">الصف السابع – الفصل 1</option>
+              <option value="g7_s2">الصف السابع – الفصل 2</option>
+            </select>
+          </div>
+          <div>
+            <label
+              style="font-size: 12px; color: var(--muted); font-weight: 700"
+              >سرعة النطق</label
+            >
+            <select
+              id="speedSelect"
+              style="margin-top: 4px"
+              onchange="
+                STATE.rate = parseFloat(this.value);
+                localStorage.setItem('eng_rate', this.value);
+              "
+            >
+              <option value="0.95">عادي (بريطاني)</option>
+              <option value="0.7">بطيء (للتدريب)</option>
+              <option value="1.1">سريع</option>
+            </select>
           </div>
         </div>
-        <div>
-          <label style="font-size:12px;color:var(--muted);font-weight:700;">الصف والفصل</label>
-          <select id="gradeSelect" style="margin-top:4px;" onchange="onGradeChange()">
-            <option value="g5_s1">الصف الخامس – الفصل 1</option>
-            <option value="g5_s2">الصف الخامس – الفصل 2</option>
-            <option value="g6_s1">الصف السادس – الفصل 1</option>
-            <option value="g6_s2">الصف السادس – الفصل 2</option>
-            <option value="g7_s1">الصف السابع – الفصل 1</option>
-            <option value="g7_s2">الصف السابع – الفصل 2</option>
-          </select>
+        <div class="row between" style="font-size: 12px; margin-top: 10px">
+          <span id="progressLabel">نسبة إنجاز الوحدة: 0%</span>
+          <span id="planBadge" class="badge badge-free">النسخة: مجانية</span>
         </div>
-        <div>
-          <label style="font-size:12px;color:var(--muted);font-weight:700;">سرعة النطق</label>
-          <select id="speedSelect" style="margin-top:4px;" onchange="STATE.rate=parseFloat(this.value);localStorage.setItem('eng_rate',this.value);">
-            <option value="0.95">عادي (بريطاني)</option>
-            <option value="0.7">بطيء (للتدريب)</option>
-            <option value="1.1">سريع</option>
-          </select>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
         </div>
       </div>
-      <div class="row between" style="font-size:12px;margin-top:10px;">
-        <span id="progressLabel">نسبة إنجاز الوحدة: 0%</span>
-        <span id="planBadge" class="badge badge-free">النسخة: مجانية</span>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-    </div>
 
-    <!-- Reem & Rami (Strictly NO facial features / NO eyes) -->
-    <div class="companions">
-      <div class="avatars">
-        <div class="avatar-box" onclick="cheer('ريم')" title="ريم">
-          <svg viewBox="0 0 64 64" width="44" height="44" aria-label="ريم">
-            <circle cx="32" cy="24" r="16" fill="#d8b4fe"/>
-            <ellipse cx="32" cy="25" rx="10" ry="11" fill="#fde2d2"/>
-            <path d="M12 62 C14 42, 50 42, 52 62 Z" fill="#ec4899"/>
-          </svg>
+      <!-- Reem & Rami (Strictly NO facial features / NO eyes) -->
+      <div class="companions">
+        <div class="avatars">
+          <div class="avatar-box" onclick="cheer('ريم')" title="ريم">
+            <svg viewBox="0 0 64 64" width="44" height="44" aria-label="ريم">
+              <circle cx="32" cy="24" r="16" fill="#d8b4fe" />
+              <ellipse cx="32" cy="25" rx="10" ry="11" fill="#fde2d2" />
+              <path d="M12 62 C14 42, 50 42, 52 62 Z" fill="#ec4899" />
+            </svg>
+          </div>
+          <div class="avatar-box" onclick="cheer('رامي')" title="رامي">
+            <svg viewBox="0 0 64 64" width="44" height="44" aria-label="رامي">
+              <path
+                d="M20 22 C20 10, 44 10, 44 22 C44 18, 20 18, 20 22 Z"
+                fill="#6d28d9"
+              />
+              <ellipse cx="32" cy="25" rx="10" ry="11" fill="#fbd7c2" />
+              <path d="M12 62 C14 42, 50 42, 52 62 Z" fill="#8b5cf6" />
+            </svg>
+          </div>
         </div>
-        <div class="avatar-box" onclick="cheer('رامي')" title="رامي">
-          <svg viewBox="0 0 64 64" width="44" height="44" aria-label="رامي">
-            <path d="M20 22 C20 10, 44 10, 44 22 C44 18, 20 18, 20 22 Z" fill="#6d28d9"/>
-            <ellipse cx="32" cy="25" rx="10" ry="11" fill="#fbd7c2"/>
-            <path d="M12 62 C14 42, 50 42, 52 62 Z" fill="#8b5cf6"/>
-          </svg>
+        <div class="speech-bubble" id="companionMsg">
+          <strong>ريم ورامي:</strong> أهلاً بك! الأسئلة الآن متجددة ولا محدودة في
+          كل الأقسام. جرّب مهاراتك وتصدّر لوحة الشرف!
+        </div>
+        <button
+          class="btn btn-soft btn-sm no-print"
+          onclick="speakText('Welcome! You are doing an amazing job today!')"
+        >
+          🔊
+        </button>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <div class="tabs" id="mainTabs">
+        <button
+          class="tab active"
+          data-tab="books"
+          onclick="switchTab('books')"
+        >
+          📚 الوحدات
+        </button>
+        <button class="tab" data-tab="unit" onclick="switchTab('unit')">
+          🗂️ الدروس والصفحات
+        </button>
+        <button class="tab" data-tab="page" onclick="switchTab('page')">
+          📖 الصفحة التفاعلية
+        </button>
+        <button class="tab" data-tab="vocab" onclick="switchTab('vocab')">
+          🔤 المعاني
+        </button>
+        <button class="tab" data-tab="grammar" onclick="switchTab('grammar')">
+          🧠 القواعد
+        </button>
+        <button class="tab" data-tab="games" onclick="switchTab('games')">
+          🎮 20 لعبة
+        </button>
+        <button class="tab" data-tab="quiz" onclick="switchTab('quiz')">
+          📝 اختبار متجدد
+        </button>
+        <button class="tab" data-tab="honor" onclick="switchTab('honor')">
+          🏅 لوحة الشرف
+        </button>
+        <button
+          class="tab"
+          data-tab="worksheet"
+          onclick="switchTab('worksheet')"
+        >
+          📄 ورقة عمل
+        </button>
+        <button class="tab" data-tab="mistakes" onclick="switchTab('mistakes')">
+          📓 دفتر الأخطاء
+        </button>
+        <button class="tab" data-tab="cert" onclick="switchTab('cert')">
+          🏆 شهادة إنجاز
+        </button>
+        <button class="tab" data-tab="settings" onclick="switchTab('settings')">
+          ⚙️ الإعدادات
+        </button>
+      </div>
+
+      <div id="viewArea"></div>
+    </div>
+
+    <footer>
+      جميع الحقوق محفوظة &copy; 2026 | إعداد وتطوير:
+      <strong>عائشة الحريري</strong>
+    </footer>
+
+    <!-- Smart Lens Modal -->
+    <div
+      class="modal-backdrop"
+      id="lensModal"
+      onclick="if (event.target === this) closeLens();"
+    >
+      <div class="modal">
+        <div class="row between" style="margin-bottom: 8px">
+          <span class="badge">✨ العدسة الذكية</span>
+          <button class="btn btn-soft btn-sm" onclick="closeLens()">
+            إغلاق
+          </button>
+        </div>
+        <div
+          class="en-text"
+          id="lensEn"
+          style="font-size: 24px; color: var(--primary-dark)"
+        ></div>
+        <div
+          id="lensPh"
+          style="
+            font-size: 13px;
+            color: var(--muted);
+            direction: ltr;
+            text-align: left;
+          "
+        ></div>
+        <div
+          id="lensAr"
+          style="font-size: 20px; font-weight: 800; margin: 8px 0"
+        ></div>
+        <div
+          id="lensEx"
+          class="en-text"
+          style="
+            font-size: 13.5px;
+            background: var(--surface-soft);
+            padding: 10px;
+            border-radius: 10px;
+          "
+        ></div>
+        <div class="row" style="margin-top: 12px">
+          <button class="btn" id="lensSpeak">🔊 استماع</button>
+          <button class="btn btn-soft" id="lensSlow">🐢 بطيء</button>
         </div>
       </div>
-      <div class="speech-bubble" id="companionMsg">
-        <strong>ريم ورامي:</strong> أهلاً بك! الأسئلة الآن متجددة ولا محدودة في كل الأقسام. جرّب مهاراتك وتصدّر لوحة الشرف!
-      </div>
-      <button class="btn btn-soft btn-sm no-print" onclick="speakText('Welcome! You are doing an amazing job today!')">🔊</button>
     </div>
 
-    <!-- Main Navigation Tabs -->
-    <div class="tabs" id="mainTabs">
-      <button class="tab active" data-tab="books" onclick="switchTab('books')">📚 الوحدات</button>
-      <button class="tab" data-tab="unit" onclick="switchTab('unit')">🗂️ الدروس والصفحات</button>
-      <button class="tab" data-tab="page" onclick="switchTab('page')">📖 الصفحة التفاعلية</button>
-      <button class="tab" data-tab="vocab" onclick="switchTab('vocab')">🔤 المعاني</button>
-      <button class="tab" data-tab="grammar" onclick="switchTab('grammar')">🧠 القواعد</button>
-      <button class="tab" data-tab="games" onclick="switchTab('games')">🎮 20 لعبة</button>
-      <button class="tab" data-tab="quiz" onclick="switchTab('quiz')">📝 اختبار متجدد</button>
-      <button class="tab" data-tab="honor" onclick="switchTab('honor')">🏅 لوحة الشرف</button>
-      <button class="tab" data-tab="worksheet" onclick="switchTab('worksheet')">📄 ورقة عمل</button>
-      <button class="tab" data-tab="mistakes" onclick="switchTab('mistakes')">📓 دفتر الأخطاء</button>
-      <button class="tab" data-tab="cert" onclick="switchTab('cert')">🏆 شهادة إنجاز</button>
-      <button class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ الإعدادات</button>
+    <!-- Paywall Modal -->
+    <div
+      class="modal-backdrop"
+      id="paywallModal"
+      onclick="if (event.target === this) closePaywall();"
+    >
+      <div class="modal" style="text-align: center">
+        <div style="font-size: 40px; margin-bottom: 6px">🔒</div>
+        <h2 style="margin: 0 0 6px; color: var(--primary-dark)">
+          هذه الوحدة ضمن النسخة الكاملة
+        </h2>
+        <p style="font-size: 13.5px; color: var(--muted); line-height: 1.6">
+          الوحدة الأولى مجانية بالكامل لتجربة التطبيق. لفتح
+          <strong>جميع الوحدات والدروس والألعاب والشهادات</strong> لكل الصفوف،
+          أدخل كود التفعيل أو تواصل معنا للاشتراك.
+        </p>
+        <input
+          type="text"
+          id="activationInput"
+          placeholder="أدخل كود التفعيل هنا..."
+          style="text-align: center; margin: 8px 0; direction: ltr"
+        />
+        <div
+          id="activationMsg"
+          style="font-size: 12.5px; font-weight: 700; margin-bottom: 8px"
+        ></div>
+        <div class="row" style="justify-content: center">
+          <button
+            class="btn"
+            onclick="activatePro('activationInput', 'activationMsg')"
+          >
+            🔓 تفعيل الكود
+          </button>
+          <button class="btn btn-ok" onclick="openWhatsApp()">
+            💬 اشتراك عبر واتساب
+          </button>
+        </div>
+        <button
+          class="btn btn-soft btn-sm"
+          style="margin-top: 12px"
+          onclick="closePaywall()"
+        >
+          إغلاق
+        </button>
+      </div>
     </div>
 
-    <div id="viewArea"></div>
-  </div>
+    <!-- Curriculum Data Files -->
+    <script>
+      window.CURRICULUM = window.CURRICULUM || {};
+    </script>
+    <script src="g5_s1.js"></script>
+    <script src="g5_s2.js"></script>
+    <script src="g6_s1.js"></script>
+    <script src="g6_s2.js"></script>
+    <script src="g7_s1.js"></script>
+    <script src="g7_s2.js"></script>
 
-  <footer>
-    جميع الحقوق محفوظة &copy; 2026 | إعداد وتطوير: <strong>عائشة الحريري</strong>
-  </footer>
+    <script>
+      const OWNER = {
+        name: "عائشة الحريري",
+        freeUnitsCount: 1,
+        unlockCodes: ["AISHA2026", "PRO2026", "VIP2026"],
+        whatsappNumber: "962700000000",
+      };
 
-  <!-- Smart Lens Modal -->
-  <div class="modal-backdrop" id="lensModal" onclick="if(event.target===this) closeLens()">
-    <div class="modal">
-      <div class="row between" style="margin-bottom:8px;">
-        <span class="badge">✨ العدسة الذكية</span>
-        <button class="btn btn-soft btn-sm" onclick="closeLens()">إغلاق</button>
-      </div>
-      <div class="en-text" id="lensEn" style="font-size:24px;color:var(--primary-dark);"></div>
-      <div id="lensPh" style="font-size:13px;color:var(--muted);direction:ltr;text-align:left;"></div>
-      <div id="lensAr" style="font-size:20px;font-weight:800;margin:8px 0;"></div>
-      <div id="lensEx" class="en-text" style="font-size:13.5px;background:var(--surface-soft);padding:10px;border-radius:10px;"></div>
-      <div class="row" style="margin-top:12px;">
-        <button class="btn" id="lensSpeak">🔊 استماع</button>
-        <button class="btn btn-soft" id="lensSlow">🐢 بطيء</button>
-      </div>
-    </div>
-  </div>
+      const CHEER_PHRASES = [
+        "🎉 رائع جداً! إجابة بطولية!",
+        "🌟 ممتاز! أنت عبقري اليوم!",
+        "🔥 مذهل! واصل هذا التألق!",
+        "👏 أحسنت! خطوة رائعة نحو التفوق!",
+        "✨ إجابة ذهبية! فخورون بك!",
+        "🚀 انطلاقة صاروخية! أحسنت يا بطل!",
+      ];
 
-  <!-- Paywall Modal -->
-  <div class="modal-backdrop" id="paywallModal" onclick="if(event.target===this) closePaywall()">
-    <div class="modal" style="text-align:center;">
-      <div style="font-size:40px;margin-bottom:6px;">🔒</div>
-      <h2 style="margin:0 0 6px;color:var(--primary-dark);">هذه الوحدة ضمن النسخة الكاملة</h2>
-      <p style="font-size:13.5px;color:var(--muted);line-height:1.6;">
-        الوحدة الأولى مجانية بالكامل لتجربة التطبيق. لفتح <strong>جميع الوحدات والدروس والألعاب والشهادات</strong> لكل الصفوف، أدخل كود التفعيل أو تواصل معنا للاشتراك.
-      </p>
-      <input type="text" id="activationInput" placeholder="أدخل كود التفعيل هنا..." style="text-align:center;margin:8px 0;direction:ltr;" />
-      <div id="activationMsg" style="font-size:12.5px;font-weight:700;margin-bottom:8px;"></div>
-      <div class="row" style="justify-content:center;">
-        <button class="btn" onclick="activatePro('activationInput','activationMsg')">🔓 تفعيل الكود</button>
-        <button class="btn btn-ok" onclick="openWhatsApp()">💬 اشتراك عبر واتساب</button>
-      </div>
-      <button class="btn btn-soft btn-sm" style="margin-top:12px;" onclick="closePaywall()">إغلاق</button>
-    </div>
-  </div>
-
-  <!-- Curriculum Data Files -->
-  <script>window.CURRICULUM = window.CURRICULUM || {};</script>
-  <script src="g5_s1.js"></script>
-  <script src="g5_s2.js"></script>
-  <script src="g6_s1.js"></script>
-  <script src="g6_s2.js"></script>
-  <script src="g7_s1.js"></script>
-  <script src="g7_s2.js"></script>
-
-  <script>
-    const OWNER = {
-      name: "عائشة الحريري",
-      freeUnitsCount: 1,
-      unlockCodes: ["AISHA2026", "PRO2026", "VIP2026"],
-      whatsappNumber: "962700000000"
-    };
-
-    const CHEER_PHRASES = [
-      "🎉 رائع جداً! إجابة بطولية!",
-      "🌟 ممتاز! أنت عبقري اليوم!",
-      "🔥 مذهل! واصل هذا التألق!",
-      "👏 أحسنت! خطوة رائعة نحو التفوق!",
-      "✨ إجابة ذهبية! فخورون بك!",
-      "🚀 انطلاقة صاروخية! أحسنت يا بطل!"
-    ];
-
-    function loadProfiles() {
-      const saved = JSON.parse(localStorage.getItem('eng_profiles') || 'null');
-      if (saved && typeof saved === 'object' && Object.keys(saved).length) return saved;
-      return { "طالب متميز": { score: 0, streak: 0, donePages: {}, mistakes: [] } };
-    }
-
-    const STATE = {
-      profiles: loadProfiles(),
-      currentStudent: localStorage.getItem('eng_current_student') || '',
-      grade: localStorage.getItem('eng_grade') || 'g5_s1',
-      unitIdx: 0,
-      pageIdx: 0,
-      tab: 'books',
-      rate: parseFloat(localStorage.getItem('eng_rate') || '0.95'),
-      pageOffset: parseInt(localStorage.getItem('eng_page_offset') ?? '2', 10),
-      isPro: localStorage.getItem('eng_is_pro') === '1',
-      quizCount: 10,
-      gameId: 1,
-      lastQKey: ''
-    };
-
-    if (!STATE.currentStudent || !STATE.profiles[STATE.currentStudent]) {
-      STATE.currentStudent = Object.keys(STATE.profiles)[0];
-    }
-
-    function me() { return STATE.profiles[STATE.currentStudent]; }
-    function saveProfiles() {
-      localStorage.setItem('eng_profiles', JSON.stringify(STATE.profiles));
-      localStorage.setItem('eng_current_student', STATE.currentStudent);
-    }
-
-    const GAME_LIST = [
-      '1. معنى سريع', '2. عكس السؤال', '3. استماع واختيار', '4. إملاء صوتي',
-      '5. صح أم خطأ', '6. الحرف الناقص', '7. بطاقات التذكّر', '8. تحدي المثال',
-      '9. ترتيب الجملة', '10. سباق الـ 3 ثوانٍ', '11. أول حرف', '12. آخر حرف',
-      '13. عدد الحروف', '14. أطول كلمة', '15. مطابقة أزواج', '16. إكمال الفراغ',
-      '17. سؤال القواعد', '18. كشف الخطأ', '19. استماع وكتابة', '20. التحدي الشامل'
-    ];
-
-    function init() {
-      if (localStorage.getItem('eng_theme') === 'dark') document.body.classList.add('dark');
-      refreshStudentSelect();
-      document.getElementById('gradeSelect').value = STATE.grade;
-      document.getElementById('speedSelect').value = String(STATE.rate);
-      updateHeader();
-      render();
-    }
-
-    function refreshStudentSelect() {
-      const sel = document.getElementById('studentSelect');
-      sel.innerHTML = Object.keys(STATE.profiles).map(name =>
-        `<option value="${escAttr(name)}" ${name===STATE.currentStudent?'selected':''}>👤 ${esc(name)}</option>`
-      ).join('');
-    }
-
-    function switchStudent(name) {
-      if (!STATE.profiles[name]) return;
-      STATE.currentStudent = name;
-      saveProfiles(); updateHeader(); render();
-      showCheer(`أهلاً بعودتك يا ${name}!`);
-    }
-
-    function addStudentPrompt() {
-      const name = (prompt('اكتب اسم الطالب الجديد (بدون كلمة مرور):') || '').trim();
-      if (!name) return;
-      if (!STATE.profiles[name]) STATE.profiles[name] = { score: 0, streak: 0, donePages: {}, mistakes: [] };
-      STATE.currentStudent = name;
-      saveProfiles(); refreshStudentSelect(); updateHeader(); render();
-      showCheer(`تم تسجيل ${name} بنجاح! بالتوفيق!`);
-    }
-
-    function playSuccessChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.08);
-          gain.gain.setValueAtTime(0.08, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.26);
-        });
-      } catch (e) {}
-    }
-
-    let toastTimer = null;
-    function showCheer(customText) {
-      const el = document.getElementById('cheerToast');
-      const txt = customText || CHEER_PHRASES[Math.floor(Math.random() * CHEER_PHRASES.length)];
-      el.textContent = txt; el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
-      document.getElementById('companionMsg').innerHTML = `<strong>ريم ورامي:</strong> ${esc(txt)}`;
-    }
-
-    function rewardStudent(pts) {
-      const p = me(); p.score += pts; p.streak += 1;
-      saveProfiles(); updateHeader(); playSuccessChime(); showCheer();
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('eng_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-    }
-
-    function isUnitLocked(idx) { return !STATE.isPro && idx >= OWNER.freeUnitsCount; }
-    function openPaywall() { document.getElementById('activationMsg').textContent = ''; document.getElementById('paywallModal').classList.add('show'); }
-    function closePaywall() { document.getElementById('paywallModal').classList.remove('show'); }
-
-    function activatePro(inputId, msgId) {
-      const code = (document.getElementById(inputId).value || '').trim().toUpperCase();
-      const msg = document.getElementById(msgId);
-      if (OWNER.unlockCodes.includes(code)) {
-        STATE.isPro = true; localStorage.setItem('eng_is_pro', '1');
-        msg.style.color = 'var(--success)'; msg.textContent = '✅ تم تفعيل النسخة الكاملة بنجاح!';
-        updateHeader(); setTimeout(() => { closePaywall(); render(); }, 900);
-      } else {
-        msg.style.color = 'var(--danger)'; msg.textContent = '❌ كود التفعيل غير صحيح.';
+      function loadProfiles() {
+        const saved = JSON.parse(
+          localStorage.getItem("eng_profiles") || "null",
+        );
+        if (saved && typeof saved === "object" && Object.keys(saved).length)
+          return saved;
+        return {
+          "طالب متميز": { score: 0, streak: 0, donePages: {}, mistakes: [] },
+        };
       }
-    }
 
-    function openWhatsApp() {
-      const text = encodeURIComponent(`مرحباً، أرغب بالاشتراك وتفعيل النسخة الكاملة من تطبيق منهاج الإنجليزية التفاعلي (الاسم: ${STATE.currentStudent})`);
-      window.open(`https://wa.me/${OWNER.whatsappNumber}?text=${text}`, '_blank');
-    }
+      const STATE = {
+        profiles: loadProfiles(),
+        currentStudent: localStorage.getItem("eng_current_student") || "",
+        grade: localStorage.getItem("eng_grade") || "g5_s1",
+        unitIdx: 0,
+        pageIdx: 0,
+        tab: "books",
+        rate: parseFloat(localStorage.getItem("eng_rate") || "0.95"),
+        pageOffset: parseInt(
+          localStorage.getItem("eng_page_offset") ?? "2",
+          10,
+        ),
+        isPro: localStorage.getItem("eng_is_pro") === "1",
+        quizCount: 10,
+        gameId: 1,
+        lastQKey: "",
+      };
 
-    function displayPageNum(rawNum) {
-      const n = parseInt(rawNum, 10);
-      return isNaN(n) ? rawNum : n + STATE.pageOffset;
-    }
-
-    function getUnits() {
-      const raw = window.CURRICULUM && window.CURRICULUM[STATE.grade];
-      if (Array.isArray(raw)) return raw;
-      if (raw && Array.isArray(raw.units)) return raw.units;
-      return [];
-    }
-    function getUnit() { const list = getUnits(); return list[STATE.unitIdx] || list[0] || null; }
-
-    function getLessonsWithPages(u) {
-      if (!u) return [];
-      if (Array.isArray(u.lessons) && u.lessons.length) return u.lessons;
-      if (Array.isArray(u.pages) && u.pages.length) {
-        const grouped = {};
-        u.pages.forEach(p => {
-          const lName = p.lesson || 'دروس الوحدة';
-          if (!grouped[lName]) grouped[lName] = [];
-          grouped[lName].push(p);
-        });
-        return Object.keys(grouped).map(title => ({ title, pages: grouped[title] }));
+      if (!STATE.currentStudent || !STATE.profiles[STATE.currentStudent]) {
+        STATE.currentStudent = Object.keys(STATE.profiles)[0];
       }
-      return [{ title: 'Lesson 1', pages: [{ num: '1', title: 'Reading & Practice', explanation: 'اضغط على الكلمات الملونة لفتح العدسة الذكية وسماع النطق.', content: (u.reading || []).map(r => r.en).join('\n'), qa: (u.quiz || []).slice(0, 2).map(q => ({ q: q.q, a: q.options[q.correct] })) }] }];
-    }
 
-    function getFlatPages(u) {
-      const out = [];
-      getLessonsWithPages(u).forEach(l => (l.pages || []).forEach(p => out.push({ ...p, lessonTitle: l.title })));
-      return out;
-    }
-
-    function getPageAudios(p) {
-      if (Array.isArray(p.audios) && p.audios.length) return p.audios;
-      if (Array.isArray(p.audio) && p.audio.length) return p.audio;
-      if (Array.isArray(p.barcodes) && p.barcodes.length) return p.barcodes;
-      if (typeof p.audio === 'string' && p.audio.trim()) return [{ label: 'المقطع الصوتي 1 (الوزارة)', url: p.audio.trim() }];
-      if (typeof p.audioUrl === 'string' && p.audioUrl.trim()) return [{ label: 'المقطع الصوتي 1 (الوزارة)', url: p.audioUrl.trim() }];
-      return [];
-    }
-
-    function playClip(url, fallbackText) {
-      if (url && (url.endsWith('.mp3') || url.endsWith('.wav') || url.endsWith('.ogg') || url.startsWith('audio/'))) {
-        const a = new Audio(url); a.playbackRate = STATE.rate; a.play().catch(() => window.open(url, '_blank'));
-      } else if (url && url.startsWith('http')) {
-        window.open(url, '_blank');
-      } else {
-        speakText(fallbackText || 'Audio clip not linked yet', STATE.rate);
+      function me() {
+        return STATE.profiles[STATE.currentStudent];
       }
-    }
-
-    function speakText(text, rate = STATE.rate) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-
-    function onGradeChange() {
-      STATE.grade = document.getElementById('gradeSelect').value;
-      localStorage.setItem('eng_grade', STATE.grade);
-      STATE.unitIdx = 0; STATE.pageIdx = 0; switchTab('books');
-    }
-
-    function switchTab(tab) {
-      if (!['books','settings','mistakes','honor'].includes(tab) && isUnitLocked(STATE.unitIdx)) {
-        openPaywall(); return;
+      function saveProfiles() {
+        localStorage.setItem("eng_profiles", JSON.stringify(STATE.profiles));
+        localStorage.setItem("eng_current_student", STATE.currentStudent);
       }
-      STATE.tab = tab;
-      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      render(); window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
-    function openUnit(idx) {
-      if (isUnitLocked(idx)) { openPaywall(); return; }
-      STATE.unitIdx = idx; STATE.pageIdx = 0; switchTab('unit');
-    }
-    function openPage(flatIdx) { STATE.pageIdx = flatIdx; switchTab('page'); }
-    function pageKey(u, pNum) { return `${STATE.grade}::${u.id || STATE.unitIdx}::p${pNum}`; }
+      const GAME_LIST = [
+        "1. معنى سريع",
+        "2. عكس السؤال",
+        "3. استماع واختيار",
+        "4. إملاء صوتي",
+        "5. صح أم خطأ",
+        "6. الحرف الناقص",
+        "7. بطاقات التذكّر",
+        "8. تحدي المثال",
+        "9. ترتيب الجملة",
+        "10. سباق الـ 3 ثوانٍ",
+        "11. أول حرف",
+        "12. آخر حرف",
+        "13. عدد الحروف",
+        "14. أطول كلمة",
+        "15. مطابقة أزواج",
+        "16. إكمال الفراغ",
+        "17. سؤال القواعد",
+        "18. كشف الخطأ",
+        "19. استماع وكتابة",
+        "20. التحدي الشامل",
+      ];
 
-    function markPageDone(u, pNum, goNext = false) {
-      const k = pageKey(u, pNum);
-      if (!me().donePages[k]) { me().donePages[k] = true; rewardStudent(15); }
-      if (goNext) { const all = getFlatPages(u); if (STATE.pageIdx < all.length - 1) STATE.pageIdx++; }
-      updateHeader(); render();
-    }
+      function init() {
+        if (localStorage.getItem("eng_theme") === "dark")
+          document.body.classList.add("dark");
+        refreshStudentSelect();
+        document.getElementById("gradeSelect").value = STATE.grade;
+        document.getElementById("speedSelect").value = String(STATE.rate);
+        updateHeader();
+        render();
+      }
 
-    function updateHeader() {
-      const p = me();
-      document.getElementById('scorePill').textContent = `⭐ ${p.score}`;
-      document.getElementById('streakPill').textContent = `🔥 ${p.streak}`;
-      const plan = document.getElementById('planBadge');
-      if (STATE.isPro) { plan.className = 'badge badge-pro'; plan.textContent = 'النسخة: الكاملة (PRO) ⭐'; }
-      else { plan.className = 'badge badge-free'; plan.textContent = 'النسخة: مجانية (وحدة 1 مفتوحة)'; }
-      const u = getUnit(); if (!u) return;
-      const pages = getFlatPages(u);
-      const done = pages.filter(pg => p.donePages[pageKey(u, pg.num)]).length;
-      const pct = pages.length ? Math.round((done / pages.length) * 100) : 0;
-      document.getElementById('progressLabel').textContent = `تقدم ${STATE.currentStudent}: ${pct}% (${done}/${pages.length} صفحة)`;
-      document.getElementById('progressFill').style.width = pct + '%';
-    }
+      function refreshStudentSelect() {
+        const sel = document.getElementById("studentSelect");
+        sel.innerHTML = Object.keys(STATE.profiles)
+          .map(
+            (name) =>
+              `<option value="${escAttr(name)}" ${name === STATE.currentStudent ? "selected" : ""}>👤 ${esc(name)}</option>`,
+          )
+          .join("");
+      }
 
-    function cheer(who, custom) {
-      const msgs = ['استمر! الأسئلة المتجددة تساعدك على الحفظ العميق.', 'اضغط على أزرار الصوت أعلى الصفحة لتسمع القراءة الصحيحة.', 'المس الكلمات الملونة لتفتح العدسة الذكية.'];
-      document.getElementById('companionMsg').innerHTML = `<strong>${who}:</strong> ${custom || msgs[Math.floor(Math.random()*msgs.length)]}`;
-    }
+      function switchStudent(name) {
+        if (!STATE.profiles[name]) return;
+        STATE.currentStudent = name;
+        saveProfiles();
+        updateHeader();
+        render();
+        showCheer(`أهلاً بعودتك يا ${name}!`);
+      }
 
-    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function escAttr(s) { return String(s ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
-    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+      function addStudentPrompt() {
+        const name = (
+          prompt("اكتب اسم الطالب الجديد (بدون كلمة مرور):") || ""
+        ).trim();
+        if (!name) return;
+        if (!STATE.profiles[name])
+          STATE.profiles[name] = {
+            score: 0,
+            streak: 0,
+            donePages: {},
+            mistakes: [],
+          };
+        STATE.currentStudent = name;
+        saveProfiles();
+        refreshStudentSelect();
+        updateHeader();
+        render();
+        showCheer(`تم تسجيل ${name} بنجاح! بالتوفيق!`);
+      }
 
-    /* ============================================================
+      function playSuccessChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator(),
+              gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.08, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              now + i * 0.08 + 0.25,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showCheer(customText) {
+        const el = document.getElementById("cheerToast");
+        const txt =
+          customText ||
+          CHEER_PHRASES[Math.floor(Math.random() * CHEER_PHRASES.length)];
+        el.textContent = txt;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+        document.getElementById("companionMsg").innerHTML =
+          `<strong>ريم ورامي:</strong> ${esc(txt)}`;
+      }
+
+      function rewardStudent(pts) {
+        const p = me();
+        p.score += pts;
+        p.streak += 1;
+        saveProfiles();
+        updateHeader();
+        playSuccessChime();
+        showCheer();
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(
+          "eng_theme",
+          document.body.classList.contains("dark") ? "dark" : "light",
+        );
+      }
+
+      function isUnitLocked(idx) {
+        return !STATE.isPro && idx >= OWNER.freeUnitsCount;
+      }
+      function openPaywall() {
+        document.getElementById("activationMsg").textContent = "";
+        document.getElementById("paywallModal").classList.add("show");
+      }
+      function closePaywall() {
+        document.getElementById("paywallModal").classList.remove("show");
+      }
+
+      function activatePro(inputId, msgId) {
+        const code = (document.getElementById(inputId).value || "")
+          .trim()
+          .toUpperCase();
+        const msg = document.getElementById(msgId);
+        if (OWNER.unlockCodes.includes(code)) {
+          STATE.isPro = true;
+          localStorage.setItem("eng_is_pro", "1");
+          msg.style.color = "var(--success)";
+          msg.textContent = "✅ تم تفعيل النسخة الكاملة بنجاح!";
+          updateHeader();
+          setTimeout(() => {
+            closePaywall();
+            render();
+          }, 900);
+        } else {
+          msg.style.color = "var(--danger)";
+          msg.textContent = "❌ كود التفعيل غير صحيح.";
+        }
+      }
+
+      function openWhatsApp() {
+        const text = encodeURIComponent(
+          `مرحباً، أرغب بالاشتراك وتفعيل النسخة الكاملة من تطبيق منهاج الإنجليزية التفاعلي (الاسم: ${STATE.currentStudent})`,
+        );
+        window.open(
+          `https://wa.me/${OWNER.whatsappNumber}?text=${text}`,
+          "_blank",
+        );
+      }
+
+      function displayPageNum(rawNum) {
+        const n = parseInt(rawNum, 10);
+        return isNaN(n) ? rawNum : n + STATE.pageOffset;
+      }
+
+      function getUnits() {
+        const raw = window.CURRICULUM && window.CURRICULUM[STATE.grade];
+        if (Array.isArray(raw)) return raw;
+        if (raw && Array.isArray(raw.units)) return raw.units;
+        return [];
+      }
+      function getUnit() {
+        const list = getUnits();
+        return list[STATE.unitIdx] || list[0] || null;
+      }
+
+      function getLessonsWithPages(u) {
+        if (!u) return [];
+        if (Array.isArray(u.lessons) && u.lessons.length) return u.lessons;
+        if (Array.isArray(u.pages) && u.pages.length) {
+          const grouped = {};
+          u.pages.forEach((p) => {
+            const lName = p.lesson || "دروس الوحدة";
+            if (!grouped[lName]) grouped[lName] = [];
+            grouped[lName].push(p);
+          });
+          return Object.keys(grouped).map((title) => ({
+            title,
+            pages: grouped[title],
+          }));
+        }
+        return [
+          {
+            title: "Lesson 1",
+            pages: [
+              {
+                num: "1",
+                title: "Reading & Practice",
+                explanation:
+                  "اضغط على الكلمات الملونة لفتح العدسة الذكية وسماع النطق.",
+                content: (u.reading || []).map((r) => r.en).join("\n"),
+                qa: (u.quiz || [])
+                  .slice(0, 2)
+                  .map((q) => ({ q: q.q, a: q.options[q.correct] })),
+              },
+            ],
+          },
+        ];
+      }
+
+      function getFlatPages(u) {
+        const out = [];
+        getLessonsWithPages(u).forEach((l) =>
+          (l.pages || []).forEach((p) =>
+            out.push({ ...p, lessonTitle: l.title }),
+          ),
+        );
+        return out;
+      }
+
+      function getPageAudios(p) {
+        if (Array.isArray(p.audios) && p.audios.length) return p.audios;
+        if (Array.isArray(p.audio) && p.audio.length) return p.audio;
+        if (Array.isArray(p.barcodes) && p.barcodes.length) return p.barcodes;
+        if (typeof p.audio === "string" && p.audio.trim())
+          return [{ label: "المقطع الصوتي 1 (الوزارة)", url: p.audio.trim() }];
+        if (typeof p.audioUrl === "string" && p.audioUrl.trim())
+          return [
+            { label: "المقطع الصوتي 1 (الوزارة)", url: p.audioUrl.trim() },
+          ];
+        return [];
+      }
+
+      function playClip(url, fallbackText) {
+        if (
+          url &&
+          (url.endsWith(".mp3") ||
+            url.endsWith(".wav") ||
+            url.endsWith(".ogg") ||
+            url.startsWith("audio/"))
+        ) {
+          const a = new Audio(url);
+          a.playbackRate = STATE.rate;
+          a.play().catch(() => window.open(url, "_blank"));
+        } else if (url && url.startsWith("http")) {
+          window.open(url, "_blank");
+        } else {
+          speakText(fallbackText || "Audio clip not linked yet", STATE.rate);
+        }
+      }
+
+      function speakText(text, rate = STATE.rate) {
+        if (!("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB";
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+
+      function onGradeChange() {
+        STATE.grade = document.getElementById("gradeSelect").value;
+        localStorage.setItem("eng_grade", STATE.grade);
+        STATE.unitIdx = 0;
+        STATE.pageIdx = 0;
+        switchTab("books");
+      }
+
+      function switchTab(tab) {
+        if (
+          !["books", "settings", "mistakes", "honor"].includes(tab) &&
+          isUnitLocked(STATE.unitIdx)
+        ) {
+          openPaywall();
+          return;
+        }
+        STATE.tab = tab;
+        document
+          .querySelectorAll(".tab")
+          .forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openUnit(idx) {
+        if (isUnitLocked(idx)) {
+          openPaywall();
+          return;
+        }
+        STATE.unitIdx = idx;
+        STATE.pageIdx = 0;
+        switchTab("unit");
+      }
+      function openPage(flatIdx) {
+        STATE.pageIdx = flatIdx;
+        switchTab("page");
+      }
+      function pageKey(u, pNum) {
+        return `${STATE.grade}::${u.id || STATE.unitIdx}::p${pNum}`;
+      }
+
+      function markPageDone(u, pNum, goNext = false) {
+        const k = pageKey(u, pNum);
+        if (!me().donePages[k]) {
+          me().donePages[k] = true;
+          rewardStudent(15);
+        }
+        if (goNext) {
+          const all = getFlatPages(u);
+          if (STATE.pageIdx < all.length - 1) STATE.pageIdx++;
+        }
+        updateHeader();
+        render();
+      }
+
+      function updateHeader() {
+        const p = me();
+        document.getElementById("scorePill").textContent = `⭐ ${p.score}`;
+        document.getElementById("streakPill").textContent = `🔥 ${p.streak}`;
+        const plan = document.getElementById("planBadge");
+        if (STATE.isPro) {
+          plan.className = "badge badge-pro";
+          plan.textContent = "النسخة: الكاملة (PRO) ⭐";
+        } else {
+          plan.className = "badge badge-free";
+          plan.textContent = "النسخة: مجانية (وحدة 1 مفتوحة)";
+        }
+        const u = getUnit();
+        if (!u) return;
+        const pages = getFlatPages(u);
+        const done = pages.filter(
+          (pg) => p.donePages[pageKey(u, pg.num)],
+        ).length;
+        const pct = pages.length ? Math.round((done / pages.length) * 100) : 0;
+        document.getElementById("progressLabel").textContent =
+          `تقدم ${STATE.currentStudent}: ${pct}% (${done}/${pages.length} صفحة)`;
+        document.getElementById("progressFill").style.width = pct + "%";
+      }
+
+      function cheer(who, custom) {
+        const msgs = [
+          "استمر! الأسئلة المتجددة تساعدك على الحفظ العميق.",
+          "اضغط على أزرار الصوت أعلى الصفحة لتسمع القراءة الصحيحة.",
+          "المس الكلمات الملونة لتفتح العدسة الذكية.",
+        ];
+        document.getElementById("companionMsg").innerHTML =
+          `<strong>${who}:</strong> ${custom || msgs[Math.floor(Math.random() * msgs.length)]}`;
+      }
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+      function escAttr(s) {
+        return String(s ?? "")
+          .replace(/\\/g, "\\\\")
+          .replace(/'/g, "\\'");
+      }
+      function shuffle(arr) {
+        return [...arr].sort(() => Math.random() - 0.5);
+      }
+
+      /* ============================================================
        INFINITE RENEWABLE QUESTION GENERATOR (Works across ALL tabs)
     ============================================================ */
-    function generateInfiniteQuestion(u, mode = 'all') {
-      const vocab = u?.vocab || [];
-      const bank = u?.quiz || [];
-      const types = [];
+      function generateInfiniteQuestion(u, mode = "all") {
+        const vocab = u?.vocab || [];
+        const bank = u?.quiz || [];
+        const types = [];
 
-      if ((mode === 'all' || mode === 'vocab') && vocab.length >= 2) {
-        types.push('en2ar', 'ar2en', 'tf', 'firstLetter', 'lastLetter', 'countLetters', 'listen');
-        if (vocab.some(v => v.ex && v.en && v.ex.toLowerCase().includes(v.en.toLowerCase()))) types.push('fillEx');
-      }
-      if ((mode === 'all' || mode === 'grammar') && bank.length > 0) {
-        types.push('bank', 'bank', 'bank');
-      }
-      if (!types.length) {
-        return { q: 'لا توجد بيانات كافية في هذه الوحدة لتوليد أسئلة بعد.', options: ['حسناً'], correct: 0, exp: '', speak: '' };
+        if ((mode === "all" || mode === "vocab") && vocab.length >= 2) {
+          types.push(
+            "en2ar",
+            "ar2en",
+            "tf",
+            "firstLetter",
+            "lastLetter",
+            "countLetters",
+            "listen",
+          );
+          if (
+            vocab.some(
+              (v) =>
+                v.ex && v.en && v.ex.toLowerCase().includes(v.en.toLowerCase()),
+            )
+          )
+            types.push("fillEx");
+        }
+        if ((mode === "all" || mode === "grammar") && bank.length > 0) {
+          types.push("bank", "bank", "bank");
+        }
+        if (!types.length) {
+          return {
+            q: "لا توجد بيانات كافية في هذه الوحدة لتوليد أسئلة بعد.",
+            options: ["حسناً"],
+            correct: 0,
+            exp: "",
+            speak: "",
+          };
+        }
+
+        const pick = types[Math.floor(Math.random() * types.length)];
+
+        if (pick === "bank") {
+          const b = bank[Math.floor(Math.random() * bank.length)];
+          const pairs = b.options.map((o, idx) => ({
+            o,
+            ok: idx === b.correct,
+          }));
+          const shuf = shuffle(pairs);
+          return {
+            tag: "🧠 قواعد / فهم",
+            q: b.q,
+            options: shuf.map((x) => x.o),
+            correct: shuf.findIndex((x) => x.ok),
+            exp: b.exp || "",
+          };
+        }
+
+        const item = vocab[Math.floor(Math.random() * vocab.length)];
+        const distractors = shuffle(
+          vocab.filter((v) => v.en !== item.en),
+        ).slice(0, 3);
+        const pool = shuffle([item, ...distractors]);
+
+        if (pick === "en2ar") {
+          return {
+            tag: "🔤 معنى",
+            q: `ما معنى كلمة "${item.en}"؟`,
+            speak: item.en,
+            options: pool.map((x) => x.ar),
+            correct: pool.findIndex((x) => x.en === item.en),
+            exp: `${item.en} = ${item.ar}`,
+          };
+        }
+        if (pick === "ar2en") {
+          return {
+            tag: "🔁 عكس المعنى",
+            q: `اختر الكلمة الإنجليزية التي معناها: "${item.ar}"`,
+            options: pool.map((x) => x.en),
+            correct: pool.findIndex((x) => x.en === item.en),
+            exp: `${item.ar} = ${item.en}`,
+          };
+        }
+        if (pick === "listen") {
+          return {
+            tag: "🎧 استماع",
+            q: "استمع للنطق واختر المعنى الصحيح:",
+            speak: item.en,
+            autoSpeak: true,
+            options: pool.map((x) => x.ar),
+            correct: pool.findIndex((x) => x.en === item.en),
+            exp: `الكلمة المنطوقة هي: ${item.en} (${item.ar})`,
+          };
+        }
+        if (pick === "tf") {
+          const isTrue = Math.random() > 0.5;
+          const shown = isTrue ? item.ar : distractors[0]?.ar || item.ar;
+          return {
+            tag: "✅ صح أم خطأ",
+            q: `هل معنى كلمة "${item.en}" هو "${shown}"؟`,
+            speak: item.en,
+            options: ["صح (True)", "خطأ (False)"],
+            correct: isTrue ? 0 : 1,
+            exp: `المعنى الصحيح لكلمة ${item.en} هو: ${item.ar}`,
+          };
+        }
+        if (pick === "firstLetter") {
+          const opts = shuffle([
+            item.en[0].toUpperCase(),
+            ...distractors.map((d) => d.en[0].toUpperCase()),
+          ]);
+          const uniq = [...new Set(opts)];
+          while (uniq.length < 3)
+            uniq.push(String.fromCharCode(65 + Math.floor(Math.random() * 26)));
+          const fin = shuffle(uniq.slice(0, 4));
+          return {
+            tag: "✍️ إملاء",
+            q: `ما الحرف الأول من كلمة "${item.ar}"؟`,
+            options: fin,
+            correct: fin.indexOf(item.en[0].toUpperCase()),
+            exp: `تبدأ كلمة ${item.en} بالحرف ${item.en[0].toUpperCase()}`,
+          };
+        }
+        if (pick === "lastLetter") {
+          const target = item.en[item.en.length - 1].toUpperCase();
+          const opts = [
+            ...new Set([
+              target,
+              ...distractors.map((d) => d.en[d.en.length - 1].toUpperCase()),
+            ]),
+          ];
+          while (opts.length < 3)
+            opts.push(String.fromCharCode(65 + Math.floor(Math.random() * 26)));
+          const fin = shuffle(opts.slice(0, 4));
+          return {
+            tag: "✍️ إملاء",
+            q: `ما الحرف الأخير من كلمة "${item.ar}"؟`,
+            options: fin,
+            correct: fin.indexOf(target),
+            exp: `تنتهي كلمة ${item.en} بالحرف ${target}`,
+          };
+        }
+        if (pick === "countLetters") {
+          const len = item.en.replace(/\s+/g, "").length;
+          const fin = shuffle(
+            [...new Set([len, len + 1, Math.max(2, len - 1), len + 2])].slice(
+              0,
+              4,
+            ),
+          );
+          return {
+            tag: "🔢 عدد الحروف",
+            q: `كم عدد حروف كلمة "${item.en}"؟`,
+            options: fin.map((n) => `${n} حروف`),
+            correct: fin.indexOf(len),
+            exp: `عدد حروف كلمة ${item.en} هو ${len}.`,
+          };
+        }
+        // fillEx
+        const exWord = vocab.filter(
+          (v) =>
+            v.ex && v.en && v.ex.toLowerCase().includes(v.en.toLowerCase()),
+        );
+        const exItem =
+          exWord[Math.floor(Math.random() * exWord.length)] || item;
+        const blanked = exItem.ex.replace(
+          new RegExp(exItem.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+          "_____",
+        );
+        const exPool = shuffle([
+          exItem,
+          ...shuffle(vocab.filter((v) => v.en !== exItem.en)).slice(0, 3),
+        ]);
+        return {
+          tag: "📝 إكمال الفراغ",
+          q: `أكمل الجملة بالكلمة المناسبة: ${blanked}`,
+          options: exPool.map((x) => x.en),
+          correct: exPool.findIndex((x) => x.en === exItem.en),
+          exp: `الجملة الكاملة: ${exItem.ex} (${exItem.ar})`,
+        };
       }
 
-      const pick = types[Math.floor(Math.random() * types.length)];
-
-      if (pick === 'bank') {
-        const b = bank[Math.floor(Math.random() * bank.length)];
-        const pairs = b.options.map((o, idx) => ({ o, ok: idx === b.correct }));
-        const shuf = shuffle(pairs);
-        return {
-          tag: '🧠 قواعد / فهم',
-          q: b.q,
-          options: shuf.map(x => x.o),
-          correct: shuf.findIndex(x => x.ok),
-          exp: b.exp || ''
-        };
-      }
-
-      const item = vocab[Math.floor(Math.random() * vocab.length)];
-      const distractors = shuffle(vocab.filter(v => v.en !== item.en)).slice(0, 3);
-      const pool = shuffle([item, ...distractors]);
-
-      if (pick === 'en2ar') {
-        return {
-          tag: '🔤 معنى',
-          q: `ما معنى كلمة "${item.en}"؟`,
-          speak: item.en,
-          options: pool.map(x => x.ar),
-          correct: pool.findIndex(x => x.en === item.en),
-          exp: `${item.en} = ${item.ar}`
-        };
-      }
-      if (pick === 'ar2en') {
-        return {
-          tag: '🔁 عكس المعنى',
-          q: `اختر الكلمة الإنجليزية التي معناها: "${item.ar}"`,
-          options: pool.map(x => x.en),
-          correct: pool.findIndex(x => x.en === item.en),
-          exp: `${item.ar} = ${item.en}`
-        };
-      }
-      if (pick === 'listen') {
-        return {
-          tag: '🎧 استماع',
-          q: 'استمع للنطق واختر المعنى الصحيح:',
-          speak: item.en,
-          autoSpeak: true,
-          options: pool.map(x => x.ar),
-          correct: pool.findIndex(x => x.en === item.en),
-          exp: `الكلمة المنطوقة هي: ${item.en} (${item.ar})`
-        };
-      }
-      if (pick === 'tf') {
-        const isTrue = Math.random() > 0.5;
-        const shown = isTrue ? item.ar : (distractors[0]?.ar || item.ar);
-        return {
-          tag: '✅ صح أم خطأ',
-          q: `هل معنى كلمة "${item.en}" هو "${shown}"؟`,
-          speak: item.en,
-          options: ['صح (True)', 'خطأ (False)'],
-          correct: isTrue ? 0 : 1,
-          exp: `المعنى الصحيح لكلمة ${item.en} هو: ${item.ar}`
-        };
-      }
-      if (pick === 'firstLetter') {
-        const opts = shuffle([item.en[0].toUpperCase(), ...distractors.map(d => d.en[0].toUpperCase())]);
-        const uniq = [...new Set(opts)];
-        while (uniq.length < 3) uniq.push(String.fromCharCode(65 + Math.floor(Math.random()*26)));
-        const fin = shuffle(uniq.slice(0, 4));
-        return {
-          tag: '✍️ إملاء',
-          q: `ما الحرف الأول من كلمة "${item.ar}"؟`,
-          options: fin,
-          correct: fin.indexOf(item.en[0].toUpperCase()),
-          exp: `تبدأ كلمة ${item.en} بالحرف ${item.en[0].toUpperCase()}`
-        };
-      }
-      if (pick === 'lastLetter') {
-        const target = item.en[item.en.length - 1].toUpperCase();
-        const opts = [...new Set([target, ...distractors.map(d => d.en[d.en.length-1].toUpperCase())])];
-        while (opts.length < 3) opts.push(String.fromCharCode(65 + Math.floor(Math.random()*26)));
-        const fin = shuffle(opts.slice(0, 4));
-        return {
-          tag: '✍️ إملاء',
-          q: `ما الحرف الأخير من كلمة "${item.ar}"؟`,
-          options: fin,
-          correct: fin.indexOf(target),
-          exp: `تنتهي كلمة ${item.en} بالحرف ${target}`
-        };
-      }
-      if (pick === 'countLetters') {
-        const len = item.en.replace(/\s+/g,'').length;
-        const fin = shuffle([...new Set([len, len+1, Math.max(2, len-1), len+2])].slice(0, 4));
-        return {
-          tag: '🔢 عدد الحروف',
-          q: `كم عدد حروف كلمة "${item.en}"؟`,
-          options: fin.map(n => `${n} حروف`),
-          correct: fin.indexOf(len),
-          exp: `عدد حروف كلمة ${item.en} هو ${len}.`
-        };
-      }
-      // fillEx
-      const exWord = vocab.filter(v => v.ex && v.en && v.ex.toLowerCase().includes(v.en.toLowerCase()));
-      const exItem = exWord[Math.floor(Math.random() * exWord.length)] || item;
-      const blanked = exItem.ex.replace(new RegExp(exItem.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'i'), '_____');
-      const exPool = shuffle([exItem, ...shuffle(vocab.filter(v => v.en !== exItem.en)).slice(0, 3)]);
-      return {
-        tag: '📝 إكمال الفراغ',
-        q: `أكمل الجملة بالكلمة المناسبة: ${blanked}`,
-        options: exPool.map(x => x.en),
-        correct: exPool.findIndex(x => x.en === exItem.en),
-        exp: `الجملة الكاملة: ${exItem.ex} (${exItem.ar})`
-      };
-    }
-
-    function renderInfiniteDrill(containerId, mode) {
-      const box = document.getElementById(containerId);
-      if (!box) return;
-      const u = getUnit();
-      const q = generateInfiniteQuestion(u, mode);
-      const qJson = escAttr(JSON.stringify(q));
-      box.innerHTML = `
+      function renderInfiniteDrill(containerId, mode) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const u = getUnit();
+        const q = generateInfiniteQuestion(u, mode);
+        const qJson = escAttr(JSON.stringify(q));
+        box.innerHTML = `
         <div class="row between" style="margin-bottom:6px;">
-          <span class="badge">${esc(q.tag || '⚡ سؤال متجدد')}</span>
+          <span class="badge">${esc(q.tag || "⚡ سؤال متجدد")}</span>
           <button class="btn btn-soft btn-sm" onclick="renderInfiniteDrill('${containerId}','${mode}')">🔄 سؤال جديد</button>
         </div>
         <div style="font-weight:700;font-size:15px;margin-bottom:6px;">${esc(q.q)}</div>
-        ${q.speak ? `<button class="btn btn-soft btn-sm" style="margin-bottom:6px;" onclick="speakText('${escAttr(q.speak)}', STATE.rate)">🔊 استماع</button>` : ''}
+        ${q.speak ? `<button class="btn btn-soft btn-sm" style="margin-bottom:6px;" onclick="speakText('${escAttr(q.speak)}', STATE.rate)">🔊 استماع</button>` : ""}
         <div>
-          ${q.options.map((o, oi) => `
-            <button class="opt-btn" onclick="checkInfiniteOpt(this, ${oi === q.correct}, '${containerId}', '${mode}', '${escAttr(q.q)}', '${escAttr(q.options[q.correct])}', '${escAttr(q.exp || '')}')">${esc(o)}</button>
-          `).join('')}
+          ${q.options
+            .map(
+              (o, oi) => `
+            <button class="opt-btn" onclick="checkInfiniteOpt(this, ${oi === q.correct}, '${containerId}', '${mode}', '${escAttr(q.q)}', '${escAttr(q.options[q.correct])}', '${escAttr(q.exp || "")}')">${esc(o)}</button>
+          `,
+            )
+            .join("")}
         </div>
         <div class="drill-fb" style="margin-top:8px;font-size:13px;font-weight:700;"></div>
       `;
-      if (q.autoSpeak && q.speak) speakText(q.speak, STATE.rate);
-    }
-
-    function checkInfiniteOpt(btn, ok, containerId, mode, qText, correctText, exp) {
-      const box = document.getElementById(containerId);
-      if (box.dataset.locked === '1') return;
-      box.dataset.locked = '1';
-      const fb = box.querySelector('.drill-fb');
-      if (ok) {
-        btn.classList.add('correct');
-        fb.innerHTML = `<span style="color:var(--success)">✅ أحسنت!</span> ${esc(exp)}`;
-        rewardStudent(5);
-      } else {
-        btn.classList.add('wrong');
-        fb.innerHTML = `<span style="color:var(--danger)">❌ الصحيح: ${esc(correctText)}.</span> ${esc(exp)}`;
-        me().streak = 0;
-        me().mistakes.push({ unit: getUnit().title, q: qText, correct: correctText, exp, date: new Date().toLocaleDateString('ar-JO') });
-        saveProfiles(); updateHeader();
+        if (q.autoSpeak && q.speak) speakText(q.speak, STATE.rate);
       }
-      setTimeout(() => { box.dataset.locked = ''; renderInfiniteDrill(containerId, mode); }, 1150);
-    }
 
-    function highlightSmart(text, vocab) {
-      let out = esc(text || '');
-      if (!vocab || !vocab.length) return out;
-      const sorted = [...vocab].sort((a,b) => (b.en||'').length - (a.en||'').length);
-      sorted.forEach(v => {
-        if (!v.en) return;
-        const safe = v.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        out = out.replace(new RegExp(`\\b(${safe})\\b`, 'gi'), `<span class="lens-word" onclick="openLens('${escAttr(v.en)}')">$1</span>`);
-      });
-      return out;
-    }
+      function checkInfiniteOpt(
+        btn,
+        ok,
+        containerId,
+        mode,
+        qText,
+        correctText,
+        exp,
+      ) {
+        const box = document.getElementById(containerId);
+        if (box.dataset.locked === "1") return;
+        box.dataset.locked = "1";
+        const fb = box.querySelector(".drill-fb");
+        if (ok) {
+          btn.classList.add("correct");
+          fb.innerHTML = `<span style="color:var(--success)">✅ أحسنت!</span> ${esc(exp)}`;
+          rewardStudent(5);
+        } else {
+          btn.classList.add("wrong");
+          fb.innerHTML = `<span style="color:var(--danger)">❌ الصحيح: ${esc(correctText)}.</span> ${esc(exp)}`;
+          me().streak = 0;
+          me().mistakes.push({
+            unit: getUnit().title,
+            q: qText,
+            correct: correctText,
+            exp,
+            date: new Date().toLocaleDateString("ar-JO"),
+          });
+          saveProfiles();
+          updateHeader();
+        }
+        setTimeout(() => {
+          box.dataset.locked = "";
+          renderInfiniteDrill(containerId, mode);
+        }, 1150);
+      }
 
-    function openLens(word) {
-      const u = getUnit();
-      const v = (u?.vocab || []).find(i => (i.en||'').toLowerCase() === word.toLowerCase());
-      if (!v) return;
-      document.getElementById('lensEn').textContent = v.en;
-      document.getElementById('lensPh').textContent = v.ph || '';
-      document.getElementById('lensAr').textContent = v.ar;
-      document.getElementById('lensEx').textContent = v.ex || '';
-      document.getElementById('lensSpeak').onclick = () => speakText(`${v.en}. ${v.ex||''}`, STATE.rate);
-      document.getElementById('lensSlow').onclick = () => speakText(v.en, 0.65);
-      document.getElementById('lensModal').classList.add('show');
-    }
-    function closeLens() { document.getElementById('lensModal').classList.remove('show'); }
+      function highlightSmart(text, vocab) {
+        let out = esc(text || "");
+        if (!vocab || !vocab.length) return out;
+        const sorted = [...vocab].sort(
+          (a, b) => (b.en || "").length - (a.en || "").length,
+        );
+        sorted.forEach((v) => {
+          if (!v.en) return;
+          const safe = v.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          out = out.replace(
+            new RegExp(`\\b(${safe})\\b`, "gi"),
+            `<span class="lens-word" onclick="openLens('${escAttr(v.en)}')">$1</span>`,
+          );
+        });
+        return out;
+      }
 
-    function render() {
-      const area = document.getElementById('viewArea');
-      if (STATE.tab === 'settings') { renderSettings(area); return; }
-      if (STATE.tab === 'mistakes') { renderMistakes(area); return; }
-      if (STATE.tab === 'honor') { renderHonorBoard(area); return; }
+      function openLens(word) {
+        const u = getUnit();
+        const v = (u?.vocab || []).find(
+          (i) => (i.en || "").toLowerCase() === word.toLowerCase(),
+        );
+        if (!v) return;
+        document.getElementById("lensEn").textContent = v.en;
+        document.getElementById("lensPh").textContent = v.ph || "";
+        document.getElementById("lensAr").textContent = v.ar;
+        document.getElementById("lensEx").textContent = v.ex || "";
+        document.getElementById("lensSpeak").onclick = () =>
+          speakText(`${v.en}. ${v.ex || ""}`, STATE.rate);
+        document.getElementById("lensSlow").onclick = () =>
+          speakText(v.en, 0.65);
+        document.getElementById("lensModal").classList.add("show");
+      }
+      function closeLens() {
+        document.getElementById("lensModal").classList.remove("show");
+      }
 
-      const units = getUnits();
-      if (!units.length) { area.innerHTML = `<div class="card" style="text-align:center;padding:30px;">لا توجد بيانات محمّلة بعد للملف <code>${esc(STATE.grade)}.js</code>.</div>`; return; }
-      const u = getUnit(); updateHeader();
-      if (STATE.tab === 'books') renderBooks(area, units);
-      else if (STATE.tab === 'unit') renderUnitMap(area, u);
-      else if (STATE.tab === 'page') renderPage(area, u);
-      else if (STATE.tab === 'vocab') renderVocab(area, u);
-      else if (STATE.tab === 'grammar') renderGrammar(area, u);
-      else if (STATE.tab === 'games') renderGames(area, u);
-      else if (STATE.tab === 'quiz') renderQuiz(area, u);
-      else if (STATE.tab === 'worksheet') renderWorksheet(area, u);
-      else if (STATE.tab === 'cert') renderCert(area, u);
-    }
+      function render() {
+        const area = document.getElementById("viewArea");
+        if (STATE.tab === "settings") {
+          renderSettings(area);
+          return;
+        }
+        if (STATE.tab === "mistakes") {
+          renderMistakes(area);
+          return;
+        }
+        if (STATE.tab === "honor") {
+          renderHonorBoard(area);
+          return;
+        }
 
-    function renderHonorBoard(area) {
-      const rows = Object.keys(STATE.profiles).map(name => {
-        const p = STATE.profiles[name];
-        return { name, score: p.score || 0, streak: p.streak || 0, pages: Object.keys(p.donePages || {}).length, mistakes: (p.mistakes || []).length };
-      }).sort((a, b) => b.score - a.score);
-      const cur = me();
-      area.innerHTML = `
+        const units = getUnits();
+        if (!units.length) {
+          area.innerHTML = `<div class="card" style="text-align:center;padding:30px;">لا توجد بيانات محمّلة بعد للملف <code>${esc(STATE.grade)}.js</code>.</div>`;
+          return;
+        }
+        const u = getUnit();
+        updateHeader();
+        if (STATE.tab === "books") renderBooks(area, units);
+        else if (STATE.tab === "unit") renderUnitMap(area, u);
+        else if (STATE.tab === "page") renderPage(area, u);
+        else if (STATE.tab === "vocab") renderVocab(area, u);
+        else if (STATE.tab === "grammar") renderGrammar(area, u);
+        else if (STATE.tab === "games") renderGames(area, u);
+        else if (STATE.tab === "quiz") renderQuiz(area, u);
+        else if (STATE.tab === "worksheet") renderWorksheet(area, u);
+        else if (STATE.tab === "cert") renderCert(area, u);
+      }
+
+      function renderHonorBoard(area) {
+        const rows = Object.keys(STATE.profiles)
+          .map((name) => {
+            const p = STATE.profiles[name];
+            return {
+              name,
+              score: p.score || 0,
+              streak: p.streak || 0,
+              pages: Object.keys(p.donePages || {}).length,
+              mistakes: (p.mistakes || []).length,
+            };
+          })
+          .sort((a, b) => b.score - a.score);
+        const cur = me();
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:12px;">
             <h2 style="margin:0;">🏅 لوحة الشرف وإحصاء التقدم</h2>
@@ -933,123 +1715,152 @@
           </div>
           <div class="grid-3" style="margin-bottom:14px;">
             <div class="stat-card"><div class="stat-num">${cur.score}</div><div style="font-size:12px;color:var(--muted);">نقاط ${esc(STATE.currentStudent)}</div></div>
-            <div class="stat-card"><div class="stat-num">${Object.keys(cur.donePages||{}).length}</div><div style="font-size:12px;color:var(--muted);">صفحة منجزة</div></div>
+            <div class="stat-card"><div class="stat-num">${Object.keys(cur.donePages || {}).length}</div><div style="font-size:12px;color:var(--muted);">صفحة منجزة</div></div>
             <div class="stat-card"><div class="stat-num">🔥 ${cur.streak}</div><div style="font-size:12px;color:var(--muted);">سلسلة الإجابات</div></div>
           </div>
           <h3 style="margin:10px 0;">🏆 ترتيب الطلاب (${rows.length})</h3>
-          ${rows.map((r, i) => `
-            <div class="leader-row ${r.name===STATE.currentStudent?'me':''}" onclick="switchStudent('${escAttr(r.name)}')" style="cursor:pointer;">
+          ${rows
+            .map(
+              (r, i) => `
+            <div class="leader-row ${r.name === STATE.currentStudent ? "me" : ""}" onclick="switchStudent('${escAttr(r.name)}')" style="cursor:pointer;">
               <div class="row">
-                <div class="rank-num">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+                <div class="rank-num">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</div>
                 <div>
-                  <strong>${esc(r.name)}</strong> ${r.name===STATE.currentStudent?'<span class="badge">أنت</span>':''}
+                  <strong>${esc(r.name)}</strong> ${r.name === STATE.currentStudent ? '<span class="badge">أنت</span>' : ""}
                   <div style="font-size:12px;color:var(--muted);">${r.pages} صفحة • 🔥 ${r.streak} • ${r.mistakes} خطأ</div>
                 </div>
               </div>
               <strong style="font-size:18px;color:var(--primary-dark);">⭐ ${r.score}</strong>
             </div>
-          `).join('')}
+          `,
+            )
+            .join("")}
         </div>
       `;
-    }
+      }
 
-    function renderBooks(area, units) {
-      area.innerHTML = `
+      function renderBooks(area, units) {
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:12px;">
             <h2 style="margin:0;">📚 وحدات الكتاب التفاعلي</h2>
             ${!STATE.isPro ? `<button class="btn btn-sm" onclick="openPaywall()">🔓 فتح جميع الوحدات</button>` : `<span class="badge badge-pro">مفعّل بالكامل ⭐</span>`}
           </div>
           <div class="grid-2">
-            ${units.map((u, i) => {
-              const locked = isUnitLocked(i);
-              const pages = getFlatPages(u);
-              const done = pages.filter(p => me().donePages[pageKey(u, p.num)]).length;
-              const pct = pages.length ? Math.round((done / pages.length) * 100) : 0;
-              return `
-                <div class="unit-card ${locked?'locked':''}" onclick="openUnit(${i})">
+            ${units
+              .map((u, i) => {
+                const locked = isUnitLocked(i);
+                const pages = getFlatPages(u);
+                const done = pages.filter(
+                  (p) => me().donePages[pageKey(u, p.num)],
+                ).length;
+                const pct = pages.length
+                  ? Math.round((done / pages.length) * 100)
+                  : 0;
+                return `
+                <div class="unit-card ${locked ? "locked" : ""}" onclick="openUnit(${i})">
                   <div class="row between">
-                    <span class="badge ${locked?'badge-pro':'badge-free'}">${locked?'🔒 مدفوعة':'🎁 مجانية'}</span>
-                    <span style="font-size:12px;font-weight:700;color:var(--primary-dark);">${locked?'اضغط للفتح':pct+'%'}</span>
+                    <span class="badge ${locked ? "badge-pro" : "badge-free"}">${locked ? "🔒 مدفوعة" : "🎁 مجانية"}</span>
+                    <span style="font-size:12px;font-weight:700;color:var(--primary-dark);">${locked ? "اضغط للفتح" : pct + "%"}</span>
                   </div>
                   <h3 style="margin:8px 0 4px;">${esc(u.title)}</h3>
-                  <div style="font-size:12.5px;color:var(--muted);">${pages.length} صفحة • ${(u.vocab||[]).length} كلمة</div>
-                  <div class="progress-bar"><div class="progress-fill" style="width:${locked?0:pct}%"></div></div>
+                  <div style="font-size:12.5px;color:var(--muted);">${pages.length} صفحة • ${(u.vocab || []).length} كلمة</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:${locked ? 0 : pct}%"></div></div>
                 </div>
               `;
-            }).join('')}
+              })
+              .join("")}
           </div>
         </div>
       `;
-    }
+      }
 
-    function renderUnitMap(area, u) {
-      const lessons = getLessonsWithPages(u);
-      let flatCounter = 0;
-      area.innerHTML = `
+      function renderUnitMap(area, u) {
+        const lessons = getLessonsWithPages(u);
+        let flatCounter = 0;
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <h2 style="margin:0;">🗂️ ${esc(u.title)}</h2>
             <button class="btn btn-soft btn-sm" onclick="switchTab('books')">← كل الوحدات</button>
           </div>
-          ${lessons.map(l => `
+          ${lessons
+            .map(
+              (l) => `
             <div class="lesson-box">
               <strong style="display:block;margin-bottom:8px;">📖 ${esc(l.title)}</strong>
               <div class="row">
-                ${(l.pages||[]).map(p => {
-                  const idx = flatCounter++;
-                  const done = !!me().donePages[pageKey(u, p.num)];
-                  const aCount = getPageAudios(p).length;
-                  const realP = displayPageNum(p.num);
-                  return `<button class="page-chip ${done?'done':''}" onclick="openPage(${idx})">${done?'✅':'📄'} ص ${esc(realP)} ${aCount?`• 🔊${aCount}`:''}</button>`;
-                }).join('')}
+                ${(l.pages || [])
+                  .map((p) => {
+                    const idx = flatCounter++;
+                    const done = !!me().donePages[pageKey(u, p.num)];
+                    const aCount = getPageAudios(p).length;
+                    const realP = displayPageNum(p.num);
+                    return `<button class="page-chip ${done ? "done" : ""}" onclick="openPage(${idx})">${done ? "✅" : "📄"} ص ${esc(realP)} ${aCount ? `• 🔊${aCount}` : ""}</button>`;
+                  })
+                  .join("")}
               </div>
             </div>
-          `).join('')}
+          `,
+            )
+            .join("")}
         </div>
       `;
-    }
+      }
 
-    function renderPage(area, u) {
-      const all = getFlatPages(u);
-      if (STATE.pageIdx >= all.length) STATE.pageIdx = 0;
-      const p = all[STATE.pageIdx];
-      const realP = displayPageNum(p.num);
-      const audios = getPageAudios(p);
-      const activities = p.activities || p.qa || [];
-      const smartContent = p.smartText || p.content || (u.reading || []).map(r => r.en).join('\n');
+      function renderPage(area, u) {
+        const all = getFlatPages(u);
+        if (STATE.pageIdx >= all.length) STATE.pageIdx = 0;
+        const p = all[STATE.pageIdx];
+        const realP = displayPageNum(p.num);
+        const audios = getPageAudios(p);
+        const activities = p.activities || p.qa || [];
+        const smartContent =
+          p.smartText ||
+          p.content ||
+          (u.reading || []).map((r) => r.en).join("\n");
 
-      area.innerHTML = `
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:8px;">
             <div>
               <span class="badge">${esc(p.lessonTitle || u.title)}</span>
-              <h2 style="margin:4px 0 0;">صفحة ${esc(realP)} <small style="font-size:12px;color:var(--muted);">(المرجع: ${esc(p.num)})</small>: ${esc(p.title || '')}</h2>
+              <h2 style="margin:4px 0 0;">صفحة ${esc(realP)} <small style="font-size:12px;color:var(--muted);">(المرجع: ${esc(p.num)})</small>: ${esc(p.title || "")}</h2>
             </div>
             <button class="btn btn-soft btn-sm" onclick="switchTab('unit')">← خريطة الدروس</button>
           </div>
 
           <div class="barcode-bar">
             <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">
-              🎧 مقاطع الصوت والباركود (${audios.length ? `${audios.length} مقطع مرتبط بهذه الصفحة` : 'الوضع الصوتي البديل مفعّل'}):
+              🎧 مقاطع الصوت والباركود (${audios.length ? `${audios.length} مقطع مرتبط بهذه الصفحة` : "الوضع الصوتي البديل مفعّل"}):
             </div>
             <div class="row">
-              ${audios.length ? audios.map((a, ai) => {
-                const url = typeof a === 'string' ? a : (a.url || a.src || '');
-                const lbl = typeof a === 'string' ? `🔊 المقطع الصوتي ${ai+1}` : (a.label || `🔊 المقطع الصوتي ${ai+1}`);
-                return `<button class="btn btn-sm" onclick="playClip('${escAttr(url)}','${escAttr(smartContent)}')">${esc(lbl)}</button>`;
-              }).join('') : `
+              ${
+                audios.length
+                  ? audios
+                      .map((a, ai) => {
+                        const url =
+                          typeof a === "string" ? a : a.url || a.src || "";
+                        const lbl =
+                          typeof a === "string"
+                            ? `🔊 المقطع الصوتي ${ai + 1}`
+                            : a.label || `🔊 المقطع الصوتي ${ai + 1}`;
+                        return `<button class="btn btn-sm" onclick="playClip('${escAttr(url)}','${escAttr(smartContent)}')">${esc(lbl)}</button>`;
+                      })
+                      .join("")
+                  : `
                 <button class="btn btn-sm" onclick="speakText('${escAttr(smartContent)}', STATE.rate)">🔊 استماع للنص (بريطاني)</button>
                 <button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(smartContent)}', 0.65)">🐢 قراءة بطيئة</button>
-              `}
+              `
+              }
             </div>
           </div>
 
-          ${p.image ? `<img class="page-img" src="${esc(p.image)}" alt="صفحة ${esc(realP)}" onerror="this.style.display='none'" />` : ''}
+          ${p.image ? `<img class="page-img" src="${esc(p.image)}" alt="صفحة ${esc(realP)}" onerror="this.style.display='none'" />` : ""}
 
           <div class="item-box">
             <strong>💡 فكرة الصفحة:</strong>
-            <div style="margin-top:4px;font-size:14px;">${esc(p.explanation || p.goal || 'تصفّح الصفحة، استمع للمقاطع الصوتية، ولمس الكلمات الملونة لترجمتها ونطقها.')}</div>
+            <div style="margin-top:4px;font-size:14px;">${esc(p.explanation || p.goal || "تصفّح الصفحة، استمع للمقاطع الصوتية، ولمس الكلمات الملونة لترجمتها ونطقها.")}</div>
           </div>
 
           <div class="item-box">
@@ -1061,46 +1872,54 @@
           </div>
 
           <h3 style="margin:14px 0 8px;">📝 أسئلة وأنشطة الصفحة (${activities.length})</h3>
-          ${!activities.length ? `<div class="item-box" style="color:var(--muted);">لم تُسجّل أنشطة مفصلة لهذه الصفحة بعد في ملف البيانات.</div>` :
-            activities.map((a, ai) => `
+          ${
+            !activities.length
+              ? `<div class="item-box" style="color:var(--muted);">لم تُسجّل أنشطة مفصلة لهذه الصفحة بعد في ملف البيانات.</div>`
+              : activities
+                  .map(
+                    (a, ai) => `
               <div class="item-box">
-                <div class="badge" style="margin-bottom:4px;">${esc(a.label || `سؤال ${ai+1}`)}</div>
-                <div class="en-text">${esc(a.en || a.q || '')}</div>
-                ${a.ar ? `<div class="ar-text"><strong>الترجمة:</strong> ${esc(a.ar)}</div>` : ''}
+                <div class="badge" style="margin-bottom:4px;">${esc(a.label || `سؤال ${ai + 1}`)}</div>
+                <div class="en-text">${esc(a.en || a.q || "")}</div>
+                ${a.ar ? `<div class="ar-text"><strong>الترجمة:</strong> ${esc(a.ar)}</div>` : ""}
                 <div class="row" style="margin-top:8px;">
-                  ${a.tip ? `<button class="btn btn-soft btn-sm" onclick="document.getElementById('tip_${ai}').classList.toggle('show')">💡 تلميح</button>` : ''}
+                  ${a.tip ? `<button class="btn btn-soft btn-sm" onclick="document.getElementById('tip_${ai}').classList.toggle('show')">💡 تلميح</button>` : ""}
                   <button class="btn btn-sm" onclick="document.getElementById('ans_${ai}').classList.toggle('show')">✅ إظهار الحل</button>
-                  <button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(a.en || a.q || '')}', STATE.rate)">🔊</button>
+                  <button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(a.en || a.q || "")}', STATE.rate)">🔊</button>
                 </div>
-                ${a.tip ? `<div class="tip-box" id="tip_${ai}">${esc(a.tip)}</div>` : ''}
-                <div class="answer-box" id="ans_${ai}">${esc(a.answer || a.a || '')}</div>
+                ${a.tip ? `<div class="tip-box" id="tip_${ai}">${esc(a.tip)}</div>` : ""}
+                <div class="answer-box" id="ans_${ai}">${esc(a.answer || a.a || "")}</div>
               </div>
-            `).join('')
+            `,
+                  )
+                  .join("")
           }
 
           <h3 style="margin:14px 0 6px;">⚡ تحدّي الصفحة المتجدد (أسئلة لا محدودة)</h3>
           <div class="drill-box" id="pageDrill"></div>
 
           <div class="row between" style="margin-top:14px;">
-            <button class="btn btn-soft" ${STATE.pageIdx===0?'disabled':''} onclick="STATE.pageIdx=Math.max(0,STATE.pageIdx-1);render();window.scrollTo(0,0);">◀ السابقة</button>
+            <button class="btn btn-soft" ${STATE.pageIdx === 0 ? "disabled" : ""} onclick="STATE.pageIdx=Math.max(0,STATE.pageIdx-1);render();window.scrollTo(0,0);">◀ السابقة</button>
             <button class="btn btn-ok" onclick="markPageDone(getUnit(),'${escAttr(p.num)}',true)">✔ أنهيت الصفحة ← التالية</button>
           </div>
         </div>
       `;
-      renderInfiniteDrill('pageDrill', 'all');
-    }
+        renderInfiniteDrill("pageDrill", "all");
+      }
 
-    function renderVocab(area, u) {
-      const vocab = u.vocab || [];
-      area.innerHTML = `
+      function renderVocab(area, u) {
+        const vocab = u.vocab || [];
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <h2 style="margin:0;">🔤 المفردات والمعاني (${vocab.length})</h2>
-            <button class="btn btn-sm" onclick="speakText('${escAttr(vocab.map(v=>v.en).join('. '))}', STATE.rate)">🔊 تشغيل الكل</button>
+            <button class="btn btn-sm" onclick="speakText('${escAttr(vocab.map((v) => v.en).join(". "))}', STATE.rate)">🔊 تشغيل الكل</button>
           </div>
           <div class="drill-box" id="vocabDrill"></div>
           <div class="grid-2">
-            ${vocab.map(v => `
+            ${vocab
+              .map(
+                (v) => `
               <div class="item-box">
                 <div class="row between">
                   <strong class="en-text" style="color:var(--primary-dark);">${esc(v.en)}</strong>
@@ -1109,91 +1928,112 @@
                     <button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(v.en)}', 0.65)">🐢</button>
                   </div>
                 </div>
-                <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:left;">${esc(v.ph||'')}</div>
+                <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:left;">${esc(v.ph || "")}</div>
                 <div style="font-weight:700;margin-top:4px;">${esc(v.ar)}</div>
-                <div class="en-text" style="font-size:12.5px;color:var(--muted);">${esc(v.ex||'')}</div>
+                <div class="en-text" style="font-size:12.5px;color:var(--muted);">${esc(v.ex || "")}</div>
               </div>
-            `).join('')}
+            `,
+              )
+              .join("")}
           </div>
         </div>
       `;
-      renderInfiniteDrill('vocabDrill', 'vocab');
-    }
+        renderInfiniteDrill("vocabDrill", "vocab");
+      }
 
-    function renderGrammar(area, u) {
-      const g = u.grammar;
-      if (!g) { area.innerHTML = '<div class="card">لا توجد قواعد مضافة لهذه الوحدة بعد.</div>'; return; }
-      area.innerHTML = `
+      function renderGrammar(area, u) {
+        const g = u.grammar;
+        if (!g) {
+          area.innerHTML =
+            '<div class="card">لا توجد قواعد مضافة لهذه الوحدة بعد.</div>';
+          return;
+        }
+        area.innerHTML = `
         <div class="card">
           <h2 style="margin:0 0 6px;">🧠 ${esc(g.title)}</h2>
-          <p style="color:var(--muted);font-size:14px;">${g.intro || g.summary || ''}</p>
-          ${(g.rules||[]).map(r => `
+          <p style="color:var(--muted);font-size:14px;">${g.intro || g.summary || ""}</p>
+          ${(g.rules || [])
+            .map(
+              (r) => `
             <div class="item-box" style="border-right:4px solid var(--primary);">
               <strong>${esc(r.heading)}</strong>
               <p style="margin:6px 0;font-size:14px;">${r.desc}</p>
               <div class="en-text" style="color:var(--primary-dark);font-size:14.5px;">${r.example}</div>
             </div>
-          `).join('')}
+          `,
+            )
+            .join("")}
           <h3 style="margin:14px 0 6px;">🧪 تدريب متجدد لا محدود على القواعد</h3>
           <div class="drill-box" id="grammarDrill"></div>
         </div>
       `;
-      renderInfiniteDrill('grammarDrill', 'grammar');
-    }
+        renderInfiniteDrill("grammarDrill", "grammar");
+      }
 
-    function renderGames(area, u) {
-      area.innerHTML = `
+      function renderGames(area, u) {
+        area.innerHTML = `
         <div class="card">
           <h2 style="margin:0 0 10px;">🎮 20 لعبة تفاعلية متجددة (لا محدودة)</h2>
           <div class="grid-games" style="margin-bottom:14px;">
-            ${GAME_LIST.map((name, i) => `
-              <button class="btn ${STATE.gameId===i+1?'':'btn-soft'} btn-sm" onclick="STATE.gameId=${i+1};loadGame(${i+1});">${name}</button>
-            `).join('')}
+            ${GAME_LIST.map(
+              (name, i) => `
+              <button class="btn ${STATE.gameId === i + 1 ? "" : "btn-soft"} btn-sm" onclick="STATE.gameId=${i + 1};loadGame(${i + 1});">${name}</button>
+            `,
+            ).join("")}
           </div>
           <div id="gameStage" class="item-box"></div>
         </div>
       `;
-      loadGame(STATE.gameId);
-    }
+        loadGame(STATE.gameId);
+      }
 
-    function loadGame(id) {
-      const stage = document.getElementById('gameStage');
-      const u = getUnit();
-      const vocab = u.vocab || [];
-      if (!vocab.length) { stage.innerHTML = 'أضف مفردات لتشغيل الألعاب.'; return; }
-      const item = vocab[Math.floor(Math.random() * vocab.length)];
-      const others = shuffle(vocab.filter(v => v.en !== item.en)).slice(0, 2);
-      const opts = shuffle([item, ...others]);
+      function loadGame(id) {
+        const stage = document.getElementById("gameStage");
+        const u = getUnit();
+        const vocab = u.vocab || [];
+        if (!vocab.length) {
+          stage.innerHTML = "أضف مفردات لتشغيل الألعاب.";
+          return;
+        }
+        const item = vocab[Math.floor(Math.random() * vocab.length)];
+        const others = shuffle(vocab.filter((v) => v.en !== item.en)).slice(
+          0,
+          2,
+        );
+        const opts = shuffle([item, ...others]);
 
-      if (id === 4 || id === 19) {
-        stage.innerHTML = `
-          <div><strong>${GAME_LIST[id-1]}:</strong> استمع واكتب الكلمة (${esc(item.ar)})</div>
+        if (id === 4 || id === 19) {
+          stage.innerHTML = `
+          <div><strong>${GAME_LIST[id - 1]}:</strong> استمع واكتب الكلمة (${esc(item.ar)})</div>
           <button class="btn btn-soft btn-sm" style="margin:8px 0;" onclick="speakText('${escAttr(item.en)}',0.8)">🔊 استمع للكلمة</button>
           <input type="text" id="gSpell" placeholder="Type in English..." style="direction:ltr;margin-bottom:8px;" />
           <div class="row"><button class="btn" onclick="checkGameSpell('${escAttr(item.en)}',${id})">تحقق</button><button class="btn btn-soft" onclick="loadGame(${id})">🔄 سؤال جديد</button></div>
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
-        speakText(item.en, 0.8);
-      } else if (id === 5) {
-        const isT = Math.random() > 0.5;
-        const shown = isT ? item.ar : (others[0]?.ar || item.ar);
-        stage.innerHTML = `
+          speakText(item.en, 0.8);
+        } else if (id === 5) {
+          const isT = Math.random() > 0.5;
+          const shown = isT ? item.ar : others[0]?.ar || item.ar;
+          stage.innerHTML = `
           <div class="en-text" style="font-size:22px;">${esc(item.en)}</div>
           <div style="margin:8px 0;">هل معناها: <strong>${esc(shown)}</strong>؟</div>
           <div class="row"><button class="btn btn-ok" onclick="checkGameTF(${isT},true,${id})">✅ صح</button><button class="btn btn-danger" onclick="checkGameTF(${isT},false,${id})">❌ خطأ</button></div>
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
-      } else if (id === 6 || id === 16) {
-        const masked = item.en.split('').map((c,i)=> i===1?'_':c).join('');
-        stage.innerHTML = `
+        } else if (id === 6 || id === 16) {
+          const masked = item.en
+            .split("")
+            .map((c, i) => (i === 1 ? "_" : c))
+            .join("");
+          stage.innerHTML = `
           <div><strong>أكمل الحرف الناقص:</strong> ${esc(item.ar)}</div>
           <div class="en-text" style="font-size:24px;letter-spacing:3px;margin:8px 0;">${esc(masked)}</div>
           <input type="text" id="gSpell" placeholder="اكتب الكلمة كاملة..." style="direction:ltr;margin-bottom:8px;" />
           <div class="row"><button class="btn" onclick="checkGameSpell('${escAttr(item.en)}',${id})">تحقق</button><button class="btn btn-soft" onclick="loadGame(${id})">🔄 سؤال جديد</button></div>
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
-      } else if (id === 7) {
-        stage.innerHTML = `
+        } else if (id === 7) {
+          stage.innerHTML = `
           <div style="text-align:center;padding:20px;cursor:pointer;" onclick="this.querySelector('.fAr').style.display='block';speakText('${escAttr(item.en)}',0.9);">
             <div class="en-text" style="font-size:26px;text-align:center;">${esc(item.en)}</div>
             <div class="fAr" style="display:none;font-size:20px;font-weight:800;color:var(--primary-dark);margin-top:10px;">${esc(item.ar)}</div>
@@ -1201,133 +2041,194 @@
           </div>
           <button class="btn btn-soft btn-sm" onclick="loadGame(7)">🔄 بطاقة جديدة</button>
         `;
-      } else if (id === 9 && (u.builder||[]).length) {
-        const b = u.builder[Math.floor(Math.random()*u.builder.length)];
-        stage.innerHTML = `
+        } else if (id === 9 && (u.builder || []).length) {
+          const b = u.builder[Math.floor(Math.random() * u.builder.length)];
+          stage.innerHTML = `
           <div><strong>رتّب الكلمات:</strong> ${esc(b.ar)}</div>
           <div class="build-zone" id="bZone"></div>
-          <div class="row" id="bPool" style="margin:8px 0;">${shuffle(b.words).map(w=>`<button class="word-chip" data-w="${escAttr(w)}" onclick="moveChip(this)">${esc(w)}</button>`).join('')}</div>
+          <div class="row" id="bPool" style="margin:8px 0;">${shuffle(b.words)
+            .map(
+              (w) =>
+                `<button class="word-chip" data-w="${escAttr(w)}" onclick="moveChip(this)">${esc(w)}</button>`,
+            )
+            .join("")}</div>
           <div class="row"><button class="btn" onclick="checkBuild('${escAttr(b.en)}',${id})">تحقق</button><button class="btn btn-soft" onclick="loadGame(9)">🔄 جملة أخرى</button></div>
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
-      } else if (id === 17 || id === 20) {
-        const q = generateInfiniteQuestion(u, id === 17 ? 'grammar' : 'all');
-        stage.innerHTML = `
-          <div class="row between" style="margin-bottom:6px;"><span class="badge">${esc(q.tag||'تحدّي متجدد')}</span><button class="btn btn-soft btn-sm" onclick="loadGame(${id})">🔄 سؤال جديد</button></div>
+        } else if (id === 17 || id === 20) {
+          const q = generateInfiniteQuestion(u, id === 17 ? "grammar" : "all");
+          stage.innerHTML = `
+          <div class="row between" style="margin-bottom:6px;"><span class="badge">${esc(q.tag || "تحدّي متجدد")}</span><button class="btn btn-soft btn-sm" onclick="loadGame(${id})">🔄 سؤال جديد</button></div>
           <div style="font-weight:700;margin-bottom:6px;">${esc(q.q)}</div>
-          ${q.options.map((o,oi)=>`<button class="opt-btn" onclick="checkGameMCQ(this,${oi===q.correct},${id})">${esc(o)}</button>`).join('')}
+          ${q.options.map((o, oi) => `<button class="opt-btn" onclick="checkGameMCQ(this,${oi === q.correct},${id})">${esc(o)}</button>`).join("")}
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
-      } else {
-        const askReverse = (id === 2 || id === 11 || id === 12 || id === 13);
-        const prompt = id === 3 ? 'استمع واختر المعنى الصحيح:' :
-                       id === 11 ? `ما الحرف الأول من كلمة "${esc(item.ar)}"؟` :
-                       id === 12 ? `ما الحرف الأخير من كلمة "${esc(item.ar)}"؟` :
-                       id === 13 ? `كم عدد حروف كلمة "${esc(item.en)}"؟` :
-                       askReverse ? `اختر الكلمة الإنجليزية لـ: <strong>${esc(item.ar)}</strong>` :
-                       `ما معنى كلمة <strong class="en-text">${esc(item.en)}</strong>؟`;
-        if (id === 3) speakText(item.en, 0.9);
-        stage.innerHTML = `
+        } else {
+          const askReverse = id === 2 || id === 11 || id === 12 || id === 13;
+          const prompt =
+            id === 3
+              ? "استمع واختر المعنى الصحيح:"
+              : id === 11
+                ? `ما الحرف الأول من كلمة "${esc(item.ar)}"؟`
+                : id === 12
+                  ? `ما الحرف الأخير من كلمة "${esc(item.ar)}"؟`
+                  : id === 13
+                    ? `كم عدد حروف كلمة "${esc(item.en)}"؟`
+                    : askReverse
+                      ? `اختر الكلمة الإنجليزية لـ: <strong>${esc(item.ar)}</strong>`
+                      : `ما معنى كلمة <strong class="en-text">${esc(item.en)}</strong>؟`;
+          if (id === 3) speakText(item.en, 0.9);
+          stage.innerHTML = `
           <div style="font-size:16px;margin-bottom:8px;">${prompt}</div>
-          ${id===3?`<button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(item.en)}',0.9)" style="margin-bottom:6px;">🔊 استمع</button>`:''}
-          ${opts.map(o => {
-            const label = id===11 ? o.en[0].toUpperCase() :
-                          id===12 ? o.en[o.en.length-1].toUpperCase() :
-                          id===13 ? o.en.length + ' حروف' :
-                          askReverse ? o.en : o.ar;
-            return `<button class="opt-btn" onclick="checkGameMCQ(this,${o.en===item.en},${id})">${esc(label)}</button>`;
-          }).join('')}
+          ${id === 3 ? `<button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(item.en)}',0.9)" style="margin-bottom:6px;">🔊 استمع</button>` : ""}
+          ${opts
+            .map((o) => {
+              const label =
+                id === 11
+                  ? o.en[0].toUpperCase()
+                  : id === 12
+                    ? o.en[o.en.length - 1].toUpperCase()
+                    : id === 13
+                      ? o.en.length + " حروف"
+                      : askReverse
+                        ? o.en
+                        : o.ar;
+              return `<button class="opt-btn" onclick="checkGameMCQ(this,${o.en === item.en},${id})">${esc(label)}</button>`;
+            })
+            .join("")}
           <div id="gFb" style="margin-top:8px;font-weight:700;"></div>
         `;
+        }
       }
-    }
 
-    function moveChip(btn) { const z = document.getElementById('bZone'), p = document.getElementById('bPool'); (btn.parentElement === p ? z : p).appendChild(btn); }
-    function checkBuild(exp, id) {
-      const got = Array.from(document.getElementById('bZone').children).map(c=>c.dataset.w).join(' ');
-      const ok = got.trim().toLowerCase() === exp.trim().toLowerCase();
-      document.getElementById('gFb').innerHTML = ok ? '<span style="color:var(--success)">✅ ترتيب صحيح!</span>' : `<span style="color:var(--danger)">❌ الصحيح: ${esc(exp)}</span>`;
-      if (ok) { rewardStudent(10); setTimeout(()=>loadGame(id), 1000); }
-    }
-    function checkGameSpell(exp, id) {
-      const val = document.getElementById('gSpell').value.trim().toLowerCase();
-      const ok = val === exp.trim().toLowerCase();
-      document.getElementById('gFb').innerHTML = ok ? '<span style="color:var(--success)">✅ إملاء صحيح!</span>' : `<span style="color:var(--danger)">❌ الصحيح: ${esc(exp)}</span>`;
-      if (ok) { rewardStudent(10); setTimeout(()=>loadGame(id), 1000); }
-    }
-    function checkGameTF(a, g, id) {
-      const ok = a === g;
-      document.getElementById('gFb').innerHTML = ok ? '<span style="color:var(--success)">✅ أحسنت!</span>' : '<span style="color:var(--danger)">❌ حاول في السؤال القادم.</span>';
-      if (ok) rewardStudent(5);
-      setTimeout(()=>loadGame(id), 850);
-    }
-    function checkGameMCQ(btn, ok, id) {
-      btn.classList.add(ok ? 'correct' : 'wrong');
-      document.getElementById('gFb').innerHTML = ok ? '<span style="color:var(--success)">✅ إجابة صحيحة!</span>' : '<span style="color:var(--danger)">❌ حاول مرة أخرى!</span>';
-      if (ok) rewardStudent(5);
-      setTimeout(()=>loadGame(id), 850);
-    }
+      function moveChip(btn) {
+        const z = document.getElementById("bZone"),
+          p = document.getElementById("bPool");
+        (btn.parentElement === p ? z : p).appendChild(btn);
+      }
+      function checkBuild(exp, id) {
+        const got = Array.from(document.getElementById("bZone").children)
+          .map((c) => c.dataset.w)
+          .join(" ");
+        const ok = got.trim().toLowerCase() === exp.trim().toLowerCase();
+        document.getElementById("gFb").innerHTML = ok
+          ? '<span style="color:var(--success)">✅ ترتيب صحيح!</span>'
+          : `<span style="color:var(--danger)">❌ الصحيح: ${esc(exp)}</span>`;
+        if (ok) {
+          rewardStudent(10);
+          setTimeout(() => loadGame(id), 1000);
+        }
+      }
+      function checkGameSpell(exp, id) {
+        const val = document
+          .getElementById("gSpell")
+          .value.trim()
+          .toLowerCase();
+        const ok = val === exp.trim().toLowerCase();
+        document.getElementById("gFb").innerHTML = ok
+          ? '<span style="color:var(--success)">✅ إملاء صحيح!</span>'
+          : `<span style="color:var(--danger)">❌ الصحيح: ${esc(exp)}</span>`;
+        if (ok) {
+          rewardStudent(10);
+          setTimeout(() => loadGame(id), 1000);
+        }
+      }
+      function checkGameTF(a, g, id) {
+        const ok = a === g;
+        document.getElementById("gFb").innerHTML = ok
+          ? '<span style="color:var(--success)">✅ أحسنت!</span>'
+          : '<span style="color:var(--danger)">❌ حاول في السؤال القادم.</span>';
+        if (ok) rewardStudent(5);
+        setTimeout(() => loadGame(id), 850);
+      }
+      function checkGameMCQ(btn, ok, id) {
+        btn.classList.add(ok ? "correct" : "wrong");
+        document.getElementById("gFb").innerHTML = ok
+          ? '<span style="color:var(--success)">✅ إجابة صحيحة!</span>'
+          : '<span style="color:var(--danger)">❌ حاول مرة أخرى!</span>';
+        if (ok) rewardStudent(5);
+        setTimeout(() => loadGame(id), 850);
+      }
 
-    /* Unlimited Renewable Quiz Round */
-    function renderQuiz(area, u) {
-      const qs = Array.from({ length: STATE.quizCount }, () => generateInfiniteQuestion(u, 'all'));
-      area.innerHTML = `
+      /* Unlimited Renewable Quiz Round */
+      function renderQuiz(area, u) {
+        const qs = Array.from({ length: STATE.quizCount }, () =>
+          generateInfiniteQuestion(u, "all"),
+        );
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <h2 style="margin:0;">📝 الاختبار الشامل المتجدد (${qs.length} سؤال)</h2>
             <div class="row">
               <select style="width:auto;" onchange="STATE.quizCount=parseInt(this.value,10);renderQuiz(document.getElementById('viewArea'),getUnit());">
-                <option value="5" ${STATE.quizCount===5?'selected':''}>5 أسئلة</option>
-                <option value="10" ${STATE.quizCount===10?'selected':''}>10 أسئلة</option>
-                <option value="15" ${STATE.quizCount===15?'selected':''}>15 سؤالاً</option>
-                <option value="20" ${STATE.quizCount===20?'selected':''}>20 سؤالاً</option>
+                <option value="5" ${STATE.quizCount === 5 ? "selected" : ""}>5 أسئلة</option>
+                <option value="10" ${STATE.quizCount === 10 ? "selected" : ""}>10 أسئلة</option>
+                <option value="15" ${STATE.quizCount === 15 ? "selected" : ""}>15 سؤالاً</option>
+                <option value="20" ${STATE.quizCount === 20 ? "selected" : ""}>20 سؤالاً</option>
               </select>
               <button class="btn btn-sm" onclick="renderQuiz(document.getElementById('viewArea'), getUnit())">🔄 جولة جديدة</button>
             </div>
           </div>
-          ${qs.map((q, qi) => `
+          ${qs
+            .map(
+              (q, qi) => `
             <div class="item-box">
               <div class="row between" style="margin-bottom:4px;">
-                <span class="badge">${esc(q.tag || 'سؤال متجدد')}</span>
-                ${q.speak ? `<button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(q.speak)}',STATE.rate)">🔊</button>` : ''}
+                <span class="badge">${esc(q.tag || "سؤال متجدد")}</span>
+                ${q.speak ? `<button class="btn btn-soft btn-sm" onclick="speakText('${escAttr(q.speak)}',STATE.rate)">🔊</button>` : ""}
               </div>
-              <div style="font-weight:700;margin-bottom:6px;">${qi+1}. ${esc(q.q)}</div>
-              ${q.options.map((o, oi) => `
-                <button class="opt-btn" onclick="answerQuiz(this,${oi===q.correct},${qi},'${escAttr(q.q)}','${escAttr(q.options[q.correct])}','${escAttr(q.exp||'')}')">${esc(o)}</button>
-              `).join('')}
+              <div style="font-weight:700;margin-bottom:6px;">${qi + 1}. ${esc(q.q)}</div>
+              ${q.options
+                .map(
+                  (o, oi) => `
+                <button class="opt-btn" onclick="answerQuiz(this,${oi === q.correct},${qi},'${escAttr(q.q)}','${escAttr(q.options[q.correct])}','${escAttr(q.exp || "")}')">${esc(o)}</button>
+              `,
+                )
+                .join("")}
               <div id="qe_${qi}" style="font-size:13px;margin-top:6px;"></div>
             </div>
-          `).join('')}
+          `,
+            )
+            .join("")}
           <div style="text-align:center;margin-top:12px;">
             <button class="btn" onclick="renderQuiz(document.getElementById('viewArea'), getUnit());window.scrollTo(0,0);">🚀 توليد جولة جديدة من الأسئلة</button>
           </div>
         </div>
       `;
-    }
-
-    function answerQuiz(btn, ok, qi, qText, correct, exp) {
-      const box = btn.parentElement;
-      if (box.dataset.done) return;
-      box.dataset.done = '1';
-      const el = document.getElementById('qe_' + qi);
-      if (ok) {
-        btn.classList.add('correct');
-        el.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ ممتاز!</span> ${esc(exp)}`;
-        rewardStudent(10);
-      } else {
-        btn.classList.add('wrong');
-        el.innerHTML = `<span style="color:var(--danger);font-weight:700;">❌ الإجابة الصحيحة: ${esc(correct)}.</span> ${esc(exp)}`;
-        me().streak = 0;
-        me().mistakes.push({ unit: getUnit().title, q: qText, correct, exp, date: new Date().toLocaleDateString('ar-JO') });
-        saveProfiles(); updateHeader();
       }
-    }
 
-    function renderWorksheet(area, u) {
-      const today = new Date().toLocaleDateString('ar-JO');
-      const vocab = shuffle(u.vocab||[]).slice(0, 8);
-      const quiz = Array.from({ length: 5 }, () => generateInfiniteQuestion(u, 'all'));
-      area.innerHTML = `
+      function answerQuiz(btn, ok, qi, qText, correct, exp) {
+        const box = btn.parentElement;
+        if (box.dataset.done) return;
+        box.dataset.done = "1";
+        const el = document.getElementById("qe_" + qi);
+        if (ok) {
+          btn.classList.add("correct");
+          el.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ ممتاز!</span> ${esc(exp)}`;
+          rewardStudent(10);
+        } else {
+          btn.classList.add("wrong");
+          el.innerHTML = `<span style="color:var(--danger);font-weight:700;">❌ الإجابة الصحيحة: ${esc(correct)}.</span> ${esc(exp)}`;
+          me().streak = 0;
+          me().mistakes.push({
+            unit: getUnit().title,
+            q: qText,
+            correct,
+            exp,
+            date: new Date().toLocaleDateString("ar-JO"),
+          });
+          saveProfiles();
+          updateHeader();
+        }
+      }
+
+      function renderWorksheet(area, u) {
+        const today = new Date().toLocaleDateString("ar-JO");
+        const vocab = shuffle(u.vocab || []).slice(0, 8);
+        const quiz = Array.from({ length: 5 }, () =>
+          generateInfiniteQuestion(u, "all"),
+        );
+        area.innerHTML = `
         <div class="card">
           <div class="row between no-print" style="margin-bottom:10px;">
             <h2 style="margin:0;">📄 ورقة عمل متجددة (PDF)</h2>
@@ -1343,44 +2244,50 @@
               <div><strong>الوحدة:</strong> ${esc(u.title)}</div>
             </div>
             <h3>أولاً: اكتب معنى الكلمات التالية</h3>
-            <div class="grid-2">${vocab.map(v=>`<div class="en-text" style="border-bottom:1px dashed #ccc;padding:6px;">${esc(v.en)} : ____________</div>`).join('')}</div>
+            <div class="grid-2">${vocab.map((v) => `<div class="en-text" style="border-bottom:1px dashed #ccc;padding:6px;">${esc(v.en)} : ____________</div>`).join("")}</div>
             <h3 style="margin-top:14px;">ثانياً: اختر الإجابة الصحيحة</h3>
-            ${quiz.map((q,i)=>`<div style="margin-bottom:8px;"><strong>${i+1}. ${esc(q.q)}</strong><div>${q.options.map(o=>`○ ${esc(o)}`).join(' &nbsp; ')}</div></div>`).join('')}
+            ${quiz.map((q, i) => `<div style="margin-bottom:8px;"><strong>${i + 1}. ${esc(q.q)}</strong><div>${q.options.map((o) => `○ ${esc(o)}`).join(" &nbsp; ")}</div></div>`).join("")}
             <hr style="border:none;border-top:1px dashed #ccc;margin:12px 0;" />
             <div style="font-size:12px;color:var(--muted);">
-              <strong>نموذج الإجابة:</strong> ${vocab.map(v=>`${v.en}=${v.ar}`).join(' | ')}<br/>
-              الأسئلة: ${quiz.map((q,i)=>`(${i+1}) ${q.options[q.correct]}`).join(' | ')}<br/>
+              <strong>نموذج الإجابة:</strong> ${vocab.map((v) => `${v.en}=${v.ar}`).join(" | ")}<br/>
+              الأسئلة: ${quiz.map((q, i) => `(${i + 1}) ${q.options[q.correct]}`).join(" | ")}<br/>
               <strong style="color:var(--primary-dark);">إعداد وتطوير: ${OWNER.name}</strong>
             </div>
           </div>
         </div>
       `;
-    }
+      }
 
-    function renderMistakes(area) {
-      const list = me().mistakes || [];
-      area.innerHTML = `
+      function renderMistakes(area) {
+        const list = me().mistakes || [];
+        area.innerHTML = `
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <h2 style="margin:0;">📓 دفتر الأخطاء (${esc(STATE.currentStudent)})</h2>
-            ${list.length?`<button class="btn btn-soft btn-sm" onclick="me().mistakes=[];saveProfiles();render();">🗑️ مسح</button>`:''}
+            ${list.length ? `<button class="btn btn-soft btn-sm" onclick="me().mistakes=[];saveProfiles();render();">🗑️ مسح</button>` : ""}
           </div>
-          ${!list.length ? '<div style="text-align:center;color:var(--muted);padding:20px;">لا توجد أخطاء مسجلة حتى الآن. ممتاز!</div>' :
-            list.map(m => `
+          ${
+            !list.length
+              ? '<div style="text-align:center;color:var(--muted);padding:20px;">لا توجد أخطاء مسجلة حتى الآن. ممتاز!</div>'
+              : list
+                  .map(
+                    (m) => `
               <div class="item-box">
                 <div class="badge" style="margin-bottom:4px;">${esc(m.unit)} • ${esc(m.date)}</div>
                 <div style="font-weight:700;">${esc(m.q)}</div>
                 <div style="color:var(--success);font-size:13.5px;margin-top:4px;">الإجابة الصحيحة: ${esc(m.correct)}</div>
               </div>
-            `).join('')
+            `,
+                  )
+                  .join("")
           }
         </div>
       `;
-    }
+      }
 
-    function renderCert(area, u) {
-      const today = new Date().toLocaleDateString('ar-JO');
-      area.innerHTML = `
+      function renderCert(area, u) {
+        const today = new Date().toLocaleDateString("ar-JO");
+        area.innerHTML = `
         <div class="card">
           <div class="row between no-print" style="margin-bottom:10px;">
             <h2 style="margin:0;">🏆 شهادة إنجاز قابلة للطباعة</h2>
@@ -1395,10 +2302,10 @@
           </div>
         </div>
       `;
-    }
+      }
 
-    function renderSettings(area) {
-      area.innerHTML = `
+      function renderSettings(area) {
+        area.innerHTML = `
         <div class="card">
           <h2 style="margin:0 0 12px;">⚙️ إعدادات التطبيق والطلاب والاشتراك</h2>
 
@@ -1421,18 +2328,22 @@
           <div class="item-box">
             <strong>⭐ حالة النسخة والاشتراك</strong>
             <p style="font-size:13px;color:var(--muted);margin:4px 0 8px;">
-              الحالة الحالية: <strong style="color:var(--primary-dark);">${STATE.isPro ? 'النسخة الكاملة مفعّلة' : 'النسخة المجانية (الوحدة الأولى فقط مفتوحة)'}</strong>
+              الحالة الحالية: <strong style="color:var(--primary-dark);">${STATE.isPro ? "النسخة الكاملة مفعّلة" : "النسخة المجانية (الوحدة الأولى فقط مفتوحة)"}</strong>
             </p>
-            ${!STATE.isPro ? `
+            ${
+              !STATE.isPro
+                ? `
               <div class="row">
                 <input type="text" id="setCodeInput" placeholder="أدخل كود التفعيل..." style="max-width:220px;direction:ltr;" />
                 <button class="btn btn-sm" onclick="activatePro('setCodeInput','setCodeMsg')">🔓 تفعيل</button>
                 <button class="btn btn-ok btn-sm" onclick="openWhatsApp()">💬 اشتراك عبر واتساب</button>
               </div>
               <div id="setCodeMsg" style="font-size:12.5px;font-weight:700;margin-top:6px;"></div>
-            ` : `
+            `
+                : `
               <button class="btn btn-soft btn-sm" onclick="STATE.isPro=false;localStorage.removeItem('eng_is_pro');updateHeader();render();">إعادة قفل الوحدات المدفوعة (للتجربة)</button>
-            `}
+            `
+            }
           </div>
 
           <div class="item-box">
@@ -1451,9 +2362,9 @@
           </div>
         </div>
       `;
-    }
+      }
 
-    window.addEventListener('DOMContentLoaded', init);
-  </script>
-</body>
+      window.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
 </html>
