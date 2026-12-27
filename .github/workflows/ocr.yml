@@ -40,9 +40,9 @@ jobs:
           cd "$SCRIPT_DIR"
           python extract_ocr.py
 
-      - name: Commit ocr_data.json if changed
+         - name: Commit ocr_data.js if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          find . -name "ocr_data.json" -exec git add {} +
-          git diff --cached --quiet || (git commit -m "Update ocr_data.json automatically" && git push)
+          find . -name "ocr_data.js" -exec git add {} +
+          git diff --cached --quiet || (git commit -m "Update ocr_data.js automatically" && git push)
