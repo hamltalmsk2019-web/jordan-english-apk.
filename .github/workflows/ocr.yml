@@ -32,15 +32,14 @@ jobs:
         run: |
           SCRIPT_PATH=$(find . -name "extract_ocr.py" | head -n 1)
           if [ -z "$SCRIPT_PATH" ]; then
-            echo "❌ لم يتم العثور على extract_ocr.py في المستودع!"
+            echo "extract_ocr.py not found"
             exit 1
           fi
           SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
-          echo "✅ تم العثور على السكريبت في: $SCRIPT_DIR"
           cd "$SCRIPT_DIR"
           python extract_ocr.py
 
-         - name: Commit ocr_data.js if changed
+      - name: Commit ocr_data.js if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
