@@ -3303,12 +3303,15 @@
           .filter((p) => p.length > 20);
 
         if (parts.length <= 1) {
-          const sentences = text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || [
-            text,
-          ];
+          const sentences = text
+            .replace(/\n/g, " ")
+            .match(/[^.!?]+[.!?]+/g) || [text];
           parts = [];
           for (let i = 0; i < sentences.length; i += 3) {
-            const chunk = sentences.slice(i, i + 3).join(" ").trim();
+            const chunk = sentences
+              .slice(i, i + 3)
+              .join(" ")
+              .trim();
             if (chunk.length > 10) parts.push(chunk);
           }
         }
