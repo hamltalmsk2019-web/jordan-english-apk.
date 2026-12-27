@@ -22,13 +22,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Tesseract and Pillow
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
-          pip install pillow pytesseract
+      - name: Install dependencies
+        run: pip install google-genai pillow
 
       - name: Find and run OCR script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           SCRIPT_PATH=$(find . -name "extract_ocr.py" | head -n 1)
           if [ -z "$SCRIPT_PATH" ]; then
@@ -44,4 +43,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           find . -name "ocr_data.js" -exec git add {} +
-          git diff --cached --quiet || (git commit -m "Update ocr_data.js automatically" && git push)
+          git diff --cached --quiet || (git commit -m "Update ocr_data.js with Gemini OCR" && git push)
