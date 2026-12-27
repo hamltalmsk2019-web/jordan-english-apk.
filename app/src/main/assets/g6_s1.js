@@ -1,3 +1,5 @@
+window.CURRICULUM = window.CURRICULUM || {};
+
 window.CURRICULUM.g6_s1 = [
   {
     id: "g6_s1_u1",
@@ -91,6 +93,69 @@ window.CURRICULUM.g6_s1 = [
         words: ["She", "is", "good", "at", "playing", "chess."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Hobbies Vocabulary",
+        task: "اكتب معنى الهوايات والصفات التالية بالعربية:",
+        prompt: "Go hiking  •  Collect coins  •  Relaxing  •  Championship",
+        answer:
+          "Go hiking: يذهب للتنزه في الطبيعة | Collect coins: يجمع العملات | Relaxing: مريح | Championship: بطولة رياضية",
+        tip: "اربط كل هواية بمكانها (hiking في عجلون، sailing في العقبة).",
+      },
+      {
+        lesson: "Lesson 2 – Verb + ing",
+        task: "صحّح الفعل بين القوسين:",
+        prompt: "1. My sister enjoys (collect) coins.   2. He is good at (play) chess.",
+        answer: "1. collecting | 2. playing",
+        tip: "بعد enjoy و good at نضيف ing للفعل دائماً.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Free-time activities",
+        explanation:
+          "تعرّف على أنشطة وقت الفراغ والصفات المستخدمة لوصف الهوايات.",
+        content:
+          "We go hiking in Ajloun at the weekend. My brother likes to collect coins. They play chess in the afternoon. You can go sailing in Aqaba. Painting is a creative hobby and reading books is very relaxing.",
+        qa: [
+          {
+            q: "ما معنى كلمة Championship؟",
+            a: "بطولة رياضية",
+          },
+          {
+            q: "أين يمكن أن نذهب للإبحار (go sailing)؟",
+            a: "In Aqaba (في العقبة).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Our Hobbies",
+        explanation: "اقرأ الجمل وتدرّب على نطق الكلمات الملوّنة.",
+        content:
+          "I enjoy going hiking in the mountains with my family.\nShe is good at playing chess and wants to enter the championship.\nReading stories before bed is a relaxing habit.",
+        qa: [
+          {
+            q: "بماذا تبرع البنت في النص؟",
+            a: "She is good at playing chess (بارعة في لعب الشطرنج).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – verb + ing",
+        explanation: "تذكّر إضافة ing للفعل بعد enjoy و good at.",
+        content:
+          "I enjoy collecting coins.\nShe is good at playing chess.\nGoing hiking is exciting.",
+        qa: [
+          {
+            q: "He is very good at ________ (play / playing) chess.",
+            a: "playing",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. My sister enjoys ________ coins from different countries.",
@@ -103,6 +168,12 @@ window.CURRICULUM.g6_s1 = [
         options: ["play", "plays", "playing"],
         correct: 2,
         exp: "بعد التعبير (good at) يأتي الفعل مضافاً إليه (ing).",
+      },
+      {
+        q: "3. ما معنى كلمة Relaxing؟",
+        options: ["مثير", "مريح / باعث على الاسترخاء", "مبدع"],
+        correct: 1,
+        exp: "Relaxing تعني مريح أو باعث على الاسترخاء.",
       },
     ],
   },
@@ -193,6 +264,66 @@ window.CURRICULUM.g6_s1 = [
         words: ["We", "can", "download", "useful", "apps."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Technology Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Smartphone  •  Keyboard  •  Password  •  Download",
+        answer:
+          "Smartphone: هاتف ذكي | Keyboard: لوحة مفاتيح | Password: كلمة مرور | Download: يحمّل من الإنترنت",
+      },
+      {
+        lesson: "Lesson 2 – Online Safety",
+        task: "أكمل الفراغ باستخدام (should) أو (shouldn't):",
+        prompt: "1. You ________ keep your password secret.   2. You ________ talk to strangers online.",
+        answer: "1. should | 2. shouldn't",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Technology",
+        explanation: "تعرّف على مفردات التكنولوجيا والأمان الرقمي.",
+        content:
+          "A smartphone is useful for studying. Type your password on the keyboard. Rest your eyes from the screen. Always stay safe online.",
+        qa: [
+          {
+            q: "ما معنى كلمة Password؟",
+            a: "كلمة مرور",
+          },
+          {
+            q: "ما معنى كلمة Download؟",
+            a: "يحمّل من الإنترنت",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Staying Safe Online",
+        explanation: "اقرأ النصائح الرقمية والمس الكلمات الملوّنة.",
+        content:
+          "You should keep your password safe and never share it.\nYou shouldn't spend too much time looking at a screen.\nWe can download useful apps to learn new languages.",
+        qa: [
+          {
+            q: "هل ينبغي مشاركة كلمة المرور مع الغرباء؟",
+            a: "No, you shouldn't share it (لا، لا ينبغي مشاركتها).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – should / shouldn't",
+        explanation: "نستخدم الفعل المجرد بعد should و shouldn't.",
+        content:
+          "You should ask your parents.\nYou shouldn't talk to strangers online.",
+        qa: [
+          {
+            q: "You ________ share your password with strangers.",
+            a: "shouldn't",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. You ________ share your password with strangers.",
@@ -205,6 +336,12 @@ window.CURRICULUM.g6_s1 = [
         options: ["يبحث", "يحمّل من الإنترنت", "يكتب"],
         correct: 1,
         exp: "Download تعني يحمّل أو ينزّل من الإنترنت.",
+      },
+      {
+        q: "3. Type your password on the ________.",
+        options: ["keyboard", "screen", "safe"],
+        correct: 0,
+        exp: "نكتب كلمة المرور على لوحة المفاتيح (keyboard).",
       },
     ],
   },
@@ -238,8 +375,8 @@ window.CURRICULUM.g6_s1 = [
       },
       {
         en: "Rocket",
-        ar: "/ˈrɒkɪt/",
         ar: "صاروخ",
+        ph: "/ˈrɒkɪt/",
         ex: "The rocket travelled into space.",
       },
       {
@@ -311,6 +448,66 @@ window.CURRICULUM.g6_s1 = [
         ],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Space Vocabulary",
+        task: "اكتب معنى كلمات الفضاء التالية بالعربية:",
+        prompt: "Planet  •  Astronaut  •  Telescope  •  Galaxy  •  Rocket",
+        answer:
+          "Planet: كوكب | Astronaut: رائد فضاء | Telescope: تلسكوب | Galaxy: مجرة | Rocket: صاروخ",
+      },
+      {
+        lesson: "Lesson 2 – Superlatives",
+        task: "حوّل الصفات التالية إلى صيغة التفضيل:",
+        prompt: "big → ________   |   close → ________   |   bright → ________",
+        answer: "the biggest | the closest | the brightest",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Space",
+        explanation: "تعرّف على أسماء الكواكب وأدوات استكشاف الفضاء.",
+        content:
+          "Mars is called the red planet. Astronauts live on the space station. We can see Saturn with a telescope. Our galaxy is the Milky Way. The rocket travelled into space.",
+        qa: [
+          {
+            q: "ما معنى كلمة Telescope؟",
+            a: "تلسكوب / مقراب",
+          },
+          {
+            q: "ما اسم مجرتنا بالإنجليزية؟",
+            a: "The Milky Way (درب التبانة).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Solar System",
+        explanation: "اقرأ الحقائق الفضائية وتدرّب على التفضيل.",
+        content:
+          "Jupiter is the biggest planet in our solar system.\nMercury is the closest planet to the Sun.\nAstronauts use a rocket to reach the space station.",
+        qa: [
+          {
+            q: "ما هو أكبر كوكب في المجموعة الشمسية؟",
+            a: "Jupiter (المشتري).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – Superlatives",
+        explanation: "تذكّر وضع the قبل الصفة المنتهية بـ est.",
+        content:
+          "Venus is the brightest planet.\nJupiter is the biggest planet.",
+        qa: [
+          {
+            q: "Jupiter is ________ (bigger / the biggest) planet.",
+            a: "the biggest",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. Jupiter is ________ planet in the solar system.",
@@ -323,6 +520,12 @@ window.CURRICULUM.g6_s1 = [
         options: ["مجرة", "تلسكوب / مقراب", "كوكب"],
         correct: 1,
         exp: "Telescope تعني تلسكوب أو مقراب.",
+      },
+      {
+        q: "3. Venus is the ________ planet.",
+        options: ["bright", "brighter", "brightest"],
+        correct: 2,
+        exp: "مع وجود (the) نستخدم صيغة التفضيل (brightest).",
       },
     ],
   },
@@ -415,6 +618,53 @@ window.CURRICULUM.g6_s1 = [
         ],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Adventure Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Adventure  •  Desert  •  Valley  •  Discover  •  Journey",
+        answer:
+          "Adventure: مغامرة | Desert: صحراء | Valley: وادي | Discover: يكتشف | Journey: رحلة",
+      },
+      {
+        lesson: "Lesson 2 – Present Perfect",
+        task: "أكمل الفراغ بـ (have) أو (has):",
+        prompt: "1. I ________ visited Petra.   2. He ________ visited the Dead Sea twice.",
+        answer: "1. have | 2. has",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Adventures",
+        explanation: "تعرّف على مفردات الطبيعة والمغامرات في الأردن.",
+        content:
+          "Visiting Wadi Rum was a great adventure. We camped in the desert under the stars. The Jordan Valley is warm in winter. We love exploring nature.",
+        qa: [
+          {
+            q: "ما معنى كلمة Valley؟",
+            a: "وادي",
+          },
+          {
+            q: "كيف يكون طقس غور الأردن (Jordan Valley) في الشتاء؟",
+            a: "Warm (دافئ).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Life Experiences",
+        explanation: "اقرأ الجمل وتدرّب على المضارع التام للتجارب.",
+        content:
+          "I have visited Wadi Rum and slept in the desert.\nHave you ever camped in a nature reserve?\nShe has never travelled on a plane before.",
+        qa: [
+          {
+            q: "Have you ________ (ever / never) camped in a nature reserve?",
+            a: "ever (لأنها جملة سؤال).",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. Have you ________ travelled to Aqaba?",
@@ -427,6 +677,12 @@ window.CURRICULUM.g6_s1 = [
         options: ["have", "has", "is"],
         correct: 1,
         exp: "الفاعل المفرد (He) يأخذ (has) في المضارع التام.",
+      },
+      {
+        q: "3. ما معنى كلمة Adventure؟",
+        options: ["رحلة", "صحراء", "مغامرة"],
+        correct: 2,
+        exp: "Adventure تعني مغامرة.",
       },
     ],
   },
