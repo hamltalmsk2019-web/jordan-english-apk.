@@ -23,7 +23,7 @@ jobs:
         run: |
           declare -A BOOKS=(
             ["pages_g5s2"]="16fRJLV6IGX7qw1_Cf1fjlbKrh3qvR0f0"
-            ["pages_g6s1"]="1lERInwSh51lrR2FEgce99aXHENKhdLvT"
+            ["pages_g6s1"]="1EoZuecAsGmUFMeMOnZqUt_7LU4FA4RpK"
             ["pages_g6s2"]="1IMJEWgs6HdX1DMpzJNJf-31qvAzo_-3h"
             ["pages_g7s1"]="1d9azntaFNPxQGkNpo-QPPdcJU0dnBJ3o"
             ["pages_g7s2"]="1dO_yu0M8PcbB2f7gM1CsK6ZTO4oFYYkj"
@@ -34,6 +34,7 @@ jobs:
             TARGET="app/src/main/assets/$DIR"
             echo "Processing $DIR (ID: $FILE_ID)..."
             mkdir -p "$TARGET"
+            rm -f "$TARGET"/*.jpg
             gdown "https://drive.google.com/uc?id=$FILE_ID" -O "/tmp/${DIR}.pdf"
             pdftoppm -jpeg -r 110 "/tmp/${DIR}.pdf" "$TARGET/p"
             # إزالة الأصفار الزائدة من أسماء الملفات (مثل p-01.jpg -> p1.jpg)
@@ -49,6 +50,6 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/pages_*
+          git add -A app/src/main/assets/pages_*
           git diff --staged --quiet || git commit -m "Add converted book page images from Google Drive"
           git push
