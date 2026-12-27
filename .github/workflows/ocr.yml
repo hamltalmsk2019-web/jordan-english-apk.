@@ -3,10 +3,8 @@ name: Auto Extract OCR from Book Pages
 on:
   push:
     paths:
-      - "pages_*/**"
-      - "app/pages_*/**"
-      - "extract_ocr.py"
-      - "app/extract_ocr.py"
+      - "**/pages_*/**"
+      - "**/extract_ocr.py"
   workflow_dispatch:
 
 permissions:
@@ -30,12 +28,21 @@ jobs:
           sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
           pip install pillow pytesseract
 
-      - name: Run OCR script
-        run: python app/extract_ocr.py
+      - name: Find and run OCR script
+        run: |
+          SCRIPT_PATH=$(find . -name "extract_ocr.py" | head -n 1)
+          if [ -z "$SCRIPT_PATH" ]; then
+            echo "❌ لم يتم العثور على extract_ocr.py في المستودع!"
+            exit 1
+          fi
+          SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+          echo "✅ تم العثور على السكريبت في: $SCRIPT_DIR"
+          cd "$SCRIPT_DIR"
+          python extract_ocr.py
 
       - name: Commit ocr_data.json if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ocr_data.json app/ocr_data.json 2>/dev/null || true
+          find . -name "ocr_data.json" -exec git add {} +
           git diff --cached --quiet || (git commit -m "Update ocr_data.json automatically" && git push)
