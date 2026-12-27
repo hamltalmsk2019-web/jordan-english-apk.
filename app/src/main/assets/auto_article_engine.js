@@ -1,10 +1,19 @@
 // ========= محرّك التعرف التلقائي على صفحات القراءة والقطع =========
 window.renderSmartPage = function (page, unit, pageKey) {
-  const safeKey = pageKey || `p_${page.num || Math.random().toString(36).slice(2)}`;
+  const safeKey =
+    pageKey || `p_${page.num || Math.random().toString(36).slice(2)}`;
 
   // 1. إذا كانت الصفحة تملك مقالاً مفصّلاً مسبقاً (article / paragraphs)
   if (page.article && Array.isArray(page.article) && page.article.length > 0) {
-    return buildAutoArticleHTML(safeKey, page.title, page.article, page.qa, unit && unit.quiz, page.comparison, page.tip);
+    return buildAutoArticleHTML(
+      safeKey,
+      page.title,
+      page.article,
+      page.qa,
+      unit && unit.quiz,
+      page.comparison,
+      page.tip,
+    );
   }
 
   // 2. تحليل تلقائي للنص العادي (page.content) لمعرفة هل هو قطعة/مقال أم مجرد سطر قصير
@@ -22,25 +31,42 @@ window.renderSmartPage = function (page, unit, pageKey) {
   // 3. تقسيم النص تلقائياً إلى فقرات
   const autoParagraphs = rawContent
     .split(/\n+/)
-    .map(line => line.trim())
+    .map((line) => line.trim())
     .filter(Boolean)
     .map((line, i) => ({
       heading: i === 0 ? "النص / الفقرة 1" : `الفقرة ${i + 1}`,
       en: line,
-      ar: (page.reading && page.reading[i] && page.reading[i].ar) || ""
+      ar: (page.reading && page.reading[i] && page.reading[i].ar) || "",
     }));
 
   // 4. ربط أسئلة الفهم إن وُجدت
   const qaList = Array.isArray(page.qa) ? page.qa : [];
 
-  return buildAutoArticleHTML(safeKey, page.title, autoParagraphs, qaList, null, null, null);
+  return buildAutoArticleHTML(
+    safeKey,
+    page.title,
+    autoParagraphs,
+    qaList,
+    null,
+    null,
+    null,
+  );
 };
 
 // ========= بناء الواجهة التفاعلية للقطعة =========
-function buildAutoArticleHTML(key, title, paragraphs, qaList, quizList, comparison, tip) {
-  const parasHtml = paragraphs.map((p, i) => {
-    const hasAr = Boolean(p.ar && p.ar.trim());
-    return `
+function buildAutoArticleHTML(
+  key,
+  title,
+  paragraphs,
+  qaList,
+  quizList,
+  comparison,
+  tip,
+) {
+  const parasHtml = paragraphs
+    .map((p, i) => {
+      const hasAr = Boolean(p.ar && p.ar.trim());
+      return `
       <div class="para-card" style="background:#fff;border:1px solid #f3e8ff;border-radius:14px;padding:14px;margin:10px 0;">
         ${p.heading ? `<div style="font-weight:bold;color:#9d174d;font-size:0.9rem;margin-bottom:6px;">${p.heading}</div>` : ""}
         <div class="para-en smart-lens-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.7;white-space:pre-line;margin-bottom:10px;">
@@ -56,30 +82,37 @@ function buildAutoArticleHTML(key, title, paragraphs, qaList, quizList, comparis
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 
-  const compHtml = comparison ? `
+  const compHtml = comparison
+    ? `
     <div style="overflow-x:auto;margin:10px 0;">
       <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e9d5ff;">
         <thead>
-          <tr>${comparison.headers.map(h => `<th style="background:#a855f7;color:#fff;padding:9px;">${h}</th>`).join("")}</tr>
+          <tr>${comparison.headers.map((h) => `<th style="background:#a855f7;color:#fff;padding:9px;">${h}</th>`).join("")}</tr>
         </thead>
         <tbody>
-          ${comparison.rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border-bottom:1px solid #f3e8ff;text-align:center;">${c}</td>`).join("")}</tr>`).join("")}
+          ${comparison.rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px;border-bottom:1px solid #f3e8ff;text-align:center;">${c}</td>`).join("")}</tr>`).join("")}
         </tbody>
       </table>
     </div>
-  ` : "";
+  `
+    : "";
 
-  const tipHtml = tip ? `
+  const tipHtml = tip
+    ? `
     <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin:10px 0;color:#92400e;">
       <div style="font-weight:bold;margin-bottom:4px;">${tip.title}</div>
       <div>${tip.desc}</div>
       <div style="direction:ltr;text-align:left;margin-top:4px;">${tip.example}</div>
     </div>
-  ` : "";
+  `
+    : "";
 
-  const qaHtml = (qaList || []).map((item, idx) => `
+  const qaHtml = (qaList || [])
+    .map(
+      (item, idx) => `
     <div style="background:#fff;border:1px solid #f3e8ff;border-radius:12px;padding:12px;margin:8px 0;">
       <div style="font-weight:bold;color:#581c87;margin-bottom:6px;">❓ ${escapeHtml(item.q)}</div>
       <button type="button" class="btn-soft" onclick="toggleElement('${key}_qa${idx}', this, 'إظهار الإجابة', 'إخفاء الإجابة')">
@@ -89,7 +122,9 @@ function buildAutoArticleHTML(key, title, paragraphs, qaList, quizList, comparis
         ${escapeHtml(item.a)}
       </div>
     </div>
-  `).join("");
+  `,
+    )
+    .join("");
 
   return `
     <div class="auto-article-box" id="auto_${key}" style="direction:rtl;margin:12px 0;">
@@ -107,7 +142,9 @@ function buildAutoArticleHTML(key, title, paragraphs, qaList, quizList, comparis
 
 // ========= عرض الصفحات القصيرة العادية =========
 function buildSimplePageHTML(key, page, rawContent) {
-  const qaHtml = (page.qa || []).map((item, idx) => `
+  const qaHtml = (page.qa || [])
+    .map(
+      (item, idx) => `
     <div style="background:#fff;border:1px solid #f3e8ff;border-radius:12px;padding:12px;margin:8px 0;">
       <div style="font-weight:bold;color:#581c87;margin-bottom:6px;">❓ ${escapeHtml(item.q)}</div>
       <button type="button" class="btn-soft" onclick="toggleElement('${key}_qa${idx}', this, 'إظهار الإجابة', 'إخفاء الإجابة')">
@@ -117,7 +154,9 @@ function buildSimplePageHTML(key, page, rawContent) {
         ${escapeHtml(item.a)}
       </div>
     </div>
-  `).join("");
+  `,
+    )
+    .join("");
 
   return `
     <div style="direction:rtl;margin:10px 0;">
@@ -158,7 +197,9 @@ async function smartToggleTranslate(id, btn, enText, hasStaticAr) {
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(enText)}&langpair=en|ar`;
     const res = await fetch(url);
     const data = await res.json();
-    const translated = (data && data.responseData && data.responseData.translatedText) || "تعذرت الترجمة حالياً.";
+    const translated =
+      (data && data.responseData && data.responseData.translatedText) ||
+      "تعذرت الترجمة حالياً.";
     box.textContent = translated;
     box.dataset.loaded = "true";
     localStorage.setItem(cacheKey, translated);
@@ -179,7 +220,7 @@ function toggleAllAutoAr(key, btn) {
   if (!container) return;
   const buttons = container.querySelectorAll(".para-card .btn-soft");
   const openAll = btn.dataset.open !== "true";
-  buttons.forEach(b => {
+  buttons.forEach((b) => {
     const isShowing = b.textContent.trim() === "إخفاء الترجمة";
     if (openAll && !isShowing) b.click();
     if (!openAll && isShowing) b.click();
