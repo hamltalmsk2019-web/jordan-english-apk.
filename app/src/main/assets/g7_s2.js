@@ -130,7 +130,8 @@ window.CURRICULUM.g7_s2 = [
       {
         lesson: "Lesson 2 – Second Conditional",
         task: "أكمل الجملة الشرطية الثانية:",
-        prompt: "1. If I ________ (have / had) a spaceship, I would travel to Mars.   2. If she studied harder, she ________ (will / would) pass.",
+        prompt:
+          "1. If I ________ (have / had) a spaceship, I would travel to Mars.   2. If she studied harder, she ________ (will / would) pass.",
         answer: "1. had (ماضي بسيط) | 2. would (جواب الشرط الثاني)",
         tip: "في الشرط الثاني: If + ماضي بسيط، would + فعل مجرد.",
       },
@@ -293,7 +294,8 @@ window.CURRICULUM.g7_s2 = [
       {
         lesson: "Lesson 2 – Present Perfect Continuous",
         task: "صحّح الفعل بين القوسين:",
-        prompt: "1. They have been (play) football since four o'clock.   2. She (have) been studying for two hours.",
+        prompt:
+          "1. They have been (play) football since four o'clock.   2. She (have) been studying for two hours.",
         answer: "1. playing | 2. has",
       },
     ],
@@ -458,7 +460,8 @@ window.CURRICULUM.g7_s2 = [
       {
         lesson: "Lesson 2 – verb + ing vs to + V1",
         task: "اختر الصيغة الصحيحة:",
-        prompt: "1. He enjoys ________ (watch / watching).   2. We decided ________ (finish / to finish).",
+        prompt:
+          "1. He enjoys ________ (watch / watching).   2. We decided ________ (finish / to finish).",
         answer: "1. watching (بعد enjoy) | 2. to finish (بعد decide)",
       },
     ],
@@ -630,7 +633,8 @@ window.CURRICULUM.g7_s2 = [
       {
         lesson: "Lesson 2 – will vs going to",
         task: "أكمل الفراغ بـ (am / is / are):",
-        prompt: "1. I ________ going to start my revision tonight.   2. She ________ going to revise unit 7.",
+        prompt:
+          "1. I ________ going to start my revision tonight.   2. She ________ going to revise unit 7.",
         answer: "1. am | 2. is",
       },
     ],
