@@ -1357,12 +1357,36 @@
       window.CURRICULUM = window.CURRICULUM || {};
 
       const BOOKS_META = [
-        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
-        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
-        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
-        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
-        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
-        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
+        {
+          key: "g5_s1",
+          label: "📘 الخامس – فصل 1",
+          title: "الصف الخامس – فصل 1",
+        },
+        {
+          key: "g5_s2",
+          label: "📙 الخامس – فصل 2",
+          title: "الصف الخامس – فصل 2",
+        },
+        {
+          key: "g6_s1",
+          label: "📗 السادس – فصل 1",
+          title: "الصف السادس – فصل 1",
+        },
+        {
+          key: "g6_s2",
+          label: "📕 السادس – فصل 2",
+          title: "الصف السادس – فصل 2",
+        },
+        {
+          key: "g7_s1",
+          label: "💜 السابع – فصل 1",
+          title: "الصف السابع – فصل 1",
+        },
+        {
+          key: "g7_s2",
+          label: "💙 السابع – فصل 2",
+          title: "الصف السابع – فصل 2",
+        },
       ];
 
       // جميع الكتب (خامس/سادس/سابع – الفصلين 1 و2) تبدأ أول صفحة درس فيها من الصفحة 4
@@ -1627,7 +1651,11 @@
         const rWrap = document.getElementById("resumeCardWrap");
         if (rWrap) {
           const ls = state.lastStudy;
-          if (ls && window.CURRICULUM[ls.bookKey] && window.CURRICULUM[ls.bookKey][ls.unitIdx]) {
+          if (
+            ls &&
+            window.CURRICULUM[ls.bookKey] &&
+            window.CURRICULUM[ls.bookKey][ls.unitIdx]
+          ) {
             const meta = BOOKS_META.find((b) => b.key === ls.bookKey);
             rWrap.innerHTML = `
               <div class="card resume-card">
