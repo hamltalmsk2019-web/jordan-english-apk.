@@ -2639,6 +2639,12 @@
           : "";
         const smartContent = highlightVocab(p.content, u.vocab || []);
 
+        // استدعاء المحرّك التلقائي لصفحات القراءة والمقالات إن كان الملف محمّلاً
+        const smartPageHtml =
+          typeof window.renderSmartPage === "function"
+            ? window.renderSmartPage(p, u, `${u.id}_p${p.num}`)
+            : `<div class="en-text" style="background:var(--bg);padding:12px;border-radius:12px;font-size:13.5px;white-space:pre-line;margin-bottom:10px;line-height:1.9;">${smartContent}</div>`;
+
         const qaHtml = (p.qa || [])
           .map((item, qi) => {
             const tid = `${u.id}_p${state.activePage}_q${qi}`;
@@ -2681,7 +2687,7 @@
         <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
           ✨ <b>العدسة الذكية:</b> المس أي كلمة ملوّنة داخل النص لترجمتها ونطقها فوراً!
         </div>
-        <div class="en-text" style="background:var(--bg);padding:12px;border-radius:12px;font-size:13.5px;white-space:pre-line;margin-bottom:10px;line-height:1.9;">${smartContent}</div>
+        ${smartPageHtml}
         ${qaHtml || '<p style="color:var(--muted);font-size:13px;">لا توجد أسئلة مسجلة لهذه الصفحة.</p>'}
         <div id="pageInfiniteDrill"></div>
         <div class="page-nav-bar">
@@ -3233,6 +3239,9 @@
         applyStudentProfile(lastActive, allProfiles[lastActive]);
       else renderSavedStudents();
     </script>
+
+    <!-- محرّك القراءة والترجمة التلقائي -->
+    <script src="auto_article_engine.js"></script>
 
     <script src="g5_s1.js"></script>
     <script src="g5_s2.js"></script>
