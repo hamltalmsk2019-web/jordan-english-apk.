@@ -1357,36 +1357,12 @@
       window.CURRICULUM = window.CURRICULUM || {};
 
       const BOOKS_META = [
-        {
-          key: "g5_s1",
-          label: "📘 الخامس – فصل 1",
-          title: "الصف الخامس – فصل 1",
-        },
-        {
-          key: "g5_s2",
-          label: "📙 الخامس – فصل 2",
-          title: "الصف الخامس – فصل 2",
-        },
-        {
-          key: "g6_s1",
-          label: "📗 السادس – فصل 1",
-          title: "الصف السادس – فصل 1",
-        },
-        {
-          key: "g6_s2",
-          label: "📕 السادس – فصل 2",
-          title: "الصف السادس – فصل 2",
-        },
-        {
-          key: "g7_s1",
-          label: "💜 السابع – فصل 1",
-          title: "الصف السابع – فصل 1",
-        },
-        {
-          key: "g7_s2",
-          label: "💙 السابع – فصل 2",
-          title: "الصف السابع – فصل 2",
-        },
+        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
+        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
+        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
+        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
+        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
+        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
       ];
 
       // جميع الكتب (خامس/سادس/سابع – الفصلين 1 و2) تبدأ أول صفحة درس فيها من الصفحة 4
@@ -1651,11 +1627,7 @@
         const rWrap = document.getElementById("resumeCardWrap");
         if (rWrap) {
           const ls = state.lastStudy;
-          if (
-            ls &&
-            window.CURRICULUM[ls.bookKey] &&
-            window.CURRICULUM[ls.bookKey][ls.unitIdx]
-          ) {
+          if (ls && window.CURRICULUM[ls.bookKey] && window.CURRICULUM[ls.bookKey][ls.unitIdx]) {
             const meta = BOOKS_META.find((b) => b.key === ls.bookKey);
             rWrap.innerHTML = `
               <div class="card resume-card">
@@ -3361,9 +3333,10 @@
       else renderSavedStudents();
     </script>
 
-    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js مع تقسيم ذكي للترجمة -->
+    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js مع خيارات تقسيم وترجمة دقيقة -->
     <script>
       window.ocrCachePrefix = "ocr_js_v1_";
+      window.ocrSplitMode = window.ocrSplitMode || "paragraph"; // "paragraph" | "sentence"
 
       function loadOcrDatabase() {
         return Promise.resolve(window.OCR_DATA || {});
@@ -3404,6 +3377,8 @@
           }
 
           statusEl.innerText = "✅ تم جلب نص الصفحة الكامل بنجاح!";
+          window._lastOcrTextMap = window._lastOcrTextMap || {};
+          window._lastOcrTextMap[safeKey] = text;
           renderOcrLessonUI(resultEl, text, safeKey);
         } catch (err) {
           statusEl.innerText =
@@ -3413,44 +3388,99 @@
         }
       }
 
-      // تقسيم ذكي يضمن ألا تتجاوز أي فقرة 380 حرفاً لتعمل الترجمة بدون أي خطأ
-      function splitIntoParagraphs(text, maxChars = 380) {
-        const clean = String(text || "")
-          .replace(/\r/g, "")
-          .replace(/\s*\n\s*/g, " ")
-          .replace(/\s{2,}/g, " ")
-          .trim();
-        if (!clean) return [];
-        const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
-        const chunks = [];
-        let current = "";
-        for (const rawS of sentences) {
-          const s = rawS.trim();
-          if (!s) continue;
-          if ((current + " " + s).trim().length <= maxChars) {
-            current = (current + " " + s).trim();
-          } else {
-            if (current) chunks.push(current);
-            if (s.length <= maxChars) {
-              current = s;
-            } else {
-              // في حال كانت جملة واحدة طويلة جداً تُقسّم بالكلمات
-              const words = s.split(/\s+/);
-              let part = "";
-              for (const w of words) {
-                if ((part + " " + w).trim().length <= maxChars) {
-                  part = (part + " " + w).trim();
-                } else {
-                  if (part) chunks.push(part);
-                  part = w;
+      function setOcrSplitMode(mode, safeKey) {
+        window.ocrSplitMode = mode;
+        const resultEl = document.getElementById("ocr_result_" + safeKey);
+        const text =
+          (window._lastOcrTextMap && window._lastOcrTextMap[safeKey]) || "";
+        if (resultEl && text) {
+          renderOcrLessonUI(resultEl, text, safeKey);
+        }
+      }
+
+      function splitIntoParagraphs(text, maxChars = 280, mode = "paragraph") {
+        const normalized = String(text || "").replace(/\r/g, "");
+
+        // وضع "جملة بجملة" لأدق ترجمة ممكنة
+        if (mode === "sentence") {
+          const rawBlocks = normalized
+            .split(/\n+|\|\|/)
+            .map((b) => b.replace(/\s{2,}/g, " ").trim())
+            .filter(Boolean);
+          const out = [];
+          for (const b of rawBlocks) {
+            const sents = b.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [b];
+            for (const s of sents) {
+              const cleanS = s.trim();
+              if (!cleanS) continue;
+              if (cleanS.length <= maxChars) {
+                out.push(cleanS);
+              } else {
+                const words = cleanS.split(/\s+/);
+                let part = "";
+                for (const w of words) {
+                  if ((part + " " + w).trim().length <= maxChars) {
+                    part = (part + " " + w).trim();
+                  } else {
+                    if (part) out.push(part);
+                    part = w;
+                  }
                 }
+                if (part) out.push(part);
               }
-              current = part;
             }
           }
+          return out;
         }
-        if (current) chunks.push(current);
+
+        // وضع "فقرات" يحترم الأسطر الفارغة والفاصل || لمنع اختلاط الفقاعات
+        const rawBlocks = normalized
+          .split(/\n{2,}|\|\|/)
+          .map((b) => b.replace(/\s*\n\s*/g, " ").replace(/\s{2,}/g, " ").trim())
+          .filter(Boolean);
+
+        const chunks = [];
+        for (const block of rawBlocks) {
+          if (block.length <= maxChars) {
+            chunks.push(block);
+            continue;
+          }
+          const sentences = block.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [block];
+          let current = "";
+          for (const rawS of sentences) {
+            const s = rawS.trim();
+            if (!s) continue;
+            if ((current + " " + s).trim().length <= maxChars) {
+              current = (current + " " + s).trim();
+            } else {
+              if (current) chunks.push(current);
+              if (s.length <= maxChars) {
+                current = s;
+              } else {
+                const words = s.split(/\s+/);
+                let part = "";
+                for (const w of words) {
+                  if ((part + " " + w).trim().length <= maxChars) {
+                    part = (part + " " + w).trim();
+                  } else {
+                    if (part) chunks.push(part);
+                    part = w;
+                  }
+                }
+                current = part;
+              }
+            }
+          }
+          if (current) chunks.push(current);
+        }
         return chunks;
+      }
+
+      function makeTranslationCacheKey(text) {
+        const clean = String(text || "").trim();
+        const head = clean.slice(0, 35);
+        const tail = clean.slice(-25);
+        return `tr_ar_v2_${clean.length}_${head}_${tail}`;
       }
 
       function copyOcrText(text) {
@@ -3465,19 +3495,23 @@
       }
 
       function renderOcrLessonUI(container, fullText, safeKey) {
-        const paragraphs = splitIntoParagraphs(fullText, 380);
+        const mode = window.ocrSplitMode || "paragraph";
+        const maxChars = mode === "sentence" ? 220 : 280;
+        const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
         const questions = buildQuestionsFromText(fullText);
 
         const parasHtml = paragraphs
           .map(
             (p, i) => `
           <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0;">
-            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">الفقرة ${i + 1} من ${paragraphs.length} (${p.length} حرف)</div>
+            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">
+              ${mode === "sentence" ? "الجملة" : "الفقرة"} ${i + 1} من ${paragraphs.length} (${p.length} حرف)
+            </div>
             <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.8;font-size:14px;margin-bottom:8px;">
               ${p}
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-soft"
+              <button type="button" class="btn btn-sm btn-soft" id="${safeKey}_btn_${i}"
                 onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">
                 إظهار الترجمة
               </button>
@@ -3513,11 +3547,19 @@
         container.innerHTML = `
           <div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-              <strong style="color:#6b21a8;">📄 النص المقروء من الصورة (${paragraphs.length} فقرات)</strong>
-              <button type="button" class="btn btn-sm"
-                onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">
-                🌐 ترجمة كل الفقرات
-              </button>
+              <strong style="color:#6b21a8;">
+                📄 النص المقروء (${paragraphs.length} ${mode === "sentence" ? "جملة" : "فقرات"})
+              </strong>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}"
+                  onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
+                <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}"
+                  onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
+                <button type="button" class="btn btn-sm"
+                  onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">
+                  🌐 ترجمة الكل
+                </button>
+              </div>
             </div>
             ${parasHtml}
             <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
@@ -3540,7 +3582,7 @@
         btn.textContent = "إخفاء الترجمة";
         if (box.dataset.loaded === "true") return;
 
-        const cacheKey = "tr_ar_" + text.slice(0, 60);
+        const cacheKey = makeTranslationCacheKey(text);
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
           box.textContent = cached;
@@ -3565,19 +3607,20 @@
         }
       }
 
-      function translateAllOcr(safeKey, count) {
+      async function translateAllOcr(safeKey, count) {
         for (let i = 0; i < count; i++) {
           const box = document.getElementById(`${safeKey}_tr_${i}`);
-          if (box && box.classList.contains("hidden")) {
-            const btn = box.previousElementSibling.querySelector("button");
-            if (btn) btn.click();
+          const btn = document.getElementById(`${safeKey}_btn_${i}`);
+          if (box && btn && box.classList.contains("hidden")) {
+            btn.click();
+            await new Promise((r) => setTimeout(r, 220));
           }
         }
       }
 
       function buildQuestionsFromText(text) {
         const sentences = (
-          text.replace(/\n/g, " ").match(/[^.!?]+[.!?]+/g) || []
+          text.replace(/\n/g, " ").replace(/\|\|/g, " ").match(/[^.!?]+[.!?]+/g) || []
         )
           .map((s) => s.trim())
           .filter((s) => s.length > 25);
