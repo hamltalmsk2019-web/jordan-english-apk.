@@ -1,3 +1,5 @@
+window.CURRICULUM = window.CURRICULUM || {};
+
 window.CURRICULUM.g6_s2 = [
   {
     id: "g6_s2_u5",
@@ -111,6 +113,69 @@ window.CURRICULUM.g6_s2 = [
         ],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Community Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Volunteer  •  Charity  •  Donate  •  Community  •  Respect",
+        answer:
+          "Volunteer: متطوع/يتطوع | Charity: جمعية خيرية | Donate: يتبرع | Community: مجتمع محلي | Respect: يحترم",
+        tip: "جميعها كلمات مرتبطة بالعمل التطوعي ومساعدة الآخرين.",
+      },
+      {
+        lesson: "Lesson 2 – Past Continuous (was / were)",
+        task: "أكمل الفراغ باستخدام (was) أو (were):",
+        prompt: "1. While we ________ planting trees, it started to rain.   2. I ________ helping my neighbour.",
+        answer: "1. were (جمع) | 2. was (مفرد)",
+        tip: "الفاعل we يأخذ were، والفاعل I يأخذ was.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Helping the community",
+        explanation:
+          "تعرّف على مفردات العمل التطوعي ومساعدة المجتمع المحلي.",
+        content:
+          "She is a volunteer at the local charity. We donate old clothes and books to help our community. Kindness makes people smile. Always support your friends and respect your elders.",
+        qa: [
+          {
+            q: "ما معنى كلمة Charity؟",
+            a: "جمعية خيرية",
+          },
+          {
+            q: "ما معنى كلمة Volunteer؟",
+            a: "متطوع / يتطوع",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Community Spirit",
+        explanation: "اقرأ الجمل والمس أي كلمة ملوّنة للترجمة والنطق.",
+        content:
+          "We were cleaning up the park when it started to rain.\nThey donate books and toys to a local charity every year.\nSmall acts of kindness make our community much better.",
+        qa: [
+          {
+            q: "ماذا كانوا يفعلون عندما بدأت تمطر؟",
+            a: "We were cleaning up the park (كنا ننظف الحديقة).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – Past Continuous",
+        explanation: "تذكّر استخدام was/were + ing مع when و while.",
+        content:
+          "I was helping my neighbour when you called.\nWhile they were planting trees, the teacher arrived.",
+        qa: [
+          {
+            q: "While we ________ (was / were) planting trees, it started to rain.",
+            a: "were",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. While we ________ planting trees, it started to rain.",
@@ -123,6 +188,12 @@ window.CURRICULUM.g6_s2 = [
         options: ["يتبرع", "يشتري", "ينظف"],
         correct: 0,
         exp: "Donate تعني يتبرع.",
+      },
+      {
+        q: "3. We should ________ our elders.",
+        options: ["respect", "donate", "clean up"],
+        correct: 0,
+        exp: "نقول respect our elders بمعنى نحترم كبار السن.",
       },
     ],
   },
@@ -218,6 +289,66 @@ window.CURRICULUM.g6_s2 = [
         words: ["New", "inventions", "improve", "our", "daily", "lives."],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Science Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Invention  •  Scientist  •  Electricity  •  Experiment",
+        answer:
+          "Invention: اختراع | Scientist: عالِم | Electricity: كهرباء | Experiment: تجربة علمية",
+      },
+      {
+        lesson: "Lesson 2 – Present Passive",
+        task: "أكمل الفراغ بـ (is) أو (are):",
+        prompt: "1. Paper ________ made from wood.   2. Cars ________ made in factories.",
+        answer: "1. is (مفرد/غير معدود) | 2. are (جمع)",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Inventions & Science",
+        explanation: "تعرّف على مفردات الاختراعات والعلوم.",
+        content:
+          "The printing press was a great invention. The scientist worked in the lab. Electricity powers our homes and schools. We did an interesting experiment today.",
+        qa: [
+          {
+            q: "ما معنى كلمة Experiment؟",
+            a: "تجربة علمية",
+          },
+          {
+            q: "ما معنى كلمة Improve؟",
+            a: "يحسّن / يطوّر",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Science in Daily Life",
+        explanation: "اقرأ النص وتدرّب على فهم المبني للمجهول.",
+        content:
+          "Electricity is used in almost every home around the world.\nMany useful machines are designed by clever scientists.\nExperiments help students understand how science works.",
+        qa: [
+          {
+            q: "من الذي يصمّم العديد من الآلات المفيدة؟",
+            a: "Clever scientists (العلماء الأذكياء).",
+          },
+        ],
+      },
+      {
+        num: "3",
+        title: "Grammar – Present Passive",
+        explanation: "المبني للمجهول: is/are + التصريف الثالث (V3).",
+        content:
+          "Electricity is used every day.\nCars are made in factories.\nPaper is made from wood.",
+        qa: [
+          {
+            q: "Paper ________ (is / are) made from wood.",
+            a: "is",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. Paper ________ made from wood.",
@@ -230,6 +361,12 @@ window.CURRICULUM.g6_s2 = [
         options: ["آلة", "تجربة علمية", "محرك"],
         correct: 1,
         exp: "Experiment تعني تجربة علمية.",
+      },
+      {
+        q: "3. Cars ________ made in factories.",
+        options: ["is", "are", "am"],
+        correct: 1,
+        exp: "كلمة Cars جمع، فنستخدم (are made).",
       },
     ],
   },
@@ -330,6 +467,53 @@ window.CURRICULUM.g6_s2 = [
         ],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Environment Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Recycle  •  Solar energy  •  Pollution  •  Reuse  •  Environment",
+        answer:
+          "Recycle: يعيد التدوير | Solar energy: الطاقة الشمسية | Pollution: تلوث | Reuse: يعيد الاستخدام | Environment: البيئة",
+      },
+      {
+        lesson: "Lesson 2 – First Conditional",
+        task: "أكمل الجملة الشرطية الأولى:",
+        prompt: "If we save water, we ________ (will / did) protect our planet.",
+        answer: "will — لأن جواب الشرط في النوع الأول يأخذ will + الفعل المجرد.",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Protecting our planet",
+        explanation: "تعرّف على مفردات حماية البيئة والطاقة النظيفة.",
+        content:
+          "We should recycle plastic, glass and paper. Jordan uses solar energy to make clean power. Riding a bike reduces air pollution. Turn off the lights to save electricity.",
+        qa: [
+          {
+            q: "ما معنى كلمة Solar energy؟",
+            a: "الطاقة الشمسية",
+          },
+          {
+            q: "كيف نقلل تلوث الهواء (air pollution)؟",
+            a: "By riding a bike (بركوب الدراجة).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Green Habits",
+        explanation: "اقرأ النص وتدرّب على الجملة الشرطية الأولى.",
+        content:
+          "If we recycle more plastic, we will reduce pollution.\nSolar energy is clean and does not harm the environment.\nIf you turn off the tap, you will save a lot of water.",
+        qa: [
+          {
+            q: "ماذا سيحدث إذا أغلقت الصنبور (turn off the tap)؟",
+            a: "You will save a lot of water (ستوفر الكثير من الماء).",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. If we save water, we ________ protect our planet.",
@@ -342,6 +526,12 @@ window.CURRICULUM.g6_s2 = [
         options: ["الطاقة الشمسية", "تلوث", "البيئة"],
         correct: 1,
         exp: "Pollution تعني تلوث.",
+      },
+      {
+        q: "3. Turn off the lights to ________ electricity.",
+        options: ["save", "pollute", "waste"],
+        correct: 0,
+        exp: "نطفئ الأضواء لتوفير الكهرباء (save electricity).",
       },
     ],
   },
@@ -434,6 +624,53 @@ window.CURRICULUM.g6_s2 = [
         ],
       },
     ],
+    workbook: [
+      {
+        lesson: "Lesson 1 – Sports Vocabulary",
+        task: "اكتب معنى الكلمات التالية بالعربية:",
+        prompt: "Champion  •  Fitness  •  Teamwork  •  Score  •  Strength",
+        answer:
+          "Champion: بطل رياضي | Fitness: لياقة بدنية | Teamwork: العمل الجماعي | Score: يسجل هدفاً/نقطة | Strength: قوة",
+      },
+      {
+        lesson: "Lesson 2 – have to / has to",
+        task: "أكمل الفراغ باستخدام (have to) أو (has to):",
+        prompt: "1. She ________ train twice a week.   2. We ________ work as a team.",
+        answer: "1. has to (مفرد) | 2. have to (جمع)",
+      },
+    ],
+    pages: [
+      {
+        num: "1",
+        title: "Vocabulary – Sports & fitness",
+        explanation: "تعرّف على مفردات الرياضة واللياقة البدنية.",
+        content:
+          "She trained hard and became a champion. Swimming is great for your fitness. Teamwork helps us win together. He scored the winning goal. Healthy food gives you strength.",
+        qa: [
+          {
+            q: "ما معنى كلمة Teamwork؟",
+            a: "العمل الجماعي",
+          },
+          {
+            q: "ماذا يعطيك الطعام الصحي (healthy food)؟",
+            a: "Strength (قوة).",
+          },
+        ],
+      },
+      {
+        num: "2",
+        title: "Reading – Becoming a Champion",
+        explanation: "اقرأ النص وتدرّب على have to و has to.",
+        content:
+          "They have to train hard before the big championship.\nGood teamwork is the secret to winning any team sport.\nHe runs every morning to keep his fitness and strength.",
+        qa: [
+          {
+            q: "She ________ (have to / has to) train daily.",
+            a: "has to",
+          },
+        ],
+      },
+    ],
     quiz: [
       {
         q: "1. She ________ train twice a week for the race.",
@@ -446,6 +683,12 @@ window.CURRICULUM.g6_s2 = [
         options: ["اللياقة البدنية", "بطل رياضي", "العمل الجماعي"],
         correct: 2,
         exp: "Teamwork تعني العمل الجماعي.",
+      },
+      {
+        q: "3. He ________ the winning goal.",
+        options: ["scored", "trained", "saved"],
+        correct: 0,
+        exp: "نقول score a goal بمعنى يسجّل هدفاً.",
       },
     ],
   },
