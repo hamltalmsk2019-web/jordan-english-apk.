@@ -112,7 +112,16 @@ window.CURRICULUM.g5_s2 = [
       {
         ar: "الحيوانات البرية تعيش في الغابة والمحيط.",
         en: "Wild animals live in the forest and ocean.",
-        words: ["Wild", "animals", "live", "in", "the", "forest", "and", "ocean."],
+        words: [
+          "Wild",
+          "animals",
+          "live",
+          "in",
+          "the",
+          "forest",
+          "and",
+          "ocean.",
+        ],
       },
     ],
     workbook: [
@@ -127,7 +136,8 @@ window.CURRICULUM.g5_s2 = [
       {
         lesson: "Lesson 2 – Complete with was / were",
         task: "أكمل الفراغ باستخدام (was) أو (were):",
-        prompt: "1. She ________ watching the koala.   2. They ________ swimming in the ocean.",
+        prompt:
+          "1. She ________ watching the koala.   2. They ________ swimming in the ocean.",
         answer: "1. was (لأن الفاعل مفرد She) | 2. were (لأن الفاعل جمع They)",
         tip: "المفرد يأخذ was والجمع يأخذ were.",
       },
@@ -365,7 +375,8 @@ window.CURRICULUM.g5_s2 = [
       {
         lesson: "Lesson 2 – should / shouldn't",
         task: "أكمل الجملة بـ (should) أو (shouldn't):",
-        prompt: "1. You ________ do exercise every day.   2. You ________ eat too many sweets.",
+        prompt:
+          "1. You ________ do exercise every day.   2. You ________ eat too many sweets.",
         answer: "1. should | 2. shouldn't",
         tip: "should للنصيحة المفيدة، shouldn't للتحذير من العادة الضارة.",
       },
@@ -380,8 +391,7 @@ window.CURRICULUM.g5_s2 = [
       {
         num: "1",
         title: "Vocabulary – Staying Healthy",
-        explanation:
-          "تعرّف على أسماء الأمراض البسيطة والنصائح الصحية الأساسية.",
+        explanation: "تعرّف على أسماء الأمراض البسيطة والنصائح الصحية الأساسية.",
         content:
           "I have got a bad headache. Go to the dentist if you have toothache. He got a stomachache. Take your medicine twice a day. Fruit and vegetables are healthy.",
         qa: [
@@ -398,7 +408,8 @@ window.CURRICULUM.g5_s2 = [
       {
         num: "2",
         title: "Reading – Good Advice",
-        explanation: "اقرأ النصائح الصحية والمس الكلمات الملوّنة للترجمة والنطق.",
+        explanation:
+          "اقرأ النصائح الصحية والمس الكلمات الملوّنة للترجمة والنطق.",
         content:
           "You should drink plenty of water when you have a cold.\nYou shouldn't eat too many sweets because they are bad for your teeth.\nIf you have a toothache, you should visit the dentist.",
         qa: [
@@ -572,7 +583,8 @@ window.CURRICULUM.g5_s2 = [
       {
         lesson: "Lesson 2 – have / has",
         task: "أكمل الفراغ بـ (have) أو (has):",
-        prompt: "1. She ________ just arrived.   2. We ________ already read the script.",
+        prompt:
+          "1. She ________ just arrived.   2. We ________ already read the script.",
         answer: "1. has (مفرد) | 2. have (جمع)",
         tip: "He/She/It تأخذ has، وباقي الضمائر تأخذ have.",
       },
@@ -756,7 +768,8 @@ window.CURRICULUM.g5_s2 = [
       {
         lesson: "Lesson 2 – is made of / are made of",
         task: "أكمل الفراغ بـ (is) أو (are):",
-        prompt: "1. The window ________ made of glass.   2. These bags ________ made of paper.",
+        prompt:
+          "1. The window ________ made of glass.   2. These bags ________ made of paper.",
         answer: "1. is (مفرد) | 2. are (جمع)",
         tip: "انظر إلى الاسم قبل الفراغ: هل هو مفرد أم جمع؟",
       },
