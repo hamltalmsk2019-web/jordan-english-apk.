@@ -105,7 +105,8 @@ window.CURRICULUM.g6_s1 = [
       {
         lesson: "Lesson 2 – Verb + ing",
         task: "صحّح الفعل بين القوسين:",
-        prompt: "1. My sister enjoys (collect) coins.   2. He is good at (play) chess.",
+        prompt:
+          "1. My sister enjoys (collect) coins.   2. He is good at (play) chess.",
         answer: "1. collecting | 2. playing",
         tip: "بعد enjoy و good at نضيف ing للفعل دائماً.",
       },
@@ -275,7 +276,8 @@ window.CURRICULUM.g6_s1 = [
       {
         lesson: "Lesson 2 – Online Safety",
         task: "أكمل الفراغ باستخدام (should) أو (shouldn't):",
-        prompt: "1. You ________ keep your password secret.   2. You ________ talk to strangers online.",
+        prompt:
+          "1. You ________ keep your password secret.   2. You ________ talk to strangers online.",
         answer: "1. should | 2. shouldn't",
       },
     ],
@@ -629,7 +631,8 @@ window.CURRICULUM.g6_s1 = [
       {
         lesson: "Lesson 2 – Present Perfect",
         task: "أكمل الفراغ بـ (have) أو (has):",
-        prompt: "1. I ________ visited Petra.   2. He ________ visited the Dead Sea twice.",
+        prompt:
+          "1. I ________ visited Petra.   2. He ________ visited the Dead Sea twice.",
         answer: "1. have | 2. has",
       },
     ],
