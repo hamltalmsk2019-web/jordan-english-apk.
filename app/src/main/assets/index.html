@@ -1354,12 +1354,36 @@
       window.CURRICULUM = window.CURRICULUM || {};
 
       const BOOKS_META = [
-        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
-        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
-        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
-        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
-        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
-        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
+        {
+          key: "g5_s1",
+          label: "📘 الخامس – فصل 1",
+          title: "الصف الخامس – فصل 1",
+        },
+        {
+          key: "g5_s2",
+          label: "📙 الخامس – فصل 2",
+          title: "الصف الخامس – فصل 2",
+        },
+        {
+          key: "g6_s1",
+          label: "📗 السادس – فصل 1",
+          title: "الصف السادس – فصل 1",
+        },
+        {
+          key: "g6_s2",
+          label: "📕 السادس – فصل 2",
+          title: "الصف السادس – فصل 2",
+        },
+        {
+          key: "g7_s1",
+          label: "💜 السابع – فصل 1",
+          title: "الصف السابع – فصل 1",
+        },
+        {
+          key: "g7_s2",
+          label: "💙 السابع – فصل 2",
+          title: "الصف السابع – فصل 2",
+        },
       ];
 
       const PAGE_OFFSETS = {
@@ -2652,7 +2676,11 @@
         let tracks = [];
         const smart =
           window.SMART_DATA && imgKey ? window.SMART_DATA[imgKey] : null;
-        if (smart && Array.isArray(smart.audio_links) && smart.audio_links.length) {
+        if (
+          smart &&
+          Array.isArray(smart.audio_links) &&
+          smart.audio_links.length
+        ) {
           tracks = smart.audio_links.map((a, i) => ({
             label:
               a.label ||
