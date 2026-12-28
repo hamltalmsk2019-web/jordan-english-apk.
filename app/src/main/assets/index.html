@@ -192,16 +192,31 @@
         animation: headBobIdle 3.4s ease-in-out infinite;
       }
       @keyframes armWaveIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(-16deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(-16deg);
+        }
       }
       @keyframes armSwayIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(10deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(10deg);
+        }
       }
       @keyframes headBobIdle {
-        0%, 100% { transform: rotate(0deg) translateY(0); }
-        50% { transform: rotate(3deg) translateY(-1.5px); }
+        0%,
+        100% {
+          transform: rotate(0deg) translateY(0);
+        }
+        50% {
+          transform: rotate(3deg) translateY(-1.5px);
+        }
       }
       .mascot-jump {
         animation: mascotJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
@@ -213,18 +228,37 @@
         animation: armCheerLeft 0.35s ease-in-out 2 !important;
       }
       @keyframes mascotJump {
-        0%, 100% { transform: translateY(0) scale(1); }
-        35% { transform: translateY(-16px) scale(1.07); }
-        65% { transform: translateY(0) scale(0.96); }
-        82% { transform: translateY(-6px) scale(1.02); }
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        35% {
+          transform: translateY(-16px) scale(1.07);
+        }
+        65% {
+          transform: translateY(0) scale(0.96);
+        }
+        82% {
+          transform: translateY(-6px) scale(1.02);
+        }
       }
       @keyframes armCheerRight {
-        0%, 100% { transform: rotate(-10deg); }
-        50% { transform: rotate(-42deg); }
+        0%,
+        100% {
+          transform: rotate(-10deg);
+        }
+        50% {
+          transform: rotate(-42deg);
+        }
       }
       @keyframes armCheerLeft {
-        0%, 100% { transform: rotate(10deg); }
-        50% { transform: rotate(42deg); }
+        0%,
+        100% {
+          transform: rotate(10deg);
+        }
+        50% {
+          transform: rotate(42deg);
+        }
       }
       @keyframes floaty {
         0%,
@@ -1069,7 +1103,13 @@
 
       <!-- شريط الشخصية المساعدة -->
       <div id="companionBar" class="companion-bar hidden no-print">
-        <div class="avatar-wrap" id="companionAvatar" style="cursor:pointer;" title="اضغط للتشجيع!" onclick="triggerMascotCheer()"></div>
+        <div
+          class="avatar-wrap"
+          id="companionAvatar"
+          style="cursor: pointer"
+          title="اضغط للتشجيع!"
+          onclick="triggerMascotCheer()"
+        ></div>
         <div class="speech">
           <div class="en" id="compEn">Hello! Ready to learn and play?</div>
           <div class="ar" id="compAr">مرحباً! هل أنت مستعد للتعلم واللعب؟</div>
@@ -2215,24 +2255,54 @@
       const MASCOT_DIALOGUES = {
         girl: {
           praise: [
-            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
-            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
-            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+            {
+              en: "Awesome! Smart and accurate!",
+              ar: "ريم: رائع! إجابة ذكية ودقيقة ✨",
+            },
+            {
+              en: "Proud of you! Keep going!",
+              ar: "ريم: فخورة بك! استمر بهذا التألق 🌟",
+            },
+            {
+              en: "Perfect score! You're a star!",
+              ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆",
+            },
           ],
           wrong: [
-            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
-            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+            {
+              en: "Quick tip: Focus on the key word!",
+              ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡",
+            },
+            {
+              en: "So close! Read carefully and try again.",
+              ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸",
+            },
           ],
         },
         boy: {
           praise: [
-            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
-            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
-            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+            {
+              en: "Amazing speed! Keep it going!",
+              ar: "رامي: سرعة مذهلة! استمر هكذا 🚀",
+            },
+            {
+              en: "New challenge crushed! Great job!",
+              ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯",
+            },
+            {
+              en: "You are unstoppable today!",
+              ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡",
+            },
           ],
           wrong: [
-            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
-            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+            {
+              en: "No worries! You'll get it next time!",
+              ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪",
+            },
+            {
+              en: "Keep trying, champion!",
+              ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥",
+            },
           ],
         },
       };
@@ -2907,7 +2977,8 @@
         addDailyPoints(pts);
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -2924,13 +2995,15 @@
         state.streak = 0;
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerShake(document.getElementById("companionAvatar"));
       }
       function triggerMascotCheer() {
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -3119,20 +3192,34 @@
         pages.forEach((p) => {
           const rawNum = parseInt(p.num, 10) || 1;
           const imgNum = rawNum + extraShift + baseOffset;
-          const imgKey = p.img || (state.bookKey ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg` : "");
-          const smart = (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
-          const ocrText = (smart && smart.ocr_text) || (window.OCR_DATA && imgKey && window.OCR_DATA[imgKey]) || "";
+          const imgKey =
+            p.img ||
+            (state.bookKey
+              ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg`
+              : "");
+          const smart =
+            (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
+          const ocrText =
+            (smart && smart.ocr_text) ||
+            (window.OCR_DATA && imgKey && window.OCR_DATA[imgKey]) ||
+            "";
 
           if (smart) {
             if (Array.isArray(smart.questions)) {
               smart.questions.forEach((sq) => {
-                if (sq && sq.question_ar && Array.isArray(sq.options) && sq.options.length >= 2) {
+                if (
+                  sq &&
+                  sq.question_ar &&
+                  Array.isArray(sq.options) &&
+                  sq.options.length >= 2
+                ) {
                   pool.questions.push({
                     q: sq.question_ar,
                     options: sq.options.slice(),
-                    correct: typeof sq.answer_index === "number" ? sq.answer_index : 0,
+                    correct:
+                      typeof sq.answer_index === "number" ? sq.answer_index : 0,
                     exp: sq.explanation_ar || "من أسئلة صفحة الكتاب.",
-                    speakOnWin: ""
+                    speakOnWin: "",
                   });
                 }
               });
@@ -3147,9 +3234,15 @@
           }
 
           if (ocrText) {
-            const sents = (ocrText.replace(/\n/g, " ").replace(/\|\|/g, " ").match(/[^.!?]+[.!?]+/g) || [])
-              .map(s => s.trim()).filter(s => s.length >= 22 && s.length <= 130);
-            sents.forEach(s => pool.sentences.push(s));
+            const sents = (
+              ocrText
+                .replace(/\n/g, " ")
+                .replace(/\|\|/g, " ")
+                .match(/[^.!?]+[.!?]+/g) || []
+            )
+              .map((s) => s.trim())
+              .filter((s) => s.length >= 22 && s.length <= 130);
+            sents.forEach((s) => pool.sentences.push(s));
           }
         });
         return pool;
@@ -3168,13 +3261,16 @@
         const base = unit.vocab || [];
         const ocrPool = getUnitOcrAndSmartPool(unit);
         const all = base.slice();
-        ocrPool.vocab.forEach(v => {
-          if (!all.some(x => x.en.toLowerCase() === v.en.toLowerCase())) all.push(v);
+        ocrPool.vocab.forEach((v) => {
+          if (!all.some((x) => x.en.toLowerCase() === v.en.toLowerCase()))
+            all.push(v);
         });
         if (!all.length) return null;
-        let fresh = all.filter(v => !window._sessionSeenV.has(v.en.toLowerCase()));
+        let fresh = all.filter(
+          (v) => !window._sessionSeenV.has(v.en.toLowerCase()),
+        );
         if (!fresh.length) {
-          all.forEach(v => window._sessionSeenV.delete(v.en.toLowerCase()));
+          all.forEach((v) => window._sessionSeenV.delete(v.en.toLowerCase()));
           fresh = all.slice();
         }
         const chosen = fresh[Math.floor(Math.random() * fresh.length)];
@@ -3185,7 +3281,14 @@
       function generateInfiniteQuestions(unit, count = 8, mode = "all") {
         const out = [],
           ocrPool = getUnitOcrAndSmartPool(unit),
-          vocab = (unit.vocab || []).concat(ocrPool.vocab.filter(v => !(unit.vocab || []).some(x => x.en.toLowerCase() === v.en.toLowerCase()))),
+          vocab = (unit.vocab || []).concat(
+            ocrPool.vocab.filter(
+              (v) =>
+                !(unit.vocab || []).some(
+                  (x) => x.en.toLowerCase() === v.en.toLowerCase(),
+                ),
+            ),
+          ),
           baseQuiz = (unit.quiz || []).concat(ocrPool.questions);
         if (mode === "all" || mode === "grammar") {
           baseQuiz.forEach((q) => {
@@ -3288,41 +3391,78 @@
           }
         }
         // توليد أسئلة أكمل الفراغ من جمل صور الكتاب (OCR)
-        if (ocrPool.sentences && ocrPool.sentences.length && (mode === "all" || mode === "vocab")) {
-          shuffleArr(ocrPool.sentences).slice(0, Math.min(6, ocrPool.sentences.length)).forEach(sent => {
-            const matchWord = vocab.find(v => new RegExp(`\\b${escapeRegex(v.en)}\\b`, "i").test(sent));
-            if (matchWord) {
-              const others = shuffleArr(vocab.filter(x => x.en.toLowerCase() !== matchWord.en.toLowerCase())).slice(0, 2);
-              if (others.length >= 2) {
-                const opts = shuffleArr([matchWord.en, others[0].en, others[1].en]);
-                out.push({
-                  q: `من نص صفحة الكتاب — أكمل الفراغ: "${sent.replace(new RegExp(`\\b${escapeRegex(matchWord.en)}\\b`, "i"), "________")}"`,
-                  options: opts,
-                  correct: opts.indexOf(matchWord.en),
-                  exp: `الإجابة من الكتاب: ${matchWord.en} (${matchWord.ar})`,
-                  speakOnWin: matchWord.en
-                });
+        if (
+          ocrPool.sentences &&
+          ocrPool.sentences.length &&
+          (mode === "all" || mode === "vocab")
+        ) {
+          shuffleArr(ocrPool.sentences)
+            .slice(0, Math.min(6, ocrPool.sentences.length))
+            .forEach((sent) => {
+              const matchWord = vocab.find((v) =>
+                new RegExp(`\\b${escapeRegex(v.en)}\\b`, "i").test(sent),
+              );
+              if (matchWord) {
+                const others = shuffleArr(
+                  vocab.filter(
+                    (x) => x.en.toLowerCase() !== matchWord.en.toLowerCase(),
+                  ),
+                ).slice(0, 2);
+                if (others.length >= 2) {
+                  const opts = shuffleArr([
+                    matchWord.en,
+                    others[0].en,
+                    others[1].en,
+                  ]);
+                  out.push({
+                    q: `من نص صفحة الكتاب — أكمل الفراغ: "${sent.replace(new RegExp(`\\b${escapeRegex(matchWord.en)}\\b`, "i"), "________")}"`,
+                    options: opts,
+                    correct: opts.indexOf(matchWord.en),
+                    exp: `الإجابة من الكتاب: ${matchWord.en} (${matchWord.ar})`,
+                    speakOnWin: matchWord.en,
+                  });
+                }
               }
-            }
-          });
+            });
         }
         // فلترة الأسئلة التي ظهرت في هذه الجلسة لضمان عدم التكرار
         let unique = [];
         const seenLocal = new Set();
-        shuffleArr(out).forEach(item => {
-          const k = String(item.q || "").trim().toLowerCase();
+        shuffleArr(out).forEach((item) => {
+          const k = String(item.q || "")
+            .trim()
+            .toLowerCase();
           if (k && !seenLocal.has(k)) {
             seenLocal.add(k);
             unique.push(item);
           }
         });
-        let fresh = unique.filter(item => !window._sessionSeenQ.has(String(item.q || "").trim().toLowerCase()));
+        let fresh = unique.filter(
+          (item) =>
+            !window._sessionSeenQ.has(
+              String(item.q || "")
+                .trim()
+                .toLowerCase(),
+            ),
+        );
         if (fresh.length < count) {
-          unique.forEach(item => window._sessionSeenQ.delete(String(item.q || "").trim().toLowerCase()));
+          unique.forEach((item) =>
+            window._sessionSeenQ.delete(
+              String(item.q || "")
+                .trim()
+                .toLowerCase(),
+            ),
+          );
           fresh = unique;
         }
         const pickedOut = shuffleArr(fresh).slice(0, count);
-        pickedOut.forEach(item => window._sessionSeenQ.add(String(item.q || "").trim().toLowerCase()));
+        pickedOut.forEach((item) =>
+          window._sessionSeenQ.add(
+            String(item.q || "")
+              .trim()
+              .toLowerCase(),
+          ),
+        );
         return pickedOut;
       }
 
@@ -3348,7 +3488,8 @@
       </div>`;
       }
       function checkDrillAns(btn, ok, containerId, mode, title) {
-        const qObj = (window._currentDrills && window._currentDrills[containerId]) || {};
+        const qObj =
+          (window._currentDrills && window._currentDrills[containerId]) || {};
         const box = document.getElementById(containerId);
         if (!box) return;
         const msg = box.querySelector(".drill-msg");
@@ -3357,13 +3498,19 @@
         if (ok) {
           btn.classList.add("correct");
           triggerPulse(btn);
-          if (msg) { msg.style.color = "var(--ok)"; msg.innerText = "✅ ممتاز! " + exp; }
+          if (msg) {
+            msg.style.color = "var(--ok)";
+            msg.innerText = "✅ ممتاز! " + exp;
+          }
           celebrate(5, speakTxt || null);
           setTimeout(() => renderDrillBox(containerId, mode, title), 1100);
         } else {
           btn.classList.add("wrong");
           triggerShake(btn);
-          if (msg) { msg.style.color = "var(--bad)"; msg.innerText = "❌ " + exp; }
+          if (msg) {
+            msg.style.color = "var(--bad)";
+            msg.innerText = "❌ " + exp;
+          }
           if (qObj.q) addMistake(qObj);
           gentleWrong();
         }
@@ -4024,8 +4171,16 @@
         const box = document.getElementById(`ans_${bi}`);
         if (!box) return;
         const arr = picked[bi] || [];
-        if (!arr.length) { box.innerHTML = ""; return; }
-        box.innerHTML = arr.map((item, idx) => `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`).join(" ");
+        if (!arr.length) {
+          box.innerHTML = "";
+          return;
+        }
+        box.innerHTML = arr
+          .map(
+            (item, idx) =>
+              `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`,
+          )
+          .join(" ");
       }
       function pickWord(bi, wi, w) {
         picked[bi] = picked[bi] || [];
@@ -4053,7 +4208,11 @@
       }
       function checkBuild(bi) {
         const target = state.unit.builder[bi].en.trim().toLowerCase(),
-          got = (picked[bi] || []).map(x => typeof x === "string" ? x : x.w).join(" ").trim().toLowerCase(),
+          got = (picked[bi] || [])
+            .map((x) => (typeof x === "string" ? x : x.w))
+            .join(" ")
+            .trim()
+            .toLowerCase(),
           el = document.getElementById(`bres_${bi}`),
           box = document.getElementById(`ans_${bi}`);
         if (got === target) {
