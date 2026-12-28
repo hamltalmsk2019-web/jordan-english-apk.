@@ -192,16 +192,31 @@
         animation: headBobIdle 3.4s ease-in-out infinite;
       }
       @keyframes armWaveIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(-16deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(-16deg);
+        }
       }
       @keyframes armSwayIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(10deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(10deg);
+        }
       }
       @keyframes headBobIdle {
-        0%, 100% { transform: rotate(0deg) translateY(0); }
-        50% { transform: rotate(3deg) translateY(-1.5px); }
+        0%,
+        100% {
+          transform: rotate(0deg) translateY(0);
+        }
+        50% {
+          transform: rotate(3deg) translateY(-1.5px);
+        }
       }
       .mascot-jump {
         animation: mascotJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
@@ -213,18 +228,37 @@
         animation: armCheerLeft 0.35s ease-in-out 2 !important;
       }
       @keyframes mascotJump {
-        0%, 100% { transform: translateY(0) scale(1); }
-        35% { transform: translateY(-16px) scale(1.07); }
-        65% { transform: translateY(0) scale(0.96); }
-        82% { transform: translateY(-6px) scale(1.02); }
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        35% {
+          transform: translateY(-16px) scale(1.07);
+        }
+        65% {
+          transform: translateY(0) scale(0.96);
+        }
+        82% {
+          transform: translateY(-6px) scale(1.02);
+        }
       }
       @keyframes armCheerRight {
-        0%, 100% { transform: rotate(-10deg); }
-        50% { transform: rotate(-42deg); }
+        0%,
+        100% {
+          transform: rotate(-10deg);
+        }
+        50% {
+          transform: rotate(-42deg);
+        }
       }
       @keyframes armCheerLeft {
-        0%, 100% { transform: rotate(10deg); }
-        50% { transform: rotate(42deg); }
+        0%,
+        100% {
+          transform: rotate(10deg);
+        }
+        50% {
+          transform: rotate(42deg);
+        }
       }
       @keyframes floaty {
         0%,
@@ -1069,7 +1103,13 @@
 
       <!-- شريط الشخصية المساعدة -->
       <div id="companionBar" class="companion-bar hidden no-print">
-        <div class="avatar-wrap" id="companionAvatar" style="cursor:pointer;" title="اضغط للتشجيع!" onclick="triggerMascotCheer()"></div>
+        <div
+          class="avatar-wrap"
+          id="companionAvatar"
+          style="cursor: pointer"
+          title="اضغط للتشجيع!"
+          onclick="triggerMascotCheer()"
+        ></div>
         <div class="speech">
           <div class="en" id="compEn">Hello! Ready to learn and play?</div>
           <div class="ar" id="compAr">مرحباً! هل أنت مستعد للتعلم واللعب؟</div>
@@ -2215,24 +2255,54 @@
       const MASCOT_DIALOGUES = {
         girl: {
           praise: [
-            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
-            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
-            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+            {
+              en: "Awesome! Smart and accurate!",
+              ar: "ريم: رائع! إجابة ذكية ودقيقة ✨",
+            },
+            {
+              en: "Proud of you! Keep going!",
+              ar: "ريم: فخورة بك! استمر بهذا التألق 🌟",
+            },
+            {
+              en: "Perfect score! You're a star!",
+              ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆",
+            },
           ],
           wrong: [
-            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
-            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+            {
+              en: "Quick tip: Focus on the key word!",
+              ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡",
+            },
+            {
+              en: "So close! Read carefully and try again.",
+              ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸",
+            },
           ],
         },
         boy: {
           praise: [
-            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
-            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
-            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+            {
+              en: "Amazing speed! Keep it going!",
+              ar: "رامي: سرعة مذهلة! استمر هكذا 🚀",
+            },
+            {
+              en: "New challenge crushed! Great job!",
+              ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯",
+            },
+            {
+              en: "You are unstoppable today!",
+              ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡",
+            },
           ],
           wrong: [
-            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
-            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+            {
+              en: "No worries! You'll get it next time!",
+              ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪",
+            },
+            {
+              en: "Keep trying, champion!",
+              ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥",
+            },
           ],
         },
       };
@@ -2906,7 +2976,8 @@
         addDailyPoints(pts);
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -2923,13 +2994,15 @@
         state.streak = 0;
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerShake(document.getElementById("companionAvatar"));
       }
       function triggerMascotCheer() {
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -3227,7 +3300,8 @@
       </div>`;
       }
       function checkDrillAns(btn, ok, containerId, mode, title) {
-        const qObj = (window._currentDrills && window._currentDrills[containerId]) || {};
+        const qObj =
+          (window._currentDrills && window._currentDrills[containerId]) || {};
         const box = document.getElementById(containerId);
         if (!box) return;
         const msg = box.querySelector(".drill-msg");
@@ -3236,13 +3310,19 @@
         if (ok) {
           btn.classList.add("correct");
           triggerPulse(btn);
-          if (msg) { msg.style.color = "var(--ok)"; msg.innerText = "✅ ممتاز! " + exp; }
+          if (msg) {
+            msg.style.color = "var(--ok)";
+            msg.innerText = "✅ ممتاز! " + exp;
+          }
           celebrate(5, speakTxt || null);
           setTimeout(() => renderDrillBox(containerId, mode, title), 1100);
         } else {
           btn.classList.add("wrong");
           triggerShake(btn);
-          if (msg) { msg.style.color = "var(--bad)"; msg.innerText = "❌ " + exp; }
+          if (msg) {
+            msg.style.color = "var(--bad)";
+            msg.innerText = "❌ " + exp;
+          }
           if (qObj.q) addMistake(qObj);
           gentleWrong();
         }
@@ -3903,8 +3983,16 @@
         const box = document.getElementById(`ans_${bi}`);
         if (!box) return;
         const arr = picked[bi] || [];
-        if (!arr.length) { box.innerHTML = ""; return; }
-        box.innerHTML = arr.map((item, idx) => `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`).join(" ");
+        if (!arr.length) {
+          box.innerHTML = "";
+          return;
+        }
+        box.innerHTML = arr
+          .map(
+            (item, idx) =>
+              `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`,
+          )
+          .join(" ");
       }
       function pickWord(bi, wi, w) {
         picked[bi] = picked[bi] || [];
@@ -3932,7 +4020,11 @@
       }
       function checkBuild(bi) {
         const target = state.unit.builder[bi].en.trim().toLowerCase(),
-          got = (picked[bi] || []).map(x => typeof x === "string" ? x : x.w).join(" ").trim().toLowerCase(),
+          got = (picked[bi] || [])
+            .map((x) => (typeof x === "string" ? x : x.w))
+            .join(" ")
+            .trim()
+            .toLowerCase(),
           el = document.getElementById(`bres_${bi}`),
           box = document.getElementById(`ans_${bi}`);
         if (got === target) {
