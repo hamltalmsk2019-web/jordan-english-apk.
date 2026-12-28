@@ -1014,7 +1014,7 @@
 
       <!-- شريط الشخصية المساعدة -->
       <div id="companionBar" class="companion-bar hidden no-print">
-        <div class="avatar-wrap" id="companionAvatar"></div>
+        <div class="avatar-wrap" id="companionAvatar" style="cursor:pointer;" title="اضغط للتشجيع!" onclick="triggerMascotCheer()"></div>
         <div class="speech">
           <div class="en" id="compEn">Hello! Ready to learn and play?</div>
           <div class="ar" id="compAr">مرحباً! هل أنت مستعد للتعلم واللعب؟</div>
@@ -2089,18 +2089,30 @@
     <ellipse cx="48" cy="39" rx="8" ry="3.5" fill="#ffffff" opacity="0.3" transform="rotate(-18 48 39)"/>
   </svg>`;
 
-      const PRAISE_EN = [
-        "Brilliant! You nailed it!",
-        "Amazing job! Keep shining!",
-        "Awesome work! You are a star!",
-        "Fantastic! Perfect answer!",
-      ];
-      const PRAISE_AR = [
-        "رائع جداً! إجابة متقنة!",
-        "عمل مذهل! واصل التألق!",
-        "ممتاز! أنت نجم الدرس!",
-        "إجابة مثالية وصحيحة!",
-      ];
+      const MASCOT_DIALOGUES = {
+        girl: {
+          praise: [
+            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
+            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
+            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+          ],
+          wrong: [
+            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
+            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+          ],
+        },
+        boy: {
+          praise: [
+            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
+            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
+            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+          ],
+          wrong: [
+            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
+            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+          ],
+        },
+      };
 
       const PROFILES_KEY = "eng_student_profiles_v1";
       const ACTIVE_KEY = "eng_active_student_v1";
@@ -2771,20 +2783,30 @@
         addDailyPoints(pts);
         persistCurrentProfile();
         updateScoreUI();
-        const i = Math.floor(Math.random() * PRAISE_EN.length);
-        setComp(PRAISE_EN[i], PRAISE_AR[i]);
-        showToast(`${PRAISE_AR[i]} (+${pts} ⭐)`);
-        speak(sayTxt || PRAISE_EN[i]);
+        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const msg = pool[Math.floor(Math.random() * pool.length)];
+        setComp(msg.en, msg.ar);
+        triggerPulse(document.getElementById("companionAvatar"));
+        showToast(`${msg.ar} (+${pts} ⭐)`);
+        speak(sayTxt || msg.en);
       }
       function gentleWrong() {
         playChime("lose");
         state.streak = 0;
         persistCurrentProfile();
         updateScoreUI();
-        setComp(
-          "Good try! Listen and try again.",
-          "محاولة لطيفة! استمع وحاول مرة أخرى.",
-        );
+        const pool = MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
+        const msg = pool[Math.floor(Math.random() * pool.length)];
+        setComp(msg.en, msg.ar);
+        triggerShake(document.getElementById("companionAvatar"));
+      }
+      function triggerMascotCheer() {
+        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const msg = pool[Math.floor(Math.random() * pool.length)];
+        setComp(msg.en, msg.ar);
+        triggerPulse(document.getElementById("companionAvatar"));
+        playChime("win");
+        speak(msg.en);
       }
 
       function speak(text, customRate = null) {
