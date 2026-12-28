@@ -22,10 +22,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install google-genai pillow
+      - name: Install system libs & Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libzbar0
+          pip install google-genai pillow pyzbar
 
-      - name: Find and run OCR script
+      - name: Find and run OCR + QR + Smart Learning script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -43,4 +46,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           find . -name "ocr_data.js" -exec git add {} +
-          git diff --cached --quiet || (git commit -m "Update ocr_data.js with Gemini OCR" && git push)
+          git diff --cached --quiet || (git commit -m "Update ocr_data.js with Smart Data & QR Audio" && git push)
