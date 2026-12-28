@@ -29,14 +29,24 @@ jobs:
             cp "$RES/mipmap-xhdpi/ic_launcher.png"   "$RES/mipmap-xhdpi/ic_launcher_round.png"
             cp "$RES/mipmap-xxhdpi/ic_launcher.png"  "$RES/mipmap-xxhdpi/ic_launcher_round.png"
             cp "$RES/mipmap-xxxhdpi/ic_launcher.png" "$RES/mipmap-xxxhdpi/ic_launcher_round.png"
-            # إزالة الأيقونة التكيفية الافتراضية إن وجدت لتظهر أيقونتنا الجديدة
             rm -rf "$RES/mipmap-anydpi-v26"
           fi
 
-      - name: Set App Name to EnJo-Play
+      - name: Force App Name and Icon in Manifest and Strings
         run: |
-          if [ -f "app/src/main/res/values/strings.xml" ]; then
-            sed -i 's|<string name="app_name">.*</string>|<string name="app_name">EnJo-Play</string>|g' app/src/main/res/values/strings.xml
+          # تحديث الاسم في جميع ملفات strings.xml
+          find app/src/main/res -name "strings.xml" -exec sed -i 's|<string name="app_name">.*</string>|<string name="app_name">EnJo-Play</string>|g' {} +
+          find app/src/main/res -name "strings.xml" -exec sed -i 's|إنجليزي الأردن|EnJo-Play|g' {} +
+
+          # فرض الاسم والأيقونة داخل AndroidManifest.xml
+          MANIFEST="app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            sed -i 's|android:label="[^"]*"|android:label="EnJo-Play"|g' "$MANIFEST"
+            if grep -q "android:icon=" "$MANIFEST"; then
+              sed -i 's|android:icon="[^"]*"|android:icon="@mipmap/ic_launcher"|g' "$MANIFEST"
+            else
+              sed -i 's|<application|<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"|g' "$MANIFEST"
+            fi
           fi
 
       - name: Set up JDK 17
