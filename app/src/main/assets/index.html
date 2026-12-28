@@ -1014,7 +1014,13 @@
 
       <!-- شريط الشخصية المساعدة -->
       <div id="companionBar" class="companion-bar hidden no-print">
-        <div class="avatar-wrap" id="companionAvatar" style="cursor:pointer;" title="اضغط للتشجيع!" onclick="triggerMascotCheer()"></div>
+        <div
+          class="avatar-wrap"
+          id="companionAvatar"
+          style="cursor: pointer"
+          title="اضغط للتشجيع!"
+          onclick="triggerMascotCheer()"
+        ></div>
         <div class="speech">
           <div class="en" id="compEn">Hello! Ready to learn and play?</div>
           <div class="ar" id="compAr">مرحباً! هل أنت مستعد للتعلم واللعب؟</div>
@@ -2092,24 +2098,54 @@
       const MASCOT_DIALOGUES = {
         girl: {
           praise: [
-            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
-            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
-            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+            {
+              en: "Awesome! Smart and accurate!",
+              ar: "ريم: رائع! إجابة ذكية ودقيقة ✨",
+            },
+            {
+              en: "Proud of you! Keep going!",
+              ar: "ريم: فخورة بك! استمر بهذا التألق 🌟",
+            },
+            {
+              en: "Perfect score! You're a star!",
+              ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆",
+            },
           ],
           wrong: [
-            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
-            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+            {
+              en: "Quick tip: Focus on the key word!",
+              ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡",
+            },
+            {
+              en: "So close! Read carefully and try again.",
+              ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸",
+            },
           ],
         },
         boy: {
           praise: [
-            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
-            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
-            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+            {
+              en: "Amazing speed! Keep it going!",
+              ar: "رامي: سرعة مذهلة! استمر هكذا 🚀",
+            },
+            {
+              en: "New challenge crushed! Great job!",
+              ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯",
+            },
+            {
+              en: "You are unstoppable today!",
+              ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡",
+            },
           ],
           wrong: [
-            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
-            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+            {
+              en: "No worries! You'll get it next time!",
+              ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪",
+            },
+            {
+              en: "Keep trying, champion!",
+              ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥",
+            },
           ],
         },
       };
@@ -2783,7 +2819,8 @@
         addDailyPoints(pts);
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerPulse(document.getElementById("companionAvatar"));
@@ -2795,13 +2832,15 @@
         state.streak = 0;
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerShake(document.getElementById("companionAvatar"));
       }
       function triggerMascotCheer() {
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerPulse(document.getElementById("companionAvatar"));
