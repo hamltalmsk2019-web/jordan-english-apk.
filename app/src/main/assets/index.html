@@ -919,10 +919,7 @@
 
       <!-- الشاشة الرئيسية -->
       <div id="homeView" class="hidden">
-        <!-- بطاقة أكمل دراستك (تظهر تلقائياً عند وجود تقدم سابق) -->
         <div id="resumeCardWrap"></div>
-
-        <!-- تنبيه لطيف لدفتر الأخطاء -->
         <div id="mistakeAlertWrap"></div>
 
         <div class="card">
@@ -1357,39 +1354,14 @@
       window.CURRICULUM = window.CURRICULUM || {};
 
       const BOOKS_META = [
-        {
-          key: "g5_s1",
-          label: "📘 الخامس – فصل 1",
-          title: "الصف الخامس – فصل 1",
-        },
-        {
-          key: "g5_s2",
-          label: "📙 الخامس – فصل 2",
-          title: "الصف الخامس – فصل 2",
-        },
-        {
-          key: "g6_s1",
-          label: "📗 السادس – فصل 1",
-          title: "الصف السادس – فصل 1",
-        },
-        {
-          key: "g6_s2",
-          label: "📕 السادس – فصل 2",
-          title: "الصف السادس – فصل 2",
-        },
-        {
-          key: "g7_s1",
-          label: "💜 السابع – فصل 1",
-          title: "الصف السابع – فصل 1",
-        },
-        {
-          key: "g7_s2",
-          label: "💙 السابع – فصل 2",
-          title: "الصف السابع – فصل 2",
-        },
+        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
+        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
+        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
+        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
+        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
+        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
       ];
 
-      // جميع الكتب (خامس/سادس/سابع – الفصلين 1 و2) تبدأ أول صفحة درس فيها من الصفحة 4
       const PAGE_OFFSETS = {
         g5_s1: 2,
         g5_s2: 2,
@@ -2676,9 +2648,18 @@
         }
       }
 
-      function buildAudioButtons(p) {
+      function buildAudioButtons(p, imgKey) {
         let tracks = [];
-        if (Array.isArray(p.audios) && p.audios.length) {
+        const smart =
+          window.SMART_DATA && imgKey ? window.SMART_DATA[imgKey] : null;
+        if (smart && Array.isArray(smart.audio_links) && smart.audio_links.length) {
+          tracks = smart.audio_links.map((a, i) => ({
+            label:
+              a.label ||
+              (smart.audio_links.length > 1 ? `ملف صوتي ${i + 1}` : "ملف صوتي"),
+            url: a.url || "",
+          }));
+        } else if (Array.isArray(p.audios) && p.audios.length) {
           tracks = p.audios.map((a, i) =>
             typeof a === "string"
               ? { label: `ملف صوتي ${i + 1}`, url: a }
@@ -2689,8 +2670,10 @@
             label: `ملف صوتي ${i + 1}`,
             url: a,
           }));
+        } else if (p.audio && String(p.audio).trim().startsWith("http")) {
+          tracks = [{ label: "ملف صوتي", url: p.audio }];
         } else {
-          tracks = [{ label: "صوت الوزارة (QR)", url: p.audio || "" }];
+          tracks = [{ label: "ملف صوتي", url: "" }];
         }
         return (
           tracks
@@ -2708,7 +2691,6 @@
           pages = getBookPages(u);
         if (state.activePage >= pages.length) state.activePage = 0;
 
-        // حفظ آخر صفحة درسها الطالب
         const unitIdx = (window.CURRICULUM[state.bookKey] || []).indexOf(u);
         if (unitIdx >= 0) {
           saveLastStudy(
@@ -2798,7 +2780,7 @@
       <div class="page-sheet">
         <div class="page-header">
           <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}${buildAudioButtons(p)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}${buildAudioButtons(p, autoImg)}</div>
         </div>
         ${imgHtml}
         ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(autoImg, `${u.id}_p${p.num}`) : ""}
@@ -3361,10 +3343,10 @@
       else renderSavedStudents();
     </script>
 
-    <!-- محرّك قراءة النصوص المستخرجة مسبقاً من ملف ocr_data.js مع خيارات تقسيم وترجمة دقيقة -->
+    <!-- محرّك قراءة النصوص المستخرجة مسبقاً + منع الأرقام المنفصلة + عرض المعاني والقواعد والأسئلة الذكية -->
     <script>
       window.ocrCachePrefix = "ocr_js_v1_";
-      window.ocrSplitMode = window.ocrSplitMode || "paragraph"; // "paragraph" | "sentence"
+      window.ocrSplitMode = window.ocrSplitMode || "paragraph";
 
       function loadOcrDatabase() {
         return Promise.resolve(window.OCR_DATA || {});
@@ -3377,7 +3359,7 @@
           <div style="margin:10px 0 12px;">
             <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
               onclick="readProjectImage('${esc(imgSrc)}', '${safeKey}', this)">
-              🔍 قراءة النص الكامل من الصورة + تقسيم وترجمة + أسئلة
+              🔍 قراءة النص الكامل + تقسيم وترجمة + معانٍ وقواعد وأسئلة
             </button>
             <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
             <div id="ocr_result_${safeKey}"></div>
@@ -3396,7 +3378,8 @@
         try {
           const db = await loadOcrDatabase();
           const key = String(imgSrc).replace(/^\/+/, "");
-          const text = db[key];
+          const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
+          const text = (smart && smart.ocr_text) || db[key];
 
           if (!text || text.trim().length < 5) {
             statusEl.innerText =
@@ -3404,10 +3387,10 @@
             return;
           }
 
-          statusEl.innerText = "✅ تم جلب نص الصفحة الكامل بنجاح!";
+          statusEl.innerText = "✅ تم جلب النص والبيانات الذكية بنجاح!";
           window._lastOcrTextMap = window._lastOcrTextMap || {};
-          window._lastOcrTextMap[safeKey] = text;
-          renderOcrLessonUI(resultEl, text, safeKey);
+          window._lastOcrTextMap[safeKey] = { text, key };
+          renderOcrLessonUI(resultEl, text, safeKey, key);
         } catch (err) {
           statusEl.innerText =
             "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
@@ -3419,22 +3402,39 @@
       function setOcrSplitMode(mode, safeKey) {
         window.ocrSplitMode = mode;
         const resultEl = document.getElementById("ocr_result_" + safeKey);
-        const text =
-          (window._lastOcrTextMap && window._lastOcrTextMap[safeKey]) || "";
-        if (resultEl && text) {
-          renderOcrLessonUI(resultEl, text, safeKey);
+        const cached =
+          window._lastOcrTextMap && window._lastOcrTextMap[safeKey];
+        if (resultEl && cached && cached.text) {
+          renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
         }
+      }
+
+      function cleanAndMergeNumbers(parts) {
+        const result = [];
+        let pendingPrefix = "";
+        for (const raw of parts) {
+          const part = String(raw || "").trim();
+          if (!part) continue;
+          if (/^[\(\[]?[\d]{1,2}[\)\]\.\-]?$/.test(part)) {
+            pendingPrefix = part.replace(/[\.\)\]]$/, "") + ". ";
+            continue;
+          }
+          result.push(pendingPrefix + part);
+          pendingPrefix = "";
+        }
+        return result;
       }
 
       function splitIntoParagraphs(text, maxChars = 280, mode = "paragraph") {
         const normalized = String(text || "").replace(/\r/g, "");
 
-        // وضع "جملة بجملة" لأدق ترجمة ممكنة
         if (mode === "sentence") {
-          const rawBlocks = normalized
-            .split(/\n+|\|\|/)
-            .map((b) => b.replace(/\s{2,}/g, " ").trim())
-            .filter(Boolean);
+          const rawBlocks = cleanAndMergeNumbers(
+            normalized
+              .split(/\n+|\|\|/)
+              .map((b) => b.replace(/\s{2,}/g, " ").trim())
+              .filter(Boolean),
+          );
           const out = [];
           for (const b of rawBlocks) {
             const sents = b.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [b];
@@ -3458,19 +3458,20 @@
               }
             }
           }
-          return out;
+          return cleanAndMergeNumbers(out);
         }
 
-        // وضع "فقرات" يحترم الأسطر الفارغة والفاصل || لمنع اختلاط الفقاعات
-        const rawBlocks = normalized
-          .split(/\n{2,}|\|\|/)
-          .map((b) =>
-            b
-              .replace(/\s*\n\s*/g, " ")
-              .replace(/\s{2,}/g, " ")
-              .trim(),
-          )
-          .filter(Boolean);
+        const rawBlocks = cleanAndMergeNumbers(
+          normalized
+            .split(/\n{2,}|\|\|/)
+            .map((b) =>
+              b
+                .replace(/\s*\n\s*/g, " ")
+                .replace(/\s{2,}/g, " ")
+                .trim(),
+            )
+            .filter(Boolean),
+        );
 
         const chunks = [];
         for (const block of rawBlocks) {
@@ -3506,14 +3507,12 @@
           }
           if (current) chunks.push(current);
         }
-        return chunks;
+        return cleanAndMergeNumbers(chunks);
       }
 
       function makeTranslationCacheKey(text) {
         const clean = String(text || "").trim();
-        const head = clean.slice(0, 35);
-        const tail = clean.slice(-25);
-        return `tr_ar_v2_${clean.length}_${head}_${tail}`;
+        return `tr_ar_v2_${clean.length}_${clean.slice(0, 35)}_${clean.slice(-25)}`;
       }
 
       function copyOcrText(text) {
@@ -3527,11 +3526,12 @@
         }
       }
 
-      function renderOcrLessonUI(container, fullText, safeKey) {
+      function renderOcrLessonUI(container, fullText, safeKey, imgKey) {
         const mode = window.ocrSplitMode || "paragraph";
         const maxChars = mode === "sentence" ? 220 : 280;
         const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
-        const questions = buildQuestionsFromText(fullText);
+        const smart =
+          (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
 
         const parasHtml = paragraphs
           .map(
@@ -3560,22 +3560,86 @@
           )
           .join("");
 
-        const qaHtml = questions
-          .map(
-            (item, qi) => `
-          <div class="qa-item" style="margin-top:8px;">
-            <div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div>
-            <div style="margin-top:6px;">
-              <button type="button" class="btn btn-sm btn-soft"
-                onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">
-                ✅ إظهار / إخفاء الإجابة
-              </button>
+        let smartHtml = "";
+        if (smart) {
+          if (smart.page_idea_ar) {
+            smartHtml += `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;">
+              💡 <b>فكرة الصفحة:</b> ${smart.page_idea_ar}
+            </div>`;
+          }
+          if (Array.isArray(smart.vocabulary) && smart.vocabulary.length) {
+            smartHtml += `<div style="margin-bottom:12px;">
+              <strong style="color:#6b21a8;font-size:14px;">📚 أهم معاني الصفحة:</strong>
+              ${smart.vocabulary
+                .map(
+                  (v) => `
+                <div class="vocab-item" style="margin:6px 0;padding:8px 12px;background:#fff;border:1px solid #e9d5ff;">
+                  <div>
+                    <div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.word}</div>
+                    <div style="font-size:13px;">${v.meaning_ar}</div>
+                  </div>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="btn btn-icon btn-sm" onclick="speak('${esc(v.word)}')">🔊</button>
+                    <button type="button" class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.word)}')">🐢</button>
+                  </div>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>`;
+          }
+          if (smart.grammar && smart.grammar.title) {
+            smartHtml += `<div style="background:#fff7ed;border:1.5px solid #fdba74;padding:12px;border-radius:12px;margin-bottom:12px;">
+              <div style="font-weight:800;color:#9a3412;margin-bottom:4px;">🧠 قاعدة الصفحة: ${smart.grammar.title}</div>
+              <div style="font-size:13px;line-height:1.7;">${smart.grammar.explanation_ar || ""}</div>
+              ${(smart.grammar.examples || [])
+                .map(
+                  (ex) =>
+                    `<div class="en-text" style="font-size:12.5px;color:#7c2d12;margin-top:4px;font-weight:700;">• ${ex}</div>`,
+                )
+                .join("")}
+            </div>`;
+          }
+        }
+
+        let qaHtml = "";
+        if (smart && Array.isArray(smart.questions) && smart.questions.length) {
+          qaHtml = smart.questions
+            .map(
+              (q, qi) => `
+            <div class="qa-item" style="margin-top:8px;">
+              <div class="bidi-auto" style="font-weight:800;font-size:13.5px;margin-bottom:6px;">${qi + 1}. ${q.question_ar}</div>
+              ${(q.options || [])
+                .map(
+                  (opt, oi) => `
+                <button type="button" class="opt-btn"
+                  onclick="checkSimple(this, ${oi === q.answer_index}, '')">${opt}</button>
+              `,
+                )
+                .join("")}
             </div>
-            <div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div>
-          </div>
-        `,
-          )
-          .join("");
+          `,
+            )
+            .join("");
+        } else {
+          const questions = buildQuestionsFromText(fullText);
+          qaHtml = questions
+            .map(
+              (item, qi) => `
+            <div class="qa-item" style="margin-top:8px;">
+              <div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn btn-sm btn-soft"
+                  onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">
+                  ✅ إظهار / إخفاء الإجابة
+                </button>
+              </div>
+              <div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div>
+            </div>
+          `,
+            )
+            .join("");
+        }
 
         container.innerHTML = `
           <div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
@@ -3596,7 +3660,8 @@
             </div>
             ${parasHtml}
             <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
-              <strong style="color:#6b21a8;font-size:14px;">📝 أسئلة فهم مستخرجة من الصورة:</strong>
+              ${smartHtml}
+              <strong style="color:#6b21a8;font-size:14px;">📝 أسئلة استيعاب مخصصة (معانٍ وقواعد):</strong>
               ${qaHtml}
             </div>
           </div>
@@ -3692,13 +3757,6 @@
             });
           }
         });
-
-        if (sentences.length >= 2) {
-          qs.push({
-            q: `صح أم خطأ (True / False) حسب النص: "${sentences[1]}"`,
-            a: "صح (True) — لأن الجملة مذكورة مباشرةً في النص.",
-          });
-        }
 
         return qs;
       }
