@@ -2237,12 +2237,10 @@
             content: (u.reading || [])
               .map((r) => `${r.en} — (${r.ar})`)
               .join("\n"),
-            qa: (u.quiz || [])
-              .slice(0, 1)
-              .map((q) => ({
-                q: q.q,
-                a: `${q.options[q.correct]} (${q.exp})`,
-              })),
+            qa: (u.quiz || []).slice(0, 1).map((q) => ({
+              q: q.q,
+              a: `${q.options[q.correct]} (${q.exp})`,
+            })),
           },
           {
             num: "6",
@@ -2251,12 +2249,10 @@
             content: (g.rules || [])
               .map((rl) => `• ${rl.heading}: ${rl.desc} (${rl.example})`)
               .join("\n"),
-            qa: (u.quiz || [])
-              .slice(1, 3)
-              .map((q) => ({
-                q: q.q,
-                a: `${q.options[q.correct]} (${q.exp})`,
-              })),
+            qa: (u.quiz || []).slice(1, 3).map((q) => ({
+              q: q.q,
+              a: `${q.options[q.correct]} (${q.exp})`,
+            })),
           },
           {
             num: "7",
@@ -3218,255 +3214,393 @@
     <script src="g7_s2.js"></script>
     <script src="ocr_data.js"></script>
     <!-- ==================== حزمة التحسينات الاحترافية (الدفعة 1) ==================== -->
-<style>
-  /* 1) مؤثرات الحركة (Micro-interactions) */
-  @keyframes shakeX {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-7px); }
-    40% { transform: translateX(7px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
-  }
-  @keyframes pulsePop {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.06); }
-    100% { transform: scale(1); }
-  }
-  .opt-btn.wrong, .match-btn.wrong {
-    animation: shakeX 0.36s ease;
-  }
-  .opt-btn.correct, .match-btn.done {
-    animation: pulsePop 0.35s ease;
-  }
-  #scoreBadge.pulse-star {
-    animation: pulsePop 0.45s ease;
-  }
+    <style>
+      /* 1) مؤثرات الحركة (Micro-interactions) */
+      @keyframes shakeX {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-7px);
+        }
+        40% {
+          transform: translateX(7px);
+        }
+        60% {
+          transform: translateX(-5px);
+        }
+        80% {
+          transform: translateX(5px);
+        }
+      }
+      @keyframes pulsePop {
+        0% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.06);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .opt-btn.wrong,
+      .match-btn.wrong {
+        animation: shakeX 0.36s ease;
+      }
+      .opt-btn.correct,
+      .match-btn.done {
+        animation: pulsePop 0.35s ease;
+      }
+      #scoreBadge.pulse-star {
+        animation: pulsePop 0.45s ease;
+      }
 
-  /* 2) بطاقة الرتبة والهدف اليومي */
-  .gamify-card {
-    background: linear-gradient(135deg, #f8f0ff, #fff0f7);
-    border: 1.5px solid rgba(142, 84, 199, 0.25);
-    border-radius: 18px;
-    padding: 13px 14px;
-    margin-bottom: 14px;
-  }
-  .rank-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff;
-    padding: 4px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-  }
-  .daily-ring-bar {
-    height: 11px;
-    background: #ede2f7;
-    border-radius: 99px;
-    overflow: hidden;
-    margin: 7px 0 4px;
-  }
-  .daily-ring-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--ok));
-    border-radius: 99px;
-    transition: width 0.4s ease;
-  }
+      /* 2) بطاقة الرتبة والهدف اليومي */
+      .gamify-card {
+        background: linear-gradient(135deg, #f8f0ff, #fff0f7);
+        border: 1.5px solid rgba(142, 84, 199, 0.25);
+        border-radius: 18px;
+        padding: 13px 14px;
+        margin-bottom: 14px;
+      }
+      .rank-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        padding: 4px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .daily-ring-bar {
+        height: 11px;
+        background: #ede2f7;
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 7px 0 4px;
+      }
+      .daily-ring-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--ok));
+        border-radius: 99px;
+        transition: width 0.4s ease;
+      }
 
-  /* 3) شهادة الإنجاز الفورية */
-  .cert-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(28, 16, 40, 0.72);
-    z-index: 1500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .cert-box {
-    background: #fff;
-    width: 100%;
-    max-width: 560px;
-    border-radius: 22px;
-    padding: 18px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    text-align: center;
-  }
-  .cert-frame {
-    border: 5px double var(--primary);
-    border-radius: 16px;
-    padding: 22px 16px;
-    background: radial-gradient(circle at top right, #fdf2f8, #ffffff 60%, #f5f3ff);
-  }
-  .cert-name {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--primary-dark);
-    margin: 8px 0;
-    border-bottom: 2px dashed var(--accent);
-    display: inline-block;
-    padding: 0 18px 4px;
-  }
+      /* 3) شهادة الإنجاز الفورية */
+      .cert-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(28, 16, 40, 0.72);
+        z-index: 1500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      .cert-box {
+        background: #fff;
+        width: 100%;
+        max-width: 560px;
+        border-radius: 22px;
+        padding: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        text-align: center;
+      }
+      .cert-frame {
+        border: 5px double var(--primary);
+        border-radius: 16px;
+        padding: 22px 16px;
+        background: radial-gradient(
+          circle at top right,
+          #fdf2f8,
+          #ffffff 60%,
+          #f5f3ff
+        );
+      }
+      .cert-name {
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--primary-dark);
+        margin: 8px 0;
+        border-bottom: 2px dashed var(--accent);
+        display: inline-block;
+        padding: 0 18px 4px;
+      }
 
-  /* 4) نافذة المراجعة السريعة (Flashcards) */
-  .fc-modal-card {
-    background: linear-gradient(145deg, var(--primary-soft), #fff);
-    border: 2.5px solid var(--primary);
-    border-radius: 20px;
-    padding: 36px 18px;
-    margin: 12px 0;
-    cursor: pointer;
-    min-height: 170px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.15s ease;
-  }
-  .fc-modal-card:active {
-    transform: scale(0.98);
-  }
+      /* 4) نافذة المراجعة السريعة (Flashcards) */
+      .fc-modal-card {
+        background: linear-gradient(145deg, var(--primary-soft), #fff);
+        border: 2.5px solid var(--primary);
+        border-radius: 20px;
+        padding: 36px 18px;
+        margin: 12px 0;
+        cursor: pointer;
+        min-height: 170px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.15s ease;
+      }
+      .fc-modal-card:active {
+        transform: scale(0.98);
+      }
 
-  /* 5) شريط التقدم داخل الاختبار */
-  .quiz-sticky-prog {
-    background: #fff;
-    border: 1.5px solid var(--primary-soft);
-    border-radius: 14px;
-    padding: 9px 12px;
-    margin-bottom: 10px;
-    position: sticky;
-    top: 56px;
-    z-index: 20;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  }
+      /* 5) شريط التقدم داخل الاختبار */
+      .quiz-sticky-prog {
+        background: #fff;
+        border: 1.5px solid var(--primary-soft);
+        border-radius: 14px;
+        padding: 9px 12px;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 56px;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
 
-  @media print {
-    body.printing-cert * { visibility: hidden !important; }
-    body.printing-cert #certOverlay,
-    body.printing-cert #certOverlay .cert-frame,
-    body.printing-cert #certOverlay .cert-frame * {
-      visibility: visible !important;
-    }
-    body.printing-cert #certOverlay {
-      position: absolute !important;
-      inset: 0 !important;
-      background: #fff !important;
-      padding: 0 !important;
-    }
-    body.printing-cert .cert-box {
-      box-shadow: none !important;
-      max-width: 100% !important;
-    }
-    body.printing-cert .cert-actions { display: none !important; }
-  }
-</style>
+      @media print {
+        body.printing-cert * {
+          visibility: hidden !important;
+        }
+        body.printing-cert #certOverlay,
+        body.printing-cert #certOverlay .cert-frame,
+        body.printing-cert #certOverlay .cert-frame * {
+          visibility: visible !important;
+        }
+        body.printing-cert #certOverlay {
+          position: absolute !important;
+          inset: 0 !important;
+          background: #fff !important;
+          padding: 0 !important;
+        }
+        body.printing-cert .cert-box {
+          box-shadow: none !important;
+          max-width: 100% !important;
+        }
+        body.printing-cert .cert-actions {
+          display: none !important;
+        }
+      }
+    </style>
 
-<!-- نافذة شهادة الإنجاز -->
-<div id="certOverlay" class="cert-overlay hidden no-print" onclick="if(event.target===this) closeCertificate()">
-  <div class="cert-box">
-    <div class="cert-frame">
-      <div style="font-size:38px;margin-bottom:4px;">🏆</div>
-      <div style="font-size:13px;font-weight:800;color:var(--accent);">منهاج الإنجليزية التفاعلي</div>
-      <h2 style="margin:6px 0 4px;color:var(--primary-dark);font-size:22px;">شهادة تقدير وتميّز</h2>
-      <div style="font-size:13px;color:var(--muted);">يُشهد بأن الطالب/ة المبدع/ة</div>
-      <div class="cert-name" id="certStudentName">اسم الطالب</div>
-      <div style="font-size:14px;line-height:1.7;margin:8px 0;color:var(--text);" id="certBodyText">
-        قد أتمّ الوحدة بنجاح وتفوّق
+    <!-- نافذة شهادة الإنجاز -->
+    <div
+      id="certOverlay"
+      class="cert-overlay hidden no-print"
+      onclick="if (event.target === this) closeCertificate();"
+    >
+      <div class="cert-box">
+        <div class="cert-frame">
+          <div style="font-size: 38px; margin-bottom: 4px">🏆</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--accent)">
+            منهاج الإنجليزية التفاعلي
+          </div>
+          <h2
+            style="
+              margin: 6px 0 4px;
+              color: var(--primary-dark);
+              font-size: 22px;
+            "
+          >
+            شهادة تقدير وتميّز
+          </h2>
+          <div style="font-size: 13px; color: var(--muted)">
+            يُشهد بأن الطالب/ة المبدع/ة
+          </div>
+          <div class="cert-name" id="certStudentName">اسم الطالب</div>
+          <div
+            style="
+              font-size: 14px;
+              line-height: 1.7;
+              margin: 8px 0;
+              color: var(--text);
+            "
+            id="certBodyText"
+          >
+            قد أتمّ الوحدة بنجاح وتفوّق
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-around;
+              font-size: 12px;
+              font-weight: 800;
+              color: var(--muted);
+              margin-top: 16px;
+              padding-top: 10px;
+              border-top: 1px solid #eadff2;
+            "
+          >
+            <span id="certDateText">التاريخ: --/--/----</span>
+            <span>إشراف: عائشة الحريري ✨</span>
+          </div>
+        </div>
+        <div
+          class="cert-actions"
+          style="
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+            flex-wrap: wrap;
+          "
+        >
+          <button class="btn btn-sm" onclick="printCertificate()">
+            🖨️ طباعة / حفظ PDF
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="closeCertificate()">
+            إغلاق ✕
+          </button>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-around;font-size:12px;font-weight:800;color:var(--muted);margin-top:16px;padding-top:10px;border-top:1px solid #eadff2;">
-        <span id="certDateText">التاريخ: --/--/----</span>
-        <span>إشراف: عائشة الحريري ✨</span>
+    </div>
+
+    <!-- نافذة المراجعة السريعة (Flashcards) -->
+    <div
+      id="fcModalOverlay"
+      class="cert-overlay hidden no-print"
+      onclick="if (event.target === this) closeFlashReview();"
+    >
+      <div class="cert-box" style="max-width: 440px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+          "
+        >
+          <strong style="color: var(--primary-dark)" id="fcModalTitle"
+            >🃏 مراجعة سريعة</strong
+          >
+          <span
+            class="badge"
+            style="background: var(--primary-soft); color: var(--primary-dark)"
+            id="fcModalCounter"
+            >1 / 1</span
+          >
+        </div>
+        <div class="daily-ring-bar">
+          <div class="daily-ring-fill" id="fcModalBar" style="width: 0%"></div>
+        </div>
+        <div class="fc-modal-card" onclick="flipFlashReview()">
+          <div
+            id="fcCardMain"
+            style="
+              font-size: 24px;
+              font-weight: 900;
+              color: var(--primary-dark);
+              text-align: center;
+            "
+          ></div>
+          <div
+            id="fcCardSub"
+            style="font-size: 12px; color: var(--muted); margin-top: 10px"
+          >
+            اضغط على البطاقة لقلبها
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+          "
+        >
+          <button class="btn btn-sm" onclick="speakFlashReview(false)">
+            🔊 نطق
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="speakFlashReview(true)">
+            🐢 بطيء
+          </button>
+          <button
+            class="btn btn-sm btn-done"
+            id="fcMasterBtn"
+            onclick="nextFlashReview()"
+          >
+            ✅ أتقنتها، التالي
+          </button>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 8px">
+          <button class="btn btn-sm btn-soft" onclick="prevFlashReview()">
+            ◀ السابقة
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="closeFlashReview()">
+            إغلاق
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="nextFlashReview()">
+            التالية ▶
+          </button>
+        </div>
       </div>
     </div>
-    <div class="cert-actions" style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
-      <button class="btn btn-sm" onclick="printCertificate()">🖨️ طباعة / حفظ PDF</button>
-      <button class="btn btn-sm btn-soft" onclick="closeCertificate()">إغلاق ✕</button>
-    </div>
-  </div>
-</div>
 
-<!-- نافذة المراجعة السريعة (Flashcards) -->
-<div id="fcModalOverlay" class="cert-overlay hidden no-print" onclick="if(event.target===this) closeFlashReview()">
-  <div class="cert-box" style="max-width:440px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <strong style="color:var(--primary-dark);" id="fcModalTitle">🃏 مراجعة سريعة</strong>
-      <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);" id="fcModalCounter">1 / 1</span>
-    </div>
-    <div class="daily-ring-bar"><div class="daily-ring-fill" id="fcModalBar" style="width:0%"></div></div>
-    <div class="fc-modal-card" onclick="flipFlashReview()">
-      <div id="fcCardMain" style="font-size:24px;font-weight:900;color:var(--primary-dark);text-align:center;"></div>
-      <div id="fcCardSub" style="font-size:12px;color:var(--muted);margin-top:10px;">اضغط على البطاقة لقلبها</div>
-    </div>
-    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
-      <button class="btn btn-sm" onclick="speakFlashReview(false)">🔊 نطق</button>
-      <button class="btn btn-sm btn-soft" onclick="speakFlashReview(true)">🐢 بطيء</button>
-      <button class="btn btn-sm btn-done" id="fcMasterBtn" onclick="nextFlashReview()">✅ أتقنتها، التالي</button>
-    </div>
-    <div style="display:flex;justify-content:space-between;gap:8px;">
-      <button class="btn btn-sm btn-soft" onclick="prevFlashReview()">◀ السابقة</button>
-      <button class="btn btn-sm btn-soft" onclick="closeFlashReview()">إغلاق</button>
-      <button class="btn btn-sm btn-soft" onclick="nextFlashReview()">التالية ▶</button>
-    </div>
-  </div>
-</div>
+    <script>
+      (function () {
+        /* ========== 1. نظام الرتب والهدف اليومي ========== */
+        const RANKS = [
+          { min: 0, name: "مبتدئ متألق", icon: "🌱", next: 100 },
+          { min: 100, name: "مستكشف الكلمات", icon: "🧭", next: 250 },
+          { min: 250, name: "بطل المفردات", icon: "🏅", next: 500 },
+          { min: 500, name: "عبقري القواعد", icon: "🧠", next: 900 },
+          { min: 900, name: "أسطورة الصف", icon: "👑", next: 1500 },
+        ];
+        const DAILY_TARGET = 50;
 
-<script>
-(function() {
-  /* ========== 1. نظام الرتب والهدف اليومي ========== */
-  const RANKS = [
-    { min: 0,    name: "مبتدئ متألق",    icon: "🌱", next: 100 },
-    { min: 100,  name: "مستكشف الكلمات", icon: "🧭", next: 250 },
-    { min: 250,  name: "بطل المفردات",   icon: "🏅", next: 500 },
-    { min: 500,  name: "عبقري القواعد",  icon: "🧠", next: 900 },
-    { min: 900,  name: "أسطورة الصف",    icon: "👑", next: 1500 }
-  ];
-  const DAILY_TARGET = 50;
+        function getTodayKey() {
+          const d = new Date();
+          return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+        }
+        function getDailyStore() {
+          try {
+            return JSON.parse(localStorage.getItem("eng_daily_xp_v1") || "{}");
+          } catch (e) {
+            return {};
+          }
+        }
+        function getTodayXP(student) {
+          const s = getDailyStore();
+          const rec = s[student || "_"];
+          return rec && rec.date === getTodayKey() ? rec.xp || 0 : 0;
+        }
+        function addTodayXP(student, pts) {
+          if (!student || !pts) return;
+          const s = getDailyStore();
+          const today = getTodayKey();
+          const cur =
+            s[student] && s[student].date === today ? s[student].xp : 0;
+          s[student] = { date: today, xp: cur + pts };
+          localStorage.setItem("eng_daily_xp_v1", JSON.stringify(s));
+        }
+        function getRank(score) {
+          let r = RANKS[0];
+          for (const item of RANKS) if (score >= item.min) r = item;
+          return r;
+        }
 
-  function getTodayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-  }
-  function getDailyStore() {
-    try { return JSON.parse(localStorage.getItem("eng_daily_xp_v1") || "{}"); } catch(e) { return {}; }
-  }
-  function getTodayXP(student) {
-    const s = getDailyStore();
-    const rec = s[student || "_"];
-    return (rec && rec.date === getTodayKey()) ? (rec.xp || 0) : 0;
-  }
-  function addTodayXP(student, pts) {
-    if (!student || !pts) return;
-    const s = getDailyStore();
-    const today = getTodayKey();
-    const cur = (s[student] && s[student].date === today) ? s[student].xp : 0;
-    s[student] = { date: today, xp: cur + pts };
-    localStorage.setItem("eng_daily_xp_v1", JSON.stringify(s));
-  }
-  function getRank(score) {
-    let r = RANKS[0];
-    for (const item of RANKS) if (score >= item.min) r = item;
-    return r;
-  }
+        function renderGamifyPanel() {
+          const home = document.getElementById("homeView");
+          if (!home || !state || !state.student) return;
+          let panel = document.getElementById("gamifyPanelBox");
+          if (!panel) {
+            panel = document.createElement("div");
+            panel.id = "gamifyPanelBox";
+            panel.className = "gamify-card";
+            home.insertBefore(panel, home.firstChild);
+          }
+          const rank = getRank(state.score || 0);
+          const todayXP = getTodayXP(state.student);
+          const pct = Math.min(100, Math.round((todayXP / DAILY_TARGET) * 100));
+          const goalDone = todayXP >= DAILY_TARGET;
 
-  function renderGamifyPanel() {
-    const home = document.getElementById("homeView");
-    if (!home || !state || !state.student) return;
-    let panel = document.getElementById("gamifyPanelBox");
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = "gamifyPanelBox";
-      panel.className = "gamify-card";
-      home.insertBefore(panel, home.firstChild);
-    }
-    const rank = getRank(state.score || 0);
-    const todayXP = getTodayXP(state.student);
-    const pct = Math.min(100, Math.round((todayXP / DAILY_TARGET) * 100));
-    const goalDone = todayXP >= DAILY_TARGET;
-
-    panel.innerHTML = `
+          panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="rank-pill">${rank.icon} رتبتك: ${rank.name}</span>
         <button class="btn btn-sm btn-soft" onclick="openCertificate('${esc(state.student)}','إنجازاتك المميزة (${state.score} ⭐)')">🏆 شهادتي</button>
@@ -3480,190 +3614,235 @@
         ${goalDone ? "مذهل! حافظ على سلسلتك وتحدّى نفسك بوحدة جديدة اليوم." : `متبقي لك ${DAILY_TARGET - todayXP} نجمة لإكمال هدف اليوم!`}
       </div>
     `;
-  }
+        }
 
-  /* ربط celebrate لإضافة نقاط اليوم + نبضة للنجوم */
-  const _origCelebrate = window.celebrate;
-  window.celebrate = function(pts = 10, sayTxt = null) {
-    addTodayXP(state.student, pts);
-    _origCelebrate(pts, sayTxt);
-    const badge = document.getElementById("scoreBadge");
-    if (badge) {
-      badge.classList.remove("pulse-star");
-      void badge.offsetWidth;
-      badge.classList.add("pulse-star");
-    }
-    if (state.activeView === "homeView") renderGamifyPanel();
-  };
+        /* ربط celebrate لإضافة نقاط اليوم + نبضة للنجوم */
+        const _origCelebrate = window.celebrate;
+        window.celebrate = function (pts = 10, sayTxt = null) {
+          addTodayXP(state.student, pts);
+          _origCelebrate(pts, sayTxt);
+          const badge = document.getElementById("scoreBadge");
+          if (badge) {
+            badge.classList.remove("pulse-star");
+            void badge.offsetWidth;
+            badge.classList.add("pulse-star");
+          }
+          if (state.activeView === "homeView") renderGamifyPanel();
+        };
 
-  /* ربط updateScoreUI لتحديث بطاقة الرتبة والهدف اليومي */
-  const _origUpdateScoreUI = window.updateScoreUI;
-  window.updateScoreUI = function() {
-    _origUpdateScoreUI();
-    renderGamifyPanel();
-  };
+        /* ربط updateScoreUI لتحديث بطاقة الرتبة والهدف اليومي */
+        const _origUpdateScoreUI = window.updateScoreUI;
+        window.updateScoreUI = function () {
+          _origUpdateScoreUI();
+          renderGamifyPanel();
+        };
 
-  /* ========== 2. شهادة الإنجاز الفورية ========== */
-  window.openCertificate = function(studentName, achievementText) {
-    const today = new Date().toLocaleDateString("ar-JO");
-    document.getElementById("certStudentName").innerText = studentName || (state && state.student) || "طالب/ة متميز/ة";
-    document.getElementById("certBodyText").innerHTML = `قد أتمّ بنجاح وتفوّق:<br><b style="color:var(--primary);">${achievementText || "وحدة دراسية كاملة"}</b><br>بمجموع نجوم: <b>${(state && state.score) || 0} ⭐</b>`;
-    document.getElementById("certDateText").innerText = `التاريخ: ${today}`;
-    document.getElementById("certOverlay").classList.remove("hidden");
-    if (typeof playChime === "function") playChime("win");
-    if (typeof launchConfetti === "function") launchConfetti();
-  };
-  window.closeCertificate = function() {
-    document.getElementById("certOverlay").classList.add("hidden");
-    document.body.classList.remove("printing-cert");
-  };
-  window.printCertificate = function() {
-    document.body.classList.add("printing-cert");
-    setTimeout(() => {
-      if (window.AndroidPrint && typeof window.AndroidPrint.printPage === "function") {
-        window.AndroidPrint.printPage();
-      } else {
-        window.print();
-      }
-      setTimeout(() => document.body.classList.remove("printing-cert"), 600);
-    }, 80);
-  };
+        /* ========== 2. شهادة الإنجاز الفورية ========== */
+        window.openCertificate = function (studentName, achievementText) {
+          const today = new Date().toLocaleDateString("ar-JO");
+          document.getElementById("certStudentName").innerText =
+            studentName || (state && state.student) || "طالب/ة متميز/ة";
+          document.getElementById("certBodyText").innerHTML =
+            `قد أتمّ بنجاح وتفوّق:<br><b style="color:var(--primary);">${achievementText || "وحدة دراسية كاملة"}</b><br>بمجموع نجوم: <b>${(state && state.score) || 0} ⭐</b>`;
+          document.getElementById("certDateText").innerText =
+            `التاريخ: ${today}`;
+          document.getElementById("certOverlay").classList.remove("hidden");
+          if (typeof playChime === "function") playChime("win");
+          if (typeof launchConfetti === "function") launchConfetti();
+        };
+        window.closeCertificate = function () {
+          document.getElementById("certOverlay").classList.add("hidden");
+          document.body.classList.remove("printing-cert");
+        };
+        window.printCertificate = function () {
+          document.body.classList.add("printing-cert");
+          setTimeout(() => {
+            if (
+              window.AndroidPrint &&
+              typeof window.AndroidPrint.printPage === "function"
+            ) {
+              window.AndroidPrint.printPage();
+            } else {
+              window.print();
+            }
+            setTimeout(
+              () => document.body.classList.remove("printing-cert"),
+              600,
+            );
+          }, 80);
+        };
 
-  /* إضافة زر الشهادة داخل خريطة الوحدة */
-  const _origRenderQuestMap = window.renderQuestMap;
-  window.renderQuestMap = function(box) {
-    _origRenderQuestMap(box);
-    if (!state.unit) return;
-    const btnWrap = document.createElement("div");
-    btnWrap.style.cssText = "text-align:center;margin-top:10px;";
-    btnWrap.innerHTML = `<button class="btn" style="width:100%;" onclick="openCertificate('${esc(state.student)}','إتمام ${esc(state.unit.title)}')">🏆 إصدار شهادة إنجاز لهذه الوحدة</button>`;
-    const card = box.querySelector(".card");
-    if (card) card.appendChild(btnWrap);
-  };
+        /* إضافة زر الشهادة داخل خريطة الوحدة */
+        const _origRenderQuestMap = window.renderQuestMap;
+        window.renderQuestMap = function (box) {
+          _origRenderQuestMap(box);
+          if (!state.unit) return;
+          const btnWrap = document.createElement("div");
+          btnWrap.style.cssText = "text-align:center;margin-top:10px;";
+          btnWrap.innerHTML = `<button class="btn" style="width:100%;" onclick="openCertificate('${esc(state.student)}','إتمام ${esc(state.unit.title)}')">🏆 إصدار شهادة إنجاز لهذه الوحدة</button>`;
+          const card = box.querySelector(".card");
+          if (card) card.appendChild(btnWrap);
+        };
 
-  /* ========== 3. مراجعة سريعة (Flashcards) لبنك الكلمات ودفتر الأخطاء ========== */
-  let fcList = [], fcIdx = 0, fcFlipped = false, fcMode = "words";
+        /* ========== 3. مراجعة سريعة (Flashcards) لبنك الكلمات ودفتر الأخطاء ========== */
+        let fcList = [],
+          fcIdx = 0,
+          fcFlipped = false,
+          fcMode = "words";
 
-  window.startFlashReview = function(mode) {
-    fcMode = mode;
-    if (mode === "words") {
-      fcList = (state.hardWords || []).map(w => ({ front: w.en, back: w.ar, speak: w.en }));
-      document.getElementById("fcModalTitle").innerText = "🃏 مراجعة الكلمات الصعبة";
-    } else {
-      fcList = (state.mistakes || []).map(m => ({
-        front: m.q,
-        back: (m.options && m.options[m.correct] ? m.options[m.correct] : "") + (m.exp ? `\n💡 ${m.exp}` : ""),
-        speak: (m.options && m.options[m.correct]) ? m.options[m.correct] : ""
-      }));
-      document.getElementById("fcModalTitle").innerText = "🃏 مراجعة دفتر الأخطاء";
-    }
-    if (!fcList.length) {
-      if (typeof showToast === "function") showToast("القائمة فارغة حالياً! ✨");
-      return;
-    }
-    fcIdx = 0; fcFlipped = false;
-    renderFlashReview();
-    document.getElementById("fcModalOverlay").classList.remove("hidden");
-  };
-  function renderFlashReview() {
-    const item = fcList[fcIdx];
-    if (!item) return;
-    document.getElementById("fcModalCounter").innerText = `${fcIdx + 1} / ${fcList.length}`;
-    document.getElementById("fcModalBar").style.width = `${Math.round(((fcIdx + 1) / fcList.length) * 100)}%`;
-    const main = document.getElementById("fcCardMain");
-    const sub = document.getElementById("fcCardSub");
-    main.style.direction = (!fcFlipped && fcMode === "words") ? "ltr" : "rtl";
-    main.style.whiteSpace = "pre-line";
-    main.innerText = fcFlipped ? item.back : item.front;
-    sub.innerText = fcFlipped ? "✅ اضغط للعودة للسؤال" : "اضغط على البطاقة لقلبها وإظهار الإجابة";
-  }
-  window.flipFlashReview = function() {
-    fcFlipped = !fcFlipped;
-    renderFlashReview();
-  };
-  window.nextFlashReview = function() {
-    if (fcIdx < fcList.length - 1) { fcIdx++; fcFlipped = false; renderFlashReview(); }
-    else {
-      if (typeof celebrate === "function") celebrate(10, "Great review session!");
-      closeFlashReview();
-    }
-  };
-  window.prevFlashReview = function() {
-    if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFlashReview(); }
-  };
-  window.speakFlashReview = function(slow) {
-    const item = fcList[fcIdx];
-    if (!item || !item.speak) return;
-    if (slow) speakSlow(item.speak); else speak(item.speak);
-  };
-  window.closeFlashReview = function() {
-    document.getElementById("fcModalOverlay").classList.add("hidden");
-  };
+        window.startFlashReview = function (mode) {
+          fcMode = mode;
+          if (mode === "words") {
+            fcList = (state.hardWords || []).map((w) => ({
+              front: w.en,
+              back: w.ar,
+              speak: w.en,
+            }));
+            document.getElementById("fcModalTitle").innerText =
+              "🃏 مراجعة الكلمات الصعبة";
+          } else {
+            fcList = (state.mistakes || []).map((m) => ({
+              front: m.q,
+              back:
+                (m.options && m.options[m.correct]
+                  ? m.options[m.correct]
+                  : "") + (m.exp ? `\n💡 ${m.exp}` : ""),
+              speak:
+                m.options && m.options[m.correct] ? m.options[m.correct] : "",
+            }));
+            document.getElementById("fcModalTitle").innerText =
+              "🃏 مراجعة دفتر الأخطاء";
+          }
+          if (!fcList.length) {
+            if (typeof showToast === "function")
+              showToast("القائمة فارغة حالياً! ✨");
+            return;
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderFlashReview();
+          document.getElementById("fcModalOverlay").classList.remove("hidden");
+        };
+        function renderFlashReview() {
+          const item = fcList[fcIdx];
+          if (!item) return;
+          document.getElementById("fcModalCounter").innerText =
+            `${fcIdx + 1} / ${fcList.length}`;
+          document.getElementById("fcModalBar").style.width =
+            `${Math.round(((fcIdx + 1) / fcList.length) * 100)}%`;
+          const main = document.getElementById("fcCardMain");
+          const sub = document.getElementById("fcCardSub");
+          main.style.direction =
+            !fcFlipped && fcMode === "words" ? "ltr" : "rtl";
+          main.style.whiteSpace = "pre-line";
+          main.innerText = fcFlipped ? item.back : item.front;
+          sub.innerText = fcFlipped
+            ? "✅ اضغط للعودة للسؤال"
+            : "اضغط على البطاقة لقلبها وإظهار الإجابة";
+        }
+        window.flipFlashReview = function () {
+          fcFlipped = !fcFlipped;
+          renderFlashReview();
+        };
+        window.nextFlashReview = function () {
+          if (fcIdx < fcList.length - 1) {
+            fcIdx++;
+            fcFlipped = false;
+            renderFlashReview();
+          } else {
+            if (typeof celebrate === "function")
+              celebrate(10, "Great review session!");
+            closeFlashReview();
+          }
+        };
+        window.prevFlashReview = function () {
+          if (fcIdx > 0) {
+            fcIdx--;
+            fcFlipped = false;
+            renderFlashReview();
+          }
+        };
+        window.speakFlashReview = function (slow) {
+          const item = fcList[fcIdx];
+          if (!item || !item.speak) return;
+          if (slow) speakSlow(item.speak);
+          else speak(item.speak);
+        };
+        window.closeFlashReview = function () {
+          document.getElementById("fcModalOverlay").classList.add("hidden");
+        };
 
-  /* إضافة أزرار "مراجعة سريعة (Flashcards)" تلقائياً داخل بنك الكلمات ودفتر الأخطاء */
-  const _origOpenWordBank = window.openWordBank;
-  window.openWordBank = function() {
-    _origOpenWordBank();
-    if ((state.hardWords || []).length) {
-      const el = document.getElementById("wordBankList");
-      const bar = document.createElement("div");
-      bar.style.marginBottom = "10px";
-      bar.innerHTML = `<button class="btn btn-sm" style="width:100%;" onclick="startFlashReview('words')">🃏 ابدأ مراجعة سريعة (Flashcards)</button>`;
-      el.insertBefore(bar, el.firstChild);
-    }
-  };
-  const _origOpenMistakes = window.openMistakeJournal;
-  window.openMistakeJournal = function() {
-    _origOpenMistakes();
-    if ((state.mistakes || []).length) {
-      const el = document.getElementById("mistakesList");
-      const bar = document.createElement("div");
-      bar.style.marginBottom = "10px";
-      bar.innerHTML = `<button class="btn btn-sm" style="width:100%;" onclick="startFlashReview('mistakes')">🃏 ابدأ مراجعة سريعة (Flashcards)</button>`;
-      el.insertBefore(bar, el.firstChild);
-    }
-  };
+        /* إضافة أزرار "مراجعة سريعة (Flashcards)" تلقائياً داخل بنك الكلمات ودفتر الأخطاء */
+        const _origOpenWordBank = window.openWordBank;
+        window.openWordBank = function () {
+          _origOpenWordBank();
+          if ((state.hardWords || []).length) {
+            const el = document.getElementById("wordBankList");
+            const bar = document.createElement("div");
+            bar.style.marginBottom = "10px";
+            bar.innerHTML = `<button class="btn btn-sm" style="width:100%;" onclick="startFlashReview('words')">🃏 ابدأ مراجعة سريعة (Flashcards)</button>`;
+            el.insertBefore(bar, el.firstChild);
+          }
+        };
+        const _origOpenMistakes = window.openMistakeJournal;
+        window.openMistakeJournal = function () {
+          _origOpenMistakes();
+          if ((state.mistakes || []).length) {
+            const el = document.getElementById("mistakesList");
+            const bar = document.createElement("div");
+            bar.style.marginBottom = "10px";
+            bar.innerHTML = `<button class="btn btn-sm" style="width:100%;" onclick="startFlashReview('mistakes')">🃏 ابدأ مراجعة سريعة (Flashcards)</button>`;
+            el.insertBefore(bar, el.firstChild);
+          }
+        };
 
-  /* ========== 4. شريط التقدّم في الاختبار ========== */
-  let quizAnsweredSet = new Set();
-  const _origRenderInfiniteQuiz = window.renderInfiniteQuiz;
-  window.renderInfiniteQuiz = function(box) {
-    quizAnsweredSet = new Set();
-    _origRenderInfiniteQuiz(box);
-    const total = (state.quizPool || []).length || 1;
-    const prog = document.createElement("div");
-    prog.className = "quiz-sticky-prog";
-    prog.id = "quizProgBox";
-    prog.innerHTML = `
+        /* ========== 4. شريط التقدّم في الاختبار ========== */
+        let quizAnsweredSet = new Set();
+        const _origRenderInfiniteQuiz = window.renderInfiniteQuiz;
+        window.renderInfiniteQuiz = function (box) {
+          quizAnsweredSet = new Set();
+          _origRenderInfiniteQuiz(box);
+          const total = (state.quizPool || []).length || 1;
+          const prog = document.createElement("div");
+          prog.className = "quiz-sticky-prog";
+          prog.id = "quizProgBox";
+          prog.innerHTML = `
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--primary-dark);">
         <span>📊 تقدّمك في الاختبار</span>
         <span id="quizProgLabel">0 / ${total} (0%)</span>
       </div>
       <div class="daily-ring-bar" style="margin:5px 0 0;"><div class="daily-ring-fill" id="quizProgFill" style="width:0%"></div></div>
     `;
-    box.insertBefore(prog, box.firstChild);
-  };
-  const _origAnsQuiz = window.ansQuiz;
-  window.ansQuiz = function(qi, oi) {
-    _origAnsQuiz(qi, oi);
-    quizAnsweredSet.add(qi);
-    const total = (state.quizPool || []).length || 1;
-    const done = quizAnsweredSet.size;
-    const pct = Math.round((done / total) * 100);
-    const lbl = document.getElementById("quizProgLabel");
-    const fill = document.getElementById("quizProgFill");
-    if (lbl) lbl.innerText = `${done} / ${total} (${pct}%)`;
-    if (fill) fill.style.width = `${pct}%`;
-    if (done === total && state.unit) {
-      setTimeout(() => openCertificate(state.student, `إتمام اختبار ${state.unit.title}`), 700);
-    }
-  };
+          box.insertBefore(prog, box.firstChild);
+        };
+        const _origAnsQuiz = window.ansQuiz;
+        window.ansQuiz = function (qi, oi) {
+          _origAnsQuiz(qi, oi);
+          quizAnsweredSet.add(qi);
+          const total = (state.quizPool || []).length || 1;
+          const done = quizAnsweredSet.size;
+          const pct = Math.round((done / total) * 100);
+          const lbl = document.getElementById("quizProgLabel");
+          const fill = document.getElementById("quizProgFill");
+          if (lbl) lbl.innerText = `${done} / ${total} (${pct}%)`;
+          if (fill) fill.style.width = `${pct}%`;
+          if (done === total && state.unit) {
+            setTimeout(
+              () =>
+                openCertificate(
+                  state.student,
+                  `إتمام اختبار ${state.unit.title}`,
+                ),
+              700,
+            );
+          }
+        };
 
-  /* تشغيل لوحة الرتبة فور تحميل الصفحة إذا كان الطالب مسجل الدخول */
-  if (state && state.student && state.activeView === "homeView") renderGamifyPanel();
-})();
-</script>
-<!-- ==================== نهاية حزمة التحسينات ==================== -->
-
+        /* تشغيل لوحة الرتبة فور تحميل الصفحة إذا كان الطالب مسجل الدخول */
+        if (state && state.student && state.activeView === "homeView")
+          renderGamifyPanel();
+      })();
+    </script>
+    <!-- ==================== نهاية حزمة التحسينات ==================== -->
   </body>
 </html>
