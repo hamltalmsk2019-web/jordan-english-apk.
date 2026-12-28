@@ -1,0 +1,102 @@
+{
+  "badges": [
+    {
+      "id": "first_perfect",
+      "title_ar": "بداية متقنة",
+      "title_en": "Perfect Start",
+      "description_ar": "أتممت أول درس بدون أي خطأ",
+      "description_en": "Completed your first lesson with zero mistakes",
+      "icon": "star_gold",
+      "xp_reward": 50
+    },
+    {
+      "id": "streak_7",
+      "title_ar": "بطل المثابرة",
+      "title_en": "Consistency Hero",
+      "description_ar": "حافظت على التعلم لمدة 7 أيام متتالية",
+      "description_en": "Kept a 7-day learning streak",
+      "icon": "flame_pastel",
+      "xp_reward": 100
+    },
+    {
+      "id": "speed_learner",
+      "title_ar": "سرعة البديهة",
+      "title_en": "Quick Mind",
+      "description_ar": "أجبت على 5 أسئلة صحيحة في أقل من دقيقة",
+      "description_en": "Answered 5 questions correctly in under a minute",
+      "icon": "bolt_purple",
+      "xp_reward": 75
+    },
+    {
+      "id": "unit_master",
+      "title_ar": "نجم الوحدة",
+      "title_en": "Unit Star",
+      "description_ar": "جمعت 3 نجوم في جميع دروس الوحدة",
+      "description_en": "Earned 3 stars in every lesson of a unit",
+      "icon": "trophy_pink",
+      "xp_reward": 150
+    }
+  ],
+  "mascot_shop": {
+    "accessories": [
+      {
+        "id": "grad_cap",
+        "name_ar": "قبعة التخرج",
+        "name_en": "Graduation Cap",
+        "for_mascot": "both",
+        "price_stars": 15,
+        "unlocked": false
+      },
+      {
+        "id": "pastel_scarf",
+        "name_ar": "وشاح الباستيل",
+        "name_en": "Pastel Scarf",
+        "for_mascot": "reem",
+        "price_stars": 20,
+        "unlocked": false
+      },
+      {
+        "id": "explorer_bag",
+        "name_ar": "حقيبة المستكشف",
+        "name_en": "Explorer Backpack",
+        "for_mascot": "rami",
+        "price_stars": 25,
+        "unlocked": false
+      },
+      {
+        "id": "star_crown",
+        "name_ar": "تاج النجوم",
+        "name_en": "Star Crown",
+        "for_mascot": "both",
+        "price_stars": 40,
+        "unlocked": false
+      }
+    ],
+    "color_themes": [
+      {
+        "id": "theme_rose",
+        "name_ar": "وردي هادئ",
+        "name_en": "Soft Rose",
+        "hex": "#F4C2C2",
+        "price_stars": 10,
+        "unlocked": true
+      },
+      {
+        "id": "theme_lavender",
+        "name_ar": "بنفسجي ناعم",
+        "name_en": "Soft Lavender",
+        "hex": "#C8B6E2",
+        "price_stars": 10,
+        "unlocked": true
+      },
+      {
+        "id": "theme_mint",
+        "name_ar": "أخضر باستيل",
+        "name_en": "Pastel Mint",
+        "hex": "#B8E0D2",
+        "price_stars": 30,
+        "unlocked": false
+      }
+    ]
+  }
+}
