@@ -192,16 +192,31 @@
         animation: headBobIdle 3.4s ease-in-out infinite;
       }
       @keyframes armWaveIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(-16deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(-16deg);
+        }
       }
       @keyframes armSwayIdle {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(10deg); }
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(10deg);
+        }
       }
       @keyframes headBobIdle {
-        0%, 100% { transform: rotate(0deg) translateY(0); }
-        50% { transform: rotate(3deg) translateY(-1.5px); }
+        0%,
+        100% {
+          transform: rotate(0deg) translateY(0);
+        }
+        50% {
+          transform: rotate(3deg) translateY(-1.5px);
+        }
       }
       .mascot-jump {
         animation: mascotJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
@@ -213,18 +228,37 @@
         animation: armCheerLeft 0.35s ease-in-out 2 !important;
       }
       @keyframes mascotJump {
-        0%, 100% { transform: translateY(0) scale(1); }
-        35% { transform: translateY(-16px) scale(1.07); }
-        65% { transform: translateY(0) scale(0.96); }
-        82% { transform: translateY(-6px) scale(1.02); }
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        35% {
+          transform: translateY(-16px) scale(1.07);
+        }
+        65% {
+          transform: translateY(0) scale(0.96);
+        }
+        82% {
+          transform: translateY(-6px) scale(1.02);
+        }
       }
       @keyframes armCheerRight {
-        0%, 100% { transform: rotate(-10deg); }
-        50% { transform: rotate(-42deg); }
+        0%,
+        100% {
+          transform: rotate(-10deg);
+        }
+        50% {
+          transform: rotate(-42deg);
+        }
       }
       @keyframes armCheerLeft {
-        0%, 100% { transform: rotate(10deg); }
-        50% { transform: rotate(42deg); }
+        0%,
+        100% {
+          transform: rotate(10deg);
+        }
+        50% {
+          transform: rotate(42deg);
+        }
       }
       @keyframes floaty {
         0%,
@@ -1069,7 +1103,13 @@
 
       <!-- شريط الشخصية المساعدة -->
       <div id="companionBar" class="companion-bar hidden no-print">
-        <div class="avatar-wrap" id="companionAvatar" style="cursor:pointer;" title="اضغط للتشجيع!" onclick="triggerMascotCheer()"></div>
+        <div
+          class="avatar-wrap"
+          id="companionAvatar"
+          style="cursor: pointer"
+          title="اضغط للتشجيع!"
+          onclick="triggerMascotCheer()"
+        ></div>
         <div class="speech">
           <div class="en" id="compEn">Hello! Ready to learn and play?</div>
           <div class="ar" id="compAr">مرحباً! هل أنت مستعد للتعلم واللعب؟</div>
@@ -1140,13 +1180,19 @@
               <button class="btn btn-sm btn-soft" onclick="openLeaderboard()">
                 🏆 الشرف
               </button>
-              <button class="btn btn-sm btn-soft" onclick="openSmartDictModal()">
+              <button
+                class="btn btn-sm btn-soft"
+                onclick="openSmartDictModal()"
+              >
                 🔎 المعجم
               </button>
               <button class="btn btn-sm btn-soft" onclick="openAiTutorModal()">
                 🤖 المصحّح الذكي
               </button>
-              <button class="btn btn-sm btn-soft" onclick="openParentReportModal()">
+              <button
+                class="btn btn-sm btn-soft"
+                onclick="openParentReportModal()"
+              >
                 📊 تقرير ولي الأمر
               </button>
               <button class="btn btn-sm btn-soft" onclick="openUnlockModal()">
@@ -1274,10 +1320,23 @@
             <div style="font-weight: 800; margin-bottom: 6px">
               🤖 مفتاح الذكاء الاصطناعي (Gemini API)
             </div>
-            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">اختياري: يُستخدم لتصحيح الكتابة الحرة وشرح الأخطاء للطالب داخل «المصحّح الذكي».</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <input class="input-box ltr" id="geminiKeyInput" type="password" placeholder="AIza..." style="flex:1;margin:0;" />
-              <button class="btn btn-sm" onclick="saveGeminiKey()">حفظ المفتاح</button>
+            <div
+              style="font-size: 12px; color: var(--muted); margin-bottom: 6px"
+            >
+              اختياري: يُستخدم لتصحيح الكتابة الحرة وشرح الأخطاء للطالب داخل
+              «المصحّح الذكي».
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <input
+                class="input-box ltr"
+                id="geminiKeyInput"
+                type="password"
+                placeholder="AIza..."
+                style="flex: 1; margin: 0"
+              />
+              <button class="btn btn-sm" onclick="saveGeminiKey()">
+                حفظ المفتاح
+              </button>
             </div>
           </div>
           <div class="wb-card">
@@ -2234,24 +2293,54 @@
       const MASCOT_DIALOGUES = {
         girl: {
           praise: [
-            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
-            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
-            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+            {
+              en: "Awesome! Smart and accurate!",
+              ar: "ريم: رائع! إجابة ذكية ودقيقة ✨",
+            },
+            {
+              en: "Proud of you! Keep going!",
+              ar: "ريم: فخورة بك! استمر بهذا التألق 🌟",
+            },
+            {
+              en: "Perfect score! You're a star!",
+              ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆",
+            },
           ],
           wrong: [
-            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
-            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+            {
+              en: "Quick tip: Focus on the key word!",
+              ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡",
+            },
+            {
+              en: "So close! Read carefully and try again.",
+              ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸",
+            },
           ],
         },
         boy: {
           praise: [
-            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
-            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
-            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+            {
+              en: "Amazing speed! Keep it going!",
+              ar: "رامي: سرعة مذهلة! استمر هكذا 🚀",
+            },
+            {
+              en: "New challenge crushed! Great job!",
+              ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯",
+            },
+            {
+              en: "You are unstoppable today!",
+              ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡",
+            },
           ],
           wrong: [
-            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
-            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+            {
+              en: "No worries! You'll get it next time!",
+              ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪",
+            },
+            {
+              en: "Keep trying, champion!",
+              ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥",
+            },
           ],
         },
       };
@@ -2427,7 +2516,8 @@
         document.getElementById("lblNormalRate").innerText =
           appSettings.normalRate;
         document.getElementById("lblSlowRate").innerText = appSettings.slowRate;
-        if (document.getElementById("geminiKeyInput")) document.getElementById("geminiKeyInput").value = getGeminiKey();
+        if (document.getElementById("geminiKeyInput"))
+          document.getElementById("geminiKeyInput").value = getGeminiKey();
         if (document.getElementById("dailyGoalInput"))
           document.getElementById("dailyGoalInput").value =
             appSettings.dailyGoal || 50;
@@ -2927,7 +3017,8 @@
         addDailyPoints(pts);
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -2944,13 +3035,15 @@
         state.streak = 0;
         persistCurrentProfile();
         updateScoreUI();
-        const pool = MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.wrong || MASCOT_DIALOGUES.girl.wrong;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         triggerShake(document.getElementById("companionAvatar"));
       }
       function triggerMascotCheer() {
-        const pool = MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
+        const pool =
+          MASCOT_DIALOGUES[state.char]?.praise || MASCOT_DIALOGUES.girl.praise;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         setComp(msg.en, msg.ar);
         const av = document.getElementById("companionAvatar");
@@ -3139,20 +3232,34 @@
         pages.forEach((p) => {
           const rawNum = parseInt(p.num, 10) || 1;
           const imgNum = rawNum + extraShift + baseOffset;
-          const imgKey = p.img || (state.bookKey ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg` : "");
-          const smart = (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
-          const ocrText = (smart && smart.ocr_text) || (window.OCR_DATA && imgKey && window.OCR_DATA[imgKey]) || "";
+          const imgKey =
+            p.img ||
+            (state.bookKey
+              ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg`
+              : "");
+          const smart =
+            (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
+          const ocrText =
+            (smart && smart.ocr_text) ||
+            (window.OCR_DATA && imgKey && window.OCR_DATA[imgKey]) ||
+            "";
 
           if (smart) {
             if (Array.isArray(smart.questions)) {
               smart.questions.forEach((sq) => {
-                if (sq && sq.question_ar && Array.isArray(sq.options) && sq.options.length >= 2) {
+                if (
+                  sq &&
+                  sq.question_ar &&
+                  Array.isArray(sq.options) &&
+                  sq.options.length >= 2
+                ) {
                   pool.questions.push({
                     q: sq.question_ar,
                     options: sq.options.slice(),
-                    correct: typeof sq.answer_index === "number" ? sq.answer_index : 0,
+                    correct:
+                      typeof sq.answer_index === "number" ? sq.answer_index : 0,
                     exp: sq.explanation_ar || "من أسئلة صفحة الكتاب.",
-                    speakOnWin: ""
+                    speakOnWin: "",
                   });
                 }
               });
@@ -3167,9 +3274,15 @@
           }
 
           if (ocrText) {
-            const sents = (ocrText.replace(/\n/g, " ").replace(/\|\|/g, " ").match(/[^.!?]+[.!?]+/g) || [])
-              .map(s => s.trim()).filter(s => s.length >= 22 && s.length <= 130);
-            sents.forEach(s => pool.sentences.push(s));
+            const sents = (
+              ocrText
+                .replace(/\n/g, " ")
+                .replace(/\|\|/g, " ")
+                .match(/[^.!?]+[.!?]+/g) || []
+            )
+              .map((s) => s.trim())
+              .filter((s) => s.length >= 22 && s.length <= 130);
+            sents.forEach((s) => pool.sentences.push(s));
           }
         });
         return pool;
@@ -3188,13 +3301,16 @@
         const base = unit.vocab || [];
         const ocrPool = getUnitOcrAndSmartPool(unit);
         const all = base.slice();
-        ocrPool.vocab.forEach(v => {
-          if (!all.some(x => x.en.toLowerCase() === v.en.toLowerCase())) all.push(v);
+        ocrPool.vocab.forEach((v) => {
+          if (!all.some((x) => x.en.toLowerCase() === v.en.toLowerCase()))
+            all.push(v);
         });
         if (!all.length) return null;
-        let fresh = all.filter(v => !window._sessionSeenV.has(v.en.toLowerCase()));
+        let fresh = all.filter(
+          (v) => !window._sessionSeenV.has(v.en.toLowerCase()),
+        );
         if (!fresh.length) {
-          all.forEach(v => window._sessionSeenV.delete(v.en.toLowerCase()));
+          all.forEach((v) => window._sessionSeenV.delete(v.en.toLowerCase()));
           fresh = all.slice();
         }
         const chosen = fresh[Math.floor(Math.random() * fresh.length)];
@@ -3205,7 +3321,14 @@
       function generateInfiniteQuestions(unit, count = 8, mode = "all") {
         const out = [],
           ocrPool = getUnitOcrAndSmartPool(unit),
-          vocab = (unit.vocab || []).concat(ocrPool.vocab.filter(v => !(unit.vocab || []).some(x => x.en.toLowerCase() === v.en.toLowerCase()))),
+          vocab = (unit.vocab || []).concat(
+            ocrPool.vocab.filter(
+              (v) =>
+                !(unit.vocab || []).some(
+                  (x) => x.en.toLowerCase() === v.en.toLowerCase(),
+                ),
+            ),
+          ),
           baseQuiz = (unit.quiz || []).concat(ocrPool.questions);
         if (mode === "all" || mode === "grammar") {
           baseQuiz.forEach((q) => {
@@ -3230,7 +3353,8 @@
             .slice(0, 2);
           // تم حذف الأسئلة الشكلية (عدد الحروف / الحرف الأول) والتركيز على المعاني والفهم والقواعد
           const allowedModes = v.ex ? [0, 1, 2, 5] : [0, 1, 2];
-          const pick = allowedModes[Math.floor(Math.random() * allowedModes.length)];
+          const pick =
+            allowedModes[Math.floor(Math.random() * allowedModes.length)];
           if (pick === 0) {
             const opts = [v.ar, ...others.map((o) => o.ar)].sort(
               () => Math.random() - 0.5,
@@ -3309,41 +3433,78 @@
           }
         }
         // توليد أسئلة أكمل الفراغ من جمل صور الكتاب (OCR)
-        if (ocrPool.sentences && ocrPool.sentences.length && (mode === "all" || mode === "vocab")) {
-          shuffleArr(ocrPool.sentences).slice(0, Math.min(6, ocrPool.sentences.length)).forEach(sent => {
-            const matchWord = vocab.find(v => new RegExp(`\\b${escapeRegex(v.en)}\\b`, "i").test(sent));
-            if (matchWord) {
-              const others = shuffleArr(vocab.filter(x => x.en.toLowerCase() !== matchWord.en.toLowerCase())).slice(0, 2);
-              if (others.length >= 2) {
-                const opts = shuffleArr([matchWord.en, others[0].en, others[1].en]);
-                out.push({
-                  q: `من نص صفحة الكتاب — أكمل الفراغ: "${sent.replace(new RegExp(`\\b${escapeRegex(matchWord.en)}\\b`, "i"), "________")}"`,
-                  options: opts,
-                  correct: opts.indexOf(matchWord.en),
-                  exp: `الإجابة من الكتاب: ${matchWord.en} (${matchWord.ar})`,
-                  speakOnWin: matchWord.en
-                });
+        if (
+          ocrPool.sentences &&
+          ocrPool.sentences.length &&
+          (mode === "all" || mode === "vocab")
+        ) {
+          shuffleArr(ocrPool.sentences)
+            .slice(0, Math.min(6, ocrPool.sentences.length))
+            .forEach((sent) => {
+              const matchWord = vocab.find((v) =>
+                new RegExp(`\\b${escapeRegex(v.en)}\\b`, "i").test(sent),
+              );
+              if (matchWord) {
+                const others = shuffleArr(
+                  vocab.filter(
+                    (x) => x.en.toLowerCase() !== matchWord.en.toLowerCase(),
+                  ),
+                ).slice(0, 2);
+                if (others.length >= 2) {
+                  const opts = shuffleArr([
+                    matchWord.en,
+                    others[0].en,
+                    others[1].en,
+                  ]);
+                  out.push({
+                    q: `من نص صفحة الكتاب — أكمل الفراغ: "${sent.replace(new RegExp(`\\b${escapeRegex(matchWord.en)}\\b`, "i"), "________")}"`,
+                    options: opts,
+                    correct: opts.indexOf(matchWord.en),
+                    exp: `الإجابة من الكتاب: ${matchWord.en} (${matchWord.ar})`,
+                    speakOnWin: matchWord.en,
+                  });
+                }
               }
-            }
-          });
+            });
         }
         // فلترة الأسئلة التي ظهرت في هذه الجلسة لضمان عدم التكرار
         let unique = [];
         const seenLocal = new Set();
-        shuffleArr(out).forEach(item => {
-          const k = String(item.q || "").trim().toLowerCase();
+        shuffleArr(out).forEach((item) => {
+          const k = String(item.q || "")
+            .trim()
+            .toLowerCase();
           if (k && !seenLocal.has(k)) {
             seenLocal.add(k);
             unique.push(item);
           }
         });
-        let fresh = unique.filter(item => !window._sessionSeenQ.has(String(item.q || "").trim().toLowerCase()));
+        let fresh = unique.filter(
+          (item) =>
+            !window._sessionSeenQ.has(
+              String(item.q || "")
+                .trim()
+                .toLowerCase(),
+            ),
+        );
         if (fresh.length < count) {
-          unique.forEach(item => window._sessionSeenQ.delete(String(item.q || "").trim().toLowerCase()));
+          unique.forEach((item) =>
+            window._sessionSeenQ.delete(
+              String(item.q || "")
+                .trim()
+                .toLowerCase(),
+            ),
+          );
           fresh = unique;
         }
         const pickedOut = shuffleArr(fresh).slice(0, count);
-        pickedOut.forEach(item => window._sessionSeenQ.add(String(item.q || "").trim().toLowerCase()));
+        pickedOut.forEach((item) =>
+          window._sessionSeenQ.add(
+            String(item.q || "")
+              .trim()
+              .toLowerCase(),
+          ),
+        );
         return pickedOut;
       }
 
@@ -3369,7 +3530,8 @@
       </div>`;
       }
       function checkDrillAns(btn, ok, containerId, mode, title) {
-        const qObj = (window._currentDrills && window._currentDrills[containerId]) || {};
+        const qObj =
+          (window._currentDrills && window._currentDrills[containerId]) || {};
         const box = document.getElementById(containerId);
         if (!box) return;
         const msg = box.querySelector(".drill-msg");
@@ -3378,13 +3540,19 @@
         if (ok) {
           btn.classList.add("correct");
           triggerPulse(btn);
-          if (msg) { msg.style.color = "var(--ok)"; msg.innerText = "✅ ممتاز! " + exp; }
+          if (msg) {
+            msg.style.color = "var(--ok)";
+            msg.innerText = "✅ ممتاز! " + exp;
+          }
           celebrate(5, speakTxt || null);
           setTimeout(() => renderDrillBox(containerId, mode, title), 1100);
         } else {
           btn.classList.add("wrong");
           triggerShake(btn);
-          if (msg) { msg.style.color = "var(--bad)"; msg.innerText = "❌ " + exp; }
+          if (msg) {
+            msg.style.color = "var(--bad)";
+            msg.innerText = "❌ " + exp;
+          }
           if (qObj.q) addMistake(qObj);
           gentleWrong();
         }
@@ -4049,8 +4217,16 @@
         const box = document.getElementById(`ans_${bi}`);
         if (!box) return;
         const arr = picked[bi] || [];
-        if (!arr.length) { box.innerHTML = ""; return; }
-        box.innerHTML = arr.map((item, idx) => `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`).join(" ");
+        if (!arr.length) {
+          box.innerHTML = "";
+          return;
+        }
+        box.innerHTML = arr
+          .map(
+            (item, idx) =>
+              `<span class="word-chip" style="background:var(--primary);color:#fff;margin:2px;" title="اضغط للتراجع" onclick="unpickWord(${bi},${idx})">${item.w} ✕</span>`,
+          )
+          .join(" ");
       }
       function pickWord(bi, wi, w) {
         picked[bi] = picked[bi] || [];
@@ -4078,7 +4254,11 @@
       }
       function checkBuild(bi) {
         const target = state.unit.builder[bi].en.trim().toLowerCase(),
-          got = (picked[bi] || []).map(x => typeof x === "string" ? x : x.w).join(" ").trim().toLowerCase(),
+          got = (picked[bi] || [])
+            .map((x) => (typeof x === "string" ? x : x.w))
+            .join(" ")
+            .trim()
+            .toLowerCase(),
           el = document.getElementById(`bres_${bi}`),
           box = document.getElementById(`ans_${bi}`);
         if (got === target) {
@@ -4343,7 +4523,6 @@
         }
       }
 
-
       // === حزمة التحسينات الذكية الشاملة (v6) ===
       const GEMINI_KEY_STORAGE = "eng_gemini_api_key_v1";
 
@@ -4355,7 +4534,9 @@
         if (!inp) return;
         const val = (inp.value || "").trim();
         localStorage.setItem(GEMINI_KEY_STORAGE, val);
-        showToast(val ? "تم حفظ مفتاح الذكاء الاصطناعي (Gemini) ✅" : "تم مسح المفتاح");
+        showToast(
+          val ? "تم حفظ مفتاح الذكاء الاصطناعي (Gemini) ✅" : "تم مسح المفتاح",
+        );
       }
 
       // معجم ناطق ذكي داخل التطبيق
@@ -4368,33 +4549,56 @@
         document.getElementById("smartDictModal").classList.add("hidden");
       }
       function runSmartDictSearch() {
-        const q = (document.getElementById("dictSearchInput").value || "").trim().toLowerCase();
+        const q = (document.getElementById("dictSearchInput").value || "")
+          .trim()
+          .toLowerCase();
         const box = document.getElementById("dictResultsBox");
         if (!box) return;
         const u = state.unit;
         let all = [];
         if (u && Array.isArray(u.vocab)) {
-          all = all.concat(u.vocab.map(v => ({ en: v.en, ar: v.ar, ex: v.ex || "", src: u.title })));
+          all = all.concat(
+            u.vocab.map((v) => ({
+              en: v.en,
+              ar: v.ar,
+              ex: v.ex || "",
+              src: u.title,
+            })),
+          );
         }
         // بحث في باقي وحدات الصف الحالي إن وجدت
-        if (state.bookKey && window.CURRICULUM && Array.isArray(window.CURRICULUM[state.bookKey])) {
-          window.CURRICULUM[state.bookKey].forEach(unitItem => {
+        if (
+          state.bookKey &&
+          window.CURRICULUM &&
+          Array.isArray(window.CURRICULUM[state.bookKey])
+        ) {
+          window.CURRICULUM[state.bookKey].forEach((unitItem) => {
             if (u && unitItem.id === u.id) return;
-            (unitItem.vocab || []).forEach(v => {
-              if (!all.some(x => x.en.toLowerCase() === v.en.toLowerCase())) {
-                all.push({ en: v.en, ar: v.ar, ex: v.ex || "", src: unitItem.title });
+            (unitItem.vocab || []).forEach((v) => {
+              if (!all.some((x) => x.en.toLowerCase() === v.en.toLowerCase())) {
+                all.push({
+                  en: v.en,
+                  ar: v.ar,
+                  ex: v.ex || "",
+                  src: unitItem.title,
+                });
               }
             });
           });
         }
         const filtered = q
-          ? all.filter(v => v.en.toLowerCase().includes(q) || (v.ar || "").includes(q))
+          ? all.filter(
+              (v) => v.en.toLowerCase().includes(q) || (v.ar || "").includes(q),
+            )
           : all.slice(0, 12);
         if (!filtered.length) {
           box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:14px;">لا توجد نتائج مطابقة لـ "${q}".</div>`;
           return;
         }
-        box.innerHTML = filtered.slice(0, 20).map(v => `
+        box.innerHTML = filtered
+          .slice(0, 20)
+          .map(
+            (v) => `
           <div class="vocab-item" style="padding:9px 12px;">
             <div style="flex:1;">
               <div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.en}</div>
@@ -4406,7 +4610,9 @@
               <button class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.en)}')">🐢</button>
             </div>
           </div>
-        `).join("");
+        `,
+          )
+          .join("");
       }
 
       // تقرير إنجاز لولي الأمر
@@ -4419,9 +4625,10 @@
         const totalTasks = (state.doneTasks || []).length;
         const mistakesCount = (state.mistakes || []).length;
         const hardCount = (state.hardWords || []).length;
-        const advice = mistakesCount > 3
-          ? "نوصي بمراجعة <b>دفتر الأخطاء الذكي</b> قبل الانتقال إلى الوحدة التالية."
-          : "أداء رائع! استمر في حل التمارين اليومية للحفاظ على التميز.";
+        const advice =
+          mistakesCount > 3
+            ? "نوصي بمراجعة <b>دفتر الأخطاء الذكي</b> قبل الانتقال إلى الوحدة التالية."
+            : "أداء رائع! استمر في حل التمارين اليومية للحفاظ على التميز.";
         body.innerHTML = `
           <div style="background:var(--primary-soft);border-radius:14px;padding:12px;margin-bottom:10px;text-align:right;">
             <div><b>اسم الطالب/ة:</b> ${state.student || "—"}</div>
@@ -4445,7 +4652,10 @@
       // ملخص ليلة الامتحان (صفحة واحدة للطباعة)
       function openExamSummaryModal() {
         const u = state.unit;
-        if (!u) { showToast("يرجى فتح وحدة أولاً"); return; }
+        if (!u) {
+          showToast("يرجى فتح وحدة أولاً");
+          return;
+        }
         const g = u.grammar || { title: "قواعد الوحدة", intro: "", rules: [] };
         const vocab = (u.vocab || []).slice(0, 12);
         const body = document.getElementById("examSummaryBody");
@@ -4461,18 +4671,28 @@
             <div class="ws-box">
               <div style="font-weight:800;color:var(--primary-dark);margin-bottom:6px;">1. أهم كلمات الوحدة:</div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12.5px;">
-                ${vocab.map(v => `<div><b class="en-text">${v.en}</b> = ${v.ar}</div>`).join("")}
+                ${vocab.map((v) => `<div><b class="en-text">${v.en}</b> = ${v.ar}</div>`).join("")}
               </div>
             </div>
             <div class="ws-box">
               <div style="font-weight:800;color:var(--primary-dark);margin-bottom:6px;">2. ملخص القواعد (${g.title}):</div>
               <div style="font-size:12.5px;margin-bottom:4px;">${g.intro || ""}</div>
-              ${(g.rules || []).map(rl => `<div style="font-size:12px;margin-top:4px;">• <b>${rl.heading}:</b> ${rl.desc} <span class="en-text" style="color:var(--primary-dark);font-weight:700;">(${rl.example})</span></div>`).join("")}
+              ${(g.rules || []).map((rl) => `<div style="font-size:12px;margin-top:4px;">• <b>${rl.heading}:</b> ${rl.desc} <span class="en-text" style="color:var(--primary-dark);font-weight:700;">(${rl.example})</span></div>`).join("")}
             </div>
-            ${(u.builder || []).length ? `<div class="ws-box">
+            ${
+              (u.builder || []).length
+                ? `<div class="ws-box">
               <div style="font-weight:800;color:var(--primary-dark);margin-bottom:6px;">3. جمل متوقعة للكتابة والترتيب:</div>
-              ${(u.builder || []).slice(0, 3).map(b => `<div style="font-size:12.5px;margin-top:3px;">• ${b.ar}: <b class="en-text">${b.en}</b></div>`).join("")}
-            </div>` : ""}
+              ${(u.builder || [])
+                .slice(0, 3)
+                .map(
+                  (b) =>
+                    `<div style="font-size:12.5px;margin-top:3px;">• ${b.ar}: <b class="en-text">${b.en}</b></div>`,
+                )
+                .join("")}
+            </div>`
+                : ""
+            }
           </div>
         `;
         document.getElementById("examSummaryModal").classList.remove("hidden");
@@ -4491,25 +4711,47 @@
       }
       async function askGeminiCorrection() {
         const key = getGeminiKey();
-        const txt = (document.getElementById("aiTutorInput").value || "").trim();
+        const txt = (
+          document.getElementById("aiTutorInput").value || ""
+        ).trim();
         const resEl = document.getElementById("aiTutorResult");
-        if (!txt) { showToast("اكتب جملتك أو سؤالك أولاً ✍️"); return; }
+        if (!txt) {
+          showToast("اكتب جملتك أو سؤالك أولاً ✍️");
+          return;
+        }
         if (!key) {
           resEl.innerHTML = `<div class="hint-box">⚠️ لتفعيل التصحيح الذكي المباشر، يرجى إضافة <b>مفتاح Gemini API</b> من قائمة ⚙️ الإعدادات.</div>`;
           return;
         }
         resEl.innerHTML = `<div style="text-align:center;font-weight:800;color:var(--primary-dark);padding:10px;">⏳ جاري التحليل والتصحيح بالذكاء الاصطناعي...</div>`;
-        const unitName = state.unit ? state.unit.title : "منهاج اللغة الإنجليزية الأردني";
+        const unitName = state.unit
+          ? state.unit.title
+          : "منهاج اللغة الإنجليزية الأردني";
         const prompt = `أنت معلم لغة إنجليزية لطيف لطلاب الصفوف 5 إلى 7 في الأردن. الوحدة الحالية: (${unitName}). صحّح جملة الطالب أو أجب عن سؤاله التالي بالعربية المبسطة مع كتابة النسخة الإنجليزية الصحيحة وشرح الخطأ في نقاط قصيرة ومشجعة:\n\n"${txt}"`;
         try {
-          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
+          const r = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+              }),
+            },
+          );
           const data = await r.json();
-          const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-          if (!reply) throw new Error((data && data.error && data.error.message) || "لم يتم استلام رد.");
+          const reply =
+            data &&
+            data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts[0] &&
+            data.candidates[0].content.parts[0].text;
+          if (!reply)
+            throw new Error(
+              (data && data.error && data.error.message) || "لم يتم استلام رد.",
+            );
           resEl.innerHTML = `<div class="wb-ans" style="white-space:pre-line;line-height:1.7;text-align:right;">${reply.replace(/</g, "&lt;")}</div>`;
           playChime("win");
         } catch (err) {
@@ -4831,7 +5073,8 @@
 
       function buildQuestionsFromText(text) {
         // استبعاد الأسطر التي تحتوي على عناوين دروس أو تعليمات أو قوائم كلمات مرقّمة
-        const junkRe = /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
+        const junkRe =
+          /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
         const sentences = (
           String(text || "")
             .replace(/\n/g, " ")
@@ -4858,7 +5101,11 @@
         for (const s of sentences) {
           if (qs.length >= 5) break;
           const candidates = (s.match(/\b[a-zA-Z]{5,}\b/g) || []).filter(
-            (w) => !usedWords.has(w.toLowerCase()) && !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(w)
+            (w) =>
+              !usedWords.has(w.toLowerCase()) &&
+              !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(
+                w,
+              ),
           );
           const target = candidates[0];
           if (target) {
@@ -4882,56 +5129,151 @@
     <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
-    <div id="smartDictModal" class="modal-bg hidden no-print" onclick="if(event.target===this) closeSmartDictModal();">
-      <div class="modal-card" style="max-width:480px;text-align:right;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;color:var(--primary-dark);">🔎 المعجم الناطق الذكي</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeSmartDictModal()">✕</button>
+    <div
+      id="smartDictModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeSmartDictModal();"
+    >
+      <div class="modal-card" style="max-width: 480px; text-align: right">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            🔎 المعجم الناطق الذكي
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeSmartDictModal()">
+            ✕
+          </button>
         </div>
-        <input class="input-box" id="dictSearchInput" placeholder="ابحث بكلمة إنجليزية أو عربية..." oninput="runSmartDictSearch()" />
-        <div id="dictResultsBox" style="max-height:50vh;overflow-y:auto;margin-top:8px;"></div>
+        <input
+          class="input-box"
+          id="dictSearchInput"
+          placeholder="ابحث بكلمة إنجليزية أو عربية..."
+          oninput="runSmartDictSearch()"
+        />
+        <div
+          id="dictResultsBox"
+          style="max-height: 50vh; overflow-y: auto; margin-top: 8px"
+        ></div>
       </div>
     </div>
 
     <!-- نافذة تقرير ولي الأمر -->
-    <div id="parentReportModal" class="modal-bg hidden no-print" onclick="if(event.target===this) closeParentReportModal();">
-      <div class="modal-card" style="max-width:460px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;color:var(--primary-dark);">📊 تقرير إنجاز الطالب</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeParentReportModal()">✕</button>
+    <div
+      id="parentReportModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeParentReportModal();"
+    >
+      <div class="modal-card" style="max-width: 460px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            📊 تقرير إنجاز الطالب
+          </h3>
+          <button
+            class="btn btn-sm btn-soft"
+            onclick="closeParentReportModal()"
+          >
+            ✕
+          </button>
         </div>
         <div id="parentReportBody"></div>
-        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
-          <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة التقرير</button>
-          <button class="btn btn-sm btn-soft" onclick="closeParentReportModal()">إغلاق</button>
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+          "
+        >
+          <button class="btn btn-sm" onclick="printWorksheet()">
+            🖨️ طباعة التقرير
+          </button>
+          <button
+            class="btn btn-sm btn-soft"
+            onclick="closeParentReportModal()"
+          >
+            إغلاق
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة ملخص ليلة الامتحان -->
-    <div id="examSummaryModal" class="modal-bg hidden" onclick="if(event.target===this) closeExamSummaryModal();">
-      <div class="modal-card" style="max-width:560px;padding:14px;">
+    <div
+      id="examSummaryModal"
+      class="modal-bg hidden"
+      onclick="if (event.target === this) closeExamSummaryModal();"
+    >
+      <div class="modal-card" style="max-width: 560px; padding: 14px">
         <div id="examSummaryBody"></div>
-        <div class="no-print" style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
-          <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة / حفظ PDF</button>
-          <button class="btn btn-sm btn-soft" onclick="closeExamSummaryModal()">إغلاق</button>
+        <div
+          class="no-print"
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+          "
+        >
+          <button class="btn btn-sm" onclick="printWorksheet()">
+            🖨️ طباعة / حفظ PDF
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="closeExamSummaryModal()">
+            إغلاق
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة المصحّح الذكي (Gemini AI) -->
-    <div id="aiTutorModal" class="modal-bg hidden no-print" onclick="if(event.target===this) closeAiTutorModal();">
-      <div class="modal-card" style="max-width:480px;text-align:right;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;color:var(--primary-dark);">🤖 المصحّح الذكي (Gemini)</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeAiTutorModal()">✕</button>
+    <div
+      id="aiTutorModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeAiTutorModal();"
+    >
+      <div class="modal-card" style="max-width: 480px; text-align: right">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            🤖 المصحّح الذكي (Gemini)
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeAiTutorModal()">
+            ✕
+          </button>
         </div>
-        <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px;">اكتب جملة إنجليزية أو فقرة قصيرة أو سؤالاً في القواعد، وسيقوم المساعد بتصحيحها وشرحها لك بالعربية المبسطة:</p>
-        <textarea class="input-box bidi-auto" id="aiTutorInput" rows="3" placeholder="مثال: Yesterday I go to school and play football."></textarea>
-        <button class="btn" style="width:100%;" onclick="askGeminiCorrection()">✨ صحّح لي الآن</button>
-        <div id="aiTutorResult" style="margin-top:10px;"></div>
+        <p style="font-size: 12.5px; color: var(--muted); margin: 0 0 8px">
+          اكتب جملة إنجليزية أو فقرة قصيرة أو سؤالاً في القواعد، وسيقوم المساعد
+          بتصحيحها وشرحها لك بالعربية المبسطة:
+        </p>
+        <textarea
+          class="input-box bidi-auto"
+          id="aiTutorInput"
+          rows="3"
+          placeholder="مثال: Yesterday I go to school and play football."
+        ></textarea>
+        <button class="btn" style="width: 100%" onclick="askGeminiCorrection()">
+          ✨ صحّح لي الآن
+        </button>
+        <div id="aiTutorResult" style="margin-top: 10px"></div>
       </div>
     </div>
-
   </body>
 </html>
