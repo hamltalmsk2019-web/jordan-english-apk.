@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b5de5"/>
+      <stop offset="100%" stop-color="#f15bb5"/>
+    </linearGradient>
+    <filter id="txtShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4c1d95" flood-opacity="0.28"/>
+    </filter>
+    <clipPath id="jordanCircle">
+      <circle cx="332" cy="236" r="56"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="195" fill="#ffffff" opacity="0.10"/>
+  <g filter="url(#txtShadow)">
+    <text x="195" y="274" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="-3">EnJ</text>
+  </g>
+  <g filter="url(#txtShadow)">
+    <g clip-path="url(#jordanCircle)">
+      <rect x="276" y="180" width="112" height="38" fill="#111111"/>
+      <rect x="276" y="218" width="112" height="36" fill="#ffffff"/>
+      <rect x="276" y="254" width="112" height="38" fill="#007a3d"/>
+      <polygon points="276,180 336,236 276,292" fill="#ce1126"/>
+      <polygon points="298,225 300.5,231.5 307.5,232 302,236.5 303.8,243 298,239 292.2,243 294,236.5 288.5,232 295.5,231.5" fill="#ffffff"/>
+    </g>
+    <circle cx="332" cy="236" r="56" fill="none" stroke="#ffffff" stroke-width="8"/>
+  </g>
+  <g filter="url(#txtShadow)">
+    <polygon points="186,334 186,374 218,354" fill="#ffffff"/>
+    <text x="276" y="368" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="1">Play</text>
+  </g>
+</svg>
