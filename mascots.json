@@ -1,0 +1,60 @@
+{
+  "mascots": {
+    "reem": {
+      "name_ar": "ريم",
+      "name_en": "Reem",
+      "role_ar": "المشجّعة وصاحبة التلميحات",
+      "theme_color": "#E8B4BC",
+      "dialogues": {
+        "lesson_start": {
+          "ar": "أهلاً بك! مستعد لرحلة اليوم؟",
+          "en": "Welcome! Ready for today's journey?"
+        },
+        "correct_answer": {
+          "ar": "رائع! إجابة ذكية ودقيقة",
+          "en": "Awesome! Smart and accurate!"
+        },
+        "hint": {
+          "ar": "تلميح سريع: ركّز على الكلمة المفتاحية",
+          "en": "Quick tip: Focus on the key word"
+        },
+        "streak_kept": {
+          "ar": "فخورة بك! لم تنسَ موعدك اليوم",
+          "en": "Proud of you! You kept your streak!"
+        },
+        "three_stars": {
+          "ar": "إتقان تام! أنت نجم هذه المرحلة",
+          "en": "Perfect score! You're a star!"
+        }
+      }
+    },
+    "rami": {
+      "name_ar": "رامي",
+      "name_en": "Rami",
+      "role_ar": "المتحمّس وبطل التحديات",
+      "theme_color": "#B8A9C9",
+      "dialogues": {
+        "before_challenge": {
+          "ar": "هل أنت مستعد لكسر رقمك القياسي؟",
+          "en": "Ready to beat your high score?"
+        },
+        "combo_streak": {
+          "ar": "سرعة مذهلة! استمر هكذا!",
+          "en": "Amazing speed! Keep it going!"
+        },
+        "wrong_answer": {
+          "ar": "لا بأس، المحاولة القادمة هي الناجحة!",
+          "en": "No worries! You'll get it next time!"
+        },
+        "badge_unlocked": {
+          "ar": "إنجاز جديد! أضفناه إلى مجموعتك",
+          "en": "New badge unlocked! Great job!"
+        },
+        "welcome_back": {
+          "ar": "اشتقنا لك! هيا نكمل المغامرة",
+          "en": "We missed you! Let's jump back in!"
+        }
+      }
+    }
+  }
+}
