@@ -1,0 +1,39 @@
+name: Build OCR Data Automatically
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'books/**'
+
+jobs:
+  build-ocr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Tesseract OCR & Python libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          pip install pymupdf pytesseract pillow
+
+      - name: Run OCR Builder
+        run: python build_ocr_data.py
+
+      - name: Commit updated ocr_data.js
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add ocr_data.js
+          git commit -m "Auto-update ocr_data.js" || echo "No changes"
+          git push
