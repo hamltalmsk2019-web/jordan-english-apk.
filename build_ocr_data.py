@@ -1,19 +1,34 @@
 import os
+import re
+import io
 import json
+import gdown
 import fitz  # PyMuPDF
 import pytesseract
 from PIL import Image
-import io
 
-# === أضف هنا أي كتاب جديد مستقبلاً بنفس الصيغة ===
-# المفتاح = {GRADE}_{SEMESTER}_{BOOK}
+# === أضف هنا روابط Google Drive لأي كتاب (تمارين أو طالب) ===
 BOOKS_CONFIG = {
-    "G5_S1_AB": "books/g5_s1_ab.pdf",
-    # "G5_S1_PB": "books/g5_s1_pb.pdf",
-    # "G6_S1_AB": "books/g6_s1_ab.pdf",
+    "G5_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_خامس_ف1_هنا/view",
+    # "G5_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_خامس_ف2_هنا/view",
+    # "G6_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سادس_ف1_هنا/view",
+    # "G6_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سادس_ف2_هنا/view",
+    # "G7_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سابع_ف1_هنا/view",
+    # "G7_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سابع_ف2_هنا/view",
 }
 
 OUTPUT_JS = "ocr_data.js"
+TEMP_PDF = "temp_book.pdf"
+
+def extract_drive_id(url_or_id: str) -> str:
+    """يستخرج معرّف الملف من رابط Google Drive تلقائياً."""
+    match = re.search(r"/d/([a-zA-Z0-9_-]+)", url_or_id)
+    if match:
+        return match.group(1)
+    match = re.search(r"id=([a-zA-Z0-9_-]+)", url_or_id)
+    if match:
+        return match.group(1)
+    return url_or_id.strip()
 
 # تحميل البيانات السابقة إن وجدت حتى لا نمسح الكتب السابقة
 ocr_data = {}
@@ -23,15 +38,30 @@ if os.path.exists(OUTPUT_JS):
         if raw.startswith("{"):
             ocr_data = json.loads(raw)
 
-for book_key, pdf_path in BOOKS_CONFIG.items():
-    if not os.path.exists(pdf_path):
-        print(f"تخطي {book_key}: الملف {pdf_path} غير موجود.")
+for book_key, drive_link in BOOKS_CONFIG.items():
+    if "ضع_رابط" in drive_link or not drive_link.strip():
+        print(f"تخطي {book_key}: لم يتم إضافة الرابط بعد.")
         continue
 
-    print(f"جاري معالجة الكتاب: {book_key} ...")
-    doc = fitz.open(pdf_path)
+    print(f"\n=== جاري تحميل الكتاب: {book_key} ===")
+    file_id = extract_drive_id(drive_link)
+    download_url = f"https://drive.google.com/uc?id={file_id}"
 
-    for page_index in range(len(doc)):
+    try:
+        gdown.download(download_url, TEMP_PDF, quiet=False)
+    except Exception as e:
+        print(f"فشل تحميل {book_key}: {e}")
+        continue
+
+    if not os.path.exists(TEMP_PDF):
+        print(f"تعذّر العثور على الملف بعد تحميل {book_key}. تأكد أن المشاركة 'أي شخص لديه الرابط'.")
+        continue
+
+    print(f"جاري استخراج النصوص من: {book_key} ...")
+    doc = fitz.open(TEMP_PDF)
+    total_pages = len(doc)
+
+    for page_index in range(total_pages):
         page_num = page_index + 1
         page_id = f"{book_key}_P{page_num}"
         page = doc[page_index]
@@ -39,7 +69,7 @@ for book_key, pdf_path in BOOKS_CONFIG.items():
         # 1. محاولة استخراج النص المباشر
         text = page.get_text("text").strip()
 
-        # 2. إذا كانت الصفحة صورة (نص قليل أو فارغ)، نستخدم OCR تلقائياً
+        # 2. إذا كانت الصفحة صورة (أقل من 25 حرفاً)، يشغّل OCR تلقائياً
         if len(text) < 25:
             pix = page.get_pixmap(dpi=200)
             img = Image.open(io.BytesIO(pix.tobytes("png")))
@@ -53,7 +83,12 @@ for book_key, pdf_path in BOOKS_CONFIG.items():
         }
 
     doc.close()
-    print(f"اكتمل الكتاب {book_key} ({len(doc) if not doc.is_closed else 'كل الصفحات'})")
+
+    # حذف ملف الـ PDF المؤقت بعد المعالجة
+    if os.path.exists(TEMP_PDF):
+        os.remove(TEMP_PDF)
+
+    print(f"اكتمل {book_key} ({total_pages} صفحة).")
 
 # حفظ النتيجة النهائية كملف JS جاهز للتطبيق
 with open(OUTPUT_JS, "w", encoding="utf-8") as out:
@@ -61,4 +96,4 @@ with open(OUTPUT_JS, "w", encoding="utf-8") as out:
     json.dump(ocr_data, out, ensure_ascii=False, indent=2)
     out.write(";\n")
 
-print(f"تم تحديث {OUTPUT_JS} بنجاح! إجمالي الصفحات: {len(ocr_data)}")
+print(f"\nتم تحديث {OUTPUT_JS} بنجاح! إجمالي الصفحات المحفوظة: {len(ocr_data)}")
