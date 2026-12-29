@@ -33,7 +33,12 @@
       }
       * {
         box-sizing: border-box;
-        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Tahoma,
+          sans-serif;
         -webkit-tap-highlight-color: transparent;
       }
       body {
@@ -58,7 +63,11 @@
         gap: 6px;
         flex-wrap: wrap;
       }
-      header h1 { margin: 0; font-size: 14px; font-weight: 800; }
+      header h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+      }
       .badge {
         background: rgba(255, 255, 255, 0.28);
         padding: 4px 9px;
@@ -69,7 +78,11 @@
         align-items: center;
         gap: 4px;
       }
-      .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 14px;
+      }
       .card {
         background: var(--card);
         border-radius: 20px;
@@ -94,20 +107,54 @@
         justify-content: center;
         gap: 5px;
       }
-      .btn:active { transform: scale(0.95); }
-      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn:active {
+        transform: scale(0.95);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
       .btn-soft {
         background: var(--primary-soft);
         color: var(--primary-dark);
         box-shadow: none;
         border: 1px solid rgba(142, 84, 199, 0.12);
       }
-      .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-      .btn-icon { width: 35px; height: 35px; padding: 0; border-radius: 11px; font-size: 15px; flex-shrink: 0; }
-      .btn-star { background: #fff7e0; color: #c78b00; border: 1px solid #f5d882; box-shadow: none; }
-      .btn-done { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); box-shadow: none; }
-      .hidden { display: none !important; }
-      .lesson-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+      .btn-sm {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+      .btn-icon {
+        width: 35px;
+        height: 35px;
+        padding: 0;
+        border-radius: 11px;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+      .btn-star {
+        background: #fff7e0;
+        color: #c78b00;
+        border: 1px solid #f5d882;
+        box-shadow: none;
+      }
+      .btn-done {
+        background: var(--ok-bg);
+        color: var(--ok);
+        border: 1px solid var(--ok);
+        box-shadow: none;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .lesson-pills {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+      }
       .lesson-pill {
         flex-shrink: 0;
         padding: 8px 13px;
@@ -119,7 +166,11 @@
         cursor: pointer;
         border: 1.5px solid transparent;
       }
-      .lesson-pill.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+      .lesson-pill.active {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary-dark);
+      }
       .input-box {
         width: 100%;
         padding: 12px 14px;
@@ -129,7 +180,10 @@
         margin: 8px 0;
         outline: none;
       }
-      .input-box.ltr { direction: ltr; text-align: left; }
+      .input-box.ltr {
+        direction: ltr;
+        text-align: left;
+      }
       .modal-bg {
         position: fixed;
         inset: 0;
@@ -163,35 +217,181 @@
         font-weight: 600;
         cursor: pointer;
       }
-      .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #196947; font-weight: 800; }
-      .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #9c2539; }
-      .en-text { direction: ltr; text-align: left; }
+      .opt-btn.correct {
+        background: var(--ok-bg);
+        border-color: var(--ok);
+        color: #196947;
+        font-weight: 800;
+      }
+      .opt-btn.wrong {
+        background: var(--bad-bg);
+        border-color: var(--bad);
+        color: #9c2539;
+      }
+      .en-text {
+        direction: ltr;
+        text-align: left;
+      }
       /* === تنسيق الإنفوجرافيك === */
-      .ig-wrap { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; direction: rtl; text-align: right; margin-bottom: 14px; }
+      .ig-wrap {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Tahoma,
+          sans-serif;
+        direction: rtl;
+        text-align: right;
+        margin-bottom: 14px;
+      }
       .ig-header-banner {
-        background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
-        color: #fff; border-radius: 18px; padding: 16px 14px; text-align: center; margin-bottom: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary),
+          var(--accent)
+        );
+        color: #fff;
+        border-radius: 18px;
+        padding: 16px 14px;
+        text-align: center;
+        margin-bottom: 12px;
         box-shadow: 0 8px 20px rgba(142, 84, 199, 0.22);
       }
-      .ig-header-banner h3 { margin: 0 0 4px 0; font-size: 17px; font-weight: 900; }
-      .ig-header-banner p { margin: 0; font-size: 12px; opacity: 0.92; font-weight: 700; }
-      .ig-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
-      .ig-card { background: #fff; border: 2px solid #eadff2; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 16px rgba(80, 50, 110, 0.06); margin-bottom: 12px; }
-      .ig-card-head { background: var(--primary-soft); color: var(--primary-dark); padding: 10px 14px; font-weight: 900; font-size: 14.5px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e7d4f8; }
-      .ig-card-head.ig-teal { background: #e6f7f5; color: #0f6b60; border-bottom-color: #b7ebe4; }
-      .ig-card-head.ig-orange { background: #fff4e6; color: #b35900; border-bottom-color: #ffdcb3; }
-      .ig-card-head.ig-blue { background: #eaf4fc; color: #1c5f94; border-bottom-color: #c2dff5; }
-      .ig-card-body { padding: 12px 14px; }
-      .ig-formula { background: #fff9ec; border: 1.5px dashed #f5b942; color: #7a5800; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 13px; text-align: center; direction: ltr; margin: 8px 0; }
-      .ig-keywords { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; align-items: center; }
-      .ig-kw-chip { background: var(--primary-soft); color: var(--primary-dark); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; direction: ltr; }
-      .ig-example { background: #f9f6fc; border-right: 4px solid var(--primary); padding: 8px 11px; border-radius: 10px; margin: 6px 0; font-size: 13px; }
-      .ig-example .en-line { direction: ltr; text-align: left; font-weight: 800; color: var(--primary-dark); }
-      .ig-example .ar-line { color: var(--muted); font-size: 12px; margin-top: 2px; }
-      .ig-quiz-box { background: #f4fbf9; border: 2px solid #bce8db; border-radius: 16px; padding: 12px 14px; margin-top: 12px; }
-      .ig-quiz-title { background: #0f6b60; color: #fff; display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px; }
-      .ig-ans-key { background: #fff9e6; border: 1.5px solid #f5d882; border-radius: 12px; padding: 9px 12px; margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #7a5800; text-align: center; }
-      @media print { .no-print { display: none !important; } }
+      .ig-header-banner h3 {
+        margin: 0 0 4px 0;
+        font-size: 17px;
+        font-weight: 900;
+      }
+      .ig-header-banner p {
+        margin: 0;
+        font-size: 12px;
+        opacity: 0.92;
+        font-weight: 700;
+      }
+      .ig-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .ig-card {
+        background: #fff;
+        border: 2px solid #eadff2;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(80, 50, 110, 0.06);
+        margin-bottom: 12px;
+      }
+      .ig-card-head {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        padding: 10px 14px;
+        font-weight: 900;
+        font-size: 14.5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #e7d4f8;
+      }
+      .ig-card-head.ig-teal {
+        background: #e6f7f5;
+        color: #0f6b60;
+        border-bottom-color: #b7ebe4;
+      }
+      .ig-card-head.ig-orange {
+        background: #fff4e6;
+        color: #b35900;
+        border-bottom-color: #ffdcb3;
+      }
+      .ig-card-head.ig-blue {
+        background: #eaf4fc;
+        color: #1c5f94;
+        border-bottom-color: #c2dff5;
+      }
+      .ig-card-body {
+        padding: 12px 14px;
+      }
+      .ig-formula {
+        background: #fff9ec;
+        border: 1.5px dashed #f5b942;
+        color: #7a5800;
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-weight: 800;
+        font-size: 13px;
+        text-align: center;
+        direction: ltr;
+        margin: 8px 0;
+      }
+      .ig-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 8px 0;
+        align-items: center;
+      }
+      .ig-kw-chip {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        direction: ltr;
+      }
+      .ig-example {
+        background: #f9f6fc;
+        border-right: 4px solid var(--primary);
+        padding: 8px 11px;
+        border-radius: 10px;
+        margin: 6px 0;
+        font-size: 13px;
+      }
+      .ig-example .en-line {
+        direction: ltr;
+        text-align: left;
+        font-weight: 800;
+        color: var(--primary-dark);
+      }
+      .ig-example .ar-line {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .ig-quiz-box {
+        background: #f4fbf9;
+        border: 2px solid #bce8db;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-top: 12px;
+      }
+      .ig-quiz-title {
+        background: #0f6b60;
+        color: #fff;
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .ig-ans-key {
+        background: #fff9e6;
+        border: 1.5px solid #f5d882;
+        border-radius: 12px;
+        padding: 9px 12px;
+        margin-top: 10px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #7a5800;
+        text-align: center;
+      }
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -200,9 +400,18 @@
     <div class="container">
       <div id="leaderboardView" class="hidden">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;color:var(--primary-dark);">🏆 لوحة الشرف</h3>
-            <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary-dark)">🏆 لوحة الشرف</h3>
+            <button class="btn btn-sm btn-soft" onclick="goHome()">
+              ← رجوع
+            </button>
           </div>
           <div id="leaderboardList"></div>
         </div>
@@ -210,11 +419,25 @@
 
       <div id="wordBankView" class="hidden">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;color:var(--primary-dark);">⭐ بنك كلماتي</h3>
-            <div style="display:flex;gap:5px;">
-              <button class="btn btn-sm btn-star" onclick="openQuickReview('words')">🃏 مراجعة سريعة</button>
-              <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary-dark)">⭐ بنك كلماتي</h3>
+            <div style="display: flex; gap: 5px">
+              <button
+                class="btn btn-sm btn-star"
+                onclick="openQuickReview('words')"
+              >
+                🃏 مراجعة سريعة
+              </button>
+              <button class="btn btn-sm btn-soft" onclick="goHome()">
+                ← رجوع
+              </button>
             </div>
           </div>
           <div id="wordBankList"></div>
@@ -223,11 +446,24 @@
 
       <div id="mistakesView" class="hidden">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;color:var(--primary-dark);">📓 دفتر أخطائي</h3>
-            <div style="display:flex;gap:5px;">
-              <button class="btn btn-sm" onclick="openQuickReview('mistakes')">🃏 مراجعة سريعة</button>
-              <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary-dark)">
+              📓 دفتر أخطائي
+            </h3>
+            <div style="display: flex; gap: 5px">
+              <button class="btn btn-sm" onclick="openQuickReview('mistakes')">
+                🃏 مراجعة سريعة
+              </button>
+              <button class="btn btn-sm btn-soft" onclick="goHome()">
+                ← رجوع
+              </button>
             </div>
           </div>
           <div id="mistakesList"></div>
@@ -236,12 +472,27 @@
 
       <div id="settingsView" class="hidden">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;color:var(--primary-dark);">⚙️ الإعدادات</h3>
-            <button class="btn btn-sm btn-soft" onclick="goHome()">← رجوع</button>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+            "
+          >
+            <h3 style="margin: 0; color: var(--primary-dark)">⚙️ الإعدادات</h3>
+            <button class="btn btn-sm btn-soft" onclick="goHome()">
+              ← رجوع
+            </button>
           </div>
-          <label style="font-weight:800;font-size:13px;">الصف والفصل الدراسي:</label>
-          <select id="settingsBookSelect" class="input-box" onchange="switchBookInSettings()">
+          <label style="font-weight: 800; font-size: 13px"
+            >الصف والفصل الدراسي:</label
+          >
+          <select
+            id="settingsBookSelect"
+            class="input-box"
+            onchange="switchBookInSettings()"
+          >
             <option value="g5_s1">الصف الخامس – فصل 1</option>
             <option value="g5_s2">الصف الخامس – فصل 2</option>
             <option value="g6_s1">الصف السادس – فصل 1</option>
@@ -249,40 +500,124 @@
             <option value="g7_s1">الصف السابع – فصل 1</option>
             <option value="g7_s2">الصف السابع – فصل 2</option>
           </select>
-          <div style="margin:10px 0;">
-            <div style="font-weight:800;font-size:13px;margin-bottom:6px;">الشخصية المساعدة:</div>
-            <button class="btn btn-sm" id="setGirlBtn" onclick="switchCharInSettings('girl')">ريم (بنت)</button>
-            <button class="btn btn-sm btn-soft" id="setBoyBtn" onclick="switchCharInSettings('boy')">رامي (ولد)</button>
+          <div style="margin: 10px 0">
+            <div style="font-weight: 800; font-size: 13px; margin-bottom: 6px">
+              الشخصية المساعدة:
+            </div>
+            <button
+              class="btn btn-sm"
+              id="setGirlBtn"
+              onclick="switchCharInSettings('girl')"
+            >
+              ريم (بنت)
+            </button>
+            <button
+              class="btn btn-sm btn-soft"
+              id="setBoyBtn"
+              onclick="switchCharInSettings('boy')"
+            >
+              رامي (ولد)
+            </button>
           </div>
-          <div style="margin:10px 0;">
-            <label style="font-size:12px;font-weight:800;">السرعة العادية: <span id="lblNormalRate">0.88</span></label>
-            <input type="range" id="normalRateRange" min="0.6" max="1.2" step="0.04" value="0.88" oninput="updateAudioSettings()" style="width:100%;" />
-            <label style="font-size:12px;font-weight:800;">السرعة البطيئة: <span id="lblSlowRate">0.48</span></label>
-            <input type="range" id="slowRateRange" min="0.3" max="0.8" step="0.04" value="0.48" oninput="updateAudioSettings()" style="width:100%;" />
+          <div style="margin: 10px 0">
+            <label style="font-size: 12px; font-weight: 800"
+              >السرعة العادية: <span id="lblNormalRate">0.88</span></label
+            >
+            <input
+              type="range"
+              id="normalRateRange"
+              min="0.6"
+              max="1.2"
+              step="0.04"
+              value="0.88"
+              oninput="updateAudioSettings()"
+              style="width: 100%"
+            />
+            <label style="font-size: 12px; font-weight: 800"
+              >السرعة البطيئة: <span id="lblSlowRate">0.48</span></label
+            >
+            <input
+              type="range"
+              id="slowRateRange"
+              min="0.3"
+              max="0.8"
+              step="0.04"
+              value="0.48"
+              oninput="updateAudioSettings()"
+              style="width: 100%"
+            />
           </div>
-          <div style="margin:10px 0;">
-            <label style="font-size:12px;font-weight:800;">الهدف اليومي (نجوم):</label>
-            <div style="display:flex;gap:6px;">
-              <input type="number" id="dailyGoalInput" class="input-box" value="50" style="margin:0;" />
-              <button class="btn btn-sm" onclick="updateDailyGoalSetting()">حفظ</button>
+          <div style="margin: 10px 0">
+            <label style="font-size: 12px; font-weight: 800"
+              >الهدف اليومي (نجوم):</label
+            >
+            <div style="display: flex; gap: 6px">
+              <input
+                type="number"
+                id="dailyGoalInput"
+                class="input-box"
+                value="50"
+                style="margin: 0"
+              />
+              <button class="btn btn-sm" onclick="updateDailyGoalSetting()">
+                حفظ
+              </button>
             </div>
           </div>
-          <div style="margin-top:12px;">
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">التبديل السريع:</div>
+          <div style="margin-top: 12px">
+            <div style="font-size: 12px; font-weight: 800; margin-bottom: 6px">
+              التبديل السريع:
+            </div>
             <div id="settingsUsersList"></div>
           </div>
-          <button class="btn btn-soft" style="width:100%;margin-top:12px;color:var(--bad);" onclick="logoutStudent()">تسجيل خروج</button>
+          <button
+            class="btn btn-soft"
+            style="width: 100%; margin-top: 12px; color: var(--bad)"
+            onclick="logoutStudent()"
+          >
+            تسجيل خروج
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة ملخص قواعد الصف (محدّثة مع قائمة التبديل السريع بين جميع الصفوف) -->
-    <div id="grammarInfoModal" class="modal-bg hidden" onclick="if (event.target === this) closeGrammarInfoModal();">
-      <div class="modal-card" style="max-width: 680px; width: 96%; text-align: right; padding: 14px;">
-        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <h3 style="margin:0;color:var(--primary-dark);font-size:16px;">📊 بطاقات الإنفوجرافيك لقواعد الصف</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <select id="igBookSwitcher" onchange="openGrammarInfoModal('summary', this.value)" style="padding:5px 8px;border-radius:10px;border:1.5px solid var(--primary-soft);font-weight:800;font-size:12px;color:var(--primary-dark);">
+    <div
+      id="grammarInfoModal"
+      class="modal-bg hidden"
+      onclick="if (event.target === this) closeGrammarInfoModal();"
+    >
+      <div
+        class="modal-card"
+        style="max-width: 680px; width: 96%; text-align: right; padding: 14px"
+      >
+        <div
+          class="no-print"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark); font-size: 16px">
+            📊 بطاقات الإنفوجرافيك لقواعد الصف
+          </h3>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <select
+              id="igBookSwitcher"
+              onchange="openGrammarInfoModal('summary', this.value)"
+              style="
+                padding: 5px 8px;
+                border-radius: 10px;
+                border: 1.5px solid var(--primary-soft);
+                font-weight: 800;
+                font-size: 12px;
+                color: var(--primary-dark);
+              "
+            >
               <option value="g5_s1">خامس – ف1</option>
               <option value="g5_s2">خامس – ف2</option>
               <option value="g6_s1">سادس – ف1</option>
@@ -290,12 +625,22 @@
               <option value="g7_s1">سابع – ف1</option>
               <option value="g7_s2">سابع – ف2</option>
             </select>
-            <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة / PDF</button>
-            <button class="btn btn-sm btn-soft" onclick="closeGrammarInfoModal()">✕ إغلاق</button>
+            <button class="btn btn-sm" onclick="printWorksheet()">
+              🖨️ طباعة / PDF
+            </button>
+            <button
+              class="btn btn-sm btn-soft"
+              onclick="closeGrammarInfoModal()"
+            >
+              ✕ إغلاق
+            </button>
           </div>
         </div>
         <div class="lesson-pills no-print" id="igTabsBar"></div>
-        <div id="igContentBody" style="max-height:70vh;overflow-y:auto;padding-left:2px;"></div>
+        <div
+          id="igContentBody"
+          style="max-height: 70vh; overflow-y: auto; padding-left: 2px"
+        ></div>
       </div>
     </div>
 
@@ -310,30 +655,77 @@
           subtitle: "الصف الخامس – الفصل الدراسي الأول",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Unit 1", topic: "المضارع البسيط (Present Simple)", formula: "He/She/It + V(s/es) | I/You/We/They + V", ex: "She lives in Amman.", color: "ig-teal" },
-            { unit: "Unit 2", topic: "المقارنة والتفضيل (Comparatives & Superlatives)", formula: "adj + er + than | the + adj + est", ex: "A car is faster than a bike.", color: "ig-orange" },
-            { unit: "Unit 3", topic: "المعدود وغير المعدود (Countable & Uncountable)", formula: "How many / There are | How much / There is", ex: "How much water is there?", color: "ig-blue" },
-            { unit: "Unit 4", topic: "المستقبل بـ (going to)", formula: "Subject + am/is/are + going to + V1", ex: "We are going to visit Petra.", color: "" }
+            {
+              unit: "Unit 1",
+              topic: "المضارع البسيط (Present Simple)",
+              formula: "He/She/It + V(s/es) | I/You/We/They + V",
+              ex: "She lives in Amman.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Unit 2",
+              topic: "المقارنة والتفضيل (Comparatives & Superlatives)",
+              formula: "adj + er + than | the + adj + est",
+              ex: "A car is faster than a bike.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Unit 3",
+              topic: "المعدود وغير المعدود (Countable & Uncountable)",
+              formula: "How many / There are | How much / There is",
+              ex: "How much water is there?",
+              color: "ig-blue",
+            },
+            {
+              unit: "Unit 4",
+              topic: "المستقبل بـ (going to)",
+              formula: "Subject + am/is/are + going to + V1",
+              ex: "We are going to visit Petra.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "u1", pill: "Unit 1: المضارع البسيط",
-              header: "الوحدة الأولى: المضارع البسيط (Present Simple)", color: "ig-teal",
+              id: "u1",
+              pill: "Unit 1: المضارع البسيط",
+              header: "الوحدة الأولى: المضارع البسيط (Present Simple)",
+              color: "ig-teal",
               desc: "يُستخدم للتعبير عن الحقائق الثابتة، العادات، والروتين اليومي.",
               formula: "He/She/It + V(s/es)   |   I/You/We/They + V (base)",
-              keywords: ["always", "usually", "often", "sometimes", "every day"],
+              keywords: [
+                "always",
+                "usually",
+                "often",
+                "sometimes",
+                "every day",
+              ],
               examples: [
-                { en: "He plays football every Friday.", ar: "هو يلعب كرة القدم كل يوم جمعة." },
-                { en: "She doesn't like coffee.", ar: "هي لا تحب القهوة." }
+                {
+                  en: "He plays football every Friday.",
+                  ar: "هو يلعب كرة القدم كل يوم جمعة.",
+                },
+                { en: "She doesn't like coffee.", ar: "هي لا تحب القهوة." },
               ],
               quiz: [
-                { q: "1. Omar ________ his teeth every morning.", opts: ["brush", "brushes", "brushing"], ans: 1 },
-                { q: "2. We ________ to school by bus.", opts: ["go", "goes", "going"], ans: 0 },
-                { q: "3. She doesn't ________ TV at night.", opts: ["watches", "watch", "watched"], ans: 1 }
+                {
+                  q: "1. Omar ________ his teeth every morning.",
+                  opts: ["brush", "brushes", "brushing"],
+                  ans: 1,
+                },
+                {
+                  q: "2. We ________ to school by bus.",
+                  opts: ["go", "goes", "going"],
+                  ans: 0,
+                },
+                {
+                  q: "3. She doesn't ________ TV at night.",
+                  opts: ["watches", "watch", "watched"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. brushes | 2. go | 3. watch"
-            }
-          ]
+              answerKey: "1. brushes | 2. go | 3. watch",
+            },
+          ],
         },
 
         // ============ الصف الخامس – الفصل الثاني ============
@@ -342,48 +734,113 @@
           subtitle: "الصف الخامس – الفصل الدراسي الثاني",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Unit 5", topic: "الماضي البسيط (Past Simple)", formula: "S + V2 (ed / irregular) | didn't + V1", ex: "We visited Jerash yesterday.", color: "ig-teal" },
-            { unit: "Unit 6", topic: "الأفعال الناقصة (Must / Mustn't & Should)", formula: "S + must / mustn't / should + V1", ex: "You must wear a seatbelt.", color: "ig-orange" },
-            { unit: "Unit 7", topic: "الظروف (Adverbs of Manner)", formula: "Adjective + ly (quiet -> quietly)", ex: "She speaks softly.", color: "ig-blue" },
-            { unit: "Unit 8", topic: "حروف الجر للزمان والمكان (Prepositions)", formula: "in (months/years) | on (days) | at (time)", ex: "The trip is on Monday at 8 am.", color: "" }
+            {
+              unit: "Unit 5",
+              topic: "الماضي البسيط (Past Simple)",
+              formula: "S + V2 (ed / irregular) | didn't + V1",
+              ex: "We visited Jerash yesterday.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Unit 6",
+              topic: "الأفعال الناقصة (Must / Mustn't & Should)",
+              formula: "S + must / mustn't / should + V1",
+              ex: "You must wear a seatbelt.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Unit 7",
+              topic: "الظروف (Adverbs of Manner)",
+              formula: "Adjective + ly (quiet -> quietly)",
+              ex: "She speaks softly.",
+              color: "ig-blue",
+            },
+            {
+              unit: "Unit 8",
+              topic: "حروف الجر للزمان والمكان (Prepositions)",
+              formula: "in (months/years) | on (days) | at (time)",
+              ex: "The trip is on Monday at 8 am.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "g5s2_u1", pill: "الماضي البسيط",
-              header: "الماضي البسيط (Past Simple)", color: "ig-teal",
+              id: "g5s2_u1",
+              pill: "الماضي البسيط",
+              header: "الماضي البسيط (Past Simple)",
+              color: "ig-teal",
               desc: "يُستخدم للتحدث عن أحداث بدأت وانتهت في الماضي. في النفي والسؤال نستخدم (didn't / Did) ويعود الفعل للمجرد.",
-              formula: "S + V2 (ed/irregular)   |   S + didn't + V1   |   Did + S + V1?",
+              formula:
+                "S + V2 (ed/irregular)   |   S + didn't + V1   |   Did + S + V1?",
               keywords: ["yesterday", "last week", "ago", "in 2020"],
               examples: [
-                { en: "I watched a great movie yesterday.", ar: "شاهدت فيلماً رائعاً أمس." },
-                { en: "They didn't go to the park last Friday.", ar: "هم لم يذهبوا إلى الحديقة الجمعة الماضية." },
-                { en: "Did you finish your homework?", ar: "هل أنهيت واجبك؟" }
+                {
+                  en: "I watched a great movie yesterday.",
+                  ar: "شاهدت فيلماً رائعاً أمس.",
+                },
+                {
+                  en: "They didn't go to the park last Friday.",
+                  ar: "هم لم يذهبوا إلى الحديقة الجمعة الماضية.",
+                },
+                { en: "Did you finish your homework?", ar: "هل أنهيت واجبك؟" },
               ],
               quiz: [
-                { q: "1. Yesterday, we ________ our grandparents.", opts: ["visit", "visited", "visiting"], ans: 1 },
-                { q: "2. He didn't ________ football last week.", opts: ["play", "played", "plays"], ans: 0 },
-                { q: "3. ________ she buy a new bag yesterday?", opts: ["Do", "Does", "Did"], ans: 2 }
+                {
+                  q: "1. Yesterday, we ________ our grandparents.",
+                  opts: ["visit", "visited", "visiting"],
+                  ans: 1,
+                },
+                {
+                  q: "2. He didn't ________ football last week.",
+                  opts: ["play", "played", "plays"],
+                  ans: 0,
+                },
+                {
+                  q: "3. ________ she buy a new bag yesterday?",
+                  opts: ["Do", "Does", "Did"],
+                  ans: 2,
+                },
               ],
-              answerKey: "1. visited | 2. play | 3. Did"
+              answerKey: "1. visited | 2. play | 3. Did",
             },
             {
-              id: "g5s2_u2", pill: "Must & Should",
-              header: "الأفعال الناقصة (Must / Mustn't & Should)", color: "ig-orange",
+              id: "g5s2_u2",
+              pill: "Must & Should",
+              header: "الأفعال الناقصة (Must / Mustn't & Should)",
+              color: "ig-orange",
               desc: "نستخدم must للإلزام والقوانين، و mustn't للمنع، و should لإعطاء النصيحة. دائماً يأتي بعدها فعل مجرد (V1).",
               formula: "S + must / mustn't / should / shouldn't + V1",
               keywords: ["rules", "advice", "safety", "health"],
               examples: [
-                { en: "You mustn't run in the classroom.", ar: "يجب ألا تركض داخل الصف." },
-                { en: "You should drink more water.", ar: "ينبغي أن تشرب ماءً أكثر." }
+                {
+                  en: "You mustn't run in the classroom.",
+                  ar: "يجب ألا تركض داخل الصف.",
+                },
+                {
+                  en: "You should drink more water.",
+                  ar: "ينبغي أن تشرب ماءً أكثر.",
+                },
               ],
               quiz: [
-                { q: "1. You ________ stop at the red light.", opts: ["must", "mustn't", "shouldn't"], ans: 0 },
-                { q: "2. You should ________ your teeth twice a day.", opts: ["brush", "brushes", "brushed"], ans: 0 },
-                { q: "3. We ________ shout in the library.", opts: ["must", "mustn't", "should"], ans: 1 }
+                {
+                  q: "1. You ________ stop at the red light.",
+                  opts: ["must", "mustn't", "shouldn't"],
+                  ans: 0,
+                },
+                {
+                  q: "2. You should ________ your teeth twice a day.",
+                  opts: ["brush", "brushes", "brushed"],
+                  ans: 0,
+                },
+                {
+                  q: "3. We ________ shout in the library.",
+                  opts: ["must", "mustn't", "should"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. must | 2. brush | 3. mustn't"
-            }
-          ]
+              answerKey: "1. must | 2. brush | 3. mustn't",
+            },
+          ],
         },
 
         // ============ الصف السادس – الفصل الأول ============
@@ -392,45 +849,110 @@
           subtitle: "الصف السادس – الفصل الدراسي الأول",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Topic 1", topic: "الماضي المستمر مع البسيط (Past Continuous)", formula: "was/were + V-ing + when + V2", ex: "I was reading when he arrived.", color: "ig-teal" },
-            { unit: "Topic 2", topic: "المضارع التام (Present Perfect)", formula: "S + have/has + V3", ex: "She has visited Petra twice.", color: "ig-orange" },
-            { unit: "Topic 3", topic: "الاعتياد في الماضي (Used to)", formula: "S + used to + V1 | didn't use to + V1", ex: "We used to play outside.", color: "ig-blue" },
-            { unit: "Topic 4", topic: "ضمائر الوصل (Relative Pronouns)", formula: "who (عاقل) | which (غير عاقل) | where (مكان)", ex: "The boy who won is my friend.", color: "" }
+            {
+              unit: "Topic 1",
+              topic: "الماضي المستمر مع البسيط (Past Continuous)",
+              formula: "was/were + V-ing + when + V2",
+              ex: "I was reading when he arrived.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Topic 2",
+              topic: "المضارع التام (Present Perfect)",
+              formula: "S + have/has + V3",
+              ex: "She has visited Petra twice.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Topic 3",
+              topic: "الاعتياد في الماضي (Used to)",
+              formula: "S + used to + V1 | didn't use to + V1",
+              ex: "We used to play outside.",
+              color: "ig-blue",
+            },
+            {
+              unit: "Topic 4",
+              topic: "ضمائر الوصل (Relative Pronouns)",
+              formula: "who (عاقل) | which (غير عاقل) | where (مكان)",
+              ex: "The boy who won is my friend.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "g6s1_u1", pill: "الماضي المستمر",
-              header: "الماضي المستمر والماضي البسيط (When / While)", color: "ig-teal",
+              id: "g6s1_u1",
+              pill: "الماضي المستمر",
+              header: "الماضي المستمر والماضي البسيط (When / While)",
+              color: "ig-teal",
               desc: "الحدث الطويل المستمر يأخذ (was/were + V-ing)، والحدث القصير الذي قطعه يأخذ الماضي البسيط (V2).",
-              formula: "While + was/were + V-ing , V2   |   was/were + V-ing + when + V2",
+              formula:
+                "While + was/were + V-ing , V2   |   was/were + V-ing + when + V2",
               keywords: ["when", "while", "as"],
               examples: [
-                { en: "While I was walking, it started to rain.", ar: "بينما كنت أمشي، بدأت تمطر." },
-                { en: "They were sleeping when the phone rang.", ar: "كانوا نائمين عندما رنّ الهاتف." }
+                {
+                  en: "While I was walking, it started to rain.",
+                  ar: "بينما كنت أمشي، بدأت تمطر.",
+                },
+                {
+                  en: "They were sleeping when the phone rang.",
+                  ar: "كانوا نائمين عندما رنّ الهاتف.",
+                },
               ],
               quiz: [
-                { q: "1. I ________ TV when my dad came home.", opts: ["watch", "was watching", "watched"], ans: 1 },
-                { q: "2. While she was cooking, the cat ________.", opts: ["jump", "jumps", "jumped"], ans: 2 }
+                {
+                  q: "1. I ________ TV when my dad came home.",
+                  opts: ["watch", "was watching", "watched"],
+                  ans: 1,
+                },
+                {
+                  q: "2. While she was cooking, the cat ________.",
+                  opts: ["jump", "jumps", "jumped"],
+                  ans: 2,
+                },
               ],
-              answerKey: "1. was watching | 2. jumped"
+              answerKey: "1. was watching | 2. jumped",
             },
             {
-              id: "g6s1_u2", pill: "المضارع التام",
-              header: "المضارع التام (Present Perfect)", color: "ig-orange",
+              id: "g6s1_u2",
+              pill: "المضارع التام",
+              header: "المضارع التام (Present Perfect)",
+              color: "ig-orange",
               desc: "يُستخدم لحدث وقع في الماضي ولا يزال له أثر أو بدون تحديد وقت حدوثه.",
               formula: "I/You/We/They + have + V3   |   He/She/It + has + V3",
-              keywords: ["just", "already", "yet", "ever", "never", "since", "for"],
+              keywords: [
+                "just",
+                "already",
+                "yet",
+                "ever",
+                "never",
+                "since",
+                "for",
+              ],
               examples: [
-                { en: "I have just finished my project.", ar: "لقد أنهيت مشروعي للتو." },
-                { en: "Has he ever eaten sushi?", ar: "هل سبق له أن أكل السوشي؟" }
+                {
+                  en: "I have just finished my project.",
+                  ar: "لقد أنهيت مشروعي للتو.",
+                },
+                {
+                  en: "Has he ever eaten sushi?",
+                  ar: "هل سبق له أن أكل السوشي؟",
+                },
               ],
               quiz: [
-                { q: "1. Sara ________ never visited Aqaba.", opts: ["have", "has", "is"], ans: 1 },
-                { q: "2. Have you done your homework ________?", opts: ["ever", "just", "yet"], ans: 2 }
+                {
+                  q: "1. Sara ________ never visited Aqaba.",
+                  opts: ["have", "has", "is"],
+                  ans: 1,
+                },
+                {
+                  q: "2. Have you done your homework ________?",
+                  opts: ["ever", "just", "yet"],
+                  ans: 2,
+                },
               ],
-              answerKey: "1. has | 2. yet"
-            }
-          ]
+              answerKey: "1. has | 2. yet",
+            },
+          ],
         },
 
         // ============ الصف السادس – الفصل الثاني ============
@@ -439,45 +961,101 @@
           subtitle: "الصف السادس – الفصل الدراسي الثاني",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Topic 1", topic: "المستقبل (Will vs Going to)", formula: "will + V1 (توقع/قرار سريع) | going to (خطة)", ex: "I think it will rain.", color: "ig-teal" },
-            { unit: "Topic 2", topic: "الشرطية الأولى (First Conditional)", formula: "If + Present Simple, will + V1", ex: "If you study, you will pass.", color: "ig-orange" },
-            { unit: "Topic 3", topic: "المبني للمجهول (Passive - Present)", formula: "Object + is/are + V3", ex: "Olives are grown in Jordan.", color: "ig-blue" },
-            { unit: "Topic 4", topic: "المقارنة بالمساواة (as ... as)", formula: "as + adj + as | not as + adj + as", ex: "Ali is as tall as Omar.", color: "" }
+            {
+              unit: "Topic 1",
+              topic: "المستقبل (Will vs Going to)",
+              formula: "will + V1 (توقع/قرار سريع) | going to (خطة)",
+              ex: "I think it will rain.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Topic 2",
+              topic: "الشرطية الأولى (First Conditional)",
+              formula: "If + Present Simple, will + V1",
+              ex: "If you study, you will pass.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Topic 3",
+              topic: "المبني للمجهول (Passive - Present)",
+              formula: "Object + is/are + V3",
+              ex: "Olives are grown in Jordan.",
+              color: "ig-blue",
+            },
+            {
+              unit: "Topic 4",
+              topic: "المقارنة بالمساواة (as ... as)",
+              formula: "as + adj + as | not as + adj + as",
+              ex: "Ali is as tall as Omar.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "g6s2_u1", pill: "الشرطية الأولى",
-              header: "الجملة الشرطية الأولى (First Conditional)", color: "ig-orange",
+              id: "g6s2_u1",
+              pill: "الشرطية الأولى",
+              header: "الجملة الشرطية الأولى (First Conditional)",
+              color: "ig-orange",
               desc: "تُستخدم للتعبير عن نتيجة محتملة الحدوث في المستقبل إذا تحقق الشرط.",
               formula: "If + Subject + V1(s/es) , Subject + will + V1",
               keywords: ["if", "will", "won't", "unless"],
               examples: [
-                { en: "If it rains tomorrow, we will stay at home.", ar: "إذا أمطرت غداً، سنبقى في المنزل." },
-                { en: "She will be happy if she wins the race.", ar: "ستكون سعيدة إذا فازت بالسباق." }
+                {
+                  en: "If it rains tomorrow, we will stay at home.",
+                  ar: "إذا أمطرت غداً، سنبقى في المنزل.",
+                },
+                {
+                  en: "She will be happy if she wins the race.",
+                  ar: "ستكون سعيدة إذا فازت بالسباق.",
+                },
               ],
               quiz: [
-                { q: "1. If you ________ hard, you will get high marks.", opts: ["study", "studied", "will study"], ans: 0 },
-                { q: "2. If he runs fast, he ________ catch the bus.", opts: ["would", "will", "was"], ans: 1 }
+                {
+                  q: "1. If you ________ hard, you will get high marks.",
+                  opts: ["study", "studied", "will study"],
+                  ans: 0,
+                },
+                {
+                  q: "2. If he runs fast, he ________ catch the bus.",
+                  opts: ["would", "will", "was"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. study | 2. will"
+              answerKey: "1. study | 2. will",
             },
             {
-              id: "g6s2_u2", pill: "المبني للمجهول",
-              header: "المبني للمجهول في المضارع (Present Simple Passive)", color: "ig-blue",
+              id: "g6s2_u2",
+              pill: "المبني للمجهول",
+              header: "المبني للمجهول في المضارع (Present Simple Passive)",
+              color: "ig-blue",
               desc: "نركز على الحدث أو المفعول به وليس من قام بالفعل.",
               formula: "Object + am / is / are + V3 (Past Participle)",
               keywords: ["by", "is made", "are grown"],
               examples: [
-                { en: "Cheese is made from milk.", ar: "يُصنع الجبن من الحليب." },
-                { en: "English is spoken in many countries.", ar: "تُتحدث الإنجليزية في دول كثيرة." }
+                {
+                  en: "Cheese is made from milk.",
+                  ar: "يُصنع الجبن من الحليب.",
+                },
+                {
+                  en: "English is spoken in many countries.",
+                  ar: "تُتحدث الإنجليزية في دول كثيرة.",
+                },
               ],
               quiz: [
-                { q: "1. Olive oil ________ made in Jordan.", opts: ["is", "are", "be"], ans: 0 },
-                { q: "2. The rooms are ________ every morning.", opts: ["clean", "cleaned", "cleaning"], ans: 1 }
+                {
+                  q: "1. Olive oil ________ made in Jordan.",
+                  opts: ["is", "are", "be"],
+                  ans: 0,
+                },
+                {
+                  q: "2. The rooms are ________ every morning.",
+                  opts: ["clean", "cleaned", "cleaning"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. is | 2. cleaned"
-            }
-          ]
+              answerKey: "1. is | 2. cleaned",
+            },
+          ],
         },
 
         // ============ الصف السابع – الفصل الأول ============
@@ -486,45 +1064,110 @@
           subtitle: "الصف السابع – الفصل الدراسي الأول",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Topic 1", topic: "المضارع البسيط والمستمر", formula: "V(s) (عادة) | am/is/are + V-ing (الآن)", ex: "He usually walks, but today he is driving.", color: "ig-teal" },
-            { unit: "Topic 2", topic: "المضارع التام (Since & For)", formula: "have/has + V3 + since (بداية) / for (مدة)", ex: "We have lived here for 5 years.", color: "ig-orange" },
-            { unit: "Topic 3", topic: "أفعال المصدر (Infinitive vs Gerund)", formula: "want/decide + to V1 | enjoy/finish + V-ing", ex: "I enjoy reading stories.", color: "ig-blue" },
-            { unit: "Topic 4", topic: "ضمائر الوصل (Defining Relative Clauses)", formula: "who / which / that / whose / where", ex: "The girl whose bag is pink is nice.", color: "" }
+            {
+              unit: "Topic 1",
+              topic: "المضارع البسيط والمستمر",
+              formula: "V(s) (عادة) | am/is/are + V-ing (الآن)",
+              ex: "He usually walks, but today he is driving.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Topic 2",
+              topic: "المضارع التام (Since & For)",
+              formula: "have/has + V3 + since (بداية) / for (مدة)",
+              ex: "We have lived here for 5 years.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Topic 3",
+              topic: "أفعال المصدر (Infinitive vs Gerund)",
+              formula: "want/decide + to V1 | enjoy/finish + V-ing",
+              ex: "I enjoy reading stories.",
+              color: "ig-blue",
+            },
+            {
+              unit: "Topic 4",
+              topic: "ضمائر الوصل (Defining Relative Clauses)",
+              formula: "who / which / that / whose / where",
+              ex: "The girl whose bag is pink is nice.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "g7s1_u1", pill: "Since & For",
-              header: "المضارع التام مع (Since / For)", color: "ig-orange",
+              id: "g7s1_u1",
+              pill: "Since & For",
+              header: "المضارع التام مع (Since / For)",
+              color: "ig-orange",
               desc: "نستخدم (since) قبل نقطة بداية الزمن (2019, Monday, yesterday)، و(for) قبل مدة زمنية كاملة (three days, two years).",
               formula: "since + starting point   |   for + period of time",
-              keywords: ["since 2020", "since Monday", "for two years", "for a long time"],
+              keywords: [
+                "since 2020",
+                "since Monday",
+                "for two years",
+                "for a long time",
+              ],
               examples: [
-                { en: "She has been a teacher since 2018.", ar: "هي معلمة منذ عام 2018." },
-                { en: "I have known him for six years.", ar: "أعرفه منذ ست سنوات." }
+                {
+                  en: "She has been a teacher since 2018.",
+                  ar: "هي معلمة منذ عام 2018.",
+                },
+                {
+                  en: "I have known him for six years.",
+                  ar: "أعرفه منذ ست سنوات.",
+                },
               ],
               quiz: [
-                { q: "1. They have lived in Irbid ________ 2015.", opts: ["for", "since", "ago"], ans: 1 },
-                { q: "2. He hasn't eaten ________ three hours.", opts: ["since", "for", "yet"], ans: 1 }
+                {
+                  q: "1. They have lived in Irbid ________ 2015.",
+                  opts: ["for", "since", "ago"],
+                  ans: 1,
+                },
+                {
+                  q: "2. He hasn't eaten ________ three hours.",
+                  opts: ["since", "for", "yet"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. since | 2. for"
+              answerKey: "1. since | 2. for",
             },
             {
-              id: "g7s1_u2", pill: "البسيط vs المستمر",
-              header: "الفرق بين المضارع البسيط والمستمر", color: "ig-teal",
+              id: "g7s1_u2",
+              pill: "البسيط vs المستمر",
+              header: "الفرق بين المضارع البسيط والمستمر",
+              color: "ig-teal",
               desc: "البسيط للعادات والحقائق، والمستمر للأحداث التي تقع لحظة الكلام.",
-              formula: "Present Simple: V1(s)   |   Present Continuous: am/is/are + V-ing",
-              keywords: ["every day, always (Simple)", "now, at the moment, look! (Continuous)"],
+              formula:
+                "Present Simple: V1(s)   |   Present Continuous: am/is/are + V-ing",
+              keywords: [
+                "every day, always (Simple)",
+                "now, at the moment, look! (Continuous)",
+              ],
               examples: [
-                { en: "Look! The birds are flying.", ar: "انظر! الطيور تطير الآن." },
-                { en: "Water boils at 100 degrees.", ar: "يغلي الماء عند 100 درجة." }
+                {
+                  en: "Look! The birds are flying.",
+                  ar: "انظر! الطيور تطير الآن.",
+                },
+                {
+                  en: "Water boils at 100 degrees.",
+                  ar: "يغلي الماء عند 100 درجة.",
+                },
               ],
               quiz: [
-                { q: "1. Listen! Someone ________ at the door.", opts: ["knocks", "is knocking", "knocked"], ans: 1 },
-                { q: "2. My dad ________ coffee every morning.", opts: ["drink", "drinks", "is drinking"], ans: 1 }
+                {
+                  q: "1. Listen! Someone ________ at the door.",
+                  opts: ["knocks", "is knocking", "knocked"],
+                  ans: 1,
+                },
+                {
+                  q: "2. My dad ________ coffee every morning.",
+                  opts: ["drink", "drinks", "is drinking"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. is knocking | 2. drinks"
-            }
-          ]
+              answerKey: "1. is knocking | 2. drinks",
+            },
+          ],
         },
 
         // ============ الصف السابع – الفصل الثاني ============
@@ -533,51 +1176,114 @@
           subtitle: "الصف السابع – الفصل الدراسي الثاني",
           credit: "إعداد: عائشة الحريري ✨",
           summary: [
-            { unit: "Topic 1", topic: "المبني للمجهول (Past Passive)", formula: "Object + was / were + V3", ex: "Petra was built by the Nabataeans.", color: "ig-teal" },
-            { unit: "Topic 2", topic: "الشرطية الثانية (Second Conditional)", formula: "If + V2, would + V1", ex: "If I had wings, I would fly.", color: "ig-orange" },
-            { unit: "Topic 3", topic: "الأسئلة الذيلية (Question Tags)", formula: "مثبت -> سؤال منفي | منفي -> سؤال مثبت", ex: "She is smart, isn't she?", color: "ig-blue" },
-            { unit: "Topic 4", topic: "أفعال الإلزام (Have to / Must)", formula: "have to / has to / must + V1", ex: "We have to wear a uniform.", color: "" }
+            {
+              unit: "Topic 1",
+              topic: "المبني للمجهول (Past Passive)",
+              formula: "Object + was / were + V3",
+              ex: "Petra was built by the Nabataeans.",
+              color: "ig-teal",
+            },
+            {
+              unit: "Topic 2",
+              topic: "الشرطية الثانية (Second Conditional)",
+              formula: "If + V2, would + V1",
+              ex: "If I had wings, I would fly.",
+              color: "ig-orange",
+            },
+            {
+              unit: "Topic 3",
+              topic: "الأسئلة الذيلية (Question Tags)",
+              formula: "مثبت -> سؤال منفي | منفي -> سؤال مثبت",
+              ex: "She is smart, isn't she?",
+              color: "ig-blue",
+            },
+            {
+              unit: "Topic 4",
+              topic: "أفعال الإلزام (Have to / Must)",
+              formula: "have to / has to / must + V1",
+              ex: "We have to wear a uniform.",
+              color: "",
+            },
           ],
           units: [
             {
-              id: "g7s2_u1", pill: "الماضي المبني للمجهول",
-              header: "المبني للمجهول في الماضي (Past Simple Passive)", color: "ig-teal",
+              id: "g7s2_u1",
+              pill: "الماضي المبني للمجهول",
+              header: "المبني للمجهول في الماضي (Past Simple Passive)",
+              color: "ig-teal",
               desc: "يُستخدم للحديث عن أحداث تاريخية أو أعمال أُنجزت في الماضي مع التركيز على المفعول به.",
               formula: "Object + was / were + V3",
               keywords: ["was built", "were invented", "by"],
               examples: [
-                { en: "The telephone was invented by Alexander Graham Bell.", ar: "تم اختراع الهاتف من قبل ألكسندر غراهام بيل." },
-                { en: "These photos were taken last summer.", ar: "التُقطت هذه الصور الصيف الماضي." }
+                {
+                  en: "The telephone was invented by Alexander Graham Bell.",
+                  ar: "تم اختراع الهاتف من قبل ألكسندر غراهام بيل.",
+                },
+                {
+                  en: "These photos were taken last summer.",
+                  ar: "التُقطت هذه الصور الصيف الماضي.",
+                },
               ],
               quiz: [
-                { q: "1. Petra ________ built thousands of years ago.", opts: ["is", "was", "were"], ans: 1 },
-                { q: "2. The books ________ printed in Amman.", opts: ["was", "were", "are"], ans: 1 }
+                {
+                  q: "1. Petra ________ built thousands of years ago.",
+                  opts: ["is", "was", "were"],
+                  ans: 1,
+                },
+                {
+                  q: "2. The books ________ printed in Amman.",
+                  opts: ["was", "were", "are"],
+                  ans: 1,
+                },
               ],
-              answerKey: "1. was | 2. were"
+              answerKey: "1. was | 2. were",
             },
             {
-              id: "g7s2_u2", pill: "الأسئلة الذيلية",
-              header: "الأسئلة الذيلية (Question Tags)", color: "ig-blue",
+              id: "g7s2_u2",
+              pill: "الأسئلة الذيلية",
+              header: "الأسئلة الذيلية (Question Tags)",
+              color: "ig-blue",
               desc: "تُضاف في نهاية الجملة للتأكد من المعلومة. إذا كانت الجملة مثبتة يكون السؤال منفياً والعكس.",
-              formula: "Positive sentence, negative tag?   |   Negative sentence, positive tag?",
-              keywords: ["isn't he?", "don't they?", "didn't she?", "can't you?"],
+              formula:
+                "Positive sentence, negative tag?   |   Negative sentence, positive tag?",
+              keywords: [
+                "isn't he?",
+                "don't they?",
+                "didn't she?",
+                "can't you?",
+              ],
               examples: [
-                { en: "You like English, don't you?", ar: "أنت تحب الإنجليزية، أليس كذلك؟" },
-                { en: "He didn't call, did he?", ar: "هو لم يتصل، أليس كذلك؟" }
+                {
+                  en: "You like English, don't you?",
+                  ar: "أنت تحب الإنجليزية، أليس كذلك؟",
+                },
+                { en: "He didn't call, did he?", ar: "هو لم يتصل، أليس كذلك؟" },
               ],
               quiz: [
-                { q: "1. It is very hot today, ________?", opts: ["is it", "isn't it", "doesn't it"], ans: 1 },
-                { q: "2. They played well, ________?", opts: ["didn't they", "did they", "don't they"], ans: 0 }
+                {
+                  q: "1. It is very hot today, ________?",
+                  opts: ["is it", "isn't it", "doesn't it"],
+                  ans: 1,
+                },
+                {
+                  q: "2. They played well, ________?",
+                  opts: ["didn't they", "did they", "don't they"],
+                  ans: 0,
+                },
               ],
-              answerKey: "1. isn't it | 2. didn't they"
-            }
-          ]
-        }
+              answerKey: "1. isn't it | 2. didn't they",
+            },
+          ],
+        },
       };
 
       // تحديث دالة openGrammarInfoModal لدعم التبديل السريع بين الصفوف
-      function openGrammarInfoModal(defaultTab = "summary", overrideBookKey = null) {
-        const bookKey = overrideBookKey || state.bookKey || state.selectedBook || "g5_s1";
+      function openGrammarInfoModal(
+        defaultTab = "summary",
+        overrideBookKey = null,
+      ) {
+        const bookKey =
+          overrideBookKey || state.bookKey || state.selectedBook || "g5_s1";
         const data = window.GRAMMAR_INFOGRAPHICS[bookKey];
         const modal = document.getElementById("grammarInfoModal");
         const tabsBar = document.getElementById("igTabsBar");
