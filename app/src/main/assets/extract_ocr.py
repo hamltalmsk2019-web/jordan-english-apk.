@@ -116,7 +116,8 @@ def load_existing():
 
 def main():
     ocr_data, smart_data = load_existing()
-    folders = sorted(glob.glob("pages_*"))
+    # يقرأ الآن مجلدات كتب الطالب (pages_*) ومجلدات كتب التمارين (wb_*) تلقائياً
+    folders = sorted(glob.glob("pages_*") + glob.glob("wb_*"))
 
     for folder in folders:
         if not os.path.isdir(folder):
