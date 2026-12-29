@@ -1,4 +1,4 @@
-name: Convert PDFs from Google Drive to Images
+name: Convert Activity Books PDFs from Google Drive to Images
 
 on:
   workflow_dispatch:
@@ -22,11 +22,12 @@ jobs:
       - name: Download PDFs and convert to JPG
         run: |
           declare -A BOOKS=(
-            ["pages_g5s2"]="16fRJLV6IGX7qw1_Cf1fjlbKrh3qvR0f0"
-            ["pages_g6s1"]="1EoZuecAsGmUFMeMOnZqUt_7LU4FA4RpK"
-            ["pages_g6s2"]="1IMJEWgs6HdX1DMpzJNJf-31qvAzo_-3h"
-            ["pages_g7s1"]="1d9azntaFNPxQGkNpo-QPPdcJU0dnBJ3o"
-            ["pages_g7s2"]="1dO_yu0M8PcbB2f7gM1CsK6ZTO4oFYYkj"
+            ["wb_g5s1"]="1HYH5ScTJpy_0dEvUh76IYMLONDHsvecq"
+            ["wb_g5s2"]="1jiSfklED3_9lHlVHN9d5WSAUpNYWBHIG"
+            ["wb_g6s1"]="1mc8LsCiqIO0zwIPX-OIOSb4W1ilCD_Ho"
+            ["wb_g6s2"]="1uwfLgogl1DbiWYDsuqnPMogxgN021R0N"
+            ["wb_g7s1"]="1z9UT5FHdlDQyeKEbIHTSezqFb2hicMHv"
+            ["wb_g7s2"]="1LTBmRA_mhEfdo1hZSDg85w8n25FkqMLo"
           )
 
           for DIR in "${!BOOKS[@]}"; do
@@ -50,6 +51,6 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A app/src/main/assets/pages_*
-          git diff --staged --quiet || git commit -m "Add converted book page images from Google Drive"
+          git add -A app/src/main/assets/wb_*
+          git diff --staged --quiet || git commit -m "Add converted activity book page images from Google Drive"
           git push
