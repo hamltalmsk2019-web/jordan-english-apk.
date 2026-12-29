@@ -851,8 +851,8 @@
       }
       .fab-assistant {
         position: fixed;
-        bottom: 16px;
-        left: 16px;
+        bottom: 76px;
+        left: 12px;
         z-index: 800;
         background: linear-gradient(135deg, var(--primary), var(--accent));
         color: #fff;
@@ -1006,6 +1006,70 @@
           padding: 0;
         }
       }
+
+      .page-sheet-img {
+        width: 100%;
+        height: auto;
+        max-height: 76vh;
+        object-fit: contain;
+        background: #faf7fc;
+        border-radius: 12px;
+        margin: 0 0 10px 0;
+        cursor: zoom-in;
+        border: 1px solid #efe7f7;
+      }
+      .game-tile {
+        padding: 13px 12px;
+        border-radius: 16px;
+        background: #ffffff;
+        color: var(--primary-dark);
+        border: 1.5px solid #eadff2;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: flex-start;
+        box-shadow: 0 4px 12px rgba(142, 84, 199, 0.06);
+        transition: all 0.16s ease;
+      }
+      .game-tile.active {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        box-shadow: 0 6px 16px rgba(142, 84, 199, 0.14);
+      }
+      .game-tile .ic {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--primary-soft), #ffffff);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-dark);
+        box-shadow: none;
+        flex-shrink: 0;
+      }
+      .opt-btn {
+        border-radius: 14px;
+        border: 1.5px solid #e7daf3;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(80, 50, 110, 0.04);
+        transition: all 0.15s ease;
+      }
+      .opt-btn:hover {
+        border-color: var(--primary);
+        background: #fdf9ff;
+      }
+      .book-focus-card {
+        background: linear-gradient(135deg, #f8f2ff, #fff5fa);
+        border: 2px solid var(--primary);
+        border-radius: 20px;
+        padding: 16px;
+        text-align: center;
+      }
+      @media print { .fab-assistant { display: none !important; } }
     </style>
   </head>
   <body>
@@ -1090,6 +1154,15 @@
               <div style="font-weight: 800; color: #3b8ec9">رامي (صوت ولد)</div>
             </div>
           </div>
+          <h4 style="margin: 10px 0 6px">اختر الصف والفصل الدراسي 📚</h4>
+          <select id="loginBookSelect" class="input-box" style="font-weight:800;text-align:center;margin-bottom:12px;">
+            <option value="g5_s1">الصف الخامس – فصل 1</option>
+            <option value="g5_s2">الصف الخامس – فصل 2</option>
+            <option value="g6_s1">الصف السادس – فصل 1</option>
+            <option value="g6_s2">الصف السادس – فصل 2</option>
+            <option value="g7_s1">الصف السابع – فصل 1</option>
+            <option value="g7_s2">الصف السابع – فصل 2</option>
+          </select>
           <button
             class="btn"
             style="width: 100%; font-size: 15px; padding: 12px"
@@ -1222,37 +1295,22 @@
             "
           >
             <div>
-              <h3
-                id="pillarsBookTitle"
-                style="margin: 0; color: var(--primary-dark)"
-              ></h3>
-              <div
-                style="font-size: 12px; color: var(--muted); margin-top: 2px"
-              >
+              <h3 id="pillarsBookTitle" style="margin: 0; color: var(--primary-dark)"></h3>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
                 اختر القسم الذي تريد دراسته الآن:
               </div>
             </div>
             <span
               id="pillarsBookStatus"
               class="badge"
-              style="
-                background: var(--primary-soft);
-                color: var(--primary-dark);
-              "
+              style="background: var(--primary-soft); color: var(--primary-dark)"
             ></span>
           </div>
 
           <div class="quest-step" onclick="openPillar('student')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #8e54c7, #f08cb5)"
-            >
-              📖
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #8e54c7, #f08cb5)">📖</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                كتاب الطالب (Student's Book)
-              </div>
+              <div style="font-weight: 800; font-size: 15px">كتاب الطالب (Student's Book)</div>
               <div style="font-size: 12px; color: var(--muted)">
                 الوحدات، القراءة، العدسة الذكية، القواعد، وأوراق العمل
               </div>
@@ -1261,16 +1319,9 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('workbook')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)"
-            >
-              📘
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)">📘</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                كتاب التمارين (Activity Book)
-              </div>
+              <div style="font-weight: 800; font-size: 15px">كتاب التمارين (Activity Book)</div>
               <div style="font-size: 12px; color: var(--muted)">
                 صفحات كتاب التمارين المصوّرة والحلول النموذجية المبسّطة
               </div>
@@ -1279,16 +1330,9 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('games')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #f5b942, #e0576e)"
-            >
-              🎮
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #f5b942, #e0576e)">🎮</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                أنشطة وتطبيقات وألعاب
-              </div>
+              <div style="font-weight: 800; font-size: 15px">أنشطة وتطبيقات وألعاب</div>
               <div style="font-size: 12px; color: var(--muted)">
                 الألعاب الـ 12 التفاعلية والاختبارات المتجددة
               </div>
@@ -1405,6 +1449,19 @@
                 >نجمة يومياً ⭐</span
               >
             </div>
+          </div>
+          <div class="wb-card">
+            <div style="font-weight: 800; margin-bottom: 6px">
+              📚 الصف والفصل الدراسي المختار
+            </div>
+            <select id="settingsBookSelect" class="input-box" style="font-weight:800;text-align:center;" onchange="switchBookInSettings()">
+              <option value="g5_s1">الصف الخامس – فصل 1</option>
+              <option value="g5_s2">الصف الخامس – فصل 2</option>
+              <option value="g6_s1">الصف السادس – فصل 1</option>
+              <option value="g6_s2">الصف السادس – فصل 2</option>
+              <option value="g7_s1">الصف السابع – فصل 1</option>
+              <option value="g7_s2">الصف السابع – فصل 2</option>
+            </select>
           </div>
           <div class="wb-card">
             <div style="font-weight: 800; margin-bottom: 6px">
@@ -1557,7 +1614,7 @@
             📘 التمارين والحلول
           </button>
           <button class="tab" onclick="showStage('games')">
-            🎮 الألعاب (12)
+            🎮 الألعاب (6)
           </button>
           <button class="tab" onclick="showStage('worksheet')">
             📄 ورقة عمل للطباعة
@@ -1886,20 +1943,26 @@
         <input
           class="input-box ltr"
           id="codeInput"
-          placeholder="مثال: G7S1-2026 أو ALL-VIP-2026"
+          placeholder="أدخل كود الاشتراك الخاص بك"
           style="text-align: center; font-weight: 800"
         />
         <div
           id="unlockMsg"
           style="font-size: 13px; font-weight: 700; margin-bottom: 10px"
         ></div>
-        <div style="display: flex; gap: 8px; justify-content: center">
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
           <button class="btn" onclick="verifyActivationCode()">
             تفعيل الآن ✅
+          </button>
+          <button class="btn" style="background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;" onclick="openWhatsAppPayment()">
+            💬 الدفع والاشتراك عبر واتساب
           </button>
           <button class="btn btn-soft" onclick="closeUnlockModal()">
             إغلاق
           </button>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: var(--muted);">
+          للمعلمة فقط: <a href="#" style="color: var(--primary); font-weight: 800;" onclick="event.preventDefault(); openCodeGenModal();">توليد أكواد اشتراك جديدة</a>
         </div>
       </div>
     </div>
@@ -2220,39 +2283,129 @@
       function closeUnlockModal() {
         document.getElementById("unlockModal").classList.add("hidden");
       }
+      const WHATSAPP_NUMBER = "962790000000"; // غيّري هذا الرقم إلى رقم الواتساب الخاص بك مع رمز الدولة بدون +
+      const USED_CODES_KEY = "eng_used_codes_v1";
+      const SECRET_SALT = "AISHA_HARIRI_2026_SECURE";
+
+      function getDeviceId() {
+        let id = localStorage.getItem("eng_device_id_v1");
+        if (!id) {
+          id = "D" + Math.random().toString(36).substring(2, 8).toUpperCase();
+          localStorage.setItem("eng_device_id_v1", id);
+        }
+        return id;
+      }
+
+      function computeCodeSig(prefix, studentSlug, devId) {
+        const raw = `${prefix}|${studentSlug}|${devId}|${SECRET_SALT}`;
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().slice(0, 6).padStart(6, "0");
+      }
+
+      function openWhatsAppPayment() {
+        const bookKey = state.bookKey || state.selectedBook || "g5_s1";
+        const meta = BOOKS_META.find((b) => b.key === bookKey);
+        const bookTitle = meta ? meta.title : bookKey;
+        const devId = getDeviceId();
+        const studentName = state.student || "طالب جديد";
+        const text = `مرحباً، أرغب في الاشتراك وتفعيل تطبيق منهاج الإنجليزية التفاعلي.%0A- الاسم: ${studentName}%0A- الصف/الفصل: ${bookTitle}%0A- معرّف الجهاز: ${devId}%0Aيرجى إرسال تفاصيل الدفع وكود التفعيل الخاص بي.`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+      }
+
+      function openCodeGenModal() {
+        document.getElementById("codeGenModal").classList.remove("hidden");
+        document.getElementById("genResultBox").innerText = "";
+      }
+      function closeCodeGenModal() {
+        document.getElementById("codeGenModal").classList.add("hidden");
+      }
+      function generateBoundCode() {
+        const scope = document.getElementById("genScope").value; // ALL or g5_s1...
+        const devId = (document.getElementById("genDeviceId").value || "").trim().toUpperCase();
+        const studentSlug = (document.getElementById("genStudent").value || "VIP").trim().toUpperCase().replace(/[^A-Z0-9؀-ۿ]/g, "").slice(0, 6) || "VIP";
+        if (!devId) {
+          document.getElementById("genResultBox").innerHTML = '<span style="color:var(--bad);">يرجى إدخال معرّف الجهاز القادم من رسالة الواتساب.</span>';
+          return;
+        }
+        const sig = computeCodeSig(scope, studentSlug, devId);
+        const finalCode = `${scope.toUpperCase()}-${sig}`;
+        document.getElementById("genResultBox").innerHTML = `
+          <div style="background:var(--ok-bg);border:1.5px solid var(--ok);padding:10px;border-radius:12px;margin-top:8px;">
+            <div style="font-size:11px;color:var(--muted);">كود خاص بهذا الجهاز فقط:</div>
+            <div style="font-size:18px;font-weight:900;color:var(--primary-dark);direction:ltr;letter-spacing:1px;">${finalCode}</div>
+            <button class="btn btn-sm btn-soft" style="margin-top:6px;" onclick="navigator.clipboard&&navigator.clipboard.writeText('${finalCode}');showToast('تم نسخ الكود ✅');">📋 نسخ الكود</button>
+          </div>`;
+      }
+
       function verifyActivationCode() {
         const code = (document.getElementById("codeInput").value || "")
             .trim()
             .toUpperCase(),
-          msg = document.getElementById("unlockMsg"),
-          target = ACTIVATION_CODES[code];
+          msg = document.getElementById("unlockMsg");
+        if (!code) {
+          msg.style.color = "var(--bad)";
+          msg.innerText = "❌ يرجى إدخال كود التفعيل.";
+          return;
+        }
+
+        // Check if already used on this device
+        let used = [];
+        try { used = JSON.parse(localStorage.getItem(USED_CODES_KEY) || "[]"); } catch (e) {}
+
+        let target = ACTIVATION_CODES[code] || null;
+
+        // Check dynamic device-bound signed code: SCOPE-SIG
+        if (!target && code.includes("-")) {
+          const parts = code.split("-");
+          if (parts.length === 2) {
+            const scopeRaw = parts[0];
+            const sigGiven = parts[1];
+            const scopeKey = scopeRaw === "ALL" ? "ALL" : scopeRaw.toLowerCase();
+            const devId = getDeviceId();
+            const studentSlug = (state.student || "VIP").trim().toUpperCase().replace(/[^A-Z0-9؀-ۿ]/g, "").slice(0, 6) || "VIP";
+            const expected1 = computeCodeSig(scopeKey, studentSlug, devId);
+            const expected2 = computeCodeSig(scopeKey, "VIP", devId);
+            if (sigGiven === expected1 || sigGiven === expected2) {
+              target = scopeKey;
+            }
+          }
+        }
+
         if (!target) {
           msg.style.color = "var(--bad)";
-          msg.innerText = "❌ الكود غير صحيح.";
+          msg.innerText = "❌ الكود غير صحيح أو غير مخصص لهذا الجهاز.";
           playChime("lose");
           return;
         }
+
         const l = getUnlockedBooks();
         if (!l.includes(target)) {
           l.push(target);
           localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(l));
         }
+        if (!used.includes(code)) {
+          used.push(code);
+          localStorage.setItem(USED_CODES_KEY, JSON.stringify(used));
+        }
         msg.style.color = "var(--ok)";
         msg.innerText =
           target === "ALL"
-            ? "✅ تم تفعيل جميع الصفوف!"
-            : "✅ تم تفعيل هذا الفصل!";
+            ? "✅ تم تفعيل جميع الصفوف (كتاب الطالب والتمارين)!"
+            : "✅ تم تفعيل هذا الفصل (كتاب الطالب والتمارين)!";
         celebrate(20, "All units are now unlocked!");
         setTimeout(() => {
           closeUnlockModal();
           if (
             state.bookKey &&
             !document.getElementById("unitsView").classList.contains("hidden")
-          )
-            openBook(
-              state.bookKey,
-              document.getElementById("bookTitle").innerText,
-            );
+          ) {
+            if (state.currentPillar) openPillar(state.currentPillar);
+            else openBook(state.bookKey, document.getElementById("bookTitle").innerText);
+          }
         }, 850);
       }
 
@@ -2441,13 +2594,14 @@
         lastStudy: null,
         hideBookImg: false,
         bookKey: null,
+        selectedBook: "g5_s1",
         unit: null,
         compEn: "Hello! Ready to learn and play?",
         activeView: "loginView",
         activeStage: "quest",
         activePage: 0,
         activeLesson: 1,
-        activeGame: 1,
+        activeGame: 2,
         flashFlip: false,
         gIdx: 0,
         gameAnswered: 0,
@@ -2466,6 +2620,9 @@
           state.activeView !== "loginView"
         ) {
           viewHistory.push(state.activeView);
+          try {
+            window.history.pushState({ view: viewId }, "", "");
+          } catch (e) {}
         }
         state.activeView = viewId;
         [
@@ -2529,17 +2686,23 @@
         renderRankAndGoalCard();
         const grid = document.getElementById("booksGridHome");
         if (grid) {
-          grid.innerHTML = BOOKS_META.map((b) => {
-            const units = window.CURRICULUM[b.key] || [];
-            const doneCount = units.filter((u) =>
-              state.completed.includes(u.id),
-            ).length;
-            const total = units.length;
-            return `<div class="book-btn-wrap">
-              <button class="btn" style="width:100%;" onclick="openBook('${b.key}', '${b.title}')">${b.label}</button>
-              <div class="book-prog-mini">${total ? `أنجزت ${doneCount} من ${total} وحدات` : "قريباً"}</div>
+          const b = BOOKS_META.find((x) => x.key === (state.selectedBook || "g5_s1")) || BOOKS_META[0];
+          const units = window.CURRICULUM[b.key] || [];
+          const doneCount = units.filter((u) => state.completed.includes(u.id)).length;
+          const total = units.length;
+          const pct = total ? Math.round((doneCount / total) * 100) : 0;
+          grid.style.gridTemplateColumns = "1fr";
+          grid.innerHTML = `
+            <div class="book-focus-card">
+              <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:4px;">منهجك الدراسي الحالي</div>
+              <div style="font-size:18px;font-weight:900;color:var(--primary-dark);margin-bottom:6px;">${b.label}</div>
+              <div class="progress-wrap" style="max-width:280px;margin:0 auto 6px;"><div class="progress-bar" style="width:${pct}%"></div></div>
+              <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px;">${total ? `أنجزت ${doneCount} من ${total} وحدات (${pct}%)` : "قريباً"}</div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn" onclick="openBook('${b.key}', '${b.title}')">دخول إلى المنهج ◀</button>
+                <button class="btn btn-sm btn-soft" onclick="openSettings()">تغيير الصف</button>
+              </div>
             </div>`;
-          }).join("");
         }
 
         const rWrap = document.getElementById("resumeCardWrap");
@@ -2593,6 +2756,7 @@
           state.char === "girl" ? "btn btn-sm" : "btn btn-sm btn-soft";
         document.getElementById("setBoyBtn").className =
           state.char === "boy" ? "btn btn-sm" : "btn btn-sm btn-soft";
+        if (document.getElementById("settingsBookSelect")) document.getElementById("settingsBookSelect").value = state.selectedBook || "g5_s1";
         const profiles = loadProfiles();
         document.getElementById("settingsUsersList").innerHTML = Object.keys(
           profiles,
@@ -2649,6 +2813,14 @@
             ? "Hello! I am Rami, ready to help you!"
             : "Hello! I am Reem, ready to help you!",
         );
+      }
+      function switchBookInSettings() {
+        const sel = document.getElementById("settingsBookSelect");
+        if (!sel) return;
+        state.selectedBook = sel.value;
+        persistCurrentProfile();
+        showToast("تم تحديث صفك الدراسي بنجاح ✅");
+        renderHomeBooksAndAlerts();
       }
 
       function addMistake(qObj) {
@@ -2891,6 +3063,7 @@
           profiles[raw] = {
             score: 0,
             char: loginCharChoice,
+            selectedBook: (document.getElementById("loginBookSelect") && document.getElementById("loginBookSelect").value) || "g5_s1",
             streak: 0,
             bestStreak: 0,
             dailyStats: { date: getTodayKey(), pts: 0 },
@@ -2907,6 +3080,7 @@
       function applyStudentProfile(name, profile) {
         state.student = name;
         state.char = profile.char || "girl";
+        state.selectedBook = profile.selectedBook || "g5_s1";
         state.score = profile.score || 0;
         state.streak = profile.streak || 0;
         state.bestStreak = profile.bestStreak || 0;
@@ -3659,13 +3833,14 @@
         } else if (pillar === "workbook") {
           const wbKey = "wb_" + key;
           const wbData = window.ACTIVITY_BOOKS[wbKey];
-          document.getElementById("bookStatusBadge").innerText =
-            "📘 كتاب التمارين";
+          document.getElementById("bookStatusBadge").innerText = "📘 كتاب التمارين";
           if (wbData && wbData.units && wbData.units.length) {
             document.getElementById("unitsList").innerHTML = wbData.units
               .map(
-                (u, i) =>
-                  `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="openActivityUnit('${wbKey}', ${i})"><span>📘 ${u.title}</span><span>${u.pages ? u.pages.length + " صفحات" : ""}</span></button>`,
+                (u, i) => {
+                  const locked = !unlocked && i > 0;
+                  return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openActivityUnit('${wbKey}', ${i})`}"><span>${locked ? "🔒" : "📘"} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : `<span>${u.pages ? u.pages.length + " صفحات" : ""}</span>`}</button>`;
+                },
               )
               .join("");
           } else {
@@ -3679,8 +3854,7 @@
           }
           showOnlyView("unitsView");
         } else if (pillar === "games") {
-          document.getElementById("bookStatusBadge").innerText =
-            "🎮 الألعاب والأنشطة";
+          document.getElementById("bookStatusBadge").innerText = "🎮 الألعاب والأنشطة";
           document.getElementById("unitsList").innerHTML = units.length
             ? units
                 .map((u, i) => {
@@ -3711,8 +3885,7 @@
       }
 
       function pickActivityPage(pIdx) {
-        const wb =
-          window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
+        const wb = window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
         if (!wb || !wb.units || !wb.units[wbState.unitIdx]) return;
         const pages = wb.units[wbState.unitIdx].pages || [];
         wbState.pageIdx = Math.max(0, Math.min(pages.length - 1, pIdx));
@@ -3721,35 +3894,24 @@
       }
 
       function renderActivityUnitPage() {
-        const wb =
-          window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
+        const wb = window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
         if (!wb || !wb.units || !wb.units[wbState.unitIdx]) return;
         const u = wb.units[wbState.unitIdx];
         const pages = u.pages || [];
         const box = document.getElementById("stageContent");
         if (!pages.length) {
-          box.innerHTML =
-            '<div class="card">لا توجد صفحات مسجلة لهذه الوحدة.</div>';
+          box.innerHTML = '<div class="card">لا توجد صفحات مسجلة لهذه الوحدة.</div>';
           return;
         }
         const pageNum = pages[wbState.pageIdx];
-        const offset =
-          typeof wb.pageOffset === "number" && wb.pageOffset !== 1
-            ? wb.pageOffset
-            : 2;
+        const offset = (typeof wb.pageOffset === "number" && wb.pageOffset !== 1) ? wb.pageOffset : 2;
         const imgNum = pageNum + offset;
         const imgSrc = `${wb.folder}/p${imgNum}.jpg`;
         const safeKey = `${u.id}_p${pageNum}`;
 
-        const pills =
-          `<div class="lesson-pills">` +
-          pages
-            .map(
-              (pn, i) =>
-                `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn}</button>`,
-            )
-            .join("") +
-          `</div>`;
+        const pills = `<div class="lesson-pills">` + pages.map((pn, i) =>
+          `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn}</button>`
+        ).join("") + `</div>`;
 
         box.innerHTML = `
           ${pills}
@@ -3758,12 +3920,10 @@
               <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📘 صفحة ${pageNum} – ${u.title}</span>
               <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">${wbState.pageIdx + 1} / ${pages.length}</span>
             </div>
-            <img src="${imgSrc}" onerror="this.style.display='none';document.getElementById('wb_img_err_${safeKey}').classList.remove('hidden');" style="width:100%;height:auto;max-height:520px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${pageNum}">
+            <img src="${imgSrc}" onerror="this.style.display='none';document.getElementById('wb_img_err_${safeKey}').classList.remove('hidden');" class="page-sheet-img" onclick="openLightbox(this.src)" alt="صفحة ${pageNum}">
             <div id="wb_img_err_${safeKey}" class="hint-box hidden">⚠️ تعذّر تحميل صورة الصفحة (<code>${imgSrc}</code>). تأكدي من اسم الصورة أو عدّلي قيمة <code>pageOffset</code> في ملف البيانات.</div>
             ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(imgSrc, safeKey) : ""}
-            <div style="margin-top:8px;">
-              <button class="btn btn-sm btn-soft" style="width:100%;justify-content:center;" onclick="openAiTutorModal()">🤖 اسأل المصحّح الذكي عن أي سؤال في هذه الصفحة</button>
-            </div>
+
             <div class="page-nav-bar">
               <button class="btn btn-sm btn-soft" ${wbState.pageIdx === 0 ? "disabled" : ""} onclick="pickActivityPage(${wbState.pageIdx - 1})">◀ السابقة</button>
               <button class="btn btn-sm" ${wbState.pageIdx >= pages.length - 1 ? "disabled" : ""} onclick="pickActivityPage(${wbState.pageIdx + 1})">التالية ▶</button>
@@ -3775,10 +3935,7 @@
         if (state.currentPillar) {
           openPillar(state.currentPillar);
         } else {
-          openBook(
-            state.bookKey,
-            document.getElementById("bookTitle").innerText,
-          );
+          openBook(state.bookKey, document.getElementById("bookTitle").innerText);
         }
       }
 
@@ -4043,7 +4200,7 @@
           : "";
         const imgHtml =
           autoImg && !state.hideBookImg
-            ? `<img src="${autoImg}" onerror="this.style.display='none'" style="width:100%;height:auto;max-height:420px;object-fit:contain;background:#f8f4fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in;" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">`
+            ? `<img src="${autoImg}" onerror="this.style.display='none'" class="page-sheet-img" onclick="openLightbox(this.src)" alt="صفحة ${p.num}">`
             : "";
         const smartContent = highlightVocab(p.content, u.vocab || []);
 
@@ -4467,18 +4624,12 @@
       }
 
       const GAME_LIST = [
-        { ic: "🃏", name: "البطاقات" },
-        { ic: "🎯", name: "مطابقة المعاني" },
-        { ic: "🎧", name: "تحدي الاستماع" },
-        { ic: "⌨️", name: "الإملاء" },
-        { ic: "🧩", name: "الحرف الناقص" },
-        { ic: "🔀", name: "بعثرة الحروف" },
-        { ic: "⚡", name: "صح أم خطأ" },
-        { ic: "✍️", name: "أكمل الفراغ" },
-        { ic: "🏗️", name: "سباق الجملة" },
-        { ic: "♾️", name: "مسابقة لا محدودة" },
-        { ic: "⏱️", name: "تحدي السرعة (60ث)" },
-        { ic: "🧠", name: "ذاكرة الأزواج" },
+        { id: 2, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>', name: "مطابقة المعاني" },
+        { id: 3, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>', name: "تحدي الاستماع" },
+        { id: 4, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h8M7 16h10"/></svg>', name: "الإملاء الذكي" },
+        { id: 8, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>', name: "أكمل الفراغ" },
+        { id: 9, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>', name: "ترتيب الجملة" },
+        { id: 10, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', name: "تحدي الوحدة" },
       ];
       function selectGame(num) {
         state.activeGame = num;
@@ -4495,8 +4646,8 @@
               ),
             )
           : 0;
-        box.innerHTML = `<div class="card"><h3 style="margin-top:0;">🎮 الألعاب والمسابقات (12)</h3>
-      <div class="game-menu">${GAME_LIST.map((g, i) => `<button class="game-tile ${state.activeGame === i + 1 ? "active" : ""}" onclick="selectGame(${i + 1})"><span class="ic">${g.ic}</span><span>${g.name}</span></button>`).join("")}</div>
+        box.innerHTML = `<div class="card"><h3 style="margin-top:0;">🎮 تحدي الألعاب المركّز (6)</h3>
+      <div class="game-menu">${GAME_LIST.map((g) => `<button class="game-tile ${state.activeGame === g.id ? "active" : ""}" onclick="selectGame(${g.id})"><span class="ic">${g.ic}</span><span>${g.name}</span></button>`).join("")}</div>
       <div class="progress-wrap"><div class="progress-bar" style="width:${gPct}%"></div></div>
       <div style="font-size:11px;font-weight:800;color:var(--muted);text-align:center;">تقدّم الجولة: ${vocab.length ? (state.gIdx % vocab.length) + 1 : 0} من ${vocab.length}</div>
     </div><div id="gameArea"></div>`;
@@ -4921,9 +5072,53 @@
           resEl.innerHTML = `<div class="wb-ans" style="white-space:pre-line;line-height:1.7;text-align:right;">${String(data.reply).replace(/</g, "&lt;")}</div>`;
           playChime("win");
         } catch (err) {
-          resEl.innerHTML = `<div class="hint-box" style="color:var(--bad);">❌ تعذّر الاتصال بالمصحّح الذكي: ${err.message || err}</div>`;
+          const isBusy = String(err.message || err).toLowerCase().includes("high demand") || String(err.message || err).toLowerCase().includes("temporary");
+          resEl.innerHTML = `<div class="hint-box" style="text-align:center;">
+            <div style="font-weight:800;color:#9a3412;margin-bottom:6px;">${isBusy ? "⏳ الخدمة مشغولة حالياً بسبب كثرة الطلبات، يرجى المحاولة بعد قليل." : "❌ تعذّر الاتصال بالمصحّح الذكي حالياً."}</div>
+            <button class="btn btn-sm" onclick="askGeminiCorrection()">🔄 إعادة المحاولة</button>
+          </div>`;
         }
       }
+
+
+      // تفعيل زر الرجوع الفعلي في الهاتف (Hardware / Gesture Back)
+      window.addEventListener("popstate", function () {
+        // 1. إغلاق أي نافذة منبثقة أو صورة مكبّرة مفتوحة أولاً
+        const overlays = [
+          "imgLightbox",
+          "certModal",
+          "quickReviewModal",
+          "assistantSheet",
+          "unlockModal",
+          "smartDictModal",
+          "parentReportModal",
+          "examSummaryModal",
+          "aiTutorModal",
+        ];
+        for (const id of overlays) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains("hidden")) {
+            el.classList.add("hidden");
+            try { window.history.pushState({ overlayClosed: true }, "", ""); } catch (e) {}
+            return;
+          }
+        }
+        // 2. إذا كان شريط الترجمة العائم مفتوحاً، أغلقه أولاً
+        const tt = document.getElementById("tooltipBar");
+        if (tt && !tt.classList.contains("hidden")) {
+          closeTooltip();
+          try { window.history.pushState({ ttClosed: true }, "", ""); } catch (e) {}
+          return;
+        }
+        // 3. الرجوع خطوة للوراء داخل التطبيق بدل الخروج منه
+        if (viewHistory.length > 0) {
+          const prev = viewHistory.pop();
+          showOnlyView(prev, false);
+          if (prev === "homeView") updateScoreUI();
+        } else if (state.activeView && state.activeView !== "homeView" && state.activeView !== "loginView") {
+          goHome();
+        }
+      });
 
       document.getElementById("girlPreview").innerHTML = GIRL_SVG;
       document.getElementById("boyPreview").innerHTML = BOY_SVG;
@@ -4973,6 +5168,24 @@
           const text = (smart && smart.ocr_text) || db[key];
 
           if (!text || text.trim().length < 5) {
+            statusEl.innerText = "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
+            try {
+              const unitTitle = (state.unit && state.unit.title) || document.getElementById("unitTitle").innerText || "";
+              const r = await fetch(AI_WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  text: `اشرح لصفحة ${key} من ${unitTitle} مع أبرز الكلمات والترجمة والتمارين المتوقعة.`,
+                  unitName: unitTitle,
+                }),
+              });
+              const data = await r.json();
+              if (r.ok && data && data.reply) {
+                statusEl.innerText = "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
+                resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
+                return;
+              }
+            } catch (e) {}
             statusEl.innerText =
               "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
             return;
@@ -5438,6 +5651,32 @@
           ✨ صحّح لي الآن
         </button>
         <div id="aiTutorResult" style="margin-top: 10px"></div>
+      </div>
+    </div>
+
+    <!-- نافذة توليد أكواد الاشتراك المربوطة بمعرّف الجهاز (للمعلمة) -->
+    <div id="codeGenModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeCodeGenModal();">
+      <div class="modal-card" style="max-width: 440px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;color:var(--primary-dark);">🔑 مولّد أكواد الاشتراك</h3>
+          <button class="btn btn-sm btn-soft" onclick="closeCodeGenModal()">✕</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+          أدخلي معرّف الجهاز الذي وصلك عبر الواتساب لتوليد كود لا يعمل إلا على جهاز الطالب نفسه.
+        </p>
+        <select id="genScope" class="input-box" style="font-weight:800;">
+          <option value="ALL">تفعيل جميع الصفوف والفصول (ALL)</option>
+          <option value="g5_s1">الصف الخامس – فصل 1</option>
+          <option value="g5_s2">الصف الخامس – فصل 2</option>
+          <option value="g6_s1">الصف السادس – فصل 1</option>
+          <option value="g6_s2">الصف السادس – فصل 2</option>
+          <option value="g7_s1">الصف السابع – فصل 1</option>
+          <option value="g7_s2">الصف السابع – فصل 2</option>
+        </select>
+        <input id="genDeviceId" class="input-box ltr" placeholder="معرّف الجهاز (مثال: D4K9AB)" style="text-align:center;font-weight:800;" />
+        <input id="genStudent" class="input-box" placeholder="اسم الطالب (اختياري)" />
+        <button class="btn" style="width:100%;" onclick="generateBoundCode()">⚡ توليد كود خاص</button>
+        <div id="genResultBox"></div>
       </div>
     </div>
   </body>
