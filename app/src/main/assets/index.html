@@ -1208,6 +1208,67 @@
         </div>
       </div>
 
+      <!-- شاشة اختيار القسم (3 أقسام لكل صف وفصل) -->
+      <div id="pillarsView" class="hidden">
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <h3 id="pillarsBookTitle" style="margin: 0; color: var(--primary-dark)"></h3>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                اختر القسم الذي تريد دراسته الآن:
+              </div>
+            </div>
+            <span
+              id="pillarsBookStatus"
+              class="badge"
+              style="background: var(--primary-soft); color: var(--primary-dark)"
+            ></span>
+          </div>
+
+          <div class="quest-step" onclick="openPillar('student')">
+            <div class="quest-num" style="background: linear-gradient(135deg, #8e54c7, #f08cb5)">📖</div>
+            <div style="flex: 1">
+              <div style="font-weight: 800; font-size: 15px">كتاب الطالب (Student's Book)</div>
+              <div style="font-size: 12px; color: var(--muted)">
+                الوحدات، القراءة، العدسة الذكية، القواعد، وأوراق العمل
+              </div>
+            </div>
+            <span>◀</span>
+          </div>
+
+          <div class="quest-step" onclick="openPillar('workbook')">
+            <div class="quest-num" style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)">📘</div>
+            <div style="flex: 1">
+              <div style="font-weight: 800; font-size: 15px">كتاب التمارين (Activity Book)</div>
+              <div style="font-size: 12px; color: var(--muted)">
+                صفحات كتاب التمارين المصوّرة والحلول النموذجية المبسّطة
+              </div>
+            </div>
+            <span>◀</span>
+          </div>
+
+          <div class="quest-step" onclick="openPillar('games')">
+            <div class="quest-num" style="background: linear-gradient(135deg, #f5b942, #e0576e)">🎮</div>
+            <div style="flex: 1">
+              <div style="font-weight: 800; font-size: 15px">أنشطة وتطبيقات وألعاب</div>
+              <div style="font-size: 12px; color: var(--muted)">
+                الألعاب الـ 12 التفاعلية والاختبارات المتجددة
+              </div>
+            </div>
+            <span>◀</span>
+          </div>
+        </div>
+      </div>
+
       <!-- قائمة الإعدادات -->
       <div id="settingsView" class="hidden">
         <div class="card">
@@ -2381,6 +2442,7 @@
         [
           "loginView",
           "homeView",
+          "pillarsView",
           "unitsView",
           "unitView",
           "leaderboardView",
@@ -3527,31 +3589,86 @@
         updateScoreUI();
         showOnlyView("homeView", false);
       }
+      window.ACTIVITY_BOOKS = window.ACTIVITY_BOOKS || {};
+
       function openBook(key, title) {
-        const units = window.CURRICULUM[key] || [];
         state.bookKey = key;
         const unlocked = isBookUnlocked(key);
-        document.getElementById("bookTitle").innerText = title;
-        document.getElementById("bookStatusBadge").innerText = unlocked
+        document.getElementById("pillarsBookTitle").innerText = title;
+        document.getElementById("pillarsBookStatus").innerText = unlocked
           ? "🔓 مفعّل بالكامل"
           : "🎁 الوحدة 1 مجانية";
-        document.getElementById("unitsList").innerHTML = units.length
-          ? units
-              .map((u, i) => {
-                const locked = !unlocked && i > 0;
-                const done = state.completed.includes(u.id)
-                  ? ' <span style="color:var(--ok);">✅ مكتملة</span>'
-                  : "";
-                return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i})`}"><span>${locked ? "🔒" : "📖"} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : done}</button>`;
-              })
-              .join("")
-          : "<p>لا توجد وحدات متوفرة حالياً.</p>";
-        showOnlyView("unitsView");
+        document.getElementById("bookTitle").innerText = title;
+        showOnlyView("pillarsView");
       }
+
+      function openPillar(pillar) {
+        const key = state.bookKey;
+        const title = document.getElementById("bookTitle").innerText;
+        const units = window.CURRICULUM[key] || [];
+        const unlocked = isBookUnlocked(key);
+        state.currentPillar = pillar;
+
+        if (pillar === "student") {
+          document.getElementById("bookStatusBadge").innerText = unlocked
+            ? "🔓 مفعّل بالكامل"
+            : "🎁 الوحدة 1 مجانية";
+          document.getElementById("unitsList").innerHTML = units.length
+            ? units
+                .map((u, i) => {
+                  const locked = !unlocked && i > 0;
+                  const done = state.completed.includes(u.id)
+                    ? ' <span style="color:var(--ok);">✅ مكتملة</span>'
+                    : "";
+                  return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i}, 'quest')`}"><span>${locked ? "🔒" : "📖"} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : done}</button>`;
+                })
+                .join("")
+            : "<p>لا توجد وحدات متوفرة حالياً.</p>";
+          showOnlyView("unitsView");
+        } else if (pillar === "workbook") {
+          const wbKey = "wb_" + key;
+          const wbData = window.ACTIVITY_BOOKS[wbKey];
+          document.getElementById("bookStatusBadge").innerText = "📘 كتاب التمارين";
+          if (wbData && wbData.units && wbData.units.length) {
+            document.getElementById("unitsList").innerHTML = wbData.units
+              .map(
+                (u, i) =>
+                  `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="openActivityUnit('${wbKey}', ${i})"><span>📘 ${u.title}</span><span>${u.pages ? u.pages.length + " صفحات" : ""}</span></button>`,
+              )
+              .join("");
+          } else {
+            document.getElementById("unitsList").innerHTML = `
+              <div style="text-align:center;padding:20px;color:var(--muted);">
+                <div style="font-size:36px;margin-bottom:8px;">🛠️</div>
+                <div style="font-weight:800;color:var(--primary-dark);">جاري تجهيز بيانات كتاب التمارين (${title})</div>
+                <p style="font-size:13px;">تم تحويل صور الصفحات بنجاح، وسنربطها بالحلول والترجمة في الخطوة القادمة مباشرةً.</p>
+                <button class="btn btn-sm" onclick="openPillar('student')">الانتقال لكتاب الطالب مؤقتاً</button>
+              </div>`;
+          }
+          showOnlyView("unitsView");
+        } else if (pillar === "games") {
+          document.getElementById("bookStatusBadge").innerText = "🎮 الألعاب والأنشطة";
+          document.getElementById("unitsList").innerHTML = units.length
+            ? units
+                .map((u, i) => {
+                  const locked = !unlocked && i > 0;
+                  return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i}, 'games')`}"><span>${locked ? "🔒" : "🎮"} ألعاب: ${u.title}</span><span>${locked ? "🔒 تفعيل" : "ابدأ اللعب ◀"}</span></button>`;
+                })
+                .join("")
+            : "<p>لا توجد وحدات متوفرة حالياً.</p>";
+          showOnlyView("unitsView");
+        }
+      }
+
       function backToUnits() {
-        openBook(state.bookKey, document.getElementById("bookTitle").innerText);
+        if (state.currentPillar) {
+          openPillar(state.currentPillar);
+        } else {
+          openBook(state.bookKey, document.getElementById("bookTitle").innerText);
+        }
       }
-      function openUnit(idx) {
+
+      function openUnit(idx, startStage = "quest") {
         const u = window.CURRICULUM[state.bookKey][idx];
         state.unit = u;
         const ls = state.lastStudy;
@@ -3563,7 +3680,7 @@
         state.gameAnswered = 0;
         document.getElementById("unitTitle").innerText = state.unit.title;
         showOnlyView("unitView");
-        showStage("quest");
+        showStage(startStage);
       }
 
       function showStage(stage) {
@@ -5054,6 +5171,12 @@
     <script src="g6_s2.js"></script>
     <script src="g7_s1.js"></script>
     <script src="g7_s2.js"></script>
+    <script src="wb_g5_s1.js"></script>
+    <script src="wb_g5_s2.js"></script>
+    <script src="wb_g6_s1.js"></script>
+    <script src="wb_g6_s2.js"></script>
+    <script src="wb_g7_s1.js"></script>
+    <script src="wb_g7_s2.js"></script>
     <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
