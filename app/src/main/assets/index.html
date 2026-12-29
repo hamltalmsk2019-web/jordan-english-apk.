@@ -1222,22 +1222,37 @@
             "
           >
             <div>
-              <h3 id="pillarsBookTitle" style="margin: 0; color: var(--primary-dark)"></h3>
-              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+              <h3
+                id="pillarsBookTitle"
+                style="margin: 0; color: var(--primary-dark)"
+              ></h3>
+              <div
+                style="font-size: 12px; color: var(--muted); margin-top: 2px"
+              >
                 اختر القسم الذي تريد دراسته الآن:
               </div>
             </div>
             <span
               id="pillarsBookStatus"
               class="badge"
-              style="background: var(--primary-soft); color: var(--primary-dark)"
+              style="
+                background: var(--primary-soft);
+                color: var(--primary-dark);
+              "
             ></span>
           </div>
 
           <div class="quest-step" onclick="openPillar('student')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #8e54c7, #f08cb5)">📖</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #8e54c7, #f08cb5)"
+            >
+              📖
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">كتاب الطالب (Student's Book)</div>
+              <div style="font-weight: 800; font-size: 15px">
+                كتاب الطالب (Student's Book)
+              </div>
               <div style="font-size: 12px; color: var(--muted)">
                 الوحدات، القراءة، العدسة الذكية، القواعد، وأوراق العمل
               </div>
@@ -1246,9 +1261,16 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('workbook')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)">📘</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)"
+            >
+              📘
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">كتاب التمارين (Activity Book)</div>
+              <div style="font-weight: 800; font-size: 15px">
+                كتاب التمارين (Activity Book)
+              </div>
               <div style="font-size: 12px; color: var(--muted)">
                 صفحات كتاب التمارين المصوّرة والحلول النموذجية المبسّطة
               </div>
@@ -1257,9 +1279,16 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('games')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #f5b942, #e0576e)">🎮</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #f5b942, #e0576e)"
+            >
+              🎮
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">أنشطة وتطبيقات وألعاب</div>
+              <div style="font-weight: 800; font-size: 15px">
+                أنشطة وتطبيقات وألعاب
+              </div>
               <div style="font-size: 12px; color: var(--muted)">
                 الألعاب الـ 12 التفاعلية والاختبارات المتجددة
               </div>
@@ -3628,7 +3657,8 @@
         } else if (pillar === "workbook") {
           const wbKey = "wb_" + key;
           const wbData = window.ACTIVITY_BOOKS[wbKey];
-          document.getElementById("bookStatusBadge").innerText = "📘 كتاب التمارين";
+          document.getElementById("bookStatusBadge").innerText =
+            "📘 كتاب التمارين";
           if (wbData && wbData.units && wbData.units.length) {
             document.getElementById("unitsList").innerHTML = wbData.units
               .map(
@@ -3647,7 +3677,8 @@
           }
           showOnlyView("unitsView");
         } else if (pillar === "games") {
-          document.getElementById("bookStatusBadge").innerText = "🎮 الألعاب والأنشطة";
+          document.getElementById("bookStatusBadge").innerText =
+            "🎮 الألعاب والأنشطة";
           document.getElementById("unitsList").innerHTML = units.length
             ? units
                 .map((u, i) => {
@@ -3664,7 +3695,10 @@
         if (state.currentPillar) {
           openPillar(state.currentPillar);
         } else {
-          openBook(state.bookKey, document.getElementById("bookTitle").innerText);
+          openBook(
+            state.bookKey,
+            document.getElementById("bookTitle").innerText,
+          );
         }
       }
 
