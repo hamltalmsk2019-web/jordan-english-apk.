@@ -7,14 +7,14 @@ import fitz  # PyMuPDF
 import pytesseract
 from PIL import Image
 
-# === أضف هنا روابط Google Drive لأي كتاب (تمارين أو طالب) ===
+# === الروابط الفعلية لكتب التمارين الستة (Activity Books) من Google Drive ===
 BOOKS_CONFIG = {
-    "G5_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_خامس_ف1_هنا/view",
-    # "G5_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_خامس_ف2_هنا/view",
-    # "G6_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سادس_ف1_هنا/view",
-    # "G6_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سادس_ف2_هنا/view",
-    # "G7_S1_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سابع_ف1_هنا/view",
-    # "G7_S2_AB": "https://drive.google.com/file/d/ضع_رابط_تمارين_سابع_ف2_هنا/view",
+    "G5_S1_AB": "https://drive.google.com/file/d/1HYH5ScTJpy_0dEvUh76IYMLONDHsvecq/view",
+    "G5_S2_AB": "https://drive.google.com/file/d/1jiSfklED3_9lHlVHN9d5WSAUpNYWBHIG/view",
+    "G6_S1_AB": "https://drive.google.com/file/d/1mc8LsCiqIO0zwIPX-OIOSb4W1ilCD_Ho/view",
+    "G6_S2_AB": "https://drive.google.com/file/d/1uwfLgogl1DbiWYDsuqnPMogxgN021R0N/view",
+    "G7_S1_AB": "https://drive.google.com/file/d/1z9UT5FHdlDQyeKEbIHTSezqFb2hicMHv/view",
+    "G7_S2_AB": "https://drive.google.com/file/d/1LTBmRA_mhEfdo1hZSDg85w8n25FkqMLo/view",
 }
 
 OUTPUT_JS = "ocr_data.js"
