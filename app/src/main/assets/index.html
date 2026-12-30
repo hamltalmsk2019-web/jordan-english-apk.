@@ -983,8 +983,37 @@
           display: none !important;
         }
         body {
-          background: #fff;
-          padding: 0;
+          background: #fff !important;
+          padding: 0 !important;
+        }
+        /* عند طباعة الإنفوجرافيك أو أي نافذة منبثقة: إخفاء الخلفية وإظهار النافذة فقط */
+        body.printing-infographic .container {
+          display: none !important;
+        }
+        body.printing-infographic #grammarInfographicModal {
+          display: block !important;
+          position: static !important;
+          background: #fff !important;
+          padding: 0 !important;
+        }
+        body.printing-infographic #grammarInfographicModal .modal-card {
+          max-width: 100% !important;
+          width: 100% !important;
+          max-height: none !important;
+          overflow: visible !important;
+          box-shadow: none !important;
+          padding: 10px !important;
+        }
+        body.printing-infographic .gram-info-grid {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 10px !important;
+        }
+        body.printing-infographic .gram-info-card {
+          break-inside: avoid;
+          page-break-inside: avoid;
+          box-shadow: none !important;
+          border: 1.5px solid #d5c1e8 !important;
         }
         .ws-sheet,
         .ws-box,
@@ -2637,6 +2666,16 @@
         else window.print();
       }
 
+      function printInfographic() {
+        document.body.classList.add("printing-infographic");
+        setTimeout(() => {
+          printWorksheet();
+          setTimeout(() => {
+            document.body.classList.remove("printing-infographic");
+          }, 800);
+        }, 120);
+      }
+
       function openLightbox(src) {
         document.getElementById("lightboxImg").src = src;
         document.getElementById("imgLightbox").classList.remove("hidden");
@@ -4130,6 +4169,25 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      window.WB_SOLUTIONS = window.WB_SOLUTIONS || {};
+
+      function getWbPageSolutions(wbKey, pageNum, unitId) {
+        const all = window.WB_SOLUTIONS || {};
+        const byBook = all[wbKey] || all[wbKey.replace("wb_", "")] || {};
+        const direct =
+          byBook[pageNum] ||
+          byBook[String(pageNum)] ||
+          byBook["p" + pageNum] ||
+          all[`${wbKey}_p${pageNum}`] ||
+          all[`${unitId}_p${pageNum}`] ||
+          null;
+        if (!direct) return [];
+        if (Array.isArray(direct)) return direct;
+        if (Array.isArray(direct.exercises)) return direct.exercises;
+        if (Array.isArray(direct.solutions)) return direct.solutions;
+        return [direct];
+      }
+
       function renderActivityUnitPage() {
         const wb =
           window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
@@ -4151,6 +4209,51 @@
         const imgSrc = `${wb.folder}/p${imgNum}.jpg`;
         const safeKey = `${u.id}_p${pageNum}`;
 
+        const sols = getWbPageSolutions(wbState.wbKey, pageNum, u.id);
+        const solsHtml = sols.length
+          ? `<div class="card" style="margin-top:12px;background:#f8f5ff;border:1.5px solid #d8b4fe;">
+               <div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">
+                 ✅ الحلول النموذجية لصفحة ${pageNum}
+               </div>
+               ${sols
+                 .map((item, i) => {
+                   const title =
+                     item.title ||
+                     item.exercise ||
+                     item.task ||
+                     `تمرين ${i + 1}`;
+                   const ansText =
+                     item.answer ||
+                     item.solution ||
+                     (Array.isArray(item.answers)
+                       ? item.answers.join(" | ")
+                       : "") ||
+                     (typeof item === "string" ? item : "");
+                   const exp = item.explanation || item.tip || "";
+                   return `
+                     <div class="wb-card" style="background:#fff;margin-bottom:8px;">
+                       <div style="font-weight:800;font-size:13.5px;color:var(--primary-dark);margin-bottom:6px;">
+                         ${title}
+                       </div>
+                       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                         <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('wbsol_${safeKey}_${i}').classList.toggle('hidden')">
+                           👁️ إظهار / إخفاء الحل
+                         </button>
+                         <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(ansText)}')">🔊</button>
+                         <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(ansText)}')">🐢</button>
+                       </div>
+                       <div id="wbsol_${safeKey}_${i}" class="wb-ans hidden bidi-auto" style="white-space:pre-line;margin-top:8px;">
+                         ${ansText}
+                         ${exp ? `<div style="font-size:12px;color:#275f47;margin-top:5px;">💡 ${exp}</div>` : ""}
+                       </div>
+                     </div>`;
+                 })
+                 .join("")}
+             </div>`
+          : `<div class="hint-box" style="margin-top:10px;text-align:center;">
+               ℹ️ لا توجد حلول مضافة لهذه الصفحة في ملف <code>wb_solutions_${wbState.wbKey.replace("wb_", "")}.js</code> بعد.
+             </div>`;
+
         const pills =
           `<div class="lesson-pills">` +
           pages
@@ -4171,6 +4274,7 @@
             <img src="${imgSrc}" onerror="this.style.display='none';document.getElementById('wb_img_err_${safeKey}').classList.remove('hidden');" class="page-sheet-img" onclick="openLightbox(this.src)" alt="صفحة ${pageNum}">
             <div id="wb_img_err_${safeKey}" class="hint-box hidden">⚠️ تعذّر تحميل صورة الصفحة (<code>${imgSrc}</code>). تأكدي من اسم الصورة أو عدّلي قيمة <code>pageOffset</code> في ملف البيانات.</div>
             ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(imgSrc, safeKey) : ""}
+            ${solsHtml}
 
             <div class="page-nav-bar">
               <button class="btn btn-sm btn-soft" ${wbState.pageIdx === 0 ? "disabled" : ""} onclick="pickActivityPage(${wbState.pageIdx - 1})">◀ السابقة</button>
@@ -4200,6 +4304,8 @@
         state.activeLesson = 1;
         state.gramRuleIdx = 0;
         state.gameAnswered = 0;
+        const tabs = document.getElementById("stageTabs");
+        if (tabs) tabs.classList.remove("hidden");
         document.getElementById("unitTitle").innerText = state.unit.title;
         showOnlyView("unitView");
         showStage(startStage);
@@ -5808,10 +5914,10 @@
       let activeGramInfoKey = "g5_s1";
 
       function openGrammarInfographicModal(defaultKey) {
-        activeGramInfoKey =
-          defaultKey || state.bookKey || state.selectedBook || "g5_s1";
-        if (!GRAMMAR_INFOGRAPHICS[activeGramInfoKey])
-          activeGramInfoKey = "g5_s1";
+        const studentBook = state.selectedBook || state.bookKey || "g5_s1";
+        activeGramInfoKey = GRAMMAR_INFOGRAPHICS[studentBook]
+          ? studentBook
+          : "g5_s1";
         renderGrammarInfographic();
         document
           .getElementById("grammarInfographicModal")
@@ -5834,12 +5940,8 @@
         const contentEl = document.getElementById("gramInfoContent");
         if (!tabsEl || !contentEl) return;
 
-        tabsEl.innerHTML = Object.keys(GRAMMAR_INFOGRAPHICS)
-          .map((k) => {
-            const item = GRAMMAR_INFOGRAPHICS[k];
-            return `<button class="gram-info-tab ${k === activeGramInfoKey ? "active" : ""}" onclick="selectGrammarInfoTab('${k}')">${item.label}</button>`;
-          })
-          .join("");
+        const allowedData = GRAMMAR_INFOGRAPHICS[activeGramInfoKey];
+        tabsEl.innerHTML = `<button class="gram-info-tab active" style="cursor:default;">${allowedData ? allowedData.label : ""}</button>`;
 
         const data = GRAMMAR_INFOGRAPHICS[activeGramInfoKey];
         contentEl.innerHTML = data.rules
@@ -5890,6 +5992,7 @@
           "examSummaryModal",
           "aiTutorModal",
           "grammarInfographicModal",
+          "codeGenModal",
         ];
         for (const id of overlays) {
           const el = document.getElementById(id);
@@ -6563,7 +6666,7 @@
     <!-- نافذة إنفوجرافيك القواعد الشامل لجميع الصفوف -->
     <div
       id="grammarInfographicModal"
-      class="modal-bg hidden no-print"
+      class="modal-bg hidden"
       onclick="if (event.target === this) closeGrammarInfographicModal();"
     >
       <div
@@ -6587,11 +6690,11 @@
               📊 إنفوجرافيك قواعد اللغة الإنجليزية
             </h3>
             <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
-              شرح مبسّط واحترافي للصفوف: الخامس • السادس • السابع (ف1 و ف2)
+              أوراق إنفوجرافيك مخصّصة لصفك الدراسي المختار
             </div>
           </div>
-          <div style="display: flex; gap: 6px">
-            <button class="btn btn-sm btn-soft" onclick="printWorksheet()">
+          <div class="no-print" style="display: flex; gap: 6px">
+            <button class="btn btn-sm btn-soft" onclick="printInfographic()">
               🖨️ طباعة
             </button>
             <button
@@ -6603,16 +6706,17 @@
           </div>
         </div>
 
-        <div class="gram-info-tabs" id="gramInfoTabs"></div>
+        <div class="gram-info-tabs no-print" id="gramInfoTabs"></div>
         <div id="gramInfoContent" class="gram-info-grid"></div>
       </div>
 
-      <script src="wb_solutions_g5_s1.js"></script>
-      <script src="wb_solutions_g5_s2.js"></script>
-      <script src="wb_solutions_g6_s1.js"></script>
-      <script src="wb_solutions_g6_s2.js"></script>
-      <script src="wb_solutions_g7_s1.js"></script>
-      <script src="wb_solutions_g7_s2.js"></script>
     </div>
+
+    <script src="wb_solutions_g5_s1.js"></script>
+    <script src="wb_solutions_g5_s2.js"></script>
+    <script src="wb_solutions_g6_s1.js"></script>
+    <script src="wb_solutions_g6_s2.js"></script>
+    <script src="wb_solutions_g7_s1.js"></script>
+    <script src="wb_solutions_g7_s2.js"></script>
   </body>
 </html>
