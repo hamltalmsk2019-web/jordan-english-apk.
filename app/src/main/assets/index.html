@@ -5447,24 +5447,26 @@
     <script src="wb_solutions_g7_s1.js"></script>
     <script src="wb_solutions_g7_s2.js"></script>
     <script src="wb_integration.js"></script>
-        <script>
+    <script>
       async function extractTextFromImage(imageUrl) {
         try {
           // 'eng' للغة الإنجليزية (ويمكن تغييرها إلى 'eng+ara' إذا كان هناك نص عربي)
-          const result = await Tesseract.recognize(imageUrl, 'eng', {
-            logger: m => {
-              if (m.status === 'recognizing text') {
-                console.log('جاري قراءة الصورة:', Math.round(m.progress * 100) + '%');
+          const result = await Tesseract.recognize(imageUrl, "eng", {
+            logger: (m) => {
+              if (m.status === "recognizing text") {
+                console.log(
+                  "جاري قراءة الصورة:",
+                  Math.round(m.progress * 100) + "%",
+                );
               }
-            }
+            },
           });
           return result.data.text;
         } catch (err) {
-          console.error('فشل استخراج النص من الصورة:', err);
-          return '';
+          console.error("فشل استخراج النص من الصورة:", err);
+          return "";
         }
       }
     </script>
-
   </body>
 </html>
