@@ -4171,21 +4171,52 @@
 
       window.WB_SOLUTIONS = window.WB_SOLUTIONS || {};
 
-      function getWbPageSolutions(wbKey, pageNum, unitId) {
+      function getWbPageSolutions(wbKey, pageNum, unitId, unitIdx) {
         const all = window.WB_SOLUTIONS || {};
-        const byBook = all[wbKey] || all[wbKey.replace("wb_", "")] || {};
-        const direct =
-          byBook[pageNum] ||
-          byBook[String(pageNum)] ||
-          byBook["p" + pageNum] ||
+        const bk = String(wbKey || "").replace(/^wb_/i, "").toUpperCase(); // e.g. G5_S1
+        const secNum = (typeof unitIdx === "number" ? unitIdx : 0) + 1;
+
+        // 1) مطابقة مباشرة مع صيغة ملفات الحلول: G5_S1_AB_SEC_1 ...
+        const secKey = `${bk}_AB_SEC_${secNum}`;
+        const directSec =
+          all[secKey] ||
+          all[`${bk}_AB_P${pageNum}`] ||
           all[`${wbKey}_p${pageNum}`] ||
           all[`${unitId}_p${pageNum}`] ||
           null;
-        if (!direct) return [];
-        if (Array.isArray(direct)) return direct;
-        if (Array.isArray(direct.exercises)) return direct.exercises;
-        if (Array.isArray(direct.solutions)) return direct.solutions;
-        return [direct];
+
+        const target =
+          directSec ||
+          (all[wbKey] && (all[wbKey][pageNum] || all[wbKey][String(pageNum)] || all[wbKey]["p" + pageNum])) ||
+          null;
+
+        if (!target) return [];
+
+        // إذا كان الهيكل { title, exercises: [{ num, items: [{ q, a, why }] }] }
+        if (Array.isArray(target.exercises)) {
+          const out = [];
+          target.exercises.forEach((ex, ei) => {
+            if (Array.isArray(ex.items) && ex.items.length) {
+              const lines = ex.items
+                .map((it) => (it && (it.q ? `${it.q}: ${it.a || ""}` : it.a)) || "")
+                .map((s) => String(s).trim())
+                .filter(Boolean);
+              if (lines.length) {
+                out.push({
+                  title: target.title || `حلول قسم ${ex.num || ei + 1}`,
+                  answer: lines.join("\n"),
+                  explanation: target.idea_ar || "",
+                });
+              }
+            } else if (ex.answer || ex.solution) {
+              out.push(ex);
+            }
+          });
+          return out;
+        }
+        if (Array.isArray(target)) return target;
+        if (Array.isArray(target.solutions)) return target.solutions;
+        return [target];
       }
 
       function renderActivityUnitPage() {
@@ -4209,7 +4240,7 @@
         const imgSrc = `${wb.folder}/p${imgNum}.jpg`;
         const safeKey = `${u.id}_p${pageNum}`;
 
-        const sols = getWbPageSolutions(wbState.wbKey, pageNum, u.id);
+        const sols = getWbPageSolutions(wbState.wbKey, pageNum, u.id, wbState.unitIdx);
         const solsHtml = sols.length
           ? `<div class="card" style="margin-top:12px;background:#f8f5ff;border:1.5px solid #d8b4fe;">
                <div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">
@@ -6709,6 +6740,7 @@
         <div class="gram-info-tabs no-print" id="gramInfoTabs"></div>
         <div id="gramInfoContent" class="gram-info-grid"></div>
       </div>
+
     </div>
 
     <script src="wb_solutions_g5_s1.js"></script>
