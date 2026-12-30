@@ -1069,12 +1069,8 @@
         padding: 16px;
         text-align: center;
       }
-      @media print {
-        .fab-assistant {
-          display: none !important;
-        }
-      }
-
+      @media print { .fab-assistant { display: none !important; } }
+    
       /* === نافذة إنفوجرافيك القواعد التفاعلية === */
       .gram-info-tabs {
         display: flex;
@@ -1198,6 +1194,7 @@
         border-radius: 10px;
         margin-top: 8px;
       }
+
     </style>
   </head>
   <body>
@@ -1283,11 +1280,7 @@
             </div>
           </div>
           <h4 style="margin: 10px 0 6px">اختر الصف والفصل الدراسي 📚</h4>
-          <select
-            id="loginBookSelect"
-            class="input-box"
-            style="font-weight: 800; text-align: center; margin-bottom: 12px"
-          >
+          <select id="loginBookSelect" class="input-box" style="font-weight:800;text-align:center;margin-bottom:12px;">
             <option value="g5_s1">الصف الخامس – فصل 1</option>
             <option value="g5_s2">الصف الخامس – فصل 2</option>
             <option value="g6_s1">الصف السادس – فصل 1</option>
@@ -1433,37 +1426,22 @@
             "
           >
             <div>
-              <h3
-                id="pillarsBookTitle"
-                style="margin: 0; color: var(--primary-dark)"
-              ></h3>
-              <div
-                style="font-size: 12px; color: var(--muted); margin-top: 2px"
-              >
+              <h3 id="pillarsBookTitle" style="margin: 0; color: var(--primary-dark)"></h3>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
                 اختر القسم الذي تريد دراسته الآن:
               </div>
             </div>
             <span
               id="pillarsBookStatus"
               class="badge"
-              style="
-                background: var(--primary-soft);
-                color: var(--primary-dark);
-              "
+              style="background: var(--primary-soft); color: var(--primary-dark)"
             ></span>
           </div>
 
           <div class="quest-step" onclick="openPillar('student')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #8e54c7, #f08cb5)"
-            >
-              📖
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #8e54c7, #f08cb5)">📖</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                كتاب الطالب (Student's Book)
-              </div>
+              <div style="font-weight: 800; font-size: 15px">كتاب الطالب (Student's Book)</div>
               <div style="font-size: 12px; color: var(--muted)">
                 الوحدات، القراءة، العدسة الذكية، القواعد، وأوراق العمل
               </div>
@@ -1472,16 +1450,9 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('workbook')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)"
-            >
-              📘
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)">📘</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                كتاب التمارين (Activity Book)
-              </div>
+              <div style="font-weight: 800; font-size: 15px">كتاب التمارين (Activity Book)</div>
               <div style="font-size: 12px; color: var(--muted)">
                 صفحات كتاب التمارين المصوّرة والحلول النموذجية المبسّطة
               </div>
@@ -1490,16 +1461,9 @@
           </div>
 
           <div class="quest-step" onclick="openPillar('games')">
-            <div
-              class="quest-num"
-              style="background: linear-gradient(135deg, #f5b942, #e0576e)"
-            >
-              🎮
-            </div>
+            <div class="quest-num" style="background: linear-gradient(135deg, #f5b942, #e0576e)">🎮</div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">
-                أنشطة وتطبيقات وألعاب
-              </div>
+              <div style="font-weight: 800; font-size: 15px">أنشطة وتطبيقات وألعاب</div>
               <div style="font-size: 12px; color: var(--muted)">
                 الألعاب الـ 12 التفاعلية والاختبارات المتجددة
               </div>
@@ -1621,12 +1585,7 @@
             <div style="font-weight: 800; margin-bottom: 6px">
               📚 الصف والفصل الدراسي المختار
             </div>
-            <select
-              id="settingsBookSelect"
-              class="input-box"
-              style="font-weight: 800; text-align: center"
-              onchange="switchBookInSettings()"
-            >
+            <select id="settingsBookSelect" class="input-box" style="font-weight:800;text-align:center;" onchange="switchBookInSettings()">
               <option value="g5_s1">الصف الخامس – فصل 1</option>
               <option value="g5_s2">الصف الخامس – فصل 2</option>
               <option value="g6_s1">الصف السادس – فصل 1</option>
@@ -2122,42 +2081,19 @@
           id="unlockMsg"
           style="font-size: 13px; font-weight: 700; margin-bottom: 10px"
         ></div>
-        <div
-          style="
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-          "
-        >
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
           <button class="btn" onclick="verifyActivationCode()">
             تفعيل الآن ✅
           </button>
-          <button
-            class="btn"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
-            onclick="openWhatsAppPayment()"
-          >
+          <button class="btn" style="background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;" onclick="openWhatsAppPayment()">
             💬 الدفع والاشتراك عبر واتساب
           </button>
           <button class="btn btn-soft" onclick="closeUnlockModal()">
             إغلاق
           </button>
         </div>
-        <div style="margin-top: 10px; font-size: 11px; color: var(--muted)">
-          للمعلمة فقط:
-          <a
-            href="#"
-            style="color: var(--primary); font-weight: 800"
-            onclick="
-              event.preventDefault();
-              openCodeGenModal();
-            "
-            >توليد أكواد اشتراك جديدة</a
-          >
+        <div style="margin-top: 10px; font-size: 11px; color: var(--muted);">
+          للمعلمة فقط: <a href="#" style="color: var(--primary); font-weight: 800;" onclick="event.preventDefault(); openCodeGenModal();">توليد أكواد اشتراك جديدة</a>
         </div>
       </div>
     </div>
@@ -2498,11 +2434,7 @@
           h ^= raw.charCodeAt(i);
           h = Math.imul(h, 16777619);
         }
-        return (h >>> 0)
-          .toString(36)
-          .toUpperCase()
-          .slice(0, 6)
-          .padStart(6, "0");
+        return (h >>> 0).toString(36).toUpperCase().slice(0, 6).padStart(6, "0");
       }
 
       function openWhatsAppPayment() {
@@ -2524,18 +2456,10 @@
       }
       function generateBoundCode() {
         const scope = document.getElementById("genScope").value; // ALL or g5_s1...
-        const devId = (document.getElementById("genDeviceId").value || "")
-          .trim()
-          .toUpperCase();
-        const studentSlug =
-          (document.getElementById("genStudent").value || "VIP")
-            .trim()
-            .toUpperCase()
-            .replace(/[^A-Z0-9؀-ۿ]/g, "")
-            .slice(0, 6) || "VIP";
+        const devId = (document.getElementById("genDeviceId").value || "").trim().toUpperCase();
+        const studentSlug = (document.getElementById("genStudent").value || "VIP").trim().toUpperCase().replace(/[^A-Z0-9؀-ۿ]/g, "").slice(0, 6) || "VIP";
         if (!devId) {
-          document.getElementById("genResultBox").innerHTML =
-            '<span style="color:var(--bad);">يرجى إدخال معرّف الجهاز القادم من رسالة الواتساب.</span>';
+          document.getElementById("genResultBox").innerHTML = '<span style="color:var(--bad);">يرجى إدخال معرّف الجهاز القادم من رسالة الواتساب.</span>';
           return;
         }
         const sig = computeCodeSig(scope, studentSlug, devId);
@@ -2561,9 +2485,7 @@
 
         // Check if already used on this device
         let used = [];
-        try {
-          used = JSON.parse(localStorage.getItem(USED_CODES_KEY) || "[]");
-        } catch (e) {}
+        try { used = JSON.parse(localStorage.getItem(USED_CODES_KEY) || "[]"); } catch (e) {}
 
         let target = ACTIVATION_CODES[code] || null;
 
@@ -2573,15 +2495,9 @@
           if (parts.length === 2) {
             const scopeRaw = parts[0];
             const sigGiven = parts[1];
-            const scopeKey =
-              scopeRaw === "ALL" ? "ALL" : scopeRaw.toLowerCase();
+            const scopeKey = scopeRaw === "ALL" ? "ALL" : scopeRaw.toLowerCase();
             const devId = getDeviceId();
-            const studentSlug =
-              (state.student || "VIP")
-                .trim()
-                .toUpperCase()
-                .replace(/[^A-Z0-9؀-ۿ]/g, "")
-                .slice(0, 6) || "VIP";
+            const studentSlug = (state.student || "VIP").trim().toUpperCase().replace(/[^A-Z0-9؀-ۿ]/g, "").slice(0, 6) || "VIP";
             const expected1 = computeCodeSig(scopeKey, studentSlug, devId);
             const expected2 = computeCodeSig(scopeKey, "VIP", devId);
             if (sigGiven === expected1 || sigGiven === expected2) {
@@ -2619,11 +2535,7 @@
             !document.getElementById("unitsView").classList.contains("hidden")
           ) {
             if (state.currentPillar) openPillar(state.currentPillar);
-            else
-              openBook(
-                state.bookKey,
-                document.getElementById("bookTitle").innerText,
-              );
+            else openBook(state.bookKey, document.getElementById("bookTitle").innerText);
           }
         }, 850);
       }
@@ -2905,13 +2817,9 @@
         renderRankAndGoalCard();
         const grid = document.getElementById("booksGridHome");
         if (grid) {
-          const b =
-            BOOKS_META.find((x) => x.key === (state.selectedBook || "g5_s1")) ||
-            BOOKS_META[0];
+          const b = BOOKS_META.find((x) => x.key === (state.selectedBook || "g5_s1")) || BOOKS_META[0];
           const units = window.CURRICULUM[b.key] || [];
-          const doneCount = units.filter((u) =>
-            state.completed.includes(u.id),
-          ).length;
+          const doneCount = units.filter((u) => state.completed.includes(u.id)).length;
           const total = units.length;
           const pct = total ? Math.round((doneCount / total) * 100) : 0;
           grid.style.gridTemplateColumns = "1fr";
@@ -2979,9 +2887,7 @@
           state.char === "girl" ? "btn btn-sm" : "btn btn-sm btn-soft";
         document.getElementById("setBoyBtn").className =
           state.char === "boy" ? "btn btn-sm" : "btn btn-sm btn-soft";
-        if (document.getElementById("settingsBookSelect"))
-          document.getElementById("settingsBookSelect").value =
-            state.selectedBook || "g5_s1";
+        if (document.getElementById("settingsBookSelect")) document.getElementById("settingsBookSelect").value = state.selectedBook || "g5_s1";
         const profiles = loadProfiles();
         document.getElementById("settingsUsersList").innerHTML = Object.keys(
           profiles,
@@ -3288,10 +3194,7 @@
           profiles[raw] = {
             score: 0,
             char: loginCharChoice,
-            selectedBook:
-              (document.getElementById("loginBookSelect") &&
-                document.getElementById("loginBookSelect").value) ||
-              "g5_s1",
+            selectedBook: (document.getElementById("loginBookSelect") && document.getElementById("loginBookSelect").value) || "g5_s1",
             streak: 0,
             bestStreak: 0,
             dailyStats: { date: getTodayKey(), pts: 0 },
@@ -3350,6 +3253,7 @@
         profiles[state.student] = {
           score: state.score,
           char: state.char,
+          selectedBook: state.selectedBook,
           streak: state.streak,
           bestStreak: state.bestStreak,
           dailyStats: state.dailyStats,
@@ -3709,9 +3613,10 @@
               : "");
           const smart =
             (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
+          const rawOcr = window.OCR_DATA && imgKey && (window.OCR_DATA[imgKey] || window.OCR_DATA[`${(state.bookKey || "g5_s1").toUpperCase()}_SB_P${imgNum}`]);
           const ocrText =
             (smart && smart.ocr_text) ||
-            (window.OCR_DATA && imgKey && window.OCR_DATA[imgKey]) ||
+            (typeof rawOcr === "string" ? rawOcr : rawOcr && rawOcr.text) ||
             "";
 
           if (smart) {
@@ -4061,14 +3966,15 @@
         } else if (pillar === "workbook") {
           const wbKey = "wb_" + key;
           const wbData = window.ACTIVITY_BOOKS[wbKey];
-          document.getElementById("bookStatusBadge").innerText =
-            "📘 كتاب التمارين";
+          document.getElementById("bookStatusBadge").innerText = "📘 كتاب التمارين";
           if (wbData && wbData.units && wbData.units.length) {
             document.getElementById("unitsList").innerHTML = wbData.units
-              .map((u, i) => {
-                const locked = !unlocked && i > 0;
-                return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openActivityUnit('${wbKey}', ${i})`}"><span>${locked ? "🔒" : "📘"} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : `<span>${u.pages ? u.pages.length + " صفحات" : ""}</span>`}</button>`;
-              })
+              .map(
+                (u, i) => {
+                  const locked = !unlocked && i > 0;
+                  return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between;" onclick="${locked ? `openUnlockModal('${key}')` : `openActivityUnit('${wbKey}', ${i})`}"><span>${locked ? "🔒" : "📘"} ${u.title}</span>${locked ? '<span style="color:var(--muted);">🔒 تفعيل</span>' : `<span>${u.pages ? u.pages.length + " صفحات" : ""}</span>`}</button>`;
+                },
+              )
               .join("");
           } else {
             document.getElementById("unitsList").innerHTML = `
@@ -4081,8 +3987,7 @@
           }
           showOnlyView("unitsView");
         } else if (pillar === "games") {
-          document.getElementById("bookStatusBadge").innerText =
-            "🎮 الألعاب والأنشطة";
+          document.getElementById("bookStatusBadge").innerText = "🎮 الألعاب والأنشطة";
           document.getElementById("unitsList").innerHTML = units.length
             ? units
                 .map((u, i) => {
@@ -4113,8 +4018,7 @@
       }
 
       function pickActivityPage(pIdx) {
-        const wb =
-          window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
+        const wb = window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
         if (!wb || !wb.units || !wb.units[wbState.unitIdx]) return;
         const pages = wb.units[wbState.unitIdx].pages || [];
         wbState.pageIdx = Math.max(0, Math.min(pages.length - 1, pIdx));
@@ -4123,35 +4027,24 @@
       }
 
       function renderActivityUnitPage() {
-        const wb =
-          window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
+        const wb = window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey];
         if (!wb || !wb.units || !wb.units[wbState.unitIdx]) return;
         const u = wb.units[wbState.unitIdx];
         const pages = u.pages || [];
         const box = document.getElementById("stageContent");
         if (!pages.length) {
-          box.innerHTML =
-            '<div class="card">لا توجد صفحات مسجلة لهذه الوحدة.</div>';
+          box.innerHTML = '<div class="card">لا توجد صفحات مسجلة لهذه الوحدة.</div>';
           return;
         }
         const pageNum = pages[wbState.pageIdx];
-        const offset =
-          typeof wb.pageOffset === "number" && wb.pageOffset !== 1
-            ? wb.pageOffset
-            : 2;
+        const offset = (typeof wb.pageOffset === "number" && wb.pageOffset !== 1) ? wb.pageOffset : 2;
         const imgNum = pageNum + offset;
         const imgSrc = `${wb.folder}/p${imgNum}.jpg`;
         const safeKey = `${u.id}_p${pageNum}`;
 
-        const pills =
-          `<div class="lesson-pills">` +
-          pages
-            .map(
-              (pn, i) =>
-                `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn}</button>`,
-            )
-            .join("") +
-          `</div>`;
+        const pills = `<div class="lesson-pills">` + pages.map((pn, i) =>
+          `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn}</button>`
+        ).join("") + `</div>`;
 
         box.innerHTML = `
           ${pills}
@@ -4175,10 +4068,7 @@
         if (state.currentPillar) {
           openPillar(state.currentPillar);
         } else {
-          openBook(
-            state.bookKey,
-            document.getElementById("bookTitle").innerText,
-          );
+          openBook(state.bookKey, document.getElementById("bookTitle").innerText);
         }
       }
 
@@ -4867,36 +4757,12 @@
       }
 
       const GAME_LIST = [
-        {
-          id: 2,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
-          name: "مطابقة المعاني",
-        },
-        {
-          id: 3,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-          name: "تحدي الاستماع",
-        },
-        {
-          id: 4,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h8M7 16h10"/></svg>',
-          name: "الإملاء الذكي",
-        },
-        {
-          id: 8,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-          name: "أكمل الفراغ",
-        },
-        {
-          id: 9,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
-          name: "ترتيب الجملة",
-        },
-        {
-          id: 10,
-          ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-          name: "تحدي الوحدة",
-        },
+        { id: 2, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>', name: "مطابقة المعاني" },
+        { id: 3, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>', name: "تحدي الاستماع" },
+        { id: 4, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h8M7 16h10"/></svg>', name: "الإملاء الذكي" },
+        { id: 8, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>', name: "أكمل الفراغ" },
+        { id: 9, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>', name: "ترتيب الجملة" },
+        { id: 10, ic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', name: "تحدي الوحدة" },
       ];
       function selectGame(num) {
         state.activeGame = num;
@@ -5339,19 +5205,15 @@
           resEl.innerHTML = `<div class="wb-ans" style="white-space:pre-line;line-height:1.7;text-align:right;">${String(data.reply).replace(/</g, "&lt;")}</div>`;
           playChime("win");
         } catch (err) {
-          const isBusy =
-            String(err.message || err)
-              .toLowerCase()
-              .includes("high demand") ||
-            String(err.message || err)
-              .toLowerCase()
-              .includes("temporary");
+          const isBusy = String(err.message || err).toLowerCase().includes("high demand") || String(err.message || err).toLowerCase().includes("temporary");
           resEl.innerHTML = `<div class="hint-box" style="text-align:center;">
             <div style="font-weight:800;color:#9a3412;margin-bottom:6px;">${isBusy ? "⏳ الخدمة مشغولة حالياً بسبب كثرة الطلبات، يرجى المحاولة بعد قليل." : "❌ تعذّر الاتصال بالمصحّح الذكي حالياً."}</div>
             <button class="btn btn-sm" onclick="askGeminiCorrection()">🔄 إعادة المحاولة</button>
           </div>`;
         }
       }
+
+
 
       // === إنفوجرافيك القواعد الشامل (خامس، سادس، سابع – ف1 وف2) ===
       const GRAMMAR_INFOGRAPHICS = {
@@ -5366,16 +5228,10 @@
               desc: "يُستخدم للحديث عن العادات اليومية والحقائق العامة.",
               kw: ["always", "usually", "sometimes", "every day", "never"],
               examples: [
-                {
-                  en: "She reads books every day.",
-                  ar: "هي تقرأ الكتب كل يوم.",
-                },
-                {
-                  en: "We play football on Fridays.",
-                  ar: "نحن نلعب كرة القدم يوم الجمعة.",
-                },
+                { en: "She reads books every day.", ar: "هي تقرأ الكتب كل يوم." },
+                { en: "We play football on Fridays.", ar: "نحن نلعب كرة القدم يوم الجمعة." }
               ],
-              tip: "لا تنسَ إضافة (s/es) للفعل مع المفرد الغائب (He, She, It) وحذفها بعد (does / doesn't).",
+              tip: "لا تنسَ إضافة (s/es) للفعل مع المفرد الغائب (He, She, It) وحذفها بعد (does / doesn't)."
             },
             {
               tag: "الأزمنة",
@@ -5384,16 +5240,10 @@
               desc: "يُستخدم لوصف حدث يحدث الآن في لحظة الكلام.",
               kw: ["now", "at the moment", "Look!", "Listen!"],
               examples: [
-                {
-                  en: "I am studying English now.",
-                  ar: "أنا أدرس الإنجليزية الآن.",
-                },
-                {
-                  en: "They are running in the park.",
-                  ar: "هم يركضون في الحديقة.",
-                },
+                { en: "I am studying English now.", ar: "أنا أدرس الإنجليزية الآن." },
+                { en: "They are running in the park.", ar: "هم يركضون في الحديقة." }
               ],
-              tip: "مع (I) نستخدم am، ومع المفرد is، ومع الجمع are.",
+              tip: "مع (I) نستخدم am، ومع المفرد is، ومع الجمع are."
             },
             {
               tag: "الصفات",
@@ -5403,12 +5253,9 @@
               kw: ["than", "the", "more / most"],
               examples: [
                 { en: "Ali is taller than Omar.", ar: "علي أطول من عمر." },
-                {
-                  en: "Amman is the biggest city in Jordan.",
-                  ar: "عمّان أكبر مدينة في الأردن.",
-                },
+                { en: "Amman is the biggest city in Jordan.", ar: "عمّان أكبر مدينة في الأردن." }
               ],
-              tip: "مع الصفات الطويلة (3 مقاطع أو أكثر) نستخدم more / the most.",
+              tip: "مع الصفات الطويلة (3 مقاطع أو أكثر) نستخدم more / the most."
             },
             {
               tag: "القدرة",
@@ -5418,14 +5265,11 @@
               kw: ["can", "can't", "must", "mustn't"],
               examples: [
                 { en: "I can swim very well.", ar: "أستطيع السباحة جيداً." },
-                {
-                  en: "You must listen to your teacher.",
-                  ar: "يجب أن تستمع لمعلمك.",
-                },
+                { en: "You must listen to your teacher.", ar: "يجب أن تستمع لمعلمك." }
               ],
-              tip: "يأتي بعد can و must الفعل المجرد (بدون أي إضافة) دائماً.",
-            },
-          ],
+              tip: "يأتي بعد can و must الفعل المجرد (بدون أي إضافة) دائماً."
+            }
+          ]
         },
         g5_s2: {
           label: "📙 خامس – ف2",
@@ -5439,12 +5283,9 @@
               kw: ["yesterday", "last week", "ago", "in 2020"],
               examples: [
                 { en: "We visited Petra yesterday.", ar: "زرنا البتراء أمس." },
-                {
-                  en: "He didn't go to school.",
-                  ar: "هو لم يذهب إلى المدرسة.",
-                },
+                { en: "He didn't go to school.", ar: "هو لم يذهب إلى المدرسة." }
               ],
-              tip: "بعد did / didn't يعود الفعل إلى أصله (المجرد V1).",
+              tip: "بعد did / didn't يعود الفعل إلى أصله (المجرد V1)."
             },
             {
               tag: "الوجود",
@@ -5453,16 +5294,10 @@
               desc: "للحديث عن وجود شيء في الماضي (كان يوجد).",
               kw: ["there was", "there were", "wasn't", "weren't"],
               examples: [
-                {
-                  en: "There was a cat in the garden.",
-                  ar: "كانت هناك قطة في الحديقة.",
-                },
-                {
-                  en: "There were many people at the festival.",
-                  ar: "كان هناك الكثير من الناس في المهرجان.",
-                },
+                { en: "There was a cat in the garden.", ar: "كانت هناك قطة في الحديقة." },
+                { en: "There were many people at the festival.", ar: "كان هناك الكثير من الناس في المهرجان." }
               ],
-              tip: "للسؤال نعكس الترتيب: Was there...? / Were there...?",
+              tip: "للسؤال نعكس الترتيب: Was there...? / Were there...?"
             },
             {
               tag: "المستقبل",
@@ -5471,13 +5306,10 @@
               desc: "للخطط والقرارات المستقبلية القريبة.",
               kw: ["tomorrow", "next week", "tonight", "soon"],
               examples: [
-                {
-                  en: "I am going to visit my grandma tomorrow.",
-                  ar: "سأزور جدتي غداً.",
-                },
-                { en: "She is going to bake a cake.", ar: "هي ستخبز كعكة." },
+                { en: "I am going to visit my grandma tomorrow.", ar: "سأزور جدتي غداً." },
+                { en: "She is going to bake a cake.", ar: "هي ستخبز كعكة." }
               ],
-              tip: "تأكد من وضع am/is/are قبل going to.",
+              tip: "تأكد من وضع am/is/are قبل going to."
             },
             {
               tag: "الأسماء",
@@ -5486,15 +5318,12 @@
               desc: "تحديد الكمية مع الأسماء المعدودة وغير المعدودة.",
               kw: ["some", "any", "how many", "how much"],
               examples: [
-                {
-                  en: "There is some milk in the fridge.",
-                  ar: "يوجد بعض الحليب في الثلاجة.",
-                },
-                { en: "Are there any apples?", ar: "هل يوجد أي تفاح؟" },
+                { en: "There is some milk in the fridge.", ar: "يوجد بعض الحليب في الثلاجة." },
+                { en: "Are there any apples?", ar: "هل يوجد أي تفاح؟" }
               ],
-              tip: "How many للسؤال عن العدد (المعدود)، و How much للكمية (غير المعدود).",
-            },
-          ],
+              tip: "How many للسؤال عن العدد (المعدود)، و How much للكمية (غير المعدود)."
+            }
+          ]
         },
         g6_s1: {
           label: "📗 سادس – ف1",
@@ -5507,16 +5336,10 @@
               desc: "لوصف حدث كان مستمراً في وقت محدد بالماضي أو قاطعه حدث آخر.",
               kw: ["while", "when", "at 5 o'clock yesterday"],
               examples: [
-                {
-                  en: "I was reading when my dad arrived.",
-                  ar: "كنت أقرأ عندما وصل أبي.",
-                },
-                {
-                  en: "They were playing while it rained.",
-                  ar: "كانوا يلعبون بينما كانت تمطر.",
-                },
+                { en: "I was reading when my dad arrived.", ar: "كنت أقرأ عندما وصل أبي." },
+                { en: "They were playing while it rained.", ar: "كانوا يلعبون بينما كانت تمطر." }
               ],
-              tip: "غالباً يأتي الماضي المستمر بعد while، والماضي البسيط بعد when.",
+              tip: "غالباً يأتي الماضي المستمر بعد while، والماضي البسيط بعد when."
             },
             {
               tag: "الأزمنة",
@@ -5525,16 +5348,10 @@
               desc: "لحدث بدأ في الماضي وما زال أثره أو نتيجته موجودة في الحاضر.",
               kw: ["already", "just", "yet", "ever", "never"],
               examples: [
-                {
-                  en: "She has just finished her homework.",
-                  ar: "لقد أنهت واجبها للتو.",
-                },
-                {
-                  en: "Have you ever visited Aqaba?",
-                  ar: "هل زرت العقبة من قبل؟",
-                },
+                { en: "She has just finished her homework.", ar: "لقد أنهت واجبها للتو." },
+                { en: "Have you ever visited Aqaba?", ar: "هل زرت العقبة من قبل؟" }
               ],
-              tip: "He / She / It تأخذ has، والبقية تأخذ have.",
+              tip: "He / She / It تأخذ has، والبقية تأخذ have."
             },
             {
               tag: "النصيحة",
@@ -5543,16 +5360,10 @@
               desc: "تُستخدم لإعطاء نصيحة أو اقتراح مفيد.",
               kw: ["should", "shouldn't"],
               examples: [
-                {
-                  en: "You should drink plenty of water.",
-                  ar: "ينبغي أن تشرب الكثير من الماء.",
-                },
-                {
-                  en: "You shouldn't eat too much sugar.",
-                  ar: "لا ينبغي أن تأكل الكثير من السكر.",
-                },
+                { en: "You should drink plenty of water.", ar: "ينبغي أن تشرب الكثير من الماء." },
+                { en: "You shouldn't eat too much sugar.", ar: "لا ينبغي أن تأكل الكثير من السكر." }
               ],
-              tip: "أخفّ من must؛ تعني (من الأفضل أن تفعل).",
+              tip: "أخفّ من must؛ تعني (من الأفضل أن تفعل)."
             },
             {
               tag: "الوصف",
@@ -5562,14 +5373,11 @@
               kw: ["carefully", "loudly", "well", "fast"],
               examples: [
                 { en: "He writes very carefully.", ar: "هو يكتب بحذر شديد." },
-                {
-                  en: "She speaks English well.",
-                  ar: "هي تتحدث الإنجليزية جيداً.",
-                },
+                { en: "She speaks English well.", ar: "هي تتحدث الإنجليزية جيداً." }
               ],
-              tip: "الصفات الشاذة: good → well، و fast تبقى fast، و hard تبقى hard.",
-            },
-          ],
+              tip: "الصفات الشاذة: good → well، و fast تبقى fast، و hard تبقى hard."
+            }
+          ]
         },
         g6_s2: {
           label: "📕 سادس – ف2",
@@ -5582,16 +5390,10 @@
               desc: "نركز فيه على المفعول به (الحدث) وليس من قام به.",
               kw: ["is made of", "are grown", "by"],
               examples: [
-                {
-                  en: "Olives are grown in Jordan.",
-                  ar: "يُزرع الزيتون في الأردن.",
-                },
-                {
-                  en: "This table is made of wood.",
-                  ar: "هذه الطاولة مصنوعة من الخشب.",
-                },
+                { en: "Olives are grown in Jordan.", ar: "يُزرع الزيتون في الأردن." },
+                { en: "This table is made of wood.", ar: "هذه الطاولة مصنوعة من الخشب." }
               ],
-              tip: "تذكر استخدام التصريف الثالث (V3) بعد am/is/are.",
+              tip: "تذكر استخدام التصريف الثالث (V3) بعد am/is/are."
             },
             {
               tag: "الشرط",
@@ -5600,16 +5402,10 @@
               desc: "للتحدث عن نتائج محتملة وحقيقية في المستقبل.",
               kw: ["if", "will", "won't"],
               examples: [
-                {
-                  en: "If you study hard, you will pass.",
-                  ar: "إذا درست بجد، ستنجح.",
-                },
-                {
-                  en: "If it rains, we won't go out.",
-                  ar: "إذا أمطرت، لن نخرج.",
-                },
+                { en: "If you study hard, you will pass.", ar: "إذا درست بجد، ستنجح." },
+                { en: "If it rains, we won't go out.", ar: "إذا أمطرت، لن نخرج." }
               ],
-              tip: "ضع فاصلة (,) إذا بدأت الجملة بـ If.",
+              tip: "ضع فاصلة (,) إذا بدأت الجملة بـ If."
             },
             {
               tag: "الوصل",
@@ -5618,16 +5414,10 @@
               desc: "لربط جملتين وتوضيح المقصود من الاسم السابق.",
               kw: ["who", "which", "where"],
               examples: [
-                {
-                  en: "The teacher who helps us is kind.",
-                  ar: "المعلمة التي تساعدنا لطيفة.",
-                },
-                {
-                  en: "This is the school where I study.",
-                  ar: "هذه هي المدرسة التي أدرس فيها.",
-                },
+                { en: "The teacher who helps us is kind.", ar: "المعلمة التي تساعدنا لطيفة." },
+                { en: "This is the school where I study.", ar: "هذه هي المدرسة التي أدرس فيها." }
               ],
-              tip: "انظر دائماً للكلمة التي قبل الفراغ مباشرةً لتحديد الضمير الصحيح.",
+              tip: "انظر دائماً للكلمة التي قبل الفراغ مباشرةً لتحديد الضمير الصحيح."
             },
             {
               tag: "الماضي التام / المقارنة",
@@ -5636,15 +5426,12 @@
               desc: "للتعبير عن عادة كانت تحدث في الماضي وتوقفت الآن.",
               kw: ["used to", "didn't use to"],
               examples: [
-                {
-                  en: "I used to play with toys.",
-                  ar: "كنتُ معتاداً أن ألعب بالألعاب.",
-                },
-                { en: "Did you use to live here?", ar: "هل كنت تسكن هنا؟" },
+                { en: "I used to play with toys.", ar: "كنتُ معتاداً أن ألعب بالألعاب." },
+                { en: "Did you use to live here?", ar: "هل كنت تسكن هنا؟" }
               ],
-              tip: "في النفي والسؤال نستخدم use to (بدون d).",
-            },
-          ],
+              tip: "في النفي والسؤال نستخدم use to (بدون d)."
+            }
+          ]
         },
         g7_s1: {
           label: "💜 سابع – ف1",
@@ -5657,12 +5444,9 @@
               desc: "نميّز بين الروتين الدائم والحدث المؤقت الجاري الآن.",
               kw: ["always / usually", "now / currently / today"],
               examples: [
-                {
-                  en: "She usually wears jeans, but today she is wearing a dress.",
-                  ar: "عادةً ترتدي الجينز، لكن اليوم ترتدي فستاناً.",
-                },
+                { en: "She usually wears jeans, but today she is wearing a dress.", ar: "عادةً ترتدي الجينز، لكن اليوم ترتدي فستاناً." }
               ],
-              tip: "أفعال الحواس والمشاعر (like, love, know, want) لا تأتي في المستمر غالباً.",
+              tip: "أفعال الحواس والمشاعر (like, love, know, want) لا تأتي في المستمر غالباً."
             },
             {
               tag: "الماضي",
@@ -5671,16 +5455,10 @@
               desc: "الحدث الأطول (ماضي مستمر) يقطعه الحدث الأقصر (ماضي بسيط).",
               kw: ["while", "as", "when"],
               examples: [
-                {
-                  en: "While I was walking, I found a key.",
-                  ar: "بينما كنت أمشي، وجدت مفتاحاً.",
-                },
-                {
-                  en: "We were eating when the phone rang.",
-                  ar: "كنا نأكل عندما رنّ الهاتف.",
-                },
+                { en: "While I was walking, I found a key.", ar: "بينما كنت أمشي، وجدت مفتاحاً." },
+                { en: "We were eating when the phone rang.", ar: "كنا نأكل عندما رنّ الهاتف." }
               ],
-              tip: "اسأل نفسك: أي حدث استغرق وقتاً أطول؟ اجعله مستمراً (ing).",
+              tip: "اسأل نفسك: أي حدث استغرق وقتاً أطول؟ اجعله مستمراً (ing)."
             },
             {
               tag: "المستقبل",
@@ -5689,16 +5467,10 @@
               desc: "will للوعود والتنبؤات والقرارات اللحظية.",
               kw: ["probably", "I think", "promise", "tomorrow"],
               examples: [
-                {
-                  en: "I think it will be sunny tomorrow.",
-                  ar: "أعتقد أن الجو سيكون مشمساً غداً.",
-                },
-                {
-                  en: "I'll help you with your bag.",
-                  ar: "سأساعدك في حمل حقيبتك.",
-                },
+                { en: "I think it will be sunny tomorrow.", ar: "أعتقد أن الجو سيكون مشمساً غداً." },
+                { en: "I'll help you with your bag.", ar: "سأساعدك في حمل حقيبتك." }
               ],
-              tip: "تذكر أن نفي will هو won't وليس willn't.",
+              tip: "تذكر أن نفي will هو won't وليس willn't."
             },
             {
               tag: "المقارنة",
@@ -5707,15 +5479,12 @@
               desc: "للمقارنة بين شيئين متساويين أو غير متساويين في صفة معينة.",
               kw: ["as ... as", "not as ... as"],
               examples: [
-                {
-                  en: "Gold is not as cheap as silver.",
-                  ar: "الذهب ليس رخيصاً مثل الفضة.",
-                },
-                { en: "Sara is as tall as Lina.", ar: "سارة بطول لينا." },
+                { en: "Gold is not as cheap as silver.", ar: "الذهب ليس رخيصاً مثل الفضة." },
+                { en: "Sara is as tall as Lina.", ar: "سارة بطول لينا." }
               ],
-              tip: "الصفة بين (as ... as) تبقى مجردة بدون er أو more.",
-            },
-          ],
+              tip: "الصفة بين (as ... as) تبقى مجردة بدون er أو more."
+            }
+          ]
         },
         g7_s2: {
           label: "💙 سابع – ف2",
@@ -5728,16 +5497,10 @@
               desc: "نستخدمه في الكتابة الرسمية والأخبار والعلوم.",
               kw: ["is built", "was invented", "were discovered"],
               examples: [
-                {
-                  en: "The telephone was invented in 1876.",
-                  ar: "تم اختراع الهاتف عام 1876.",
-                },
-                {
-                  en: "English is spoken worldwide.",
-                  ar: "تُتحدث الإنجليزية حول العالم.",
-                },
+                { en: "The telephone was invented in 1876.", ar: "تم اختراع الهاتف عام 1876." },
+                { en: "English is spoken worldwide.", ar: "تُتحدث الإنجليزية حول العالم." }
               ],
-              tip: "حدد زمن الجملة أولاً (مضارع أم ماضٍ) ثم اختر الفعل المساعد المناسب.",
+              tip: "حدد زمن الجملة أولاً (مضارع أم ماضٍ) ثم اختر الفعل المساعد المناسب."
             },
             {
               tag: "الشرط",
@@ -5746,16 +5509,10 @@
               desc: "الصفرية للحقائق العلمية الثابتة، والأولى للمستقبل المحتمل.",
               kw: ["If", "always", "will"],
               examples: [
-                {
-                  en: "If you heat ice, it melts.",
-                  ar: "إذا سخّنت الثلج، يذوب. (حقيقة)",
-                },
-                {
-                  en: "If we leave early, we will catch the bus.",
-                  ar: "إذا غادرنا مبكراً، سنلحق بالحافلة.",
-                },
+                { en: "If you heat ice, it melts.", ar: "إذا سخّنت الثلج، يذوب. (حقيقة)" },
+                { en: "If we leave early, we will catch the bus.", ar: "إذا غادرنا مبكراً، سنلحق بالحافلة." }
               ],
-              tip: "الحقيقة العلمية الثابتة نستخدم معها مضارع بسيط في الطرفين.",
+              tip: "الحقيقة العلمية الثابتة نستخدم معها مضارع بسيط في الطرفين."
             },
             {
               tag: "الكلام المنقول",
@@ -5764,16 +5521,10 @@
               desc: "لنقل كلام شخص آخر مع إرجاع الزمن خطوة للماضي.",
               kw: ["said", "told me", "that"],
               examples: [
-                {
-                  en: '"I am happy." → He said he was happy.',
-                  ar: "قال إنه كان سعيداً.",
-                },
-                {
-                  en: '"I will call you." → She said she would call me.',
-                  ar: "قالت إنها ستتصل بي.",
-                },
+                { en: "\"I am happy.\" → He said he was happy.", ar: "قال إنه كان سعيداً." },
+                { en: "\"I will call you.\" → She said she would call me.", ar: "قالت إنها ستتصل بي." }
               ],
-              tip: "تحويلات سريعة: am/is → was، are → were، will → would، can → could.",
+              tip: "تحويلات سريعة: am/is → was، are → were، will → would، can → could."
             },
             {
               tag: "الضمائر والأدوات",
@@ -5782,38 +5533,26 @@
               desc: "تُستخدم عندما يكون الفاعل والمفعول به هو نفسه.",
               kw: ["myself", "yourself", "himself", "ourselves"],
               examples: [
-                {
-                  en: "She made this cake herself.",
-                  ar: "هي صنعت هذه الكعكة بنفسها.",
-                },
-                {
-                  en: "We enjoyed ourselves at the trip.",
-                  ar: "استمتعنا بوقتنا في الرحلة.",
-                },
+                { en: "She made this cake herself.", ar: "هي صنعت هذه الكعكة بنفسها." },
+                { en: "We enjoyed ourselves at the trip.", ar: "استمتعنا بوقتنا في الرحلة." }
               ],
-              tip: "للمفرد نستخدم self- وللجمع selves-.",
-            },
-          ],
-        },
+              tip: "للمفرد نستخدم self- وللجمع selves-."
+            }
+          ]
+        }
       };
 
       let activeGramInfoKey = "g5_s1";
 
       function openGrammarInfographicModal(defaultKey) {
-        activeGramInfoKey =
-          defaultKey || state.bookKey || state.selectedBook || "g5_s1";
-        if (!GRAMMAR_INFOGRAPHICS[activeGramInfoKey])
-          activeGramInfoKey = "g5_s1";
+        activeGramInfoKey = defaultKey || state.bookKey || state.selectedBook || "g5_s1";
+        if (!GRAMMAR_INFOGRAPHICS[activeGramInfoKey]) activeGramInfoKey = "g5_s1";
         renderGrammarInfographic();
-        document
-          .getElementById("grammarInfographicModal")
-          .classList.remove("hidden");
+        document.getElementById("grammarInfographicModal").classList.remove("hidden");
       }
 
       function closeGrammarInfographicModal() {
-        document
-          .getElementById("grammarInfographicModal")
-          .classList.add("hidden");
+        document.getElementById("grammarInfographicModal").classList.add("hidden");
       }
 
       function selectGrammarInfoTab(key) {
@@ -5858,12 +5597,12 @@
                     <button class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(ex.en)}')">🐢</button>
                   </div>
                 </div>
-              `,
+              `
                 )
                 .join("")}
               <div class="gram-info-tip">💡 ${r.tip}</div>
             </div>
-          `,
+          `
           )
           .join("");
       }
@@ -5887,9 +5626,7 @@
           const el = document.getElementById(id);
           if (el && !el.classList.contains("hidden")) {
             el.classList.add("hidden");
-            try {
-              window.history.pushState({ overlayClosed: true }, "", "");
-            } catch (e) {}
+            try { window.history.pushState({ overlayClosed: true }, "", ""); } catch (e) {}
             return;
           }
         }
@@ -5897,9 +5634,7 @@
         const tt = document.getElementById("tooltipBar");
         if (tt && !tt.classList.contains("hidden")) {
           closeTooltip();
-          try {
-            window.history.pushState({ ttClosed: true }, "", "");
-          } catch (e) {}
+          try { window.history.pushState({ ttClosed: true }, "", ""); } catch (e) {}
           return;
         }
         // 3. الرجوع خطوة للوراء داخل التطبيق بدل الخروج منه
@@ -5907,11 +5642,7 @@
           const prev = viewHistory.pop();
           showOnlyView(prev, false);
           if (prev === "homeView") updateScoreUI();
-        } else if (
-          state.activeView &&
-          state.activeView !== "homeView" &&
-          state.activeView !== "loginView"
-        ) {
+        } else if (state.activeView && state.activeView !== "homeView" && state.activeView !== "loginView") {
           goHome();
         }
       });
@@ -5961,16 +5692,43 @@
           const db = await loadOcrDatabase();
           const key = String(imgSrc).replace(/^\/+/, "");
           const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
-          const text = (smart && smart.ocr_text) || db[key];
+
+          // دالة ذكية للبحث في ocr_data.js بالمفتاح الكامل أو بصيغة G5_S1_AB_P4 مع إزاحة الصفحات
+          function findOcrEntry(ocrDb, rawKey, imgSrcPath) {
+            if (!ocrDb) return null;
+            // 1) بحث مباشر بالمفتاح الكامل
+            if (ocrDb[rawKey]) {
+              return typeof ocrDb[rawKey] === "string" ? ocrDb[rawKey] : ocrDb[rawKey].text;
+            }
+
+            // 2) استخراج رقم الصفحة من اسم الصورة (مثال: p4.jpg -> 4)
+            const numMatch = String(imgSrcPath || rawKey).match(/p(\d+)\.(jpg|jpeg|png)/i);
+            if (!numMatch) return null;
+            const imgNum = parseInt(numMatch[1], 10);
+
+            // 3) بناء المفتاح حسب الصف والفصل ونوع الكتاب (AB أو SB)
+            const bk = (state.bookKey || "g5_s1").toUpperCase();
+            const isAB = /wb_|activity|ab/i.test(String(imgSrcPath || ""));
+            const prefix = isAB ? `${bk}_AB_P` : `${bk}_SB_P`;
+
+            // 4) تجربة الرقم كما هو، ثم +2، ثم -2، ثم +1، ثم -1
+            const candidates = [imgNum, imgNum + 2, imgNum - 2, imgNum + 1, imgNum - 1];
+            for (const n of candidates) {
+              if (n <= 0) continue;
+              const tryKey = `${prefix}${n}`;
+              if (ocrDb[tryKey]) {
+                return typeof ocrDb[tryKey] === "string" ? ocrDb[tryKey] : ocrDb[tryKey].text;
+              }
+            }
+            return null;
+          }
+
+          const text = (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
 
           if (!text || text.trim().length < 5) {
-            statusEl.innerText =
-              "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
+            statusEl.innerText = "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
             try {
-              const unitTitle =
-                (state.unit && state.unit.title) ||
-                document.getElementById("unitTitle").innerText ||
-                "";
+              const unitTitle = (state.unit && state.unit.title) || document.getElementById("unitTitle").innerText || "";
               const r = await fetch(AI_WORKER_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -5981,8 +5739,7 @@
               });
               const data = await r.json();
               if (r.ok && data && data.reply) {
-                statusEl.innerText =
-                  "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
+                statusEl.innerText = "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
                 resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
                 return;
               }
@@ -6456,32 +6213,16 @@
     </div>
 
     <!-- نافذة توليد أكواد الاشتراك المربوطة بمعرّف الجهاز (للمعلمة) -->
-    <div
-      id="codeGenModal"
-      class="modal-bg hidden no-print"
-      onclick="if (event.target === this) closeCodeGenModal();"
-    >
-      <div class="modal-card" style="max-width: 440px">
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-          "
-        >
-          <h3 style="margin: 0; color: var(--primary-dark)">
-            🔑 مولّد أكواد الاشتراك
-          </h3>
-          <button class="btn btn-sm btn-soft" onclick="closeCodeGenModal()">
-            ✕
-          </button>
+    <div id="codeGenModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeCodeGenModal();">
+      <div class="modal-card" style="max-width: 440px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;color:var(--primary-dark);">🔑 مولّد أكواد الاشتراك</h3>
+          <button class="btn btn-sm btn-soft" onclick="closeCodeGenModal()">✕</button>
         </div>
-        <p style="font-size: 12px; color: var(--muted); margin: 0 0 10px">
-          أدخلي معرّف الجهاز الذي وصلك عبر الواتساب لتوليد كود لا يعمل إلا على
-          جهاز الطالب نفسه.
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+          أدخلي معرّف الجهاز الذي وصلك عبر الواتساب لتوليد كود لا يعمل إلا على جهاز الطالب نفسه.
         </p>
-        <select id="genScope" class="input-box" style="font-weight: 800">
+        <select id="genScope" class="input-box" style="font-weight:800;">
           <option value="ALL">تفعيل جميع الصفوف والفصول (ALL)</option>
           <option value="g5_s1">الصف الخامس – فصل 1</option>
           <option value="g5_s2">الصف الخامس – فصل 2</option>
@@ -6490,34 +6231,20 @@
           <option value="g7_s1">الصف السابع – فصل 1</option>
           <option value="g7_s2">الصف السابع – فصل 2</option>
         </select>
-        <input
-          id="genDeviceId"
-          class="input-box ltr"
-          placeholder="معرّف الجهاز (مثال: D4K9AB)"
-          style="text-align: center; font-weight: 800"
-        />
-        <input
-          id="genStudent"
-          class="input-box"
-          placeholder="اسم الطالب (اختياري)"
-        />
-        <button class="btn" style="width: 100%" onclick="generateBoundCode()">
-          ⚡ توليد كود خاص
-        </button>
+        <input id="genDeviceId" class="input-box ltr" placeholder="معرّف الجهاز (مثال: D4K9AB)" style="text-align:center;font-weight:800;" />
+        <input id="genStudent" class="input-box" placeholder="اسم الطالب (اختياري)" />
+        <button class="btn" style="width:100%;" onclick="generateBoundCode()">⚡ توليد كود خاص</button>
         <div id="genResultBox"></div>
       </div>
     </div>
-
+  
     <!-- نافذة إنفوجرافيك القواعد الشامل لجميع الصفوف -->
     <div
       id="grammarInfographicModal"
       class="modal-bg hidden no-print"
       onclick="if (event.target === this) closeGrammarInfographicModal();"
     >
-      <div
-        class="modal-card"
-        style="max-width: 780px; width: 96%; text-align: right"
-      >
+      <div class="modal-card" style="max-width: 780px; width: 96%; text-align: right;">
         <div
           style="
             display: flex;
@@ -6531,21 +6258,18 @@
           "
         >
           <div>
-            <h3 style="margin: 0; color: var(--primary-dark); font-size: 18px">
+            <h3 style="margin: 0; color: var(--primary-dark); font-size: 18px;">
               📊 إنفوجرافيك قواعد اللغة الإنجليزية
             </h3>
-            <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
               شرح مبسّط واحترافي للصفوف: الخامس • السادس • السابع (ف1 و ف2)
             </div>
           </div>
-          <div style="display: flex; gap: 6px">
+          <div style="display: flex; gap: 6px;">
             <button class="btn btn-sm btn-soft" onclick="printWorksheet()">
               🖨️ طباعة
             </button>
-            <button
-              class="btn btn-sm btn-soft"
-              onclick="closeGrammarInfographicModal()"
-            >
+            <button class="btn btn-sm btn-soft" onclick="closeGrammarInfographicModal()">
               إغلاق ✕
             </button>
           </div>
@@ -6555,5 +6279,6 @@
         <div id="gramInfoContent" class="gram-info-grid"></div>
       </div>
     </div>
+
   </body>
 </html>
