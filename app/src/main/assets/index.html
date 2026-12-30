@@ -983,7 +983,6 @@
           .replace(/'/g, "&#39;");
       }
 
-
       const BOOKS_META = [
         {
           key: "g5_s1",
@@ -1291,7 +1290,8 @@
       }
       let _pendingUnlockBook = null;
       function openUnlockModal(bookKey = null) {
-        _pendingUnlockBook = bookKey || state.bookKey || state.selectedBook || "g5_s1";
+        _pendingUnlockBook =
+          bookKey || state.bookKey || state.selectedBook || "g5_s1";
         document.getElementById("codeInput").value = "";
         document.getElementById("unlockMsg").innerText = "";
         document.getElementById("unlockModal").classList.remove("hidden");
@@ -1327,7 +1327,8 @@
       }
 
       function openWhatsAppPayment() {
-        const bookKey = _pendingUnlockBook || state.bookKey || state.selectedBook || "g5_s1";
+        const bookKey =
+          _pendingUnlockBook || state.bookKey || state.selectedBook || "g5_s1";
         const meta = BOOKS_META.find((b) => b.key === bookKey);
         const bookTitle = meta ? meta.title : bookKey;
         const devId = getDeviceId();
@@ -2853,7 +2854,6 @@
       }
       window.ACTIVITY_BOOKS = window.ACTIVITY_BOOKS || {};
 
-      
       const _loadedScripts = new Set();
       function loadScriptOnce(src) {
         if (_loadedScripts.has(src)) return Promise.resolve();
@@ -2861,8 +2861,14 @@
           const s = document.createElement("script");
           s.src = src;
           s.async = true;
-          s.onload = () => { _loadedScripts.add(src); resolve(); };
-          s.onerror = () => { console.warn("ملف غير متوفر:", src); resolve(); };
+          s.onload = () => {
+            _loadedScripts.add(src);
+            resolve();
+          };
+          s.onerror = () => {
+            console.warn("ملف غير متوفر:", src);
+            resolve();
+          };
           document.body.appendChild(s);
         });
       }
