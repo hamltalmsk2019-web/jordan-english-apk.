@@ -113,7 +113,8 @@ Object.assign(window.WB_SOLUTIONS, {
   },
   G5_S1_AB_SEC_3: {
     title: "G5_S1 – حلول قسم 3 (could / couldn't)",
-    idea_ar: "الحديث عن القدرة وعدم القدرة في الماضي باستخدام could / couldn't.",
+    idea_ar:
+      "الحديث عن القدرة وعدم القدرة في الماضي باستخدام could / couldn't.",
     vocab: [
       { word: "win races", meaning_ar: "يفوز بالسباقات" },
       { word: "tie a shoelace", meaning_ar: "يربط رباط الحذاء" },
@@ -172,7 +173,8 @@ Object.assign(window.WB_SOLUTIONS, {
   },
   G5_S1_AB_SEC_5: {
     title: "G5_S1 – حلول قسم 5 (Animals & Adverbs)",
-    idea_ar: "المقارنة والتفضيل بين الحيوانات باستخدام الظروف (more slowly, the quickest).",
+    idea_ar:
+      "المقارنة والتفضيل بين الحيوانات باستخدام الظروف (more slowly, the quickest).",
     vocab: [
       { word: "turtle", meaning_ar: "سلحفاة بحرية" },
       { word: "dolphin", meaning_ar: "دلفين" },
