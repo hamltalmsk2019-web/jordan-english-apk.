@@ -156,7 +156,11 @@
             const cleaned = raw.replace(/Answer\s*key\s*:?/gi, "").trim();
             cleaned.split(/[,;]/).forEach((part) => {
               const token = part.replace(/^\d+[\.\)\-\s]*/, "").trim();
-              if (token.length >= 2 && token.length <= 40 && !/^[\d\s\-•]+$/.test(token)) {
+              if (
+                token.length >= 2 &&
+                token.length <= 40 &&
+                !/^[\d\s\-•]+$/.test(token)
+              ) {
                 pool.push(token);
               }
             });
@@ -262,7 +266,7 @@
               <button class="wb-quiz-option" type="button" data-value="${escapeHtml(opt)}"
                 onclick="window.WBApp.selectOption(this)">
                 ${escapeHtml(opt)}
-              </button>`
+              </button>`,
               )
               .join("")}
           </div>
@@ -299,14 +303,18 @@
     const isHidden = el.style.display === "none";
     el.style.display = isHidden ? "block" : "none";
     if (btn) {
-      btn.textContent = isHidden ? "إخفاء الحل النموذجي" : "إظهار الحل النموذجي";
+      btn.textContent = isHidden
+        ? "إخفاء الحل النموذجي"
+        : "إظهار الحل النموذجي";
     }
   }
 
   function selectOption(btn) {
     const parent = btn.closest(".wb-options");
     if (!parent) return;
-    parent.querySelectorAll(".wb-quiz-option").forEach((b) => b.classList.remove("selected"));
+    parent
+      .querySelectorAll(".wb-quiz-option")
+      .forEach((b) => b.classList.remove("selected"));
     btn.classList.add("selected");
   }
 
