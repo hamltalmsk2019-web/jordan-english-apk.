@@ -4173,7 +4173,9 @@
 
       function getWbPageSolutions(wbKey, pageNum, unitId, unitIdx) {
         const all = window.WB_SOLUTIONS || {};
-        const bk = String(wbKey || "").replace(/^wb_/i, "").toUpperCase(); // e.g. G5_S1
+        const bk = String(wbKey || "")
+          .replace(/^wb_/i, "")
+          .toUpperCase(); // e.g. G5_S1
         const secNum = (typeof unitIdx === "number" ? unitIdx : 0) + 1;
 
         // 1) مطابقة مباشرة مع صيغة ملفات الحلول: G5_S1_AB_SEC_1 ...
@@ -4187,7 +4189,10 @@
 
         const target =
           directSec ||
-          (all[wbKey] && (all[wbKey][pageNum] || all[wbKey][String(pageNum)] || all[wbKey]["p" + pageNum])) ||
+          (all[wbKey] &&
+            (all[wbKey][pageNum] ||
+              all[wbKey][String(pageNum)] ||
+              all[wbKey]["p" + pageNum])) ||
           null;
 
         if (!target) return [];
@@ -4198,7 +4203,10 @@
           target.exercises.forEach((ex, ei) => {
             if (Array.isArray(ex.items) && ex.items.length) {
               const lines = ex.items
-                .map((it) => (it && (it.q ? `${it.q}: ${it.a || ""}` : it.a)) || "")
+                .map(
+                  (it) =>
+                    (it && (it.q ? `${it.q}: ${it.a || ""}` : it.a)) || "",
+                )
                 .map((s) => String(s).trim())
                 .filter(Boolean);
               if (lines.length) {
@@ -4240,7 +4248,12 @@
         const imgSrc = `${wb.folder}/p${imgNum}.jpg`;
         const safeKey = `${u.id}_p${pageNum}`;
 
-        const sols = getWbPageSolutions(wbState.wbKey, pageNum, u.id, wbState.unitIdx);
+        const sols = getWbPageSolutions(
+          wbState.wbKey,
+          pageNum,
+          u.id,
+          wbState.unitIdx,
+        );
         const solsHtml = sols.length
           ? `<div class="card" style="margin-top:12px;background:#f8f5ff;border:1.5px solid #d8b4fe;">
                <div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;">
@@ -6740,7 +6753,6 @@
         <div class="gram-info-tabs no-print" id="gramInfoTabs"></div>
         <div id="gramInfoContent" class="gram-info-grid"></div>
       </div>
-
     </div>
 
     <script src="wb_solutions_g5_s1.js"></script>
