@@ -29,13 +29,18 @@
   }
 
   function naturalCompare(a, b) {
-    return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+    return String(a).localeCompare(String(b), undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
   }
 
   function getBookSections(bookPrefix) {
     const db = window.WB_SOLUTIONS || {};
     return Object.keys(db)
-      .filter((key) => key.toUpperCase().startsWith(String(bookPrefix).toUpperCase()))
+      .filter((key) =>
+        key.toUpperCase().startsWith(String(bookPrefix).toUpperCase()),
+      )
       .sort(naturalCompare)
       .map((key) => ({ key, ...db[key] }));
   }
@@ -67,36 +72,43 @@
             {
               items: (s.answers || []).map((a) => ({
                 a: `${a.item ? a.item + ". " : ""}${a.answer || ""}`,
-                exp: a.explanation_ar || ""
-              }))
-            }
-          ]
-        }))
+                exp: a.explanation_ar || "",
+              })),
+            },
+          ],
+        })),
       };
     }
 
     return { source: "all", sections };
   }
 
-  function renderActivityBookSolutions(bookPrefix, containerId, printedPage = null, smartKey = null) {
+  function renderActivityBookSolutions(
+    bookPrefix,
+    containerId,
+    printedPage = null,
+    smartKey = null,
+  ) {
     injectStyles();
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const { source, sections } = printedPage || smartKey
-      ? getPageSolutions(bookPrefix, printedPage, smartKey)
-      : { source: "all", sections: getBookSections(bookPrefix) };
+    const { source, sections } =
+      printedPage || smartKey
+        ? getPageSolutions(bookPrefix, printedPage, smartKey)
+        : { source: "all", sections: getBookSections(bookPrefix) };
 
     if (!sections.length) {
       container.innerHTML = `<div class="wb-panel">لا تتوفر حلول محفوظة حالياً للكتاب (${escapeHtml(bookPrefix)}).</div>`;
       return;
     }
 
-    const label = source === "guide"
-      ? "مطابق لدليل المعلم"
-      : source === "gemini"
-        ? "مستخرج تلقائياً بالذكاء الاصطناعي"
-        : `جميع أقسام الكتاب (${sections.length})`;
+    const label =
+      source === "guide"
+        ? "مطابق لدليل المعلم"
+        : source === "gemini"
+          ? "مستخرج تلقائياً بالذكاء الاصطناعي"
+          : `جميع أقسام الكتاب (${sections.length})`;
 
     let html = `
       <div class="wb-panel">
@@ -120,12 +132,16 @@
           </button>
           <div id="${ansId}" style="display:none;margin-top:8px;">
             <ul class="wb-answer-list">
-              ${items.map((it) => `
+              ${items
+                .map(
+                  (it) => `
                 <li>
                   <div>${escapeHtml(it.a)}</div>
                   ${it.exp ? `<div class="wb-exp">${escapeHtml(it.exp)}</div>` : ""}
                 </li>
-              `).join("")}
+              `,
+                )
+                .join("")}
             </ul>
           </div>
         </div>
@@ -136,19 +152,25 @@
     container.innerHTML = html;
   }
 
-  function replaceWithCurriculumQuestions(bookPrefix, containerId, count = 5, smartKey = null) {
+  function replaceWithCurriculumQuestions(
+    bookPrefix,
+    containerId,
+    count = 5,
+    smartKey = null,
+  ) {
     injectStyles();
     const container = document.getElementById(containerId);
     if (!container) return;
 
     const smart = smartKey ? (window.SMART_DATA || {})[smartKey] : null;
-    const questions = (smart && Array.isArray(smart.questions) && smart.questions.length)
-      ? smart.questions.slice(0, count).map((q) => ({
-          question: q.question_ar || q.question || "",
-          options: q.options || [],
-          answer: (q.options || [])[q.answer_index] || ""
-        }))
-      : [];
+    const questions =
+      smart && Array.isArray(smart.questions) && smart.questions.length
+        ? smart.questions.slice(0, count).map((q) => ({
+            question: q.question_ar || q.question || "",
+            options: q.options || [],
+            answer: (q.options || [])[q.answer_index] || "",
+          }))
+        : [];
 
     if (!questions.length) {
       container.innerHTML = `<div class="wb-panel">لا توجد أسئلة مرتبطة بهذه الصفحة حالياً. تأكد من تشغيل تحديث <code>SMART_DATA</code> لهذه الصفحة.</div>`;
@@ -171,12 +193,16 @@
         <div class="wb-card" data-correct="${escapeHtml(q.answer)}">
           <div class="wb-card-title">سؤال ${qIdx + 1}: ${escapeHtml(q.question)}</div>
           <div class="wb-options">
-            ${q.options.map((opt) => `
+            ${q.options
+              .map(
+                (opt) => `
               <button class="wb-quiz-option" type="button" data-value="${escapeHtml(opt)}"
                 onclick="window.WBApp.selectOption(this)">
                 ${escapeHtml(opt)}
               </button>
-            `).join("")}
+            `,
+              )
+              .join("")}
           </div>
         </div>
       `;
@@ -191,13 +217,18 @@
     if (!el) return;
     const isHidden = el.style.display === "none";
     el.style.display = isHidden ? "block" : "none";
-    if (btn) btn.textContent = isHidden ? "إخفاء الحل النموذجي" : "إظهار الحل النموذجي";
+    if (btn)
+      btn.textContent = isHidden
+        ? "إخفاء الحل النموذجي"
+        : "إظهار الحل النموذجي";
   }
 
   function selectOption(btn) {
     const parent = btn.closest(".wb-options");
     if (!parent) return;
-    parent.querySelectorAll(".wb-quiz-option").forEach((b) => b.classList.remove("selected"));
+    parent
+      .querySelectorAll(".wb-quiz-option")
+      .forEach((b) => b.classList.remove("selected"));
     btn.classList.add("selected");
   }
 
@@ -244,6 +275,6 @@
     replaceWithCurriculumQuestions,
     toggleBox,
     selectOption,
-    gradeQuiz
+    gradeQuiz,
   };
 })();
