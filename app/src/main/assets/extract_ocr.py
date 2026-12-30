@@ -21,10 +21,27 @@ client = genai.Client(api_key=API_KEY)
 
 SMART_PROMPT = """
 You are an expert English curriculum assistant for the Jordanian school curriculum.
-Analyze this textbook page image and return ONLY valid JSON with this exact structure:
+Analyze this textbook/activity book page image and return ONLY valid JSON with this exact structure:
 {
-  "ocr_text": "Extract all readable English text strictly in reading order (comic panels, speech bubbles, columns). Put ' || ' between separate speech bubbles or sections. CRITICAL: NEVER put a standalone number like '1' or '2' between ' || '. Attach exercise numbers to the start of their sentence (e.g. '1. Hello'). Omit standalone page numbers.",
+  "printed_page": null,
+  "unit_number": null,
+  "ocr_text": "Extract all readable English text strictly in reading order. Put ' || ' between separate speech bubbles or sections. Attach exercise numbers to the start of their sentence (e.g. '1. Hello'). Omit standalone page numbers.",
   "page_idea_ar": "ملخص من سطر واحد بالعربية لفكرة الصفحة وهدفها التعليمي.",
+  "sections": [
+    {
+      "title": "Section or Exercise number/title (e.g. Exercise 1)",
+      "en": "English text for this section",
+      "ar": "الترجمة العربية الدقيقة لهذا القسم"
+    }
+  ],
+  "solutions": [
+    {
+      "exercise": "Exercise 1",
+      "answers": [
+        {"item": "1", "answer": "Exact answer in English", "explanation_ar": "شرح مختصر للحل بالعربية"}
+      ]
+    }
+  ],
   "vocabulary": [
     {"word": "example", "meaning_ar": "مثال", "example": "Short sentence from the page."}
   ],
@@ -39,17 +56,15 @@ Analyze this textbook page image and return ONLY valid JSON with this exact stru
       "question_ar": "سؤال عن معنى كلمة من الصفحة",
       "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
       "answer_index": 0
-    },
-    {
-      "type": "grammar",
-      "question_ar": "سؤال عن قاعدة الصفحة أو الاستيعاب",
-      "options": ["خيار 1", "خيار 2", "خيار 3"],
-      "answer_index": 0
     }
   ]
 }
-Include 3 to 6 key vocabulary items and 3 to 5 targeted questions (mix of vocab, grammar if present, and reading comprehension).
+Set printed_page and unit_number as integers if visible on the page, otherwise null.
+Include 3 to 6 key vocabulary items and 3 to 5 targeted questions.
 """
+
+def natural_sort_key(path):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", path)]
 
 def extract_qr_links(image_path):
     if not HAS_PYZBAR:
@@ -86,8 +101,7 @@ def analyze_page_with_gemini(image_path, retries=3):
                     response_mime_type="application/json"
                 ),
             )
-            data = json.loads(clean_json_text(response.text or "{}"))
-            return data
+            return json.loads(clean_json_text(response.text or "{}"))
         except Exception as e:
             err = str(e)
             if ("503" in err or "429" in err) and attempt < retries:
@@ -97,26 +111,40 @@ def analyze_page_with_gemini(image_path, retries=3):
             else:
                 raise
 
+def _parse_js_object(content, var_name):
+    marker = f"window.{var_name} ="
+    idx = content.find(marker)
+    if idx == -1:
+        return {}
+    start = content.find("{", idx)
+    if start == -1:
+        return {}
+    decoder = json.JSONDecoder()
+    obj, _ = decoder.raw_decode(content[start:])
+    return obj if isinstance(obj, dict) else {}
+
 def load_existing():
-    ocr_data = {}
-    smart_data = {}
+    ocr_data, smart_data = {}, {}
     if os.path.exists("ocr_data.js"):
         try:
             with open("ocr_data.js", "r", encoding="utf-8") as f:
                 content = f.read()
-            m1 = re.search(r"window\.OCR_DATA\s*=\s*(\{.*?\});", content, re.S)
-            if m1:
-                ocr_data = json.loads(m1.group(1))
-            m2 = re.search(r"window\.SMART_DATA\s*=\s*(\{.*?\});", content, re.S)
-            if m2:
-                smart_data = json.loads(m2.group(1))
-        except Exception:
-            pass
+            ocr_data = _parse_js_object(content, "OCR_DATA")
+            smart_data = _parse_js_object(content, "SMART_DATA")
+        except Exception as e:
+            print(f"Warning: could not parse existing ocr_data.js: {e}")
     return ocr_data, smart_data
+
+def save_outputs(ocr_data, smart_data):
+    with open("ocr_data.js", "w", encoding="utf-8") as f:
+        f.write("window.OCR_DATA = ")
+        json.dump(ocr_data, f, ensure_ascii=False, indent=2)
+        f.write(";\n\nwindow.SMART_DATA = ")
+        json.dump(smart_data, f, ensure_ascii=False, indent=2)
+        f.write(";\n")
 
 def main():
     ocr_data, smart_data = load_existing()
-    # يقرأ الآن مجلدات كتب الطالب (pages_*) ومجلدات كتب التمارين (wb_*) تلقائياً
     folders = sorted(glob.glob("pages_*") + glob.glob("wb_*"))
 
     for folder in folders:
@@ -124,15 +152,15 @@ def main():
             continue
         images = sorted(
             glob.glob(os.path.join(folder, "*.jpg"))
-            + glob.glob(os.path.join(folder, "*.png"))
+            + glob.glob(os.path.join(folder, "*.png")),
+            key=natural_sort_key
         )
+        updated = False
         for img_path in images:
             key = img_path.replace("\\", "/")
-            # استخراج روابط الباركود دائماً (سريع ومجاني محلياً)
             qr_links = extract_qr_links(img_path)
 
-            if key in smart_data and smart_data[key].get("ocr_text"):
-                # تحديث روابط الباركود فقط إذا تغيرت
+            if key in smart_data and smart_data[key].get("ocr_text") and smart_data[key].get("solutions") is not None:
                 smart_data[key]["audio_links"] = qr_links
                 continue
 
@@ -143,16 +171,15 @@ def main():
                 result["audio_links"] = qr_links
                 ocr_data[key] = ocr_text
                 smart_data[key] = result
+                updated = True
                 time.sleep(2)
             except Exception as e:
                 print(f"Error on {key}: {e}")
 
-    with open("ocr_data.js", "w", encoding="utf-8") as f:
-        f.write("window.OCR_DATA = ")
-        json.dump(ocr_data, f, ensure_ascii=False, indent=2)
-        f.write(";\n\nwindow.SMART_DATA = ")
-        json.dump(smart_data, f, ensure_ascii=False, indent=2)
-        f.write(";\n")
+        if updated:
+            save_outputs(ocr_data, smart_data)
+
+    save_outputs(ocr_data, smart_data)
     print(f"Done! OCR pages: {len(ocr_data)}, SMART pages: {len(smart_data)}")
 
 if __name__ == "__main__":
