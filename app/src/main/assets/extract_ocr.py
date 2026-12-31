@@ -16,6 +16,50 @@ def natural_sort_key(path):
     return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", path)]
 
 
+def clean_and_split_sentences(raw_text):
+    """ينظف النص من رموز الـ OCR ويدمج الأسطر المقطوعة، ثم يفصل الجمل الكاملة بـ ||."""
+    if not raw_text:
+        return ""
+
+    # توحيد الفواصل السابقة (||) إلى أسطر جديدة لإعادة دمجها بشكل ذكي
+    text = raw_text.replace(" || ", "\n").replace("\r\n", "\n").replace("\r", "\n")
+
+    # حذف الرموز الغريبة الناتجة عن الـ OCR
+    text = re.sub(r"[©®™@#|•■□▪§¶°~`]", " ", text)
+
+    raw_lines = []
+    for line in text.splitlines():
+        line = re.sub(r"\s+", " ", line).strip()
+        if line and re.search(r"[a-zA-Z0-9]", line):
+            raw_lines.append(line)
+
+    if not raw_lines:
+        return ""
+
+    # دمج الأسطر التي تنتمي لنفس الجملة
+    merged_lines = []
+    for line in raw_lines:
+        if (
+            merged_lines
+            and not re.search(r"[.!?:]$", merged_lines[-1])
+            and not re.match(r"^\d+[\.\)]?\s+[A-Z]", line)
+        ):
+            merged_lines[-1] += " " + line
+        else:
+            merged_lines.append(line)
+
+    # تقسيم الفقرات الطويلة عند نهاية كل جملة (. ! ?)
+    final_sentences = []
+    for block in merged_lines:
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", block)
+        for p in parts:
+            p = p.strip()
+            if len(p) > 2 and re.search(r"[a-zA-Z]", p):
+                final_sentences.append(p)
+
+    return " || ".join(final_sentences)
+
+
 def extract_qr_links(image_path):
     if not HAS_PYZBAR:
         return []
@@ -40,9 +84,8 @@ def extract_text_with_tesseract(image_path):
     # تحسين بسيط للصورة لرفع دقة استخراج الإنجليزية
     img = img.convert("L")
     text = pytesseract.image_to_string(img, lang="eng")
-    # تنظيف الأسطر الزائدة
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    return " || ".join(lines)
+    # تنظيف النص ودمج الجمل المقطوعة
+    return clean_and_split_sentences(text)
 
 
 def _parse_js_object(content, var_name):
@@ -82,6 +125,16 @@ def save_outputs(ocr_data, smart_data):
 
 def main():
     ocr_data, smart_data = load_existing()
+
+    # إعادة تنظيف وتنسيق النصوص الموجودة مسبقاً لتصحيح التقسيم فوراً
+    reformatted_count = 0
+    for key, val in list(ocr_data.items()):
+        if isinstance(val, str) and val.strip():
+            cleaned = clean_and_split_sentences(val)
+            if cleaned != val:
+                ocr_data[key] = cleaned
+                reformatted_count += 1
+
     folders = sorted(glob.glob("pages_*") + glob.glob("wb_*"))
 
     total_new = 0
@@ -121,7 +174,7 @@ def main():
             save_outputs(ocr_data, smart_data)
 
     save_outputs(ocr_data, smart_data)
-    print(f"\n🎉 Done! Total OCR pages: {len(ocr_data)} (New: {total_new}), SMART pages: {len(smart_data)}", flush=True)
+    print(f"\n🎉 Done! Total OCR pages: {len(ocr_data)} (New: {total_new}, Reformatted: {reformatted_count}), SMART pages: {len(smart_data)}", flush=True)
 
 
 if __name__ == "__main__":
