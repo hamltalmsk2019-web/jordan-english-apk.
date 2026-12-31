@@ -7,6 +7,8 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>منهاج الإنجليزية التفاعلي - عائشة الحريري</title>
+    <meta name="theme-color" content="#8e54c7" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   </head>
@@ -751,6 +753,13 @@
           <button class="btn btn-sm" onclick="printWorksheet()">
             🖨️ طباعة / حفظ PDF
           </button>
+          <button
+            class="btn btn-sm"
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            onclick="shareAchievementWhatsApp('cert')"
+          >
+            📲 مشاركة عبر واتساب
+          </button>
           <button class="btn btn-sm btn-soft" onclick="closeCertModal()">
             إغلاق
           </button>
@@ -1339,7 +1348,13 @@
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
       }
 
+      const TEACHER_PIN = "2026"; // يمكنكِ تغيير الرمز السري للمعلمة من هنا
       function openCodeGenModal() {
+        const pin = prompt("أدخلي الرمز السري الخاص بالمعلمة:");
+        if (pin !== TEACHER_PIN) {
+          if (pin !== null) showToast("❌ الرمز السري غير صحيح");
+          return;
+        }
         document.getElementById("codeGenModal").classList.remove("hidden");
         document.getElementById("genResultBox").innerText = "";
       }
@@ -2867,6 +2882,9 @@
       }
 
       async function openBook(key, title) {
+        if (!window.CURRICULUM || !window.CURRICULUM[key]) {
+          showToast("⏳ جاري تجهيز منهج " + title + "...");
+        }
         await ensureBookLoaded(key);
         state.bookKey = key;
         const unlocked = isBookUnlocked(key);
@@ -5158,19 +5176,7 @@
       }
     </script>
 
-    <script src="g5_s1.js"></script>
-    <script src="g5_s2.js"></script>
-    <script src="g6_s1.js"></script>
-    <script src="g6_s2.js"></script>
-    <script src="g7_s1.js"></script>
-    <script src="g7_s2.js"></script>
-    <script src="wb_g5_s1.js"></script>
-    <script src="wb_g5_s2.js"></script>
-    <script src="wb_g6_s1.js"></script>
-    <script src="wb_g6_s2.js"></script>
-    <script src="wb_g7_s1.js"></script>
-    <script src="wb_g7_s2.js"></script>
-    <script src="ocr_data.js"></script>
+                                                    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5245,6 +5251,13 @@
             🖨️ طباعة التقرير
           </button>
           <button
+            class="btn btn-sm"
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            onclick="shareAchievementWhatsApp('report')"
+          >
+            📲 مشاركة التقرير
+          </button>
+          <button
             class="btn btn-sm btn-soft"
             onclick="closeParentReportModal()"
           >
@@ -5273,6 +5286,13 @@
         >
           <button class="btn btn-sm" onclick="printWorksheet()">
             🖨️ طباعة / حفظ PDF
+          </button>
+          <button
+            class="btn btn-sm"
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            onclick="shareAchievementWhatsApp('cert')"
+          >
+            📲 مشاركة عبر واتساب
           </button>
           <button class="btn btn-sm btn-soft" onclick="closeExamSummaryModal()">
             إغلاق
@@ -5421,13 +5441,7 @@
       </div>
     </div>
 
-    <script src="wb_solutions_g5_s1.js"></script>
-    <script src="wb_solutions_g5_s2.js"></script>
-    <script src="wb_solutions_g6_s1.js"></script>
-    <script src="wb_solutions_g6_s2.js"></script>
-    <script src="wb_solutions_g7_s1.js"></script>
-    <script src="wb_solutions_g7_s2.js"></script>
-    <script src="wb_integration.js"></script>
+                            <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5470,13 +5484,8 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(
-                  ".wb-card, .card, .hint-box, .qa-item",
-                );
-                if (
-                  parentCard &&
-                  (parentCard.innerText || "").trim().length < 220
-                ) {
+                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
+                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5513,6 +5522,36 @@
         obs.observe(document.body, { childList: true, subtree: true });
         document.addEventListener("DOMContentLoaded", applyAppUiFixes);
       })();
+    </script>
+
+    <script>
+      function shareAchievementWhatsApp(type) {
+        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const score = (typeof state !== "undefined" && state.score) || 0;
+        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
+        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+        let msg = "";
+        if (type === "cert") {
+          msg = `🏆 *شهادة إنجاز*
+حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
+${unitTitle ? "الوحدة: " + unitTitle + "
+" : ""}مجموع النجوم: ⭐ ${score}
+إعداد: المعلمة عائشة الحريري ✨`;
+        } else {
+          msg = `📊 *تقرير إنجاز الطالب*
+الاسم: *${student}*
+مجموع النجوم: ⭐ ${score}
+الوحدات المكتملة: ${completed}
+تطبيق منهاج الإنجليزية التفاعلي ✨`;
+        }
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
