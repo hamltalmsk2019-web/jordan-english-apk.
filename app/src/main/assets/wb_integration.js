@@ -27,7 +27,7 @@
       .wb-q { font-weight:700; color:#4c1d95; font-size:13px; direction:ltr; text-align:left; }
       .wb-a { font-weight:700; color:#1f2937; font-size:13.5px; direction:ltr; text-align:left; margin-top:2px; }
       .wb-exp { direction:rtl; text-align:right; color:#553c9a; font-size:12.5px; margin-top:4px; }
-      .wb-ai-box { background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:12px; padding:12px; margin-top:8px; white-space:pre-line; line-height:1.8; font-size:13.5px; color:#0c4a6e; direction:rtl; text-align:right; }
+      .wb-ai-box { background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:12px; padding:14px; margin-top:8px; line-height:1.9; font-size:14.5px; color:#0c4a6e; direction:rtl; text-align:right; }
       .wb-quiz-option { display:block; width:100%; text-align:right; direction:rtl; margin:6px 0; padding:8px 12px; background:#faf5ff; border:1px solid #d6bcfa; border-radius:8px; cursor:pointer; font-size:14px; font-family:inherit; }
       .wb-quiz-option.selected { background:#e9d8fd; border-color:#6b46c1; font-weight:bold; }
       .wb-quiz-option.correct { background:#e6fffa; border-color:#38a169; color:#22543d; }
@@ -60,7 +60,6 @@
     if (!isNaN(pageNum)) {
       const matched = sections.filter((sec) => {
         const title = `${sec.key} ${sec.title || ""}`;
-        // يطابق: page 5 أو p5 أو صفحة 5 أو ص 5
         const m = title.match(/(?:page|p|صفحة|ص)[\s_\-:]*(\d+)/i);
         return m && parseInt(m[1], 10) === pageNum;
       });
@@ -184,6 +183,26 @@
     container.innerHTML = html;
   }
 
+  function formatAIResponse(text) {
+    if (!text) return "";
+    return escapeHtml(text)
+      // تحويل **نص** إلى خط عريض بلون بنفسجي
+      .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#6d28d9;">$1</strong>')
+      // إزالة النجوم المفردة *
+      .replace(/\*/g, "")
+      // تنسيق العناوين ###
+      .replace(/^#+\s*(.*)$/gm, '<div style="font-weight:bold;color:#5b21b6;margin-top:10px;">$1</div>')
+      // حذف خطوط الجداول |---|
+      .replace(/^\s*\|?[-:\s|]+\|?\s*$/gm, "")
+      // تحويل فواصل الجداول | إلى نقطة أنيقة
+      .replace(/\|/g, " • ")
+      // تقليل الأسطر الفارغة المتكررة
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+      // تحويل الأسطر الجديدة إلى فواصل مرئية
+      .replace(/\n/g, "<br>");
+  }
+
   async function solveCurrentPageWithAI(
     resultId,
     bookType,
@@ -206,22 +225,56 @@
         ? "كتاب التمارين (Activity Book)"
         : "كتاب الطالب (Student's Book)";
 
-    const ocrEntry =
-      (window.OCR_DATA &&
-        imgSrc &&
-        window.OCR_DATA[imgSrc.replace(/^\/+/, "")]) ||
-      "";
-    const ocrText =
-      typeof ocrEntry === "string"
-        ? ocrEntry
-        : (ocrEntry && ocrEntry.text) || "";
+    // 1. البحث الذكي داخل OCR_DATA (بالمسار الكامل أو باسم الملف فقط)
+    let ocrText = "";
+    if (window.OCR_DATA && imgSrc) {
+      const cleanSrc = imgSrc.replace(/^\.?\//, "");
+      const fileName = cleanSrc.split("/").pop();
+      const baseName = fileName.replace(/\.[^.]+$/, "");
+      const matchedKey =
+        (window.OCR_DATA[cleanSrc] && cleanSrc) ||
+        (window.OCR_DATA[imgSrc] && imgSrc) ||
+        Object.keys(window.OCR_DATA).find(
+          (k) => k.endsWith(fileName) || k.includes(baseName),
+        );
+      if (matchedKey) {
+        const entry = window.OCR_DATA[matchedKey];
+        ocrText =
+          typeof entry === "string" ? entry : (entry && entry.text) || "";
+      }
+    }
+
+    // 2. خطة بديلة ذكية: جلب نص التمارين من WB_SOLUTIONS لنفس الصفحة
+    if (!ocrText && typeof window.WB_SOLUTIONS === "object") {
+      let bookKey = "g5_s1";
+      const keyMatch = imgSrc.match(/(g\d+)[_]?s(\d+)/i);
+      if (keyMatch) {
+        bookKey = `${keyMatch[1]}_s${keyMatch[2]}`.toLowerCase();
+      } else if (typeof state !== "undefined" && state && state.bookKey) {
+        bookKey = String(state.bookKey).toLowerCase();
+      }
+      const bookPrefix = `${bookKey.toUpperCase()}_${bookType === "workbook" ? "AB" : "SB"}`;
+      const pageData = getPageSolutions(bookPrefix, printedPage, imgSrc);
+      if (pageData && pageData.sections && pageData.sections.length) {
+        ocrText = pageData.sections
+          .map((sec) => {
+            const lines = (sec.exercises || []).flatMap((ex) =>
+              (ex.items || []).map(
+                (it) => `سؤال: ${it.q || ""} | جواب: ${it.a || ""}`,
+              ),
+            );
+            return `${sec.title || ""}\n${lines.join("\n")}`;
+          })
+          .join("\n\n");
+      }
+    }
 
     if (btn) btn.disabled = true;
     resEl.innerHTML = `<div class="wb-ai-box" style="text-align:center;">⏳ جاري تجهيز الحل والشرح بالذكاء الاصطناعي...</div>`;
 
     const promptText = ocrText
-      ? `اشرح وحل تمارين صفحة ${printedPage} من ${bookLabel} (${unitName}) اعتماداً على النص التالي:\n${ocrText.slice(0, 1200)}`
-      : `اشرح وحل تمارين صفحة ${printedPage} من ${bookLabel} (${unitName}) مع أبرز الكلمات ومعانيها والقواعد والحلول النموذجية.`;
+      ? `اشرح وحل تمارين صفحة ${printedPage} من ${bookLabel} (${unitName}) اعتماداً حصرياً على النص التالي فقط، ولا تضف دروساً أخرى مثل التحيات إلا إن كانت موجودة في النص:\n\n${ocrText.slice(0, 2000)}`
+      : `لم يتم العثور على نص مستخرج للصفحة ${printedPage} (${imgSrc}). لا تخمن التمارين، فقط اكتب للطالب: يرجى كتابة السؤال الذي تريد حله في صندوق المساعد.`;
 
     try {
       const r = await fetch(workerUrl, {
@@ -233,7 +286,7 @@
       if (!r.ok || !data || !data.reply) {
         throw new Error((data && data.error) || "لم يتم استلام رد.");
       }
-      resEl.innerHTML = `<div class="wb-ai-box">${escapeHtml(data.reply)}</div>`;
+      resEl.innerHTML = `<div class="wb-ai-box">${formatAIResponse(data.reply)}</div>`;
     } catch (e) {
       resEl.innerHTML = `<div class="wb-ai-box" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;">❌ تعذّر الاتصال بالذكاء الاصطناعي حالياً. حاولي مرة أخرى بعد قليل.</div>`;
     } finally {
