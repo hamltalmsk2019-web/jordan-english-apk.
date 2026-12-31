@@ -2978,6 +2978,7 @@
           return;
         }
         const pageNum = pages[wbState.pageIdx];
+        const printedPage = pageNum > 1 ? pageNum - 1 : pageNum;
         // تم التعديل ليحترم قيمة pageOffset الحقيقية في ملف كتاب التمارين
         const offset = typeof wb.pageOffset === "number" ? wb.pageOffset : 0;
         const imgNum = pageNum + offset;
@@ -2989,7 +2990,7 @@
           pages
             .map(
               (pn, i) =>
-                `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn}</button>`,
+                `<button class="lesson-pill ${i === wbState.pageIdx ? "active" : ""}" onclick="pickActivityPage(${i})">ص ${pn > 1 ? pn - 1 : pn}</button>`,
             )
             .join("") +
           `</div>`;
@@ -2998,12 +2999,12 @@
           ${pills}
           <div class="page-sheet">
             <div class="page-header">
-              <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📘 صفحة ${pageNum} – ${u.title}</span>
+              <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📘 صفحة ${printedPage} – ${u.title}</span>
               <span class="badge" style="background:var(--primary-soft);color:var(--primary-dark);">${wbState.pageIdx + 1} / ${pages.length}</span>
             </div>
             <img src="${imgSrc}" onerror="this.style.display='none';document.getElementById('wb_img_err_${safeKey}').classList.remove('hidden');" class="page-sheet-img" onclick="openLightbox(this.src)" alt="صفحة ${pageNum}">
             <div id="wb_img_err_${safeKey}" class="hint-box hidden">⚠️ تعذّر تحميل صورة الصفحة (<code>${imgSrc}</code>). تأكدي من اسم الصورة أو عدّلي قيمة <code>pageOffset</code> في ملف البيانات.</div>
-            ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(imgSrc, safeKey) : ""}
+            
 
             <div class="page-nav-bar">
               <button class="btn btn-sm btn-soft" ${wbState.pageIdx === 0 ? "disabled" : ""} onclick="pickActivityPage(${wbState.pageIdx - 1})">◀ السابقة</button>
@@ -5409,5 +5410,61 @@
     <script src="wb_solutions_g7_s1.js"></script>
     <script src="wb_solutions_g7_s2.js"></script>
     <script src="wb_integration.js"></script>
+
+    <script>
+      (function () {
+        function getCurrentPrintedPage() {
+          try {
+            if (typeof wbState !== "undefined" && window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey]) {
+              const wb = window.ACTIVITY_BOOKS[wbState.wbKey];
+              const u = wb.units && wb.units[wbState.unitIdx];
+              if (u && u.pages && u.pages[wbState.pageIdx] !== undefined) {
+                const raw = Number(u.pages[wbState.pageIdx]);
+                return raw > 1 ? raw - 1 : raw;
+              }
+            }
+          } catch (e) {}
+          return null;
+        }
+
+        function applyAppUiFixes() {
+          const isWorkbook =
+            typeof state !== "undefined" && state.currentPillar === "workbook";
+
+          // 1. إخفاء الزر البنفسجي (حل وشرح الصفحة بالذكاء الاصطناعي) في كتاب الطالب، وإظهاره في التمارين فقط
+          document.querySelectorAll("button").forEach((btn) => {
+            const txt = (btn.innerText || "").trim();
+            if (txt.includes("حل وشرح الصفحة بالذكاء الاصطناعي")) {
+              btn.style.display = isWorkbook ? "" : "none";
+            }
+          });
+
+          // 2. تصفية حلول كتاب التمارين لإظهار حل الصفحة المفتوحة حالياً فقط
+          if (isWorkbook) {
+            const printedPage = getCurrentPrintedPage();
+            if (printedPage !== null) {
+              document.querySelectorAll(".wb-card, .qa-item, .card").forEach((card) => {
+                const heading = card.querySelector("h3, h4, strong, div");
+                const txt = (heading ? heading.innerText : "").trim();
+                const m = txt.match(/صفحة\s*(\d+)/);
+                if (m && !txt.includes("حلول كتاب التمارين")) {
+                  const cardPage = parseInt(m[1], 10);
+                  card.style.display =
+                    cardPage === printedPage || cardPage === printedPage + 1
+                      ? ""
+                      : "none";
+                }
+              });
+            }
+          }
+        }
+
+        const obs = new MutationObserver(() => {
+          applyAppUiFixes();
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+        document.addEventListener("DOMContentLoaded", applyAppUiFixes);
+      })();
+    </script>
   </body>
 </html>
