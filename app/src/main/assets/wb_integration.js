@@ -109,7 +109,8 @@
     }
 
     const allSections = getBookSections(bookPrefix);
-    const isFiltered = source === "guide" && allSections.length > sections.length;
+    const isFiltered =
+      source === "guide" && allSections.length > sections.length;
 
     const label =
       source === "guide"
@@ -325,11 +326,7 @@
     const keyMatch = imgSrc.match(/(g\d+)[_]?s(\d+)/i);
     if (keyMatch) {
       bookKey = `${keyMatch[1]}_s${keyMatch[2]}`.toLowerCase();
-    } else if (
-      typeof state !== "undefined" &&
-      state &&
-      state.bookKey
-    ) {
+    } else if (typeof state !== "undefined" && state && state.bookKey) {
       bookKey = String(state.bookKey).toLowerCase();
     }
 
@@ -342,7 +339,12 @@
     } else {
       sheet.appendChild(box);
     }
-    renderActivityBookSolutions(bookPrefix, "wb-auto-solutions-box", printedPage, imgSrc);
+    renderActivityBookSolutions(
+      bookPrefix,
+      "wb-auto-solutions-box",
+      printedPage,
+      imgSrc,
+    );
   }
 
   function startObserver() {
