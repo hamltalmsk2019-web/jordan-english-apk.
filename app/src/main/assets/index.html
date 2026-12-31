@@ -5415,7 +5415,11 @@
       (function () {
         function getCurrentPrintedPage() {
           try {
-            if (typeof wbState !== "undefined" && window.ACTIVITY_BOOKS && window.ACTIVITY_BOOKS[wbState.wbKey]) {
+            if (
+              typeof wbState !== "undefined" &&
+              window.ACTIVITY_BOOKS &&
+              window.ACTIVITY_BOOKS[wbState.wbKey]
+            ) {
               const wb = window.ACTIVITY_BOOKS[wbState.wbKey];
               const u = wb.units && wb.units[wbState.unitIdx];
               if (u && u.pages && u.pages[wbState.pageIdx] !== undefined) {
@@ -5443,18 +5447,20 @@
           if (isWorkbook) {
             const printedPage = getCurrentPrintedPage();
             if (printedPage !== null) {
-              document.querySelectorAll(".wb-card, .qa-item, .card").forEach((card) => {
-                const heading = card.querySelector("h3, h4, strong, div");
-                const txt = (heading ? heading.innerText : "").trim();
-                const m = txt.match(/صفحة\s*(\d+)/);
-                if (m && !txt.includes("حلول كتاب التمارين")) {
-                  const cardPage = parseInt(m[1], 10);
-                  card.style.display =
-                    cardPage === printedPage || cardPage === printedPage + 1
-                      ? ""
-                      : "none";
-                }
-              });
+              document
+                .querySelectorAll(".wb-card, .qa-item, .card")
+                .forEach((card) => {
+                  const heading = card.querySelector("h3, h4, strong, div");
+                  const txt = (heading ? heading.innerText : "").trim();
+                  const m = txt.match(/صفحة\s*(\d+)/);
+                  if (m && !txt.includes("حلول كتاب التمارين")) {
+                    const cardPage = parseInt(m[1], 10);
+                    card.style.display =
+                      cardPage === printedPage || cardPage === printedPage + 1
+                        ? ""
+                        : "none";
+                  }
+                });
             }
           }
         }
