@@ -22,15 +22,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install system libs & Python dependencies
+      - name: Install Tesseract OCR & Python dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libzbar0
-          pip install google-genai pillow pyzbar
+          sudo apt-get install -y tesseract-ocr libzbar0
+          pip install pytesseract pillow pyzbar
 
-      - name: Find and run OCR + QR + Smart Learning script
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Find and run OCR + QR script
         run: |
           SCRIPT_PATH=$(find . -name "extract_ocr.py" | head -n 1)
           if [ -z "$SCRIPT_PATH" ]; then
@@ -39,11 +37,11 @@ jobs:
           fi
           SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
           cd "$SCRIPT_DIR"
-          python extract_ocr.py
+          python -u extract_ocr.py
 
       - name: Commit ocr_data.js if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           find . -name "ocr_data.js" -exec git add {} +
-          git diff --cached --quiet || (git commit -m "Update ocr_data.js with Smart Data & QR Audio" && git push)
+          git diff --cached --quiet || (git commit -m "Update ocr_data.js using Tesseract OCR" && git push)
