@@ -57,7 +57,7 @@
     const sections = getBookSections(bookPrefix);
     const pageNum = parseInt(printedPage, 10);
 
-        if (!isNaN(pageNum)) {
+    if (!isNaN(pageNum)) {
       const matched = sections.filter((sec) => {
         const title = `${sec.key} ${sec.title || ""}`;
         // يطابق: page 5 أو p5 أو صفحة 5 أو ص 5
@@ -87,7 +87,7 @@
       };
     }
 
-        return { source: "none", sections: [] };
+    return { source: "none", sections: [] };
   }
 
   function renderActivityBookSolutions(
