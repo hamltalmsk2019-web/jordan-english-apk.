@@ -755,7 +755,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5176,7 +5179,7 @@
       }
     </script>
 
-                                                    <script src="ocr_data.js"></script>
+    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5252,7 +5255,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5289,7 +5295,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5441,7 +5450,7 @@
       </div>
     </div>
 
-                            <script src="wb_integration.js"></script>
+    <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5484,8 +5493,13 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
-                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
+                const parentCard = el.closest(
+                  ".wb-card, .card, .hint-box, .qa-item",
+                );
+                if (
+                  parentCard &&
+                  (parentCard.innerText || "").trim().length < 220
+                ) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5525,33 +5539,33 @@
     </script>
 
     <script>
-      function shareAchievementWhatsApp(type) {
-        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
-        const score = (typeof state !== "undefined" && state.score) || 0;
-        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
-        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
-        let msg = "";
-        if (type === "cert") {
-          msg = `🏆 *شهادة إنجاز*
-حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
-${unitTitle ? "الوحدة: " + unitTitle + "
-" : ""}مجموع النجوم: ⭐ ${score}
-إعداد: المعلمة عائشة الحريري ✨`;
-        } else {
-          msg = `📊 *تقرير إنجاز الطالب*
-الاسم: *${student}*
-مجموع النجوم: ⭐ ${score}
-الوحدات المكتملة: ${completed}
-تطبيق منهاج الإنجليزية التفاعلي ✨`;
-        }
-        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-      }
+            function shareAchievementWhatsApp(type) {
+              const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+              const score = (typeof state !== "undefined" && state.score) || 0;
+              const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
+              const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+              let msg = "";
+              if (type === "cert") {
+                msg = `🏆 *شهادة إنجاز*
+      حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
+      ${unitTitle ? "الوحدة: " + unitTitle + "
+      " : ""}مجموع النجوم: ⭐ ${score}
+      إعداد: المعلمة عائشة الحريري ✨`;
+              } else {
+                msg = `📊 *تقرير إنجاز الطالب*
+      الاسم: *${student}*
+      مجموع النجوم: ⭐ ${score}
+      الوحدات المكتملة: ${completed}
+      تطبيق منهاج الإنجليزية التفاعلي ✨`;
+              }
+              window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+            }
 
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js").catch(() => {});
-        });
-      }
+            if ("serviceWorker" in navigator) {
+              window.addEventListener("load", () => {
+                navigator.serviceWorker.register("sw.js").catch(() => {});
+              });
+            }
     </script>
   </body>
 </html>
