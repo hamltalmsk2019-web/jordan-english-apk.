@@ -30,6 +30,51 @@ def extract_drive_id(url_or_id: str) -> str:
         return match.group(1)
     return url_or_id.strip()
 
+def clean_and_format_text(raw_text: str) -> str:
+    """ينظف النص من رموز الـ OCR ويدمج الجمل المقطوعة على أكثر من سطر."""
+    if not raw_text:
+        return ""
+
+    # 1. توحيد فواصل الأسطر وحذف الرموز الغريبة الناتجة عن الـ OCR
+    text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"[©®™@#|•■□▪§¶°~`]", " ", text)
+
+    # 2. تنظيف المسافات الزائدة داخل كل سطر وحذف الأسطر الفارغة أو التي فيها رموز فقط
+    raw_lines = []
+    for line in text.split("\n"):
+        line = re.sub(r"\s+", " ", line).strip()
+        if line and re.search(r"[a-zA-Z0-9]", line):
+            raw_lines.append(line)
+
+    if not raw_lines:
+        return ""
+
+    # 3. دمج الأسطر التي تنتمي لنفس الجملة
+    merged_lines = []
+    for line in raw_lines:
+        # إذا كان السطر السابق موجوداً ولم ينتهِ بعلامة نهاية جملة
+        # وكان السطر الحالي لا يبدأ برقم تمرين جديد (مثل: 2 ... أو 3. ...)
+        if (
+            merged_lines
+            and not re.search(r"[.!?:]$", merged_lines[-1])
+            and not re.match(r"^\d+[\.\)]?\s+[A-Z]", line)
+        ):
+            merged_lines[-1] += " " + line
+        else:
+            merged_lines.append(line)
+
+    # 4. تقسيم الفقرات الطويلة عند نهاية كل جملة (. ! ?) لتصبح كل جملة في سطر مستقل
+    final_sentences = []
+    for block in merged_lines:
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", block)
+        for p in parts:
+            p = p.strip()
+            # استبعاد الأجزاء القصيرة جداً التي لا تحتوي على حروف إنجليزية
+            if len(p) > 2 and re.search(r"[a-zA-Z]", p):
+                final_sentences.append(p)
+
+    return "\n".join(final_sentences)
+
 # تحميل البيانات السابقة إن وجدت حتى لا نمسح الكتب السابقة
 ocr_data = {}
 if os.path.exists(OUTPUT_JS):
@@ -67,19 +112,22 @@ for book_key, drive_link in BOOKS_CONFIG.items():
         page = doc[page_index]
 
         # 1. محاولة استخراج النص المباشر
-        text = page.get_text("text").strip()
+        raw_text = page.get_text("text").strip()
 
         # 2. إذا كانت الصفحة صورة (أقل من 25 حرفاً)، يشغّل OCR تلقائياً
-        if len(text) < 25:
+        if len(raw_text) < 25:
             pix = page.get_pixmap(dpi=200)
             img = Image.open(io.BytesIO(pix.tobytes("png")))
-            text = pytesseract.image_to_string(img, lang="eng").strip()
+            raw_text = pytesseract.image_to_string(img, lang="eng").strip()
+
+        # 3. تنظيف النص ودمج الجمل المقطوعة
+        cleaned_text = clean_and_format_text(raw_text)
 
         ocr_data[page_id] = {
             "id": page_id,
             "page": page_num,
-            "text": text,
-            "has_text": len(text) > 0
+            "text": cleaned_text,
+            "has_text": len(cleaned_text) > 0
         }
 
     doc.close()
