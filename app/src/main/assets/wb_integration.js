@@ -2,6 +2,8 @@
   "use strict";
 
   const STYLE_ID = "wb-integration-styles";
+  const DEFAULT_AI_WORKER =
+    "https://sparkling-silence-1134.hamltalmsk2019.workers.dev";
 
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -11,8 +13,9 @@
       .wb-panel { background:#fdfaff; border:1px solid #e6d8f5; border-radius:14px; padding:16px; margin:14px auto; max-width:860px; font-family:inherit; color:#2d2638; direction:rtl; text-align:right; line-height:1.7; }
       .wb-panel h3 { color:#6b46c1; margin:0 0 10px 0; border-bottom:2px solid #f3e8ff; padding-bottom:8px; font-size:17px; }
       .wb-controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center; }
-      .wb-btn { background:#805ad5; color:#fff; border:none; border-radius:8px; padding:8px 14px; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:700; }
+      .wb-btn { background:#805ad5; color:#fff; border:none; border-radius:8px; padding:9px 14px; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:700; }
       .wb-btn-soft { background:#f3e8ff; color:#553c9a; border:1px solid #d6bcfa; }
+      .wb-btn-ai { background:linear-gradient(135deg,#8e54c7,#3b8ec9); color:#fff; width:100%; margin:8px 0; }
       .wb-card { background:#fff; border:1px solid #eedcf7; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
       .wb-card-title { color:#b83280; font-weight:800; margin-bottom:6px; font-size:15px; }
       .wb-idea { background:#eef2ff; border-right:3px solid #6366f1; padding:8px 10px; border-radius:8px; font-size:13px; color:#312e81; margin-bottom:8px; }
@@ -24,6 +27,7 @@
       .wb-q { font-weight:700; color:#4c1d95; font-size:13px; direction:ltr; text-align:left; }
       .wb-a { font-weight:700; color:#1f2937; font-size:13.5px; direction:ltr; text-align:left; margin-top:2px; }
       .wb-exp { direction:rtl; text-align:right; color:#553c9a; font-size:12.5px; margin-top:4px; }
+      .wb-ai-box { background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:12px; padding:12px; margin-top:8px; white-space:pre-line; line-height:1.8; font-size:13.5px; color:#0c4a6e; direction:rtl; text-align:right; }
       .wb-quiz-option { display:block; width:100%; text-align:right; direction:rtl; margin:6px 0; padding:8px 12px; background:#faf5ff; border:1px solid #d6bcfa; border-radius:8px; cursor:pointer; font-size:14px; font-family:inherit; }
       .wb-quiz-option.selected { background:#e9d8fd; border-color:#6b46c1; font-weight:bold; }
       .wb-quiz-option.correct { background:#e6fffa; border-color:#38a169; color:#22543d; }
@@ -49,9 +53,6 @@
       .map((key) => ({ key, ...db[key] }));
   }
 
-  /**
-   * جلب حلول صفحة محددة من دليل المعلم إن وُجدت، وإلا من تحليل الذكاء الاصطناعي، وإلا عرض جميع أقسام الكتاب
-   */
   function getPageSolutions(bookPrefix, printedPage, smartKey) {
     const sections = getBookSections(bookPrefix);
     const pageNum = parseInt(printedPage, 10);
@@ -104,13 +105,12 @@
         : { source: "all", sections: getBookSections(bookPrefix) };
 
     if (!sections.length) {
-      container.innerHTML = `<div class="wb-panel">لا تتوفر حلول محفوظة حالياً للكتاب (${escapeHtml(bookPrefix)}).</div>`;
+      container.innerHTML = `<div class="wb-panel">لا تتوفر حلول محفوظة حالياً للكتاب (${escapeHtml(bookPrefix)}). يمكنك استخدام زر الحل بالذكاء الاصطناعي بالأعلى.</div>`;
       return;
     }
 
     const allSections = getBookSections(bookPrefix);
-    const isFiltered =
-      source === "guide" && allSections.length > sections.length;
+    const isFiltered = source === "guide" && allSections.length > sections.length;
 
     const label =
       source === "guide"
@@ -182,6 +182,52 @@
     container.innerHTML = html;
   }
 
+  async function solveCurrentPageWithAI(resultId, bookType, printedPage, imgSrc, btn) {
+    const resEl = document.getElementById(resultId);
+    if (!resEl) return;
+
+    const workerUrl =
+      typeof AI_WORKER_URL !== "undefined" && AI_WORKER_URL
+        ? AI_WORKER_URL
+        : DEFAULT_AI_WORKER;
+
+    const unitTitleEl = document.getElementById("unitTitle");
+    const unitName = unitTitleEl ? unitTitleEl.innerText : "";
+    const bookLabel = bookType === "workbook" ? "كتاب التمارين (Activity Book)" : "كتاب الطالب (Student's Book)";
+
+    const ocrEntry =
+      (window.OCR_DATA && imgSrc && window.OCR_DATA[imgSrc.replace(/^\/+/, "")]) ||
+      "";
+    const ocrText =
+      typeof ocrEntry === "string"
+        ? ocrEntry
+        : (ocrEntry && ocrEntry.text) || "";
+
+    if (btn) btn.disabled = true;
+    resEl.innerHTML = `<div class="wb-ai-box" style="text-align:center;">⏳ جاري تجهيز الحل والشرح بالذكاء الاصطناعي...</div>`;
+
+    const promptText = ocrText
+      ? `اشرح وحل تمارين صفحة ${printedPage} من ${bookLabel} (${unitName}) اعتماداً على النص التالي:\n${ocrText.slice(0, 1200)}`
+      : `اشرح وحل تمارين صفحة ${printedPage} من ${bookLabel} (${unitName}) مع أبرز الكلمات ومعانيها والقواعد والحلول النموذجية.`;
+
+    try {
+      const r = await fetch(workerUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: promptText, unitName }),
+      });
+      const data = await r.json();
+      if (!r.ok || !data || !data.reply) {
+        throw new Error((data && data.error) || "لم يتم استلام رد.");
+      }
+      resEl.innerHTML = `<div class="wb-ai-box">${escapeHtml(data.reply)}</div>`;
+    } catch (e) {
+      resEl.innerHTML = `<div class="wb-ai-box" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;">❌ تعذّر الاتصال بالذكاء الاصطناعي حالياً. حاولي مرة أخرى بعد قليل.</div>`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   function replaceWithCurriculumQuestions(
     bookPrefix,
     containerId,
@@ -203,7 +249,7 @@
         : [];
 
     if (!questions.length) {
-      container.innerHTML = `<div class="wb-panel">لا توجد أسئلة مرتبطة بهذه الصفحة حالياً. تأكد من تشغيل تحديث <code>SMART_DATA</code> لهذه الصفحة.</div>`;
+      container.innerHTML = `<div class="wb-panel">لا توجد أسئلة مرتبطة بهذه الصفحة حالياً.</div>`;
       return;
     }
 
@@ -305,8 +351,8 @@
       .replace(/\n/g, " ");
   }
 
-  // ربط تلقائي مع صفحة كتاب التمارين في index.html دون الحاجة لتعديل index.html
-  function autoInjectIntoActivityPage() {
+  function autoInjectIntoCurrentPage() {
+    injectStyles();
     const stage = document.getElementById("stageContent");
     if (!stage) return;
     const sheet = stage.querySelector(".page-sheet");
@@ -316,45 +362,66 @@
     const headerText = header.textContent || "";
     const pageMatch = headerText.match(/صفحة\s+(\d+)/);
     if (!pageMatch) return;
-    if (stage.querySelector("#wb-auto-solutions-box")) return;
 
     const printedPage = parseInt(pageMatch[1], 10);
     const img = sheet.querySelector("img");
     const imgSrc = img ? img.getAttribute("src") || "" : "";
+    const isWorkbook =
+      (typeof state !== "undefined" &&
+        state &&
+        state.currentPillar === "workbook") ||
+      /📘/.test(headerText);
 
-    let bookKey = "g5_s1";
-    const keyMatch = imgSrc.match(/(g\d+)[_]?s(\d+)/i);
-    if (keyMatch) {
-      bookKey = `${keyMatch[1]}_s${keyMatch[2]}`.toLowerCase();
-    } else if (typeof state !== "undefined" && state && state.bookKey) {
-      bookKey = String(state.bookKey).toLowerCase();
-    }
-
-    const bookPrefix = `${bookKey.toUpperCase()}_AB`;
-    const box = document.createElement("div");
-    box.id = "wb-auto-solutions-box";
     const navBar = sheet.querySelector(".page-nav-bar");
-    if (navBar) {
-      sheet.insertBefore(box, navBar);
-    } else {
-      sheet.appendChild(box);
+
+    // 1. زر الحل بالذكاء الاصطناعي في الكتابين (كتاب الطالب وكتاب التمارين)
+    if (!sheet.querySelector("#wb-ai-solve-wrap")) {
+      const aiWrap = document.createElement("div");
+      aiWrap.id = "wb-ai-solve-wrap";
+      const resId = "wb-ai-solve-result";
+      const bookType = isWorkbook ? "workbook" : "student";
+      aiWrap.innerHTML = `
+        <button type="button" class="wb-btn wb-btn-ai"
+          onclick="window.WBApp.solveCurrentPageWithAI('${resId}','${bookType}',${printedPage},'${escapeJs(imgSrc)}',this)">
+          🤖 حل وشرح الصفحة بالذكاء الاصطناعي
+        </button>
+        <div id="${resId}"></div>
+      `;
+      if (navBar) sheet.insertBefore(aiWrap, navBar);
+      else sheet.appendChild(aiWrap);
     }
-    renderActivityBookSolutions(
-      bookPrefix,
-      "wb-auto-solutions-box",
-      printedPage,
-      imgSrc,
-    );
+
+    // 2. حلول WB_SOLUTIONS الجاهزة داخل كتاب التمارين فقط
+    if (isWorkbook && !sheet.querySelector("#wb-auto-solutions-box")) {
+      let bookKey = "g5_s1";
+      const keyMatch = imgSrc.match(/(g\d+)[_]?s(\d+)/i);
+      if (keyMatch) {
+        bookKey = `${keyMatch[1]}_s${keyMatch[2]}`.toLowerCase();
+      } else if (typeof state !== "undefined" && state && state.bookKey) {
+        bookKey = String(state.bookKey).toLowerCase();
+      }
+      const bookPrefix = `${bookKey.toUpperCase()}_AB`;
+      const box = document.createElement("div");
+      box.id = "wb-auto-solutions-box";
+      if (navBar) sheet.insertBefore(box, navBar);
+      else sheet.appendChild(box);
+      renderActivityBookSolutions(
+        bookPrefix,
+        "wb-auto-solutions-box",
+        printedPage,
+        imgSrc,
+      );
+    }
   }
 
   function startObserver() {
     const target = document.getElementById("stageContent");
     if (!target) return;
     const observer = new MutationObserver(() => {
-      autoInjectIntoActivityPage();
+      autoInjectIntoCurrentPage();
     });
     observer.observe(target, { childList: true });
-    autoInjectIntoActivityPage();
+    autoInjectIntoCurrentPage();
   }
 
   if (document.readyState === "loading") {
@@ -367,10 +434,11 @@
     getBookSections,
     getPageSolutions,
     renderActivityBookSolutions,
+    solveCurrentPageWithAI,
     replaceWithCurriculumQuestions,
     toggleBox,
     selectOption,
     gradeQuiz,
-    autoInjectIntoActivityPage,
+    autoInjectIntoCurrentPage,
   };
 })();
