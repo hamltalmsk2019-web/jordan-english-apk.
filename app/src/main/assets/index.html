@@ -4860,17 +4860,24 @@
           renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
       }
 
+      function cleanOcrArtifacts(str) {
+        return String(str || "")
+          .replace(/[©®™@#|•■□▪§¶°~`]/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+      }
+
       function cleanAndMergeNumbers(parts) {
         const result = [];
         let pendingPrefix = "";
         for (const raw of parts) {
-          const part = String(raw || "").trim();
+          const part = cleanOcrArtifacts(raw);
           if (!part) continue;
-          if (/^[\(\[]?\d{1,2}[\)\]\.\-]?$/.test(part)) {
+          if (/^[\(\[\s]*\d{1,2}[\)\]\.\-]?$/.test(part)) {
             pendingPrefix = part.replace(/[\.\)\]]$/, "") + ". ";
             continue;
           }
-          if (/^[\(\[]?[a-zA-Z][\)\]\.\-]?$/.test(part)) {
+          if (/^[\(\[\s]*[a-zA-Z][\)\]\.\-]?$/.test(part)) {
             continue;
           }
           const clean = (pendingPrefix + part).trim();
@@ -4882,16 +4889,38 @@
       }
 
       function splitIntoParagraphs(text, maxChars = 280, mode = "paragraph") {
-        const normalized = String(text || "").replace(/\r/g, "");
+        const normalized = String(text || "")
+          .replace(/\r\n/g, "\n")
+          .replace(/\r/g, "\n")
+          .replace(/\s*\|\|\s*/g, "\n");
+
+        // تنظيف الأسطر ودمج الأسطر المقطوعة التي لا تنتهي بعلامة نهاية جملة
+        const rawLines = [];
+        for (const line of normalized.split("\n")) {
+          const cleanLine = cleanOcrArtifacts(line);
+          if (cleanLine && /[a-zA-Z0-9]/.test(cleanLine)) {
+            rawLines.push(cleanLine);
+          }
+        }
+
+        const mergedBlocks = [];
+        for (const line of rawLines) {
+          if (
+            mergedBlocks.length > 0 &&
+            !/[.!?:]$/.test(mergedBlocks[mergedBlocks.length - 1]) &&
+            !/^\d+[\.\)]?\s+[A-Z]/.test(line)
+          ) {
+            mergedBlocks[mergedBlocks.length - 1] += " " + line;
+          } else {
+            mergedBlocks.push(line);
+          }
+        }
+
+        const cleanedBlocks = cleanAndMergeNumbers(mergedBlocks);
+
         if (mode === "sentence") {
-          const rawBlocks = cleanAndMergeNumbers(
-            normalized
-              .split(/\n+|\|\|/)
-              .map((b) => b.replace(/\s{2,}/g, " ").trim())
-              .filter(Boolean),
-          );
           const out = [];
-          for (const b of rawBlocks) {
+          for (const b of cleanedBlocks) {
             const sents = b.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [b];
             for (const s of sents) {
               const cleanS = s.trim();
@@ -4915,19 +4944,8 @@
           return cleanAndMergeNumbers(out);
         }
 
-        const rawBlocks = cleanAndMergeNumbers(
-          normalized
-            .split(/\n{2,}|\|\|/)
-            .map((b) =>
-              b
-                .replace(/\s*\n\s*/g, " ")
-                .replace(/\s{2,}/g, " ")
-                .trim(),
-            )
-            .filter(Boolean),
-        );
         const chunks = [];
-        for (const block of rawBlocks) {
+        for (const block of cleanedBlocks) {
           if (block.length <= maxChars) {
             chunks.push(block);
             continue;
@@ -5436,14 +5454,33 @@
             typeof state !== "undefined" && state.currentPillar === "workbook";
 
           // 1. إخفاء الزر البنفسجي (حل وشرح الصفحة بالذكاء الاصطناعي) في كتاب الطالب، وإظهاره في التمارين فقط
+          // وحذف/إخفاء الزر العائم (فحص النصوص) نهائياً
           document.querySelectorAll("button").forEach((btn) => {
             const txt = (btn.innerText || "").trim();
             if (txt.includes("حل وشرح الصفحة بالذكاء الاصطناعي")) {
               btn.style.display = isWorkbook ? "" : "none";
             }
+            if (txt.includes("فحص النصوص")) {
+              btn.remove();
+            }
           });
 
-          // 2. تصفية حلول كتاب التمارين لإظهار حل الصفحة المفتوحة حالياً فقط
+          // 2. حذف/إخفاء عبارة "لا تتوفر حلول محفوظة" أو المربع الحاوي لها
+          document.querySelectorAll("div, p, span").forEach((el) => {
+            if (el.children.length === 0) {
+              const txt = (el.innerText || "").trim();
+              if (txt.includes("لا تتوفر حلول محفوظة")) {
+                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
+                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
+                  parentCard.remove();
+                } else {
+                  el.remove();
+                }
+              }
+            }
+          });
+
+          // 3. تصفية حلول كتاب التمارين لإظهار حل الصفحة المفتوحة حالياً فقط
           if (isWorkbook) {
             const printedPage = getCurrentPrintedPage();
             if (printedPage !== null) {
