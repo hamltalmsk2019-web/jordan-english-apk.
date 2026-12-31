@@ -511,5 +511,74 @@
     selectOption,
     gradeQuiz,
     autoInjectIntoCurrentPage,
-  };
+  };  // === زر فحص مؤقت لحالة النصوص المستخرجة ===
+  function showOCRReport() {
+    const old = document.getElementById("ocr-debug-overlay");
+    if (old) old.remove();
+
+    const ocr = window.OCR_DATA || null;
+    const smart = window.SMART_DATA || null;
+    const wb = window.WB_SOLUTIONS || null;
+
+    const ocrKeys = ocr ? Object.keys(ocr) : [];
+    const smartKeys = smart ? Object.keys(smart) : [];
+    const wbKeys = wb ? Object.keys(wb) : [];
+
+    const emptyPages = ocrKeys.filter((k) => {
+      const val =
+        typeof ocr[k] === "string" ? ocr[k] : (ocr[k] && ocr[k].text) || "";
+      return val.trim().length < 20;
+    });
+
+    const sampleKeys = ocrKeys.slice(0, 3).join("<br>") || "لا يوجد";
+    const emptyHtml = emptyPages.length
+      ? emptyPages.slice(0, 30).join("<br>") +
+        (emptyPages.length > 30
+          ? `<br>... وغيرها (${emptyPages.length - 30} صفحة)`
+          : "")
+      : "ممتاز! لا توجد صفحات فارغة.";
+
+    const overlay = document.createElement("div");
+    overlay.id = "ocr-debug-overlay";
+    overlay.style.cssText =
+      "position:fixed;inset:16px;z-index:99999;background:#fff;border:2px solid #6b46c1;border-radius:16px;padding:16px;overflow:auto;direction:rtl;text-align:right;font-family:inherit;font-size:14px;line-height:1.8;box-shadow:0 10px 30px rgba(0,0,0,0.3);color:#1f2937;";
+    overlay.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f3e8ff;padding-bottom:8px;margin-bottom:10px;">
+        <b style="color:#6b46c1;font-size:16px;">📊 تقرير فحص النصوص</b>
+        <button type="button" onclick="this.closest('#ocr-debug-overlay').remove()" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 12px;font-weight:bold;">إغلاق</button>
+      </div>
+      <div><b>OCR_DATA:</b> ${ocr ? "✅ محمّل" : "❌ غير محمّل"} — العدد: <b>${ocrKeys.length}</b></div>
+      <div><b>SMART_DATA:</b> ${smart ? "✅ محمّل" : "❌ غير محمّل"} — العدد: <b>${smartKeys.length}</b></div>
+      <div><b>WB_SOLUTIONS:</b> ${wb ? "✅ محمّل" : "❌ غير محمّل"} — العدد: <b>${wbKeys.length}</b></div>
+      <div style="margin-top:10px;background:#faf5ff;padding:8px;border-radius:8px;">
+        <b>مثال لأول مفاتيح في OCR_DATA:</b><br>
+        <span dir="ltr" style="font-size:12px;color:#553c9a;">${sampleKeys}</span>
+      </div>
+      <div style="margin-top:10px;background:#fff7ed;padding:8px;border-radius:8px;">
+        <b>الصفحات الفارغة أو الناقصة (${emptyPages.length}):</b><br>
+        <span dir="ltr" style="font-size:12px;color:#9a3412;">${emptyHtml}</span>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  // إنشاء زر عائم صغير على الشاشة لفتح التقرير في أي وقت
+  function addReportButton() {
+    if (document.getElementById("ocr-debug-btn")) return;
+    const btn = document.createElement("button");
+    btn.id = "ocr-debug-btn";
+    btn.type = "button";
+    btn.textContent = "📊 فحص النصوص";
+    btn.style.cssText =
+      "position:fixed;bottom:16px;left:16px;z-index:99998;background:#6b46c1;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:bold;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,0.25);";
+    btn.onclick = showOCRReport;
+    document.body.appendChild(btn);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addReportButton);
+  } else {
+    addReportButton();
+  }
+
 })();
