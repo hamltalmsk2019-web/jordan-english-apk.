@@ -11,11 +11,16 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  
+
     <style>
       /* === تحديث الألعاب البصرية الشاملة (ألوان باستيل وردي وبنفسجي + رسومات بدون ملامح وجه) === */
       .v-game-hero {
-        background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #ede9fe 100%);
+        background: linear-gradient(
+          135deg,
+          #fdf2f8 0%,
+          #f3e8ff 50%,
+          #ede9fe 100%
+        );
         border: 2px solid #e9d5ff;
         border-radius: 20px;
         padding: 16px;
@@ -78,7 +83,10 @@
         padding: 12px 8px;
         text-align: center;
         cursor: pointer;
-        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
         box-shadow: 0 3px 10px rgba(142, 84, 199, 0.06);
       }
       .v-visual-card:hover {
@@ -145,7 +153,7 @@
         border-radius: 999px;
       }
     </style>
-</head>
+  </head>
 
   <body>
     <header class="no-print">
@@ -892,7 +900,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -3599,20 +3610,37 @@
         const pool = generateInfiniteQuestions(u, 15, "all");
         const vocab = u.vocab || [];
         const cardColors = [
-          { bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)", border: "#0284c7", title: "#0369a1" },
-          { bg: "linear-gradient(135deg, #fef3c7, #fde68a)", border: "#d97706", title: "#b45309" },
-          { bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", border: "#9333ea", title: "#6b21a8" },
+          {
+            bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
+            border: "#0284c7",
+            title: "#0369a1",
+          },
+          {
+            bg: "linear-gradient(135deg, #fef3c7, #fde68a)",
+            border: "#d97706",
+            title: "#b45309",
+          },
+          {
+            bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)",
+            border: "#9333ea",
+            title: "#6b21a8",
+          },
         ];
         // Build 3 cards, up to 5 Q&A items per card
         const cards = [];
         for (let c = 0; c < 3; c++) {
-          const items = pool.slice(c * 5, (c + 1) * 5).map(q => ({
+          const items = pool.slice(c * 5, (c + 1) * 5).map((q) => ({
             q: q.q,
-            a: (q.options && q.options[q.correct]) ? q.options[q.correct] : q.exp || ""
+            a:
+              q.options && q.options[q.correct]
+                ? q.options[q.correct]
+                : q.exp || "",
           }));
           if (items.length === 0 && vocab.length > 0) {
             const vSlice = vocab.slice(c * 4, (c + 1) * 4);
-            vSlice.forEach(v => items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }));
+            vSlice.forEach((v) =>
+              items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }),
+            );
           }
           if (items.length > 0) cards.push(items);
         }
@@ -3634,9 +3662,10 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
-            ${cards.map((items, ci) => {
-              const col = cardColors[ci % cardColors.length];
-              return `
+            ${cards
+              .map((items, ci) => {
+                const col = cardColors[ci % cardColors.length];
+                return `
               <div class="card" style="background:${col.bg};border:2.5px solid ${col.border};border-radius:20px;padding:16px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
                   <div style="text-align:center;font-weight:900;font-size:15px;color:${col.title};margin-bottom:10px;padding-bottom:6px;border-bottom:2px dashed ${col.border};">
@@ -3653,12 +3682,13 @@
                   <div id="card_ans_${ci}" class="hidden" style="background:rgba(255,255,255,0.88);border-radius:14px;padding:10px 12px;border:1.5px solid ${col.border};">
                     <div style="font-size:11.5px;font-weight:800;color:${col.title};margin-bottom:4px;">✅ الإجابات الصحيحة:</div>
                     <ol style="padding-right:18px;margin:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.7;">
-                      ${items.map(it => `<li class="bidi-auto">${it.a}</li>`).join("")}
+                      ${items.map((it) => `<li class="bidi-auto">${it.a}</li>`).join("")}
                     </ol>
                   </div>
                 </div>
               </div>`;
-            }).join("")}
+              })
+              .join("")}
           </div>`;
       }
 
@@ -3963,7 +3993,13 @@
         { id: 9, ic: "🧩", name: "ترتيب الجملة", cat: "build" },
         { id: 10, ic: "⚡", name: "تحدي الوحدة", cat: "quiz" },
         { id: 11, ic: "🖼️", name: "انظر واختر", cat: "visual", tag: "جديد" },
-        { id: 12, ic: "🧪", name: "المعادلة البصرية", cat: "visual", tag: "جديد" },
+        {
+          id: 12,
+          ic: "🧪",
+          name: "المعادلة البصرية",
+          cat: "visual",
+          tag: "جديد",
+        },
       ];
 
       // رسومات SVG لطيفة بألوان باستيل (بدون ملامح وجه تماماً) للبطاقات البصرية
@@ -4034,9 +4070,10 @@
           { id: "spell", label: "✍️ إملاء" },
           { id: "quiz", label: "⚡ أسئلة" },
         ];
-        const filteredGames = state.gameCat === "all"
-          ? GAME_LIST
-          : GAME_LIST.filter((g) => g.cat === state.gameCat);
+        const filteredGames =
+          state.gameCat === "all"
+            ? GAME_LIST
+            : GAME_LIST.filter((g) => g.cat === state.gameCat);
 
         box.innerHTML = `<div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
@@ -4109,9 +4146,7 @@
           area.innerHTML = `<div class="card"><div class="v-game-hero">${getFacelessVisualSVG(v.en, vIdx)}<div style="color:var(--muted);margin-top:4px;">المعنى: <b>${v.ar}</b></div><div class="en-text" style="font-size:20px;font-weight:800;text-align:center;margin:8px 0;color:var(--primary-dark);">${scr}</div></div><input class="input-box ltr" id="spellIn" placeholder="اكتب الكلمة المرتبة..."><button class="btn btn-sm" onclick="checkSpell('${esc(v.en)}')">تحقق ✅</button><button class="btn btn-sm btn-soft" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">🔄 أخرى</button><div id="spellRes" style="margin-top:8px;font-weight:800;"></div></div>`;
         } else if (state.activeGame === 7) {
           const isRight = Math.random() > 0.5,
-            shownAr = isRight
-              ? v.ar
-              : vocab[(vIdx + 1) % vocab.length].ar;
+            shownAr = isRight ? v.ar : vocab[(vIdx + 1) % vocab.length].ar;
           area.innerHTML = `<div class="card"><div class="v-game-hero">${getFacelessVisualSVG(v.en, vIdx)}<div class="en-text" style="font-size:22px;font-weight:800;text-align:center;color:var(--primary-dark);margin-top:6px;">${v.en}</div><div style="text-align:center;font-size:16px;margin-top:4px;">معناها: <b>${shownAr}</b></div></div><div class="grid-2"><button class="btn" onclick="checkSimple(this,${isRight},'${esc(v.en)}')">صح ✅</button><button class="btn btn-soft" onclick="checkSimple(this,${!isRight},'${esc(v.en)}')">خطأ ❌</button></div><button class="btn btn-sm btn-soft" style="margin-top:10px;" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">🔄 أخرى</button></div>`;
         } else if (state.activeGame === 8) {
           const rawEx = v.ex || v.en,
@@ -4153,8 +4188,11 @@
             v,
             vocab[(vIdx + 1) % vocab.length],
             vocab[(vIdx + 2) % vocab.length],
-          ].filter((item, i, arr) => arr.findIndex((x) => x.en === item.en) === i)
-           .sort(() => Math.random() - 0.5);
+          ]
+            .filter(
+              (item, i, arr) => arr.findIndex((x) => x.en === item.en) === i,
+            )
+            .sort(() => Math.random() - 0.5);
           area.innerHTML = `<div class="card">
             <div class="v-game-hero">
               ${getFacelessVisualSVG(v.en, vIdx)}
@@ -4169,8 +4207,10 @@
           </div>`;
         } else if (state.activeGame === 12) {
           // لعبة "المعادلة البصرية" (Build a Phrase) لتجميع كلمات الوحدة
-          const builders = (state.unit.builder || []);
-          const b = builders.length ? builders[state.gIdx % builders.length] : null;
+          const builders = state.unit.builder || [];
+          const b = builders.length
+            ? builders[state.gIdx % builders.length]
+            : null;
           if (!b) {
             area.innerHTML = `<div class="card" style="text-align:center;"><div style="font-weight:800;color:var(--primary-dark);">المعادلة البصرية لمفردات الوحدة</div><div class="v-eq-row"><div class="v-eq-box filled en-text">${v.en}</div><span class="v-eq-plus">=</span><div class="v-eq-box">${v.ar}</div></div><button class="btn btn-sm btn-soft" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">التالي ←</button></div>`;
           } else {
@@ -5019,7 +5059,10 @@
         if (!tabsEl || !contentEl) return;
 
         const allowedKeys = Object.keys(GRAMMAR_INFOGRAPHICS).filter((k) => {
-          return isBookUnlocked(k) || k === (state.bookKey || state.selectedBook || "g5_s1");
+          return (
+            isBookUnlocked(k) ||
+            k === (state.bookKey || state.selectedBook || "g5_s1")
+          );
         });
         if (!allowedKeys.includes(activeGramInfoKey)) {
           activeGramInfoKey = allowedKeys[0] || "g5_s1";
@@ -5121,485 +5164,485 @@
 
     <!-- محرّك قراءة النصوص المستخرجة مسبقاً -->
     <script>
-      window.ocrCachePrefix = "ocr_js_v1_";
-      window.ocrSplitMode = window.ocrSplitMode || "paragraph";
+            window.ocrCachePrefix = "ocr_js_v1_";
+            window.ocrSplitMode = window.ocrSplitMode || "paragraph";
 
-      function loadOcrDatabase() {
-        return Promise.resolve(window.OCR_DATA || {});
-      }
-
-      window.renderOcrButton = function (imgSrc, pageKey) {
-        if (!imgSrc) return "";
-        const safeKey = String(pageKey || "p").replace(/[^a-zA-Z0-9_-]/g, "_");
-        return `
-          <div style="margin:10px 0 12px;">
-            <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
-              onclick="readProjectImage('${esc(imgSrc)}', '${safeKey}', this)">
-              🔍 قراءة النص الكامل + تقسيم وترجمة + معانٍ وقواعد وأسئلة
-            </button>
-            <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
-            <div id="ocr_result_${safeKey}"></div>
-          </div>
-        `;
-      };
-
-      async function readProjectImage(imgSrc, safeKey, btn) {
-        const statusEl = document.getElementById("ocr_status_" + safeKey);
-        const resultEl = document.getElementById("ocr_result_" + safeKey);
-        if (!statusEl || !resultEl) return;
-
-        btn.disabled = true;
-        statusEl.innerText = "⏳ جاري جلب نص الصفحة...";
-
-        try {
-          const db = await loadOcrDatabase();
-          const key = String(imgSrc).replace(/^\/+/, "");
-          const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
-
-          function findOcrEntry(ocrDb, rawKey, imgSrcPath) {
-            if (!ocrDb) return null;
-            if (ocrDb[rawKey]) {
-              return typeof ocrDb[rawKey] === "string"
-                ? ocrDb[rawKey]
-                : ocrDb[rawKey].text;
+            function loadOcrDatabase() {
+              return Promise.resolve(window.OCR_DATA || {});
             }
-            const numMatch = String(imgSrcPath || rawKey).match(
-              /p(\d+)\.(jpg|jpeg|png)/i,
-            );
-            if (!numMatch) return null;
-            const imgNum = parseInt(numMatch[1], 10);
-            const bk = (state.bookKey || "g5_s1").toUpperCase();
-            const isAB = /wb_|activity|ab/i.test(String(imgSrcPath || ""));
-            const prefix = isAB ? `${bk}_AB_P` : `${bk}_SB_P`;
-            const candidates = [
-              imgNum,
-              imgNum + 2,
-              imgNum - 2,
-              imgNum + 1,
-              imgNum - 1,
-            ];
-            for (const n of candidates) {
-              if (n <= 0) continue;
-              const tryKey = `${prefix}${n}`;
-              if (ocrDb[tryKey]) {
-                return typeof ocrDb[tryKey] === "string"
-                  ? ocrDb[tryKey]
-                  : ocrDb[tryKey].text;
+
+            window.renderOcrButton = function (imgSrc, pageKey) {
+              if (!imgSrc) return "";
+              const safeKey = String(pageKey || "p").replace(/[^a-zA-Z0-9_-]/g, "_");
+              return `
+                <div style="margin:10px 0 12px;">
+                  <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
+                    onclick="readProjectImage('${esc(imgSrc)}', '${safeKey}', this)">
+                    🔍 قراءة النص الكامل + تقسيم وترجمة + معانٍ وقواعد وأسئلة
+                  </button>
+                  <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
+                  <div id="ocr_result_${safeKey}"></div>
+                </div>
+              `;
+            };
+
+            async function readProjectImage(imgSrc, safeKey, btn) {
+              const statusEl = document.getElementById("ocr_status_" + safeKey);
+              const resultEl = document.getElementById("ocr_result_" + safeKey);
+              if (!statusEl || !resultEl) return;
+
+              btn.disabled = true;
+              statusEl.innerText = "⏳ جاري جلب نص الصفحة...";
+
+              try {
+                const db = await loadOcrDatabase();
+                const key = String(imgSrc).replace(/^\/+/, "");
+                const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
+
+                function findOcrEntry(ocrDb, rawKey, imgSrcPath) {
+                  if (!ocrDb) return null;
+                  if (ocrDb[rawKey]) {
+                    return typeof ocrDb[rawKey] === "string"
+                      ? ocrDb[rawKey]
+                      : ocrDb[rawKey].text;
+                  }
+                  const numMatch = String(imgSrcPath || rawKey).match(
+                    /p(\d+)\.(jpg|jpeg|png)/i,
+                  );
+                  if (!numMatch) return null;
+                  const imgNum = parseInt(numMatch[1], 10);
+                  const bk = (state.bookKey || "g5_s1").toUpperCase();
+                  const isAB = /wb_|activity|ab/i.test(String(imgSrcPath || ""));
+                  const prefix = isAB ? `${bk}_AB_P` : `${bk}_SB_P`;
+                  const candidates = [
+                    imgNum,
+                    imgNum + 2,
+                    imgNum - 2,
+                    imgNum + 1,
+                    imgNum - 1,
+                  ];
+                  for (const n of candidates) {
+                    if (n <= 0) continue;
+                    const tryKey = `${prefix}${n}`;
+                    if (ocrDb[tryKey]) {
+                      return typeof ocrDb[tryKey] === "string"
+                        ? ocrDb[tryKey]
+                        : ocrDb[tryKey].text;
+                    }
+                  }
+                  return null;
+                }
+
+                const text =
+                  (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
+
+                if (!text || text.trim().length < 5) {
+                  statusEl.innerText =
+                    "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
+                  try {
+                    const unitTitle =
+                      (state.unit && state.unit.title) ||
+                      document.getElementById("unitTitle").innerText ||
+                      "";
+                    const r = await fetch(AI_WORKER_URL, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        text: `اشرح لصفحة ${key} من ${unitTitle} مع أبرز الكلمات والترجمة والتمارين المتوقعة.`,
+                        unitName: unitTitle,
+                      }),
+                    });
+                    const data = await r.json();
+                    if (r.ok && data && data.reply) {
+                      statusEl.innerText =
+                        "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
+                      resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
+                      return;
+                    }
+                  } catch (e) {}
+                  statusEl.innerText =
+                    "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
+                  return;
+                }
+
+                statusEl.innerText = "✅ تم جلب النص والبيانات الذكية بنجاح!";
+                window._lastOcrTextMap = window._lastOcrTextMap || {};
+                window._lastOcrTextMap[safeKey] = { text, key };
+                renderOcrLessonUI(resultEl, text, safeKey, key);
+              } catch (err) {
+                statusEl.innerText =
+                  "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
+              } finally {
+                btn.disabled = false;
               }
             }
-            return null;
-          }
 
-          const text =
-            (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
+            function setOcrSplitMode(mode, safeKey) {
+              window.ocrSplitMode = mode;
+              const resultEl = document.getElementById("ocr_result_" + safeKey);
+              const cached =
+                window._lastOcrTextMap && window._lastOcrTextMap[safeKey];
+              if (resultEl && cached && cached.text)
+                renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
+            }
 
-          if (!text || text.trim().length < 5) {
-            statusEl.innerText =
-              "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
-            try {
-              const unitTitle =
-                (state.unit && state.unit.title) ||
-                document.getElementById("unitTitle").innerText ||
-                "";
-              const r = await fetch(AI_WORKER_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  text: `اشرح لصفحة ${key} من ${unitTitle} مع أبرز الكلمات والترجمة والتمارين المتوقعة.`,
-                  unitName: unitTitle,
-                }),
-              });
-              const data = await r.json();
-              if (r.ok && data && data.reply) {
-                statusEl.innerText =
-                  "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
-                resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
+            function cleanOcrArtifacts(str) {
+              return String(str || "")
+                .replace(/[©®™@#|•■□▪§¶°~`<>]/g, " ")
+                // إصلاح الكلمات المقسومة بشرطة في نهاية السطر مثل: won-
+       derful
+                .replace(/([a-zA-Z])-\s*
+      +\s*([a-zA-Z])/g, "$1$2")
+                // إصلاح المسافات قبل علامات الترقيم
+                .replace(/\s+([.,!?;:])/g, "$1")
+                // إضافة مسافة بعد علامة الترقيم إن لم تكن موجودة وتلاها حرف
+                .replace(/([.,!?;:])([a-zA-Z])/g, "$1 $2")
+                .replace(/[ 	]{2,}/g, " ")
+                .trim();
+            }
+
+            function cleanAndMergeNumbers(parts) {
+              const result = [];
+              let pendingPrefix = "";
+              for (const raw of parts) {
+                const part = cleanOcrArtifacts(raw);
+                if (!part) continue;
+                // إذا كان الجزء مجرد رقم تمرين (1. أو 2) أو حرف منفرد)
+                if (/^[\(\[\s]*\d{1,2}[\)\]\.\-]?$/.test(part)) {
+                  pendingPrefix = part.replace(/[\(\[\.\)\]\-]/g, "").trim() + ". ";
+                  continue;
+                }
+                if (/^[\(\[\s]*[a-zA-Z][\)\]\.\-]?$/.test(part)) {
+                  continue;
+                }
+                const clean = (pendingPrefix + part).trim();
+                pendingPrefix = "";
+                // استبعاد الأسطر التي لا تحتوي على أحرف إنجليزية كافية (تشويش بصري)
+                if (clean.replace(/[^a-zA-Z]/g, "").length < 4) continue;
+                result.push(clean);
+              }
+              return result;
+            }
+
+            function splitSentencesSafe(text) {
+              // تقسيم الجمل مع حماية الاختصارات الشائعة (Mr., Mrs., Dr., Ms., St., e.g., etc., p.m., a.m.)
+              const protectedText = String(text || "")
+                .replace(/ (Mr|Mrs|Ms|Dr|St|Prof|vs|etc|e\.g|i\.e|a\.m|p\.m)\./gi, "$1__DOT__");
+              const parts = protectedText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [protectedText];
+              return parts.map((s) => s.replace(/__DOT__/g, ".").trim()).filter(Boolean);
+            }
+
+            function splitIntoParagraphs(text, maxChars = 420, mode = "paragraph") {
+              // 1. تنظيف أولي وإصلاح الأسطر المقطوعة والكلمات المقسمة بشرطة
+              let normalized = String(text || "")
+                .replace(/
+      /g, "
+      ")
+                .replace(/
+      /g, "
+      ")
+                .replace(/\s*\|\|\s*/g, "
+      ")
+                .replace(/([a-zA-Z])-\s*
+      +\s*([a-zA-Z])/g, "$1$2")
+                .replace(/
+      {3,}/g, "
+
+      ");
+
+              // 2. تقسيم إلى أسطر وتنظيف كل سطر
+              const rawLines = [];
+              for (const line of normalized.split("
+      ")) {
+                const trimmed = line.trim();
+                if (!trimmed) {
+                  // الاحتفاظ بفاصل فارغ للتمييز بين الفقرات الأصلية
+                  if (rawLines.length > 0 && rawLines[rawLines.length - 1] !== "") {
+                    rawLines.push("");
+                  }
+                  continue;
+                }
+                const cleanLine = cleanOcrArtifacts(trimmed);
+                if (cleanLine && /[a-zA-Z0-9]/.test(cleanLine)) {
+                  rawLines.push(cleanLine);
+                }
+              }
+
+              // 3. دمج الأسطر المتتابعة التي تنتمي لنفس الفقرة أو الجملة
+              const mergedBlocks = [];
+              const newBlockStartRe = /^(\d+[\.\)]?\s+[A-Z]|Unit\s+\d+|Lesson\s+\d+|Activity\s+\d+|Read |Listen |Look |Write |Match |Circle |Ask |Answer |Complete |Grammar |Vocabulary |Speaking |Writing |Project )/i;
+
+              for (const line of rawLines) {
+                if (line === "") {
+                  if (mergedBlocks.length > 0 && mergedBlocks[mergedBlocks.length - 1] !== "") {
+                    mergedBlocks.push("");
+                  }
+                  continue;
+                }
+                if (mergedBlocks.length === 0 || mergedBlocks[mergedBlocks.length - 1] === "") {
+                  mergedBlocks.push(line);
+                  continue;
+                }
+                const prev = mergedBlocks[mergedBlocks.length - 1];
+                const endsSentence = /[.!?:]$/.test(prev);
+                const startsNewItem = newBlockStartRe.test(line);
+
+                // دمج السطر الحالي مع السابق إذا لم تنتهِ الجملة أو لم يبدأ عنوان/تمرين جديد
+                if (!endsSentence || (!startsNewItem && /^[a-z]/.test(line))) {
+                  mergedBlocks[mergedBlocks.length - 1] = (prev + " " + line).replace(/\s{2,}/g, " ").trim();
+                } else if (prev.length < 45 && !startsNewItem && !endsSentence) {
+                  mergedBlocks[mergedBlocks.length - 1] = (prev + " " + line).replace(/\s{2,}/g, " ").trim();
+                } else {
+                  mergedBlocks.push(line);
+                }
+              }
+
+              const cleanedBlocks = cleanAndMergeNumbers(mergedBlocks.filter((b) => b !== ""));
+
+              // وضع: جملة بجملة
+              if (mode === "sentence") {
+                const out = [];
+                for (const b of cleanedBlocks) {
+                  const sents = splitSentencesSafe(b);
+                  for (const cleanS of sents) {
+                    if (!cleanS) continue;
+                    if (cleanS.length <= maxChars) out.push(cleanS);
+                    else {
+                      const words = cleanS.split(/\s+/);
+                      let part = "";
+                      for (const w of words) {
+                        if ((part + " " + w).trim().length <= maxChars) {
+                          part = (part + " " + w).trim();
+                        } else {
+                          if (part) out.push(part);
+                          part = w;
+                        }
+                      }
+                      if (part) out.push(part);
+                    }
+                  }
+                }
+                return cleanAndMergeNumbers(out);
+              }
+
+              // وضع: فقرات متوازنة ومريحة للقراءة
+              const chunks = [];
+              for (const block of cleanedBlocks) {
+                if (block.length <= maxChars) {
+                  chunks.push(block);
+                  continue;
+                }
+                const sentences = splitSentencesSafe(block);
+                let current = "";
+                for (const s of sentences) {
+                  if (!s) continue;
+                  if ((current + " " + s).trim().length <= maxChars) {
+                    current = (current + " " + s).trim();
+                  } else {
+                    if (current) chunks.push(current);
+                    if (s.length <= maxChars) current = s;
+                    else {
+                      const words = s.split(/\s+/);
+                      let part = "";
+                      for (const w of words) {
+                        if ((part + " " + w).trim().length <= maxChars) {
+                          part = (part + " " + w).trim();
+                        } else {
+                          if (part) chunks.push(part);
+                          part = w;
+                        }
+                      }
+                      current = part;
+                    }
+                  }
+                }
+                if (current) chunks.push(current);
+              }
+              return cleanAndMergeNumbers(chunks);
+            }
+
+            function makeTranslationCacheKey(text) {
+              const clean = String(text || "").trim();
+              return `tr_ar_v2_${clean.length}_${clean.slice(0, 35)}_${clean.slice(-25)}`;
+            }
+
+            function copyOcrText(text) {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard
+                  .writeText(text)
+                  .then(() => showToast("تم نسخ الفقرة ✅"))
+                  .catch(() => showToast("تعذّر النسخ على هذا الجهاز"));
+              } else showToast("ميزة النسخ غير مدعومة في هذا المتصفح");
+            }
+
+            function renderOcrLessonUI(container, fullText, safeKey, imgKey) {
+              const mode = window.ocrSplitMode || "paragraph";
+              const maxChars = mode === "sentence" ? 260 : 380;
+              const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
+              const smart =
+                (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
+
+              const parasHtml = paragraphs
+                .map(
+                  (p, i) => `
+                <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(142,84,199,0.06);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:#7e22ce;margin-bottom:6px;padding-bottom:4px;border-bottom:1px dashed #f3e8ff;">
+                    <span>${mode === "sentence" ? "الجملة" : "الفقرة"} ${i + 1} من ${paragraphs.length}</span>
+                    <span style="color:#9ca3af;font-weight:700;">${p.split(/\s+/).length} كلمة</span>
+                  </div>
+                  <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.95;font-size:15px;letter-spacing:0.2px;word-spacing:1px;margin-bottom:10px;padding:4px 0;">${p}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-soft" id="${safeKey}_btn_${i}" onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">إظهار الترجمة</button>
+                    <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
+                    <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
+                    <button type="button" class="btn btn-sm btn-soft" onclick="copyOcrText(${JSON.stringify(p).replace(/"/g, "&quot;")})">📋 نسخ</button>
+                  </div>
+                  <div id="${safeKey}_tr_${i}" class="hidden" style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;"></div>
+                </div>
+              `,
+                )
+                .join("");
+
+              let smartHtml = "";
+              if (smart) {
+                if (smart.page_idea_ar) {
+                  smartHtml += `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;">💡 <b>فكرة الصفحة:</b> ${smart.page_idea_ar}</div>`;
+                }
+                if (Array.isArray(smart.vocabulary) && smart.vocabulary.length) {
+                  smartHtml += `<div style="margin-bottom:12px;"><strong style="color:#6b21a8;font-size:14px;">📚 أهم معاني الصفحة:</strong>
+                    ${smart.vocabulary.map((v) => `<div class="vocab-item" style="margin:6px 0;padding:8px 12px;background:#fff;border:1px solid #e9d5ff;"><div><div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.word}</div><div style="font-size:13px;">${v.meaning_ar}</div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-icon btn-sm" onclick="speak('${esc(v.word)}')">🔊</button><button type="button" class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.word)}')">🐢</button></div></div>`).join("")}</div>`;
+                }
+                if (smart.grammar && smart.grammar.title) {
+                  smartHtml += `<div style="background:#fff7ed;border:1.5px solid #fdba74;padding:12px;border-radius:12px;margin-bottom:12px;"><div style="font-weight:800;color:#9a3412;margin-bottom:4px;">🧠 قاعدة الصفحة: ${smart.grammar.title}</div><div style="font-size:13px;line-height:1.7;">${smart.grammar.explanation_ar || ""}</div>${(smart.grammar.examples || []).map((ex) => `<div class="en-text" style="font-size:12.5px;color:#7c2d12;margin-top:4px;font-weight:700;">• ${ex}</div>`).join("")}</div>`;
+                }
+              }
+
+              let qaHtml = "";
+              if (smart && Array.isArray(smart.questions) && smart.questions.length) {
+                qaHtml = smart.questions
+                  .map(
+                    (q, qi) =>
+                      `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;margin-bottom:6px;">${qi + 1}. ${q.question_ar}</div>${(q.options || []).map((opt, oi) => `<button type="button" class="opt-btn" onclick="checkSimple(this, ${oi === q.answer_index}, '')">${opt}</button>`).join("")}</div>`,
+                  )
+                  .join("");
+              } else {
+                const questions = buildQuestionsFromText(fullText);
+                qaHtml = questions
+                  .map(
+                    (item, qi) =>
+                      `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div><div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">✅ إظهار / إخفاء الإجابة</button></div><div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div></div>`,
+                  )
+                  .join("");
+              }
+
+              container.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                    <strong style="color:#6b21a8;">📄 النص المقروء (${paragraphs.length} ${mode === "sentence" ? "جملة" : "فقرات"})</strong>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}" onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
+                      <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}" onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
+                      <button type="button" class="btn btn-sm" onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">🌐 ترجمة الكل</button>
+                    </div>
+                  </div>
+                  ${parasHtml}
+                  <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
+                    ${smartHtml}
+                    ${qaHtml ? `<strong style="color:#6b21a8;font-size:14px;">📝 أسئلة استيعاب مخصصة (معانٍ وقواعد):</strong>${qaHtml}` : `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:6px;">لا توجد جمل مناسبة لأسئلة الفراغ في هذه الصفحة (يمكنك استخدام الأسئلة في تبويب الاختبار أو الألعاب).</div>`}
+                  </div>
+                </div>`;
+            }
+
+            async function toggleOcrTranslate(id, btn, text) {
+              const box = document.getElementById(id);
+              if (!box) return;
+              if (!box.classList.contains("hidden")) {
+                box.classList.add("hidden");
+                btn.textContent = "إظهار الترجمة";
                 return;
               }
-            } catch (e) {}
-            statusEl.innerText =
-              "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
-            return;
-          }
-
-          statusEl.innerText = "✅ تم جلب النص والبيانات الذكية بنجاح!";
-          window._lastOcrTextMap = window._lastOcrTextMap || {};
-          window._lastOcrTextMap[safeKey] = { text, key };
-          renderOcrLessonUI(resultEl, text, safeKey, key);
-        } catch (err) {
-          statusEl.innerText =
-            "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      function setOcrSplitMode(mode, safeKey) {
-        window.ocrSplitMode = mode;
-        const resultEl = document.getElementById("ocr_result_" + safeKey);
-        const cached =
-          window._lastOcrTextMap && window._lastOcrTextMap[safeKey];
-        if (resultEl && cached && cached.text)
-          renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
-      }
-
-      function cleanOcrArtifacts(str) {
-        return String(str || "")
-          .replace(/[©®™@#|•■□▪§¶°~`<>]/g, " ")
-          // إصلاح الكلمات المقسومة بشرطة في نهاية السطر مثل: won- 
- derful
-          .replace(/([a-zA-Z])-\s*
-+\s*([a-zA-Z])/g, "$1$2")
-          // إصلاح المسافات قبل علامات الترقيم
-          .replace(/\s+([.,!?;:])/g, "$1")
-          // إضافة مسافة بعد علامة الترقيم إن لم تكن موجودة وتلاها حرف
-          .replace(/([.,!?;:])([a-zA-Z])/g, "$1 $2")
-          .replace(/[ 	]{2,}/g, " ")
-          .trim();
-      }
-
-      function cleanAndMergeNumbers(parts) {
-        const result = [];
-        let pendingPrefix = "";
-        for (const raw of parts) {
-          const part = cleanOcrArtifacts(raw);
-          if (!part) continue;
-          // إذا كان الجزء مجرد رقم تمرين (1. أو 2) أو حرف منفرد)
-          if (/^[\(\[\s]*\d{1,2}[\)\]\.\-]?$/.test(part)) {
-            pendingPrefix = part.replace(/[\(\[\.\)\]\-]/g, "").trim() + ". ";
-            continue;
-          }
-          if (/^[\(\[\s]*[a-zA-Z][\)\]\.\-]?$/.test(part)) {
-            continue;
-          }
-          const clean = (pendingPrefix + part).trim();
-          pendingPrefix = "";
-          // استبعاد الأسطر التي لا تحتوي على أحرف إنجليزية كافية (تشويش بصري)
-          if (clean.replace(/[^a-zA-Z]/g, "").length < 4) continue;
-          result.push(clean);
-        }
-        return result;
-      }
-
-      function splitSentencesSafe(text) {
-        // تقسيم الجمل مع حماية الاختصارات الشائعة (Mr., Mrs., Dr., Ms., St., e.g., etc., p.m., a.m.)
-        const protectedText = String(text || "")
-          .replace(/ (Mr|Mrs|Ms|Dr|St|Prof|vs|etc|e\.g|i\.e|a\.m|p\.m)\./gi, "$1__DOT__");
-        const parts = protectedText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [protectedText];
-        return parts.map((s) => s.replace(/__DOT__/g, ".").trim()).filter(Boolean);
-      }
-
-      function splitIntoParagraphs(text, maxChars = 420, mode = "paragraph") {
-        // 1. تنظيف أولي وإصلاح الأسطر المقطوعة والكلمات المقسمة بشرطة
-        let normalized = String(text || "")
-          .replace(/
-/g, "
-")
-          .replace(/
-/g, "
-")
-          .replace(/\s*\|\|\s*/g, "
-")
-          .replace(/([a-zA-Z])-\s*
-+\s*([a-zA-Z])/g, "$1$2")
-          .replace(/
-{3,}/g, "
-
-");
-
-        // 2. تقسيم إلى أسطر وتنظيف كل سطر
-        const rawLines = [];
-        for (const line of normalized.split("
-")) {
-          const trimmed = line.trim();
-          if (!trimmed) {
-            // الاحتفاظ بفاصل فارغ للتمييز بين الفقرات الأصلية
-            if (rawLines.length > 0 && rawLines[rawLines.length - 1] !== "") {
-              rawLines.push("");
-            }
-            continue;
-          }
-          const cleanLine = cleanOcrArtifacts(trimmed);
-          if (cleanLine && /[a-zA-Z0-9]/.test(cleanLine)) {
-            rawLines.push(cleanLine);
-          }
-        }
-
-        // 3. دمج الأسطر المتتابعة التي تنتمي لنفس الفقرة أو الجملة
-        const mergedBlocks = [];
-        const newBlockStartRe = /^(\d+[\.\)]?\s+[A-Z]|Unit\s+\d+|Lesson\s+\d+|Activity\s+\d+|Read |Listen |Look |Write |Match |Circle |Ask |Answer |Complete |Grammar |Vocabulary |Speaking |Writing |Project )/i;
-
-        for (const line of rawLines) {
-          if (line === "") {
-            if (mergedBlocks.length > 0 && mergedBlocks[mergedBlocks.length - 1] !== "") {
-              mergedBlocks.push("");
-            }
-            continue;
-          }
-          if (mergedBlocks.length === 0 || mergedBlocks[mergedBlocks.length - 1] === "") {
-            mergedBlocks.push(line);
-            continue;
-          }
-          const prev = mergedBlocks[mergedBlocks.length - 1];
-          const endsSentence = /[.!?:]$/.test(prev);
-          const startsNewItem = newBlockStartRe.test(line);
-
-          // دمج السطر الحالي مع السابق إذا لم تنتهِ الجملة أو لم يبدأ عنوان/تمرين جديد
-          if (!endsSentence || (!startsNewItem && /^[a-z]/.test(line))) {
-            mergedBlocks[mergedBlocks.length - 1] = (prev + " " + line).replace(/\s{2,}/g, " ").trim();
-          } else if (prev.length < 45 && !startsNewItem && !endsSentence) {
-            mergedBlocks[mergedBlocks.length - 1] = (prev + " " + line).replace(/\s{2,}/g, " ").trim();
-          } else {
-            mergedBlocks.push(line);
-          }
-        }
-
-        const cleanedBlocks = cleanAndMergeNumbers(mergedBlocks.filter((b) => b !== ""));
-
-        // وضع: جملة بجملة
-        if (mode === "sentence") {
-          const out = [];
-          for (const b of cleanedBlocks) {
-            const sents = splitSentencesSafe(b);
-            for (const cleanS of sents) {
-              if (!cleanS) continue;
-              if (cleanS.length <= maxChars) out.push(cleanS);
-              else {
-                const words = cleanS.split(/\s+/);
-                let part = "";
-                for (const w of words) {
-                  if ((part + " " + w).trim().length <= maxChars) {
-                    part = (part + " " + w).trim();
-                  } else {
-                    if (part) out.push(part);
-                    part = w;
-                  }
-                }
-                if (part) out.push(part);
+              box.classList.remove("hidden");
+              btn.textContent = "إخفاء الترجمة";
+              if (box.dataset.loaded === "true") return;
+              const cacheKey = makeTranslationCacheKey(text);
+              const cached = localStorage.getItem(cacheKey);
+              if (cached) {
+                box.textContent = cached;
+                box.dataset.loaded = "true";
+                return;
+              }
+              box.textContent = "جاري الترجمة...";
+              try {
+                const res = await fetch(
+                  `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
+                );
+                const data = await res.json();
+                const tr =
+                  (data && data.responseData && data.responseData.translatedText) ||
+                  "تعذرت الترجمة حالياً.";
+                box.textContent = tr;
+                box.dataset.loaded = "true";
+                localStorage.setItem(cacheKey, tr);
+              } catch (e) {
+                box.textContent = "تحققي من اتصال الإنترنت لإظهار الترجمة.";
               }
             }
-          }
-          return cleanAndMergeNumbers(out);
-        }
 
-        // وضع: فقرات متوازنة ومريحة للقراءة
-        const chunks = [];
-        for (const block of cleanedBlocks) {
-          if (block.length <= maxChars) {
-            chunks.push(block);
-            continue;
-          }
-          const sentences = splitSentencesSafe(block);
-          let current = "";
-          for (const s of sentences) {
-            if (!s) continue;
-            if ((current + " " + s).trim().length <= maxChars) {
-              current = (current + " " + s).trim();
-            } else {
-              if (current) chunks.push(current);
-              if (s.length <= maxChars) current = s;
-              else {
-                const words = s.split(/\s+/);
-                let part = "";
-                for (const w of words) {
-                  if ((part + " " + w).trim().length <= maxChars) {
-                    part = (part + " " + w).trim();
-                  } else {
-                    if (part) chunks.push(part);
-                    part = w;
-                  }
+            async function translateAllOcr(safeKey, count) {
+              for (let i = 0; i < count; i++) {
+                const box = document.getElementById(`${safeKey}_tr_${i}`);
+                const btn = document.getElementById(`${safeKey}_btn_${i}`);
+                if (box && btn && box.classList.contains("hidden")) {
+                  btn.click();
+                  await new Promise((r) => setTimeout(r, 220));
                 }
-                current = part;
               }
             }
-          }
-          if (current) chunks.push(current);
-        }
-        return cleanAndMergeNumbers(chunks);
-      }
 
-      function makeTranslationCacheKey(text) {
-        const clean = String(text || "").trim();
-        return `tr_ar_v2_${clean.length}_${clean.slice(0, 35)}_${clean.slice(-25)}`;
-      }
+            function buildQuestionsFromText(text) {
+              const junkRe =
+                /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
+              const sentences = (
+                String(text || "")
+                  .replace(/\n/g, " ")
+                  .replace(/\|\|/g, " ")
+                  .match(/[^.!?]+[.!?]+/g) || []
+              )
+                .map((s) => s.trim())
+                .filter((s) => {
+                  if (s.length < 28 || s.length > 180) return false;
+                  if (junkRe.test(s)) return false;
+                  const nums = s.match(/\b\d+\b/g) || [];
+                  if (nums.length >= 2) return false;
+                  const words = s.split(/\s+/).filter(Boolean);
+                  if (words.length < 4 || words.length > 28) return false;
+                  return true;
+                });
 
-      function copyOcrText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(text)
-            .then(() => showToast("تم نسخ الفقرة ✅"))
-            .catch(() => showToast("تعذّر النسخ على هذا الجهاز"));
-        } else showToast("ميزة النسخ غير مدعومة في هذا المتصفح");
-      }
-
-      function renderOcrLessonUI(container, fullText, safeKey, imgKey) {
-        const mode = window.ocrSplitMode || "paragraph";
-        const maxChars = mode === "sentence" ? 260 : 380;
-        const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
-        const smart =
-          (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
-
-        const parasHtml = paragraphs
-          .map(
-            (p, i) => `
-          <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(142,84,199,0.06);">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:#7e22ce;margin-bottom:6px;padding-bottom:4px;border-bottom:1px dashed #f3e8ff;">
-              <span>${mode === "sentence" ? "الجملة" : "الفقرة"} ${i + 1} من ${paragraphs.length}</span>
-              <span style="color:#9ca3af;font-weight:700;">${p.split(/\s+/).length} كلمة</span>
-            </div>
-            <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.95;font-size:15px;letter-spacing:0.2px;word-spacing:1px;margin-bottom:10px;padding:4px 0;">${p}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-soft" id="${safeKey}_btn_${i}" onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">إظهار الترجمة</button>
-              <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
-              <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
-              <button type="button" class="btn btn-sm btn-soft" onclick="copyOcrText(${JSON.stringify(p).replace(/"/g, "&quot;")})">📋 نسخ</button>
-            </div>
-            <div id="${safeKey}_tr_${i}" class="hidden" style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;"></div>
-          </div>
-        `,
-          )
-          .join("");
-
-        let smartHtml = "";
-        if (smart) {
-          if (smart.page_idea_ar) {
-            smartHtml += `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;">💡 <b>فكرة الصفحة:</b> ${smart.page_idea_ar}</div>`;
-          }
-          if (Array.isArray(smart.vocabulary) && smart.vocabulary.length) {
-            smartHtml += `<div style="margin-bottom:12px;"><strong style="color:#6b21a8;font-size:14px;">📚 أهم معاني الصفحة:</strong>
-              ${smart.vocabulary.map((v) => `<div class="vocab-item" style="margin:6px 0;padding:8px 12px;background:#fff;border:1px solid #e9d5ff;"><div><div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.word}</div><div style="font-size:13px;">${v.meaning_ar}</div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-icon btn-sm" onclick="speak('${esc(v.word)}')">🔊</button><button type="button" class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.word)}')">🐢</button></div></div>`).join("")}</div>`;
-          }
-          if (smart.grammar && smart.grammar.title) {
-            smartHtml += `<div style="background:#fff7ed;border:1.5px solid #fdba74;padding:12px;border-radius:12px;margin-bottom:12px;"><div style="font-weight:800;color:#9a3412;margin-bottom:4px;">🧠 قاعدة الصفحة: ${smart.grammar.title}</div><div style="font-size:13px;line-height:1.7;">${smart.grammar.explanation_ar || ""}</div>${(smart.grammar.examples || []).map((ex) => `<div class="en-text" style="font-size:12.5px;color:#7c2d12;margin-top:4px;font-weight:700;">• ${ex}</div>`).join("")}</div>`;
-          }
-        }
-
-        let qaHtml = "";
-        if (smart && Array.isArray(smart.questions) && smart.questions.length) {
-          qaHtml = smart.questions
-            .map(
-              (q, qi) =>
-                `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;margin-bottom:6px;">${qi + 1}. ${q.question_ar}</div>${(q.options || []).map((opt, oi) => `<button type="button" class="opt-btn" onclick="checkSimple(this, ${oi === q.answer_index}, '')">${opt}</button>`).join("")}</div>`,
-            )
-            .join("");
-        } else {
-          const questions = buildQuestionsFromText(fullText);
-          qaHtml = questions
-            .map(
-              (item, qi) =>
-                `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div><div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">✅ إظهار / إخفاء الإجابة</button></div><div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div></div>`,
-            )
-            .join("");
-        }
-
-        container.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-              <strong style="color:#6b21a8;">📄 النص المقروء (${paragraphs.length} ${mode === "sentence" ? "جملة" : "فقرات"})</strong>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}" onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
-                <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}" onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
-                <button type="button" class="btn btn-sm" onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">🌐 ترجمة الكل</button>
-              </div>
-            </div>
-            ${parasHtml}
-            <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
-              ${smartHtml}
-              ${qaHtml ? `<strong style="color:#6b21a8;font-size:14px;">📝 أسئلة استيعاب مخصصة (معانٍ وقواعد):</strong>${qaHtml}` : `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:6px;">لا توجد جمل مناسبة لأسئلة الفراغ في هذه الصفحة (يمكنك استخدام الأسئلة في تبويب الاختبار أو الألعاب).</div>`}
-            </div>
-          </div>`;
-      }
-
-      async function toggleOcrTranslate(id, btn, text) {
-        const box = document.getElementById(id);
-        if (!box) return;
-        if (!box.classList.contains("hidden")) {
-          box.classList.add("hidden");
-          btn.textContent = "إظهار الترجمة";
-          return;
-        }
-        box.classList.remove("hidden");
-        btn.textContent = "إخفاء الترجمة";
-        if (box.dataset.loaded === "true") return;
-        const cacheKey = makeTranslationCacheKey(text);
-        const cached = localStorage.getItem(cacheKey);
-        if (cached) {
-          box.textContent = cached;
-          box.dataset.loaded = "true";
-          return;
-        }
-        box.textContent = "جاري الترجمة...";
-        try {
-          const res = await fetch(
-            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
-          );
-          const data = await res.json();
-          const tr =
-            (data && data.responseData && data.responseData.translatedText) ||
-            "تعذرت الترجمة حالياً.";
-          box.textContent = tr;
-          box.dataset.loaded = "true";
-          localStorage.setItem(cacheKey, tr);
-        } catch (e) {
-          box.textContent = "تحققي من اتصال الإنترنت لإظهار الترجمة.";
-        }
-      }
-
-      async function translateAllOcr(safeKey, count) {
-        for (let i = 0; i < count; i++) {
-          const box = document.getElementById(`${safeKey}_tr_${i}`);
-          const btn = document.getElementById(`${safeKey}_btn_${i}`);
-          if (box && btn && box.classList.contains("hidden")) {
-            btn.click();
-            await new Promise((r) => setTimeout(r, 220));
-          }
-        }
-      }
-
-      function buildQuestionsFromText(text) {
-        const junkRe =
-          /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
-        const sentences = (
-          String(text || "")
-            .replace(/\n/g, " ")
-            .replace(/\|\|/g, " ")
-            .match(/[^.!?]+[.!?]+/g) || []
-        )
-          .map((s) => s.trim())
-          .filter((s) => {
-            if (s.length < 28 || s.length > 180) return false;
-            if (junkRe.test(s)) return false;
-            const nums = s.match(/\b\d+\b/g) || [];
-            if (nums.length >= 2) return false;
-            const words = s.split(/\s+/).filter(Boolean);
-            if (words.length < 4 || words.length > 28) return false;
-            return true;
-          });
-
-        const qs = [];
-        const usedWords = new Set();
-        for (const s of sentences) {
-          if (qs.length >= 5) break;
-          const candidates = (s.match(/\b[a-zA-Z]{5,}\b/g) || []).filter(
-            (w) =>
-              !usedWords.has(w.toLowerCase()) &&
-              !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(
-                w,
-              ),
-          );
-          const target = candidates[0];
-          if (target) {
-            usedWords.add(target.toLowerCase());
-            qs.push({
-              q: `أكمل الجملة التالية من النص: "${s.replace(new RegExp(`\\b${target}\\b`, "i"), "________")}"`,
-              a: `الكلمة الناقصة: (${target})`,
-            });
-          }
-        }
-        return qs;
-      }
+              const qs = [];
+              const usedWords = new Set();
+              for (const s of sentences) {
+                if (qs.length >= 5) break;
+                const candidates = (s.match(/\b[a-zA-Z]{5,}\b/g) || []).filter(
+                  (w) =>
+                    !usedWords.has(w.toLowerCase()) &&
+                    !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(
+                      w,
+                    ),
+                );
+                const target = candidates[0];
+                if (target) {
+                  usedWords.add(target.toLowerCase());
+                  qs.push({
+                    q: `أكمل الجملة التالية من النص: "${s.replace(new RegExp(`\\b${target}\\b`, "i"), "________")}"`,
+                    a: `الكلمة الناقصة: (${target})`,
+                  });
+                }
+              }
+              return qs;
+            }
     </script>
 
-                                                    <script src="ocr_data.js"></script>
+    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5675,7 +5718,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5712,7 +5758,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5864,7 +5913,7 @@
       </div>
     </div>
 
-                            <script src="wb_integration.js"></script>
+    <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5911,8 +5960,13 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
-                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
+                const parentCard = el.closest(
+                  ".wb-card, .card, .hint-box, .qa-item",
+                );
+                if (
+                  parentCard &&
+                  (parentCard.innerText || "").trim().length < 220
+                ) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5953,10 +6007,16 @@
 
     <script>
       function shareAchievementWhatsApp(type) {
-        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const student =
+          (typeof state !== "undefined" && state.student) || "طالب متميز";
         const score = (typeof state !== "undefined" && state.score) || 0;
-        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
-        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+        const completed =
+          typeof state !== "undefined" && state.completed
+            ? state.completed.length
+            : 0;
+        const unitTitle =
+          (typeof state !== "undefined" && state.unit && state.unit.title) ||
+          "";
         let msg = "";
         if (type === "cert") {
           msg = `🏆 *شهادة إنجاز*
