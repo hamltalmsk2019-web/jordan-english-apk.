@@ -57,10 +57,11 @@
     const sections = getBookSections(bookPrefix);
     const pageNum = parseInt(printedPage, 10);
 
-    if (!isNaN(pageNum)) {
+        if (!isNaN(pageNum)) {
       const matched = sections.filter((sec) => {
         const title = `${sec.key} ${sec.title || ""}`;
-        const m = title.match(/(?:page|p)[\s_\-]*(\d+)/i);
+        // يطابق: page 5 أو p5 أو صفحة 5 أو ص 5
+        const m = title.match(/(?:page|p|صفحة|ص)[\s_\-:]*(\d+)/i);
         return m && parseInt(m[1], 10) === pageNum;
       });
       if (matched.length) return { source: "guide", sections: matched };
@@ -86,7 +87,7 @@
       };
     }
 
-    return { source: "all", sections };
+        return { source: "none", sections: [] };
   }
 
   function renderActivityBookSolutions(
