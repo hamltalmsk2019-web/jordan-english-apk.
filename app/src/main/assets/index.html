@@ -593,7 +593,10 @@
             📖 الكتاب (صفحة بصفحة)
           </button>
           <button class="tab" onclick="showStage('lessons')">
-            🧠 القواعد المصوّرة
+            📚 القواعد والدروس
+          </button>
+          <button class="tab" onclick="showStage('cards')">
+            🃏 بطاقات الأسئلة
           </button>
           <button class="tab" onclick="showStage('workbook')">
             📘 التمارين والحلول
@@ -755,10 +758,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -1313,7 +1313,7 @@
       function closeUnlockModal() {
         document.getElementById("unlockModal").classList.add("hidden");
       }
-      const WHATSAPP_NUMBER = "962791980131"; // غيّري هذا الرقم إلى رقم الواتساب الخاص بك مع رمز الدولة بدون +
+      const WHATSAPP_NUMBER = "962790000000"; // غيّري هذا الرقم إلى رقم الواتساب الخاص بك مع رمز الدولة بدون +
       const USED_CODES_KEY = "eng_used_codes_v1";
       const SECRET_SALT = "AISHA_HARIRI_2026_SECURE";
 
@@ -1348,7 +1348,17 @@
         const devId = getDeviceId();
         const studentName = state.student || "طالب جديد";
         const text = `مرحباً، أرغب في الاشتراك وتفعيل تطبيق منهاج الإنجليزية التفاعلي.%0A- الاسم: ${studentName}%0A- الصف/الفصل: ${bookTitle}%0A- معرّف الجهاز: ${devId}%0Aيرجى إرسال تفاصيل الدفع وكود التفعيل الخاص بي.`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+        const waUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${text}`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(decodeURIComponent(text.replace(/%0A/g, "\n"))).catch(() => {});
+          }
+          const w = window.open(waUrl, "_system");
+          if (!w) window.location.href = waUrl;
+          showToast("📲 جاري فتح واتساب (تم نسخ الرسالة احتياطياً) ✅");
+        } catch (e) {
+          window.location.href = waUrl;
+        }
       }
 
       const TEACHER_PIN = "2026"; // يمكنكِ تغيير الرمز السري للمعلمة من هنا
@@ -1722,7 +1732,7 @@
         if (meta) document.getElementById("bookTitle").innerText = meta.title;
         state.unit = units[ls.unitIdx];
         state.activePage = ls.pageIdx || 0;
-        state.activeLesson = 1;
+        state.activeLesson = 3;
         state.gramRuleIdx = 0;
         const tabs = document.getElementById("stageTabs");
         if (tabs) tabs.classList.remove("hidden");
@@ -3052,7 +3062,7 @@
         if (ls && ls.bookKey === state.bookKey && ls.unitIdx === idx)
           state.activePage = ls.pageIdx || 0;
         else state.activePage = 0;
-        state.activeLesson = 1;
+        state.activeLesson = 3;
         state.gramRuleIdx = 0;
         state.gameAnswered = 0;
         document.getElementById("unitTitle").innerText = state.unit.title;
@@ -3067,6 +3077,7 @@
           "quest",
           "book",
           "lessons",
+          "cards",
           "workbook",
           "games",
           "worksheet",
@@ -3079,6 +3090,7 @@
         if (stage === "quest") renderQuestMap(box);
         else if (stage === "book") renderBookModeStage(box);
         else if (stage === "lessons") renderLessonsStage(box);
+        else if (stage === "cards") renderStudyCardsStage(box);
         else if (stage === "workbook") renderWorkbookStage(box);
         else if (stage === "games") renderGamesHub(box);
         else if (stage === "worksheet") renderWorksheetStage(box);
@@ -3343,7 +3355,7 @@
       <div class="page-sheet">
         <div class="page-header">
           <span class="bidi-auto" style="font-weight:800;color:var(--primary-dark);font-size:15px;">📖 صفحة ${p.num}: ${p.title}</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}${buildAudioButtons(p, autoImg)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}</div>
         </div>
         ${imgHtml}
         ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(autoImg, `${u.id}_p${p.num}`) : ""}
@@ -3440,6 +3452,76 @@
         state.activeLesson = num;
         renderLessonsStage(document.getElementById("stageContent"));
       }
+
+      function renderStudyCardsStage(box) {
+        const u = state.unit;
+        if (!u) return;
+        const pool = generateInfiniteQuestions(u, 15, "all");
+        const vocab = u.vocab || [];
+        const cardColors = [
+          { bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)", border: "#0284c7", title: "#0369a1" },
+          { bg: "linear-gradient(135deg, #fef3c7, #fde68a)", border: "#d97706", title: "#b45309" },
+          { bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", border: "#9333ea", title: "#6b21a8" },
+        ];
+        // Build 3 cards, up to 5 Q&A items per card
+        const cards = [];
+        for (let c = 0; c < 3; c++) {
+          const items = pool.slice(c * 5, (c + 1) * 5).map(q => ({
+            q: q.q,
+            a: (q.options && q.options[q.correct]) ? q.options[q.correct] : q.exp || ""
+          }));
+          if (items.length === 0 && vocab.length > 0) {
+            const vSlice = vocab.slice(c * 4, (c + 1) * 4);
+            vSlice.forEach(v => items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }));
+          }
+          if (items.length > 0) cards.push(items);
+        }
+
+        if (!cards.length) {
+          box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">لا توجد أسئلة كافية لتوليد البطاقات في هذه الوحدة.</div>`;
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="card no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h3 style="margin:0;color:var(--primary-dark);">🃏 بطاقات الأسئلة والمسابقات – ${u.title}</h3>
+              <div style="font-size:12px;color:var(--muted);">كل بطاقة تضم مجموعة أسئلة سريعة مع إجاباتها أسفل البطاقة للمراجعة أو اللعب الجماعي</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="renderStudyCardsStage(document.getElementById('stageContent'))">🔄 بطاقات جديدة</button>
+              <button class="btn btn-sm btn-soft" onclick="printWorksheet()">🖨️ طباعة البطاقات</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
+            ${cards.map((items, ci) => {
+              const col = cardColors[ci % cardColors.length];
+              return `
+              <div class="card" style="background:${col.bg};border:2.5px solid ${col.border};border-radius:20px;padding:16px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="text-align:center;font-weight:900;font-size:15px;color:${col.title};margin-bottom:10px;padding-bottom:6px;border-bottom:2px dashed ${col.border};">
+                    🎴 بطاقة التحدي #${ci + 1} (${items.length} أسئلة)
+                  </div>
+                  <ul style="list-style:none;padding:0;margin:0 0 12px 0;font-size:13.5px;line-height:1.75;font-weight:700;color:#1f2937;">
+                    ${items.map((it, qi) => `<li style="margin-bottom:7px;padding-right:4px;">• <span class="bidi-auto">${it.q}</span></li>`).join("")}
+                  </ul>
+                </div>
+                <div>
+                  <button class="btn btn-sm no-print" style="width:100%;background:${col.border};color:#fff;margin-bottom:8px;" onclick="document.getElementById('card_ans_${ci}').classList.toggle('hidden')">
+                    👁️ إظهار / إخفاء الإجابات
+                  </button>
+                  <div id="card_ans_${ci}" class="hidden" style="background:rgba(255,255,255,0.88);border-radius:14px;padding:10px 12px;border:1.5px solid ${col.border};">
+                    <div style="font-size:11.5px;font-weight:800;color:${col.title};margin-bottom:4px;">✅ الإجابات الصحيحة:</div>
+                    <ol style="padding-right:18px;margin:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.7;">
+                      ${items.map(it => `<li class="bidi-auto">${it.a}</li>`).join("")}
+                    </ol>
+                  </div>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>`;
+      }
+
       function renderLessonsStage(box) {
         const u = state.unit,
           g = u.grammar || {
@@ -4662,7 +4744,13 @@
         const contentEl = document.getElementById("gramInfoContent");
         if (!tabsEl || !contentEl) return;
 
-        tabsEl.innerHTML = Object.keys(GRAMMAR_INFOGRAPHICS)
+        const allowedKeys = Object.keys(GRAMMAR_INFOGRAPHICS).filter((k) => {
+          return isBookUnlocked(k) || k === (state.bookKey || state.selectedBook || "g5_s1");
+        });
+        if (!allowedKeys.includes(activeGramInfoKey)) {
+          activeGramInfoKey = allowedKeys[0] || "g5_s1";
+        }
+        tabsEl.innerHTML = allowedKeys
           .map((k) => {
             const item = GRAMMAR_INFOGRAPHICS[k];
             return `<button class="gram-info-tab ${k === activeGramInfoKey ? "active" : ""}" onclick="selectGrammarInfoTab('${k}')">${item.label}</button>`;
@@ -4909,7 +4997,15 @@
         return result;
       }
 
-      function splitIntoParagraphs(text, maxChars = 280, mode = "paragraph") {
+      function splitIntoParagraphs(text, maxChars = 380, mode = "paragraph") {
+        // تحسين دمج الأسطر المقطوعة قبل التقسيم لمنع تكسّر الفقرات
+        text = String(text || "")
+          .replace(/([a-zA-Z0-9,;\-])
++([a-z])/g, "$1 $2")
+          .replace(/
+{3,}/g, "
+
+");
         const normalized = String(text || "")
           .replace(/\r\n/g, "\n")
           .replace(/\r/g, "\n")
@@ -5179,7 +5275,7 @@
       }
     </script>
 
-    <script src="ocr_data.js"></script>
+                                                    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5255,10 +5351,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5295,10 +5388,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5450,7 +5540,7 @@
       </div>
     </div>
 
-    <script src="wb_integration.js"></script>
+                            <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5493,13 +5583,8 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(
-                  ".wb-card, .card, .hint-box, .qa-item",
-                );
-                if (
-                  parentCard &&
-                  (parentCard.innerText || "").trim().length < 220
-                ) {
+                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
+                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5539,33 +5624,43 @@
     </script>
 
     <script>
-            function shareAchievementWhatsApp(type) {
-              const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
-              const score = (typeof state !== "undefined" && state.score) || 0;
-              const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
-              const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
-              let msg = "";
-              if (type === "cert") {
-                msg = `🏆 *شهادة إنجاز*
-      حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
-      ${unitTitle ? "الوحدة: " + unitTitle + "
-      " : ""}مجموع النجوم: ⭐ ${score}
-      إعداد: المعلمة عائشة الحريري ✨`;
-              } else {
-                msg = `📊 *تقرير إنجاز الطالب*
-      الاسم: *${student}*
-      مجموع النجوم: ⭐ ${score}
-      الوحدات المكتملة: ${completed}
-      تطبيق منهاج الإنجليزية التفاعلي ✨`;
-              }
-              window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-            }
+      function shareAchievementWhatsApp(type) {
+        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const score = (typeof state !== "undefined" && state.score) || 0;
+        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
+        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+        let msg = "";
+        if (type === "cert") {
+          msg = `🏆 *شهادة إنجاز*
+حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
+${unitTitle ? "الوحدة: " + unitTitle + "
+" : ""}مجموع النجوم: ⭐ ${score}
+إعداد: المعلمة عائشة الحريري ✨`;
+        } else {
+          msg = `📊 *تقرير إنجاز الطالب*
+الاسم: *${student}*
+مجموع النجوم: ⭐ ${score}
+الوحدات المكتملة: ${completed}
+تطبيق منهاج الإنجليزية التفاعلي ✨`;
+        }
+        const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).catch(() => {});
+          }
+          const w = window.open(waShareUrl, "_system");
+          if (!w) window.location.href = waShareUrl;
+          showToast("📲 جاري فتح واتساب (تم نسخ النص احتياطياً) ✅");
+        } catch (e) {
+          window.location.href = waShareUrl;
+        }
+      }
 
-            if ("serviceWorker" in navigator) {
-              window.addEventListener("load", () => {
-                navigator.serviceWorker.register("sw.js").catch(() => {});
-              });
-            }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
