@@ -758,10 +758,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -1316,7 +1313,7 @@
       function closeUnlockModal() {
         document.getElementById("unlockModal").classList.add("hidden");
       }
-      const WHATSAPP_NUMBER = "962790000000"; // غيّري هذا الرقم إلى رقم الواتساب الخاص بك مع رمز الدولة بدون +
+      const WHATSAPP_NUMBER = "962791980131"; // غيّري هذا الرقم إلى رقم الواتساب الخاص بك مع رمز الدولة بدون +
       const USED_CODES_KEY = "eng_used_codes_v1";
       const SECRET_SALT = "AISHA_HARIRI_2026_SECURE";
 
@@ -1350,23 +1347,27 @@
         const bookTitle = meta ? meta.title : bookKey;
         const devId = getDeviceId();
         const studentName = state.student || "طالب جديد";
-        const text = `مرحباً، أرغب في الاشتراك وتفعيل تطبيق منهاج الإنجليزية التفاعلي.%0A- الاسم: ${studentName}%0A- الصف/الفصل: ${bookTitle}%0A- معرّف الجهاز: ${devId}%0Aيرجى إرسال تفاصيل الدفع وكود التفعيل الخاص بي.`;
-        const waUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${text}`;
+        const rawMsg = `مرحباً، أرغب في الاشتراك وتفعيل تطبيق منهاج الإنجليزية التفاعلي.\n- الاسم: ${studentName}\n- الصف/الفصل: ${bookTitle}\n- معرّف الجهاز: ${devId}\nيرجى إرسال تفاصيل الدفع وكود التفعيل الخاص بي.`;
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(rawMsg)}`;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard
-              .writeText(decodeURIComponent(text.replace(/%0A/g, "\n")))
-              .catch(() => {});
+            navigator.clipboard.writeText(rawMsg).catch(() => {});
           }
-          const w = window.open(waUrl, "_system");
-          if (!w) window.location.href = waUrl;
-          showToast("📲 جاري فتح واتساب (تم نسخ الرسالة احتياطياً) ✅");
-        } catch (e) {
+        } catch (e) {}
+        showToast("📲 جاري فتح واتساب (تم نسخ الرسالة احتياطياً) ✅");
+        const a = document.createElement("a");
+        a.href = waUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
           window.location.href = waUrl;
-        }
+        }, 150);
       }
 
-      const TEACHER_PIN = "2026"; // يمكنكِ تغيير الرمز السري للمعلمة من هنا
+      const TEACHER_PIN = "aas265463"; // يمكنكِ تغيير الرمز السري للمعلمة من هنا
       function openCodeGenModal() {
         const pin = prompt("أدخلي الرمز السري الخاص بالمعلمة:");
         if (pin !== TEACHER_PIN) {
@@ -3464,37 +3465,20 @@
         const pool = generateInfiniteQuestions(u, 15, "all");
         const vocab = u.vocab || [];
         const cardColors = [
-          {
-            bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
-            border: "#0284c7",
-            title: "#0369a1",
-          },
-          {
-            bg: "linear-gradient(135deg, #fef3c7, #fde68a)",
-            border: "#d97706",
-            title: "#b45309",
-          },
-          {
-            bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)",
-            border: "#9333ea",
-            title: "#6b21a8",
-          },
+          { bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)", border: "#0284c7", title: "#0369a1" },
+          { bg: "linear-gradient(135deg, #fef3c7, #fde68a)", border: "#d97706", title: "#b45309" },
+          { bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", border: "#9333ea", title: "#6b21a8" },
         ];
         // Build 3 cards, up to 5 Q&A items per card
         const cards = [];
         for (let c = 0; c < 3; c++) {
-          const items = pool.slice(c * 5, (c + 1) * 5).map((q) => ({
+          const items = pool.slice(c * 5, (c + 1) * 5).map(q => ({
             q: q.q,
-            a:
-              q.options && q.options[q.correct]
-                ? q.options[q.correct]
-                : q.exp || "",
+            a: (q.options && q.options[q.correct]) ? q.options[q.correct] : q.exp || ""
           }));
           if (items.length === 0 && vocab.length > 0) {
             const vSlice = vocab.slice(c * 4, (c + 1) * 4);
-            vSlice.forEach((v) =>
-              items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }),
-            );
+            vSlice.forEach(v => items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }));
           }
           if (items.length > 0) cards.push(items);
         }
@@ -3516,10 +3500,9 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
-            ${cards
-              .map((items, ci) => {
-                const col = cardColors[ci % cardColors.length];
-                return `
+            ${cards.map((items, ci) => {
+              const col = cardColors[ci % cardColors.length];
+              return `
               <div class="card" style="background:${col.bg};border:2.5px solid ${col.border};border-radius:20px;padding:16px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
                   <div style="text-align:center;font-weight:900;font-size:15px;color:${col.title};margin-bottom:10px;padding-bottom:6px;border-bottom:2px dashed ${col.border};">
@@ -3536,13 +3519,12 @@
                   <div id="card_ans_${ci}" class="hidden" style="background:rgba(255,255,255,0.88);border-radius:14px;padding:10px 12px;border:1.5px solid ${col.border};">
                     <div style="font-size:11.5px;font-weight:800;color:${col.title};margin-bottom:4px;">✅ الإجابات الصحيحة:</div>
                     <ol style="padding-right:18px;margin:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.7;">
-                      ${items.map((it) => `<li class="bidi-auto">${it.a}</li>`).join("")}
+                      ${items.map(it => `<li class="bidi-auto">${it.a}</li>`).join("")}
                     </ol>
                   </div>
                 </div>
               </div>`;
-              })
-              .join("")}
+            }).join("")}
           </div>`;
       }
 
@@ -4769,10 +4751,7 @@
         if (!tabsEl || !contentEl) return;
 
         const allowedKeys = Object.keys(GRAMMAR_INFOGRAPHICS).filter((k) => {
-          return (
-            isBookUnlocked(k) ||
-            k === (state.bookKey || state.selectedBook || "g5_s1")
-          );
+          return isBookUnlocked(k) || k === (state.bookKey || state.selectedBook || "g5_s1");
         });
         if (!allowedKeys.includes(activeGramInfoKey)) {
           activeGramInfoKey = allowedKeys[0] || "g5_s1";
@@ -4874,435 +4853,431 @@
 
     <!-- محرّك قراءة النصوص المستخرجة مسبقاً -->
     <script>
-            window.ocrCachePrefix = "ocr_js_v1_";
-            window.ocrSplitMode = window.ocrSplitMode || "paragraph";
+      window.ocrCachePrefix = "ocr_js_v1_";
+      window.ocrSplitMode = window.ocrSplitMode || "paragraph";
 
-            function loadOcrDatabase() {
-              return Promise.resolve(window.OCR_DATA || {});
+      function loadOcrDatabase() {
+        return Promise.resolve(window.OCR_DATA || {});
+      }
+
+      window.renderOcrButton = function (imgSrc, pageKey) {
+        if (!imgSrc) return "";
+        const safeKey = String(pageKey || "p").replace(/[^a-zA-Z0-9_-]/g, "_");
+        return `
+          <div style="margin:10px 0 12px;">
+            <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
+              onclick="readProjectImage('${esc(imgSrc)}', '${safeKey}', this)">
+              🔍 قراءة النص الكامل + تقسيم وترجمة + معانٍ وقواعد وأسئلة
+            </button>
+            <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
+            <div id="ocr_result_${safeKey}"></div>
+          </div>
+        `;
+      };
+
+      async function readProjectImage(imgSrc, safeKey, btn) {
+        const statusEl = document.getElementById("ocr_status_" + safeKey);
+        const resultEl = document.getElementById("ocr_result_" + safeKey);
+        if (!statusEl || !resultEl) return;
+
+        btn.disabled = true;
+        statusEl.innerText = "⏳ جاري جلب نص الصفحة...";
+
+        try {
+          const db = await loadOcrDatabase();
+          const key = String(imgSrc).replace(/^\/+/, "");
+          const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
+
+          function findOcrEntry(ocrDb, rawKey, imgSrcPath) {
+            if (!ocrDb) return null;
+            if (ocrDb[rawKey]) {
+              return typeof ocrDb[rawKey] === "string"
+                ? ocrDb[rawKey]
+                : ocrDb[rawKey].text;
             }
+            const numMatch = String(imgSrcPath || rawKey).match(
+              /p(\d+)\.(jpg|jpeg|png)/i,
+            );
+            if (!numMatch) return null;
+            const imgNum = parseInt(numMatch[1], 10);
+            const bk = (state.bookKey || "g5_s1").toUpperCase();
+            const isAB = /wb_|activity|ab/i.test(String(imgSrcPath || ""));
+            const prefix = isAB ? `${bk}_AB_P` : `${bk}_SB_P`;
+            const candidates = [
+              imgNum,
+              imgNum + 2,
+              imgNum - 2,
+              imgNum + 1,
+              imgNum - 1,
+            ];
+            for (const n of candidates) {
+              if (n <= 0) continue;
+              const tryKey = `${prefix}${n}`;
+              if (ocrDb[tryKey]) {
+                return typeof ocrDb[tryKey] === "string"
+                  ? ocrDb[tryKey]
+                  : ocrDb[tryKey].text;
+              }
+            }
+            return null;
+          }
 
-            window.renderOcrButton = function (imgSrc, pageKey) {
-              if (!imgSrc) return "";
-              const safeKey = String(pageKey || "p").replace(/[^a-zA-Z0-9_-]/g, "_");
-              return `
-                <div style="margin:10px 0 12px;">
-                  <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;"
-                    onclick="readProjectImage('${esc(imgSrc)}', '${safeKey}', this)">
-                    🔍 قراءة النص الكامل + تقسيم وترجمة + معانٍ وقواعد وأسئلة
-                  </button>
-                  <div id="ocr_status_${safeKey}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
-                  <div id="ocr_result_${safeKey}"></div>
-                </div>
-              `;
-            };
+          const text =
+            (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
 
-            async function readProjectImage(imgSrc, safeKey, btn) {
-              const statusEl = document.getElementById("ocr_status_" + safeKey);
-              const resultEl = document.getElementById("ocr_result_" + safeKey);
-              if (!statusEl || !resultEl) return;
-
-              btn.disabled = true;
-              statusEl.innerText = "⏳ جاري جلب نص الصفحة...";
-
-              try {
-                const db = await loadOcrDatabase();
-                const key = String(imgSrc).replace(/^\/+/, "");
-                const smart = (window.SMART_DATA && window.SMART_DATA[key]) || null;
-
-                function findOcrEntry(ocrDb, rawKey, imgSrcPath) {
-                  if (!ocrDb) return null;
-                  if (ocrDb[rawKey]) {
-                    return typeof ocrDb[rawKey] === "string"
-                      ? ocrDb[rawKey]
-                      : ocrDb[rawKey].text;
-                  }
-                  const numMatch = String(imgSrcPath || rawKey).match(
-                    /p(\d+)\.(jpg|jpeg|png)/i,
-                  );
-                  if (!numMatch) return null;
-                  const imgNum = parseInt(numMatch[1], 10);
-                  const bk = (state.bookKey || "g5_s1").toUpperCase();
-                  const isAB = /wb_|activity|ab/i.test(String(imgSrcPath || ""));
-                  const prefix = isAB ? `${bk}_AB_P` : `${bk}_SB_P`;
-                  const candidates = [
-                    imgNum,
-                    imgNum + 2,
-                    imgNum - 2,
-                    imgNum + 1,
-                    imgNum - 1,
-                  ];
-                  for (const n of candidates) {
-                    if (n <= 0) continue;
-                    const tryKey = `${prefix}${n}`;
-                    if (ocrDb[tryKey]) {
-                      return typeof ocrDb[tryKey] === "string"
-                        ? ocrDb[tryKey]
-                        : ocrDb[tryKey].text;
-                    }
-                  }
-                  return null;
-                }
-
-                const text =
-                  (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
-
-                if (!text || text.trim().length < 5) {
-                  statusEl.innerText =
-                    "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
-                  try {
-                    const unitTitle =
-                      (state.unit && state.unit.title) ||
-                      document.getElementById("unitTitle").innerText ||
-                      "";
-                    const r = await fetch(AI_WORKER_URL, {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({
-                        text: `اشرح لصفحة ${key} من ${unitTitle} مع أبرز الكلمات والترجمة والتمارين المتوقعة.`,
-                        unitName: unitTitle,
-                      }),
-                    });
-                    const data = await r.json();
-                    if (r.ok && data && data.reply) {
-                      statusEl.innerText =
-                        "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
-                      resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
-                      return;
-                    }
-                  } catch (e) {}
-                  statusEl.innerText =
-                    "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
-                  return;
-                }
-
-                statusEl.innerText = "✅ تم جلب النص والبيانات الذكية بنجاح!";
-                window._lastOcrTextMap = window._lastOcrTextMap || {};
-                window._lastOcrTextMap[safeKey] = { text, key };
-                renderOcrLessonUI(resultEl, text, safeKey, key);
-              } catch (err) {
+          if (!text || text.trim().length < 5) {
+            statusEl.innerText =
+              "🤖 جاري استخراج النص والحلول الذكية للصفحة...";
+            try {
+              const unitTitle =
+                (state.unit && state.unit.title) ||
+                document.getElementById("unitTitle").innerText ||
+                "";
+              const r = await fetch(AI_WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  text: `اشرح لصفحة ${key} من ${unitTitle} مع أبرز الكلمات والترجمة والتمارين المتوقعة.`,
+                  unitName: unitTitle,
+                }),
+              });
+              const data = await r.json();
+              if (r.ok && data && data.reply) {
                 statusEl.innerText =
-                  "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
-              } finally {
-                btn.disabled = false;
+                  "✅ تم تجهيز الشرح والنص الذكي لهذه الصفحة!";
+                resultEl.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;"><div style="font-weight:800;color:#6b21a8;margin-bottom:6px;">🤖 الشرح الذكي لصفحة التمارين (${key}):</div><div style="white-space:pre-line;line-height:1.8;font-size:13.5px;">${String(data.reply).replace(/</g, "&lt;")}</div></div>`;
+                return;
               }
-            }
+            } catch (e) {}
+            statusEl.innerText =
+              "⚠️ لا يوجد نص مستخرج لهذه الصفحة في ocr_data.js بعد.";
+            return;
+          }
 
-            function setOcrSplitMode(mode, safeKey) {
-              window.ocrSplitMode = mode;
-              const resultEl = document.getElementById("ocr_result_" + safeKey);
-              const cached =
-                window._lastOcrTextMap && window._lastOcrTextMap[safeKey];
-              if (resultEl && cached && cached.text)
-                renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
-            }
+          statusEl.innerText = "✅ تم جلب النص والبيانات الذكية بنجاح!";
+          window._lastOcrTextMap = window._lastOcrTextMap || {};
+          window._lastOcrTextMap[safeKey] = { text, key };
+          renderOcrLessonUI(resultEl, text, safeKey, key);
+        } catch (err) {
+          statusEl.innerText =
+            "❌ " + (err && err.message ? err.message : "تعذّر تحميل النصوص.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
 
-            function cleanOcrArtifacts(str) {
-              return String(str || "")
-                .replace(/[©®™@#|•■□▪§¶°~`]/g, " ")
-                .replace(/\s{2,}/g, " ")
-                .trim();
-            }
+      function setOcrSplitMode(mode, safeKey) {
+        window.ocrSplitMode = mode;
+        const resultEl = document.getElementById("ocr_result_" + safeKey);
+        const cached =
+          window._lastOcrTextMap && window._lastOcrTextMap[safeKey];
+        if (resultEl && cached && cached.text)
+          renderOcrLessonUI(resultEl, cached.text, safeKey, cached.key);
+      }
 
-            function cleanAndMergeNumbers(parts) {
-              const result = [];
-              let pendingPrefix = "";
-              for (const raw of parts) {
-                const part = cleanOcrArtifacts(raw);
-                if (!part) continue;
-                if (/^[\(\[\s]*\d{1,2}[\)\]\.\-]?$/.test(part)) {
-                  pendingPrefix = part.replace(/[\.\)\]]$/, "") + ". ";
-                  continue;
-                }
-                if (/^[\(\[\s]*[a-zA-Z][\)\]\.\-]?$/.test(part)) {
-                  continue;
-                }
-                const clean = (pendingPrefix + part).trim();
-                pendingPrefix = "";
-                if (clean.replace(/[^a-zA-Z]/g, "").length < 4) continue;
-                result.push(clean);
-              }
-              return result;
-            }
+      function cleanOcrArtifacts(str) {
+        return String(str || "")
+          .replace(/[©®™@#|•■□▪§¶°~`]/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+      }
 
-            function splitIntoParagraphs(text, maxChars = 380, mode = "paragraph") {
-              // تحسين دمج الأسطر المقطوعة قبل التقسيم لمنع تكسّر الفقرات
-              text = String(text || "")
-                .replace(/([a-zA-Z0-9,;\-])
-      +([a-z])/g, "$1 $2")
-                .replace(/
-      {3,}/g, "
+      function cleanAndMergeNumbers(parts) {
+        const result = [];
+        let pendingPrefix = "";
+        for (const raw of parts) {
+          const part = cleanOcrArtifacts(raw);
+          if (!part) continue;
+          if (/^[\(\[\s]*\d{1,2}[\)\]\.\-]?$/.test(part)) {
+            pendingPrefix = part.replace(/[\.\)\]]$/, "") + ". ";
+            continue;
+          }
+          if (/^[\(\[\s]*[a-zA-Z][\)\]\.\-]?$/.test(part)) {
+            continue;
+          }
+          const clean = (pendingPrefix + part).trim();
+          pendingPrefix = "";
+          if (clean.replace(/[^a-zA-Z]/g, "").length < 4) continue;
+          result.push(clean);
+        }
+        return result;
+      }
 
-      ");
-              const normalized = String(text || "")
-                .replace(/\r\n/g, "\n")
-                .replace(/\r/g, "\n")
-                .replace(/\s*\|\|\s*/g, "\n");
+      function splitIntoParagraphs(text, maxChars = 380, mode = "paragraph") {
+        // تحسين دمج الأسطر المقطوعة قبل التقسيم لمنع تكسّر الفقرات
+        text = String(text || "")
+          .replace(/([a-zA-Z0-9,;\-])\n+([a-z])/g, "$1 $2")
+          .replace(/\n{3,}/g, "\n\n");
+        const normalized = String(text || "")
+          .replace(/\r\n/g, "\n")
+          .replace(/\r/g, "\n")
+          .replace(/\s*\|\|\s*/g, "\n");
 
-              // تنظيف الأسطر ودمج الأسطر المقطوعة التي لا تنتهي بعلامة نهاية جملة
-              const rawLines = [];
-              for (const line of normalized.split("\n")) {
-                const cleanLine = cleanOcrArtifacts(line);
-                if (cleanLine && /[a-zA-Z0-9]/.test(cleanLine)) {
-                  rawLines.push(cleanLine);
-                }
-              }
+        // تنظيف الأسطر ودمج الأسطر المقطوعة التي لا تنتهي بعلامة نهاية جملة
+        const rawLines = [];
+        for (const line of normalized.split("\n")) {
+          const cleanLine = cleanOcrArtifacts(line);
+          if (cleanLine && /[a-zA-Z0-9]/.test(cleanLine)) {
+            rawLines.push(cleanLine);
+          }
+        }
 
-              const mergedBlocks = [];
-              for (const line of rawLines) {
-                if (
-                  mergedBlocks.length > 0 &&
-                  !/[.!?:]$/.test(mergedBlocks[mergedBlocks.length - 1]) &&
-                  !/^\d+[\.\)]?\s+[A-Z]/.test(line)
-                ) {
-                  mergedBlocks[mergedBlocks.length - 1] += " " + line;
-                } else {
-                  mergedBlocks.push(line);
-                }
-              }
+        const mergedBlocks = [];
+        for (const line of rawLines) {
+          if (
+            mergedBlocks.length > 0 &&
+            !/[.!?:]$/.test(mergedBlocks[mergedBlocks.length - 1]) &&
+            !/^\d+[\.\)]?\s+[A-Z]/.test(line)
+          ) {
+            mergedBlocks[mergedBlocks.length - 1] += " " + line;
+          } else {
+            mergedBlocks.push(line);
+          }
+        }
 
-              const cleanedBlocks = cleanAndMergeNumbers(mergedBlocks);
+        const cleanedBlocks = cleanAndMergeNumbers(mergedBlocks);
 
-              if (mode === "sentence") {
-                const out = [];
-                for (const b of cleanedBlocks) {
-                  const sents = b.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [b];
-                  for (const s of sents) {
-                    const cleanS = s.trim();
-                    if (!cleanS) continue;
-                    if (cleanS.length <= maxChars) out.push(cleanS);
-                    else {
-                      const words = cleanS.split(/\s+/);
-                      let part = "";
-                      for (const w of words) {
-                        if ((part + " " + w).trim().length <= maxChars)
-                          part = (part + " " + w).trim();
-                        else {
-                          if (part) out.push(part);
-                          part = w;
-                        }
-                      }
-                      if (part) out.push(part);
-                    }
-                  }
-                }
-                return cleanAndMergeNumbers(out);
-              }
-
-              const chunks = [];
-              for (const block of cleanedBlocks) {
-                if (block.length <= maxChars) {
-                  chunks.push(block);
-                  continue;
-                }
-                const sentences = block.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [block];
-                let current = "";
-                for (const rawS of sentences) {
-                  const s = rawS.trim();
-                  if (!s) continue;
-                  if ((current + " " + s).trim().length <= maxChars)
-                    current = (current + " " + s).trim();
+        if (mode === "sentence") {
+          const out = [];
+          for (const b of cleanedBlocks) {
+            const sents = b.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [b];
+            for (const s of sents) {
+              const cleanS = s.trim();
+              if (!cleanS) continue;
+              if (cleanS.length <= maxChars) out.push(cleanS);
+              else {
+                const words = cleanS.split(/\s+/);
+                let part = "";
+                for (const w of words) {
+                  if ((part + " " + w).trim().length <= maxChars)
+                    part = (part + " " + w).trim();
                   else {
-                    if (current) chunks.push(current);
-                    if (s.length <= maxChars) current = s;
-                    else {
-                      const words = s.split(/\s+/);
-                      let part = "";
-                      for (const w of words) {
-                        if ((part + " " + w).trim().length <= maxChars)
-                          part = (part + " " + w).trim();
-                        else {
-                          if (part) chunks.push(part);
-                          part = w;
-                        }
-                      }
-                      current = part;
-                    }
+                    if (part) out.push(part);
+                    part = w;
                   }
                 }
-                if (current) chunks.push(current);
+                if (part) out.push(part);
               }
-              return cleanAndMergeNumbers(chunks);
             }
+          }
+          return cleanAndMergeNumbers(out);
+        }
 
-            function makeTranslationCacheKey(text) {
-              const clean = String(text || "").trim();
-              return `tr_ar_v2_${clean.length}_${clean.slice(0, 35)}_${clean.slice(-25)}`;
-            }
-
-            function copyOcrText(text) {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard
-                  .writeText(text)
-                  .then(() => showToast("تم نسخ الفقرة ✅"))
-                  .catch(() => showToast("تعذّر النسخ على هذا الجهاز"));
-              } else showToast("ميزة النسخ غير مدعومة في هذا المتصفح");
-            }
-
-            function renderOcrLessonUI(container, fullText, safeKey, imgKey) {
-              const mode = window.ocrSplitMode || "paragraph";
-              const maxChars = mode === "sentence" ? 260 : 380;
-              const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
-              const smart =
-                (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
-
-              const parasHtml = paragraphs
-                .map(
-                  (p, i) => `
-                <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0;">
-                  <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">${mode === "sentence" ? "الجملة" : "الفقرة"} ${i + 1} من ${paragraphs.length} (${p.length} حرف)</div>
-                  <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.8;font-size:14px;margin-bottom:8px;">${p}</div>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button type="button" class="btn btn-sm btn-soft" id="${safeKey}_btn_${i}" onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">إظهار الترجمة</button>
-                    <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
-                    <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
-                    <button type="button" class="btn btn-sm btn-soft" onclick="copyOcrText(${JSON.stringify(p).replace(/"/g, "&quot;")})">📋 نسخ</button>
-                  </div>
-                  <div id="${safeKey}_tr_${i}" class="hidden" style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;"></div>
-                </div>
-              `,
-                )
-                .join("");
-
-              let smartHtml = "";
-              if (smart) {
-                if (smart.page_idea_ar) {
-                  smartHtml += `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;">💡 <b>فكرة الصفحة:</b> ${smart.page_idea_ar}</div>`;
+        const chunks = [];
+        for (const block of cleanedBlocks) {
+          if (block.length <= maxChars) {
+            chunks.push(block);
+            continue;
+          }
+          const sentences = block.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [block];
+          let current = "";
+          for (const rawS of sentences) {
+            const s = rawS.trim();
+            if (!s) continue;
+            if ((current + " " + s).trim().length <= maxChars)
+              current = (current + " " + s).trim();
+            else {
+              if (current) chunks.push(current);
+              if (s.length <= maxChars) current = s;
+              else {
+                const words = s.split(/\s+/);
+                let part = "";
+                for (const w of words) {
+                  if ((part + " " + w).trim().length <= maxChars)
+                    part = (part + " " + w).trim();
+                  else {
+                    if (part) chunks.push(part);
+                    part = w;
+                  }
                 }
-                if (Array.isArray(smart.vocabulary) && smart.vocabulary.length) {
-                  smartHtml += `<div style="margin-bottom:12px;"><strong style="color:#6b21a8;font-size:14px;">📚 أهم معاني الصفحة:</strong>
-                    ${smart.vocabulary.map((v) => `<div class="vocab-item" style="margin:6px 0;padding:8px 12px;background:#fff;border:1px solid #e9d5ff;"><div><div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.word}</div><div style="font-size:13px;">${v.meaning_ar}</div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-icon btn-sm" onclick="speak('${esc(v.word)}')">🔊</button><button type="button" class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.word)}')">🐢</button></div></div>`).join("")}</div>`;
-                }
-                if (smart.grammar && smart.grammar.title) {
-                  smartHtml += `<div style="background:#fff7ed;border:1.5px solid #fdba74;padding:12px;border-radius:12px;margin-bottom:12px;"><div style="font-weight:800;color:#9a3412;margin-bottom:4px;">🧠 قاعدة الصفحة: ${smart.grammar.title}</div><div style="font-size:13px;line-height:1.7;">${smart.grammar.explanation_ar || ""}</div>${(smart.grammar.examples || []).map((ex) => `<div class="en-text" style="font-size:12.5px;color:#7c2d12;margin-top:4px;font-weight:700;">• ${ex}</div>`).join("")}</div>`;
-                }
-              }
-
-              let qaHtml = "";
-              if (smart && Array.isArray(smart.questions) && smart.questions.length) {
-                qaHtml = smart.questions
-                  .map(
-                    (q, qi) =>
-                      `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;margin-bottom:6px;">${qi + 1}. ${q.question_ar}</div>${(q.options || []).map((opt, oi) => `<button type="button" class="opt-btn" onclick="checkSimple(this, ${oi === q.answer_index}, '')">${opt}</button>`).join("")}</div>`,
-                  )
-                  .join("");
-              } else {
-                const questions = buildQuestionsFromText(fullText);
-                qaHtml = questions
-                  .map(
-                    (item, qi) =>
-                      `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div><div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">✅ إظهار / إخفاء الإجابة</button></div><div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div></div>`,
-                  )
-                  .join("");
-              }
-
-              container.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                    <strong style="color:#6b21a8;">📄 النص المقروء (${paragraphs.length} ${mode === "sentence" ? "جملة" : "فقرات"})</strong>
-                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                      <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}" onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
-                      <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}" onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
-                      <button type="button" class="btn btn-sm" onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">🌐 ترجمة الكل</button>
-                    </div>
-                  </div>
-                  ${parasHtml}
-                  <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
-                    ${smartHtml}
-                    ${qaHtml ? `<strong style="color:#6b21a8;font-size:14px;">📝 أسئلة استيعاب مخصصة (معانٍ وقواعد):</strong>${qaHtml}` : `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:6px;">لا توجد جمل مناسبة لأسئلة الفراغ في هذه الصفحة (يمكنك استخدام الأسئلة في تبويب الاختبار أو الألعاب).</div>`}
-                  </div>
-                </div>`;
-            }
-
-            async function toggleOcrTranslate(id, btn, text) {
-              const box = document.getElementById(id);
-              if (!box) return;
-              if (!box.classList.contains("hidden")) {
-                box.classList.add("hidden");
-                btn.textContent = "إظهار الترجمة";
-                return;
-              }
-              box.classList.remove("hidden");
-              btn.textContent = "إخفاء الترجمة";
-              if (box.dataset.loaded === "true") return;
-              const cacheKey = makeTranslationCacheKey(text);
-              const cached = localStorage.getItem(cacheKey);
-              if (cached) {
-                box.textContent = cached;
-                box.dataset.loaded = "true";
-                return;
-              }
-              box.textContent = "جاري الترجمة...";
-              try {
-                const res = await fetch(
-                  `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
-                );
-                const data = await res.json();
-                const tr =
-                  (data && data.responseData && data.responseData.translatedText) ||
-                  "تعذرت الترجمة حالياً.";
-                box.textContent = tr;
-                box.dataset.loaded = "true";
-                localStorage.setItem(cacheKey, tr);
-              } catch (e) {
-                box.textContent = "تحققي من اتصال الإنترنت لإظهار الترجمة.";
+                current = part;
               }
             }
+          }
+          if (current) chunks.push(current);
+        }
+        return cleanAndMergeNumbers(chunks);
+      }
 
-            async function translateAllOcr(safeKey, count) {
-              for (let i = 0; i < count; i++) {
-                const box = document.getElementById(`${safeKey}_tr_${i}`);
-                const btn = document.getElementById(`${safeKey}_btn_${i}`);
-                if (box && btn && box.classList.contains("hidden")) {
-                  btn.click();
-                  await new Promise((r) => setTimeout(r, 220));
-                }
-              }
-            }
+      function makeTranslationCacheKey(text) {
+        const clean = String(text || "").trim();
+        return `tr_ar_v2_${clean.length}_${clean.slice(0, 35)}_${clean.slice(-25)}`;
+      }
 
-            function buildQuestionsFromText(text) {
-              const junkRe =
-                /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
-              const sentences = (
-                String(text || "")
-                  .replace(/\n/g, " ")
-                  .replace(/\|\|/g, " ")
-                  .match(/[^.!?]+[.!?]+/g) || []
-              )
-                .map((s) => s.trim())
-                .filter((s) => {
-                  if (s.length < 28 || s.length > 180) return false;
-                  if (junkRe.test(s)) return false;
-                  const nums = s.match(/\b\d+\b/g) || [];
-                  if (nums.length >= 2) return false;
-                  const words = s.split(/\s+/).filter(Boolean);
-                  if (words.length < 4 || words.length > 28) return false;
-                  return true;
-                });
+      function copyOcrText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast("تم نسخ الفقرة ✅"))
+            .catch(() => showToast("تعذّر النسخ على هذا الجهاز"));
+        } else showToast("ميزة النسخ غير مدعومة في هذا المتصفح");
+      }
 
-              const qs = [];
-              const usedWords = new Set();
-              for (const s of sentences) {
-                if (qs.length >= 5) break;
-                const candidates = (s.match(/\b[a-zA-Z]{5,}\b/g) || []).filter(
-                  (w) =>
-                    !usedWords.has(w.toLowerCase()) &&
-                    !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(
-                      w,
-                    ),
-                );
-                const target = candidates[0];
-                if (target) {
-                  usedWords.add(target.toLowerCase());
-                  qs.push({
-                    q: `أكمل الجملة التالية من النص: "${s.replace(new RegExp(`\\b${target}\\b`, "i"), "________")}"`,
-                    a: `الكلمة الناقصة: (${target})`,
-                  });
-                }
-              }
-              return qs;
-            }
+      function renderOcrLessonUI(container, fullText, safeKey, imgKey) {
+        const mode = window.ocrSplitMode || "paragraph";
+        const maxChars = mode === "sentence" ? 260 : 380;
+        const paragraphs = splitIntoParagraphs(fullText, maxChars, mode);
+        const smart =
+          (window.SMART_DATA && imgKey && window.SMART_DATA[imgKey]) || null;
+
+        const parasHtml = paragraphs
+          .map(
+            (p, i) => `
+          <div style="background:#fff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin:8px 0;">
+            <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">${mode === "sentence" ? "الجملة" : "الفقرة"} ${i + 1} من ${paragraphs.length} (${p.length} حرف)</div>
+            <div class="en-text" style="direction:ltr;text-align:left;color:#1f2937;line-height:1.8;font-size:14px;margin-bottom:8px;">${p}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-soft" id="${safeKey}_btn_${i}" onclick="toggleOcrTranslate('${safeKey}_tr_${i}', this, ${JSON.stringify(p).replace(/"/g, "&quot;")})">إظهار الترجمة</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="speak('${esc(p)}')">🔊 قراءة</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="speakSlow('${esc(p)}')">🐢 بطيء</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="copyOcrText(${JSON.stringify(p).replace(/"/g, "&quot;")})">📋 نسخ</button>
+            </div>
+            <div id="${safeKey}_tr_${i}" class="hidden" style="background:#fdf2f8;color:#4c1d95;padding:10px 12px;border-radius:10px;margin-top:8px;border-right:3px solid #ec4899;line-height:1.75;font-size:13.5px;"></div>
+          </div>
+        `,
+          )
+          .join("");
+
+        let smartHtml = "";
+        if (smart) {
+          if (smart.page_idea_ar) {
+            smartHtml += `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;">💡 <b>فكرة الصفحة:</b> ${smart.page_idea_ar}</div>`;
+          }
+          if (Array.isArray(smart.vocabulary) && smart.vocabulary.length) {
+            smartHtml += `<div style="margin-bottom:12px;"><strong style="color:#6b21a8;font-size:14px;">📚 أهم معاني الصفحة:</strong>
+              ${smart.vocabulary.map((v) => `<div class="vocab-item" style="margin:6px 0;padding:8px 12px;background:#fff;border:1px solid #e9d5ff;"><div><div class="en-text" style="font-weight:800;color:var(--primary-dark);">${v.word}</div><div style="font-size:13px;">${v.meaning_ar}</div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-icon btn-sm" onclick="speak('${esc(v.word)}')">🔊</button><button type="button" class="btn btn-icon btn-sm btn-soft" onclick="speakSlow('${esc(v.word)}')">🐢</button></div></div>`).join("")}</div>`;
+          }
+          if (smart.grammar && smart.grammar.title) {
+            smartHtml += `<div style="background:#fff7ed;border:1.5px solid #fdba74;padding:12px;border-radius:12px;margin-bottom:12px;"><div style="font-weight:800;color:#9a3412;margin-bottom:4px;">🧠 قاعدة الصفحة: ${smart.grammar.title}</div><div style="font-size:13px;line-height:1.7;">${smart.grammar.explanation_ar || ""}</div>${(smart.grammar.examples || []).map((ex) => `<div class="en-text" style="font-size:12.5px;color:#7c2d12;margin-top:4px;font-weight:700;">• ${ex}</div>`).join("")}</div>`;
+          }
+        }
+
+        let qaHtml = "";
+        if (smart && Array.isArray(smart.questions) && smart.questions.length) {
+          qaHtml = smart.questions
+            .map(
+              (q, qi) =>
+                `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;margin-bottom:6px;">${qi + 1}. ${q.question_ar}</div>${(q.options || []).map((opt, oi) => `<button type="button" class="opt-btn" onclick="checkSimple(this, ${oi === q.answer_index}, '')">${opt}</button>`).join("")}</div>`,
+            )
+            .join("");
+        } else {
+          const questions = buildQuestionsFromText(fullText);
+          qaHtml = questions
+            .map(
+              (item, qi) =>
+                `<div class="qa-item" style="margin-top:8px;"><div class="bidi-auto" style="font-weight:800;font-size:13.5px;">${qi + 1}. ${item.q}</div><div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('${safeKey}_ans_${qi}').classList.toggle('hidden')">✅ إظهار / إخفاء الإجابة</button></div><div id="${safeKey}_ans_${qi}" class="wb-ans hidden bidi-auto">${item.a}</div></div>`,
+            )
+            .join("");
+        }
+
+        container.innerHTML = `<div class="card" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:10px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <strong style="color:#6b21a8;">📄 النص المقروء (${paragraphs.length} ${mode === "sentence" ? "جملة" : "فقرات"})</strong>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}" onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
+                <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}" onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
+                <button type="button" class="btn btn-sm" onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">🌐 ترجمة الكل</button>
+              </div>
+            </div>
+            ${parasHtml}
+            <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed #d8b4fe;">
+              ${smartHtml}
+              ${qaHtml ? `<strong style="color:#6b21a8;font-size:14px;">📝 أسئلة استيعاب مخصصة (معانٍ وقواعد):</strong>${qaHtml}` : `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:6px;">لا توجد جمل مناسبة لأسئلة الفراغ في هذه الصفحة (يمكنك استخدام الأسئلة في تبويب الاختبار أو الألعاب).</div>`}
+            </div>
+          </div>`;
+      }
+
+      async function toggleOcrTranslate(id, btn, text) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        if (!box.classList.contains("hidden")) {
+          box.classList.add("hidden");
+          btn.textContent = "إظهار الترجمة";
+          return;
+        }
+        box.classList.remove("hidden");
+        btn.textContent = "إخفاء الترجمة";
+        if (box.dataset.loaded === "true") return;
+        const cacheKey = makeTranslationCacheKey(text);
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          box.textContent = cached;
+          box.dataset.loaded = "true";
+          return;
+        }
+        box.textContent = "جاري الترجمة...";
+        try {
+          const res = await fetch(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
+          );
+          const data = await res.json();
+          const tr =
+            (data && data.responseData && data.responseData.translatedText) ||
+            "تعذرت الترجمة حالياً.";
+          box.textContent = tr;
+          box.dataset.loaded = "true";
+          localStorage.setItem(cacheKey, tr);
+        } catch (e) {
+          box.textContent = "تحققي من اتصال الإنترنت لإظهار الترجمة.";
+        }
+      }
+
+      async function translateAllOcr(safeKey, count) {
+        for (let i = 0; i < count; i++) {
+          const box = document.getElementById(`${safeKey}_tr_${i}`);
+          const btn = document.getElementById(`${safeKey}_btn_${i}`);
+          if (box && btn && box.classList.contains("hidden")) {
+            btn.click();
+            await new Promise((r) => setTimeout(r, 220));
+          }
+        }
+      }
+
+      function buildQuestionsFromText(text) {
+        const junkRe =
+          /\b(lesson\s*\d*|vocabulary|listen|point\s+and\s+repeat|tick|match|read\s+and|write|look\s+and|activity|unit\s*\d*|grammar|pronunciation|project|review|work\s+in\s+pairs|ask\s+and\s+answer|speak|circle|check)\b/i;
+        const sentences = (
+          String(text || "")
+            .replace(/\n/g, " ")
+            .replace(/\|\|/g, " ")
+            .match(/[^.!?]+[.!?]+/g) || []
+        )
+          .map((s) => s.trim())
+          .filter((s) => {
+            if (s.length < 28 || s.length > 180) return false;
+            if (junkRe.test(s)) return false;
+            const nums = s.match(/\b\d+\b/g) || [];
+            if (nums.length >= 2) return false;
+            const words = s.split(/\s+/).filter(Boolean);
+            if (words.length < 4 || words.length > 28) return false;
+            return true;
+          });
+
+        const qs = [];
+        const usedWords = new Set();
+        for (const s of sentences) {
+          if (qs.length >= 5) break;
+          const candidates = (s.match(/\b[a-zA-Z]{5,}\b/g) || []).filter(
+            (w) =>
+              !usedWords.has(w.toLowerCase()) &&
+              !/^(there|their|where|which|would|could|should|about|after|before|because|really|always|sometimes|usually)$/i.test(
+                w,
+              ),
+          );
+          const target = candidates[0];
+          if (target) {
+            usedWords.add(target.toLowerCase());
+            qs.push({
+              q: `أكمل الجملة التالية من النص: "${s.replace(new RegExp(`\\b${target}\\b`, "i"), "________")}"`,
+              a: `الكلمة الناقصة: (${target})`,
+            });
+          }
+        }
+        return qs;
+      }
     </script>
 
-    <script src="ocr_data.js"></script>
+                                                    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5378,10 +5353,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5418,10 +5390,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5573,7 +5542,7 @@
       </div>
     </div>
 
-    <script src="wb_integration.js"></script>
+                            <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5599,12 +5568,16 @@
           const isWorkbook =
             typeof state !== "undefined" && state.currentPillar === "workbook";
 
-          // 1. إخفاء الزر البنفسجي (حل وشرح الصفحة بالذكاء الاصطناعي) في كتاب الطالب، وإظهاره في التمارين فقط
+          // 1. الزر البنفسجي (حل وشرح الصفحة بالذكاء الاصطناعي) يظهر في كتاب التمارين فقط
+          // والزر الأخضر (قراءة النص الكامل) يظهر في كتاب الطالب فقط
           // وحذف/إخفاء الزر العائم (فحص النصوص) نهائياً
           document.querySelectorAll("button").forEach((btn) => {
             const txt = (btn.innerText || "").trim();
             if (txt.includes("حل وشرح الصفحة بالذكاء الاصطناعي")) {
               btn.style.display = isWorkbook ? "" : "none";
+            }
+            if (txt.includes("قراءة النص الكامل")) {
+              btn.style.display = !isWorkbook ? "" : "none";
             }
             if (txt.includes("فحص النصوص")) {
               btn.remove();
@@ -5616,13 +5589,8 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(
-                  ".wb-card, .card, .hint-box, .qa-item",
-                );
-                if (
-                  parentCard &&
-                  (parentCard.innerText || "").trim().length < 220
-                ) {
+                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
+                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5662,43 +5630,48 @@
     </script>
 
     <script>
-            function shareAchievementWhatsApp(type) {
-              const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
-              const score = (typeof state !== "undefined" && state.score) || 0;
-              const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
-              const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
-              let msg = "";
-              if (type === "cert") {
-                msg = `🏆 *شهادة إنجاز*
-      حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
-      ${unitTitle ? "الوحدة: " + unitTitle + "
-      " : ""}مجموع النجوم: ⭐ ${score}
-      إعداد: المعلمة عائشة الحريري ✨`;
-              } else {
-                msg = `📊 *تقرير إنجاز الطالب*
-      الاسم: *${student}*
-      مجموع النجوم: ⭐ ${score}
-      الوحدات المكتملة: ${completed}
-      تطبيق منهاج الإنجليزية التفاعلي ✨`;
-              }
-              const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
-              try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                  navigator.clipboard.writeText(msg).catch(() => {});
-                }
-                const w = window.open(waShareUrl, "_system");
-                if (!w) window.location.href = waShareUrl;
-                showToast("📲 جاري فتح واتساب (تم نسخ النص احتياطياً) ✅");
-              } catch (e) {
-                window.location.href = waShareUrl;
-              }
-            }
+      function shareAchievementWhatsApp(type) {
+        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const score = (typeof state !== "undefined" && state.score) || 0;
+        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
+        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+        let msg = "";
+        if (type === "cert") {
+          msg = `🏆 *شهادة إنجاز*
+حصل الطالب/ة *${student}* على شهادة تقدير في *منهاج الإنجليزية التفاعلي*!
+${unitTitle ? "الوحدة: " + unitTitle + "\n" : ""}مجموع النجوم: ⭐ ${score}
+إعداد: المعلمة عائشة الحريري ✨`;
+        } else {
+          msg = `📊 *تقرير إنجاز الطالب*
+الاسم: *${student}*
+مجموع النجوم: ⭐ ${score}
+الوحدات المكتملة: ${completed}
+تطبيق منهاج الإنجليزية التفاعلي ✨`;
+        }
+        const waShareUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).catch(() => {});
+          }
+        } catch (e) {}
+        showToast("📲 جاري فتح واتساب (تم نسخ النص احتياطياً) ✅");
+        const a = document.createElement("a");
+        a.href = waShareUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          window.location.href = waShareUrl;
+        }, 150);
+      }
 
-            if ("serviceWorker" in navigator) {
-              window.addEventListener("load", () => {
-                navigator.serviceWorker.register("sw.js").catch(() => {});
-              });
-            }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
