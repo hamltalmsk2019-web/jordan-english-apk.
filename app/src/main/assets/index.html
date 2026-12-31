@@ -5470,8 +5470,13 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
-                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
+                const parentCard = el.closest(
+                  ".wb-card, .card, .hint-box, .qa-item",
+                );
+                if (
+                  parentCard &&
+                  (parentCard.innerText || "").trim().length < 220
+                ) {
                   parentCard.remove();
                 } else {
                   el.remove();
