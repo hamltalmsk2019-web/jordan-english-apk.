@@ -1544,24 +1544,54 @@
       const MASCOT_DIALOGUES = {
         girl: {
           praise: [
-            { en: "Awesome! Smart and accurate!", ar: "ريم: رائع! إجابة ذكية ودقيقة ✨" },
-            { en: "Proud of you! Keep going!", ar: "ريم: فخورة بك! استمر بهذا التألق 🌟" },
-            { en: "Perfect score! You're a star!", ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆" },
+            {
+              en: "Awesome! Smart and accurate!",
+              ar: "ريم: رائع! إجابة ذكية ودقيقة ✨",
+            },
+            {
+              en: "Proud of you! Keep going!",
+              ar: "ريم: فخورة بك! استمر بهذا التألق 🌟",
+            },
+            {
+              en: "Perfect score! You're a star!",
+              ar: "ريم: إتقان تام! أنت نجم هذه المرحلة 🏆",
+            },
           ],
           wrong: [
-            { en: "Quick tip: Focus on the key word!", ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡" },
-            { en: "So close! Read carefully and try again.", ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸" },
+            {
+              en: "Quick tip: Focus on the key word!",
+              ar: "ريم: تلميح سريع: ركّز على الكلمة المفتاحية 💡",
+            },
+            {
+              en: "So close! Read carefully and try again.",
+              ar: "ريم: قريب جداً! اقرأ بتركيز وحاول مجدداً 🌸",
+            },
           ],
         },
         boy: {
           praise: [
-            { en: "Amazing speed! Keep it going!", ar: "رامي: سرعة مذهلة! استمر هكذا 🚀" },
-            { en: "New challenge crushed! Great job!", ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯" },
-            { en: "You are unstoppable today!", ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡" },
+            {
+              en: "Amazing speed! Keep it going!",
+              ar: "رامي: سرعة مذهلة! استمر هكذا 🚀",
+            },
+            {
+              en: "New challenge crushed! Great job!",
+              ar: "رامي: بطل التحديات! أنجزتَ المهمة بنجاح 🎯",
+            },
+            {
+              en: "You are unstoppable today!",
+              ar: "رامي: لا يمكن إيقافك اليوم! أداء خرافي ⚡",
+            },
           ],
           wrong: [
-            { en: "No worries! You'll get it next time!", ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪" },
-            { en: "Keep trying, champion!", ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥" },
+            {
+              en: "No worries! You'll get it next time!",
+              ar: "رامي: لا بأس، المحاولة القادمة هي الناجحة! 💪",
+            },
+            {
+              en: "Keep trying, champion!",
+              ar: "رامي: استمر في المحاولة يا بطل، أنت قدّها! 🔥",
+            },
           ],
         },
       };
@@ -1748,12 +1778,15 @@
       }
 
       function openSettings() {
-        document.getElementById("normalRateRange").value = appSettings.normalRate;
+        document.getElementById("normalRateRange").value =
+          appSettings.normalRate;
         document.getElementById("slowRateRange").value = appSettings.slowRate;
-        document.getElementById("lblNormalRate").innerText = appSettings.normalRate;
+        document.getElementById("lblNormalRate").innerText =
+          appSettings.normalRate;
         document.getElementById("lblSlowRate").innerText = appSettings.slowRate;
         if (document.getElementById("dailyGoalInput"))
-          document.getElementById("dailyGoalInput").value = appSettings.dailyGoal || 50;
+          document.getElementById("dailyGoalInput").value =
+            appSettings.dailyGoal || 50;
         document.getElementById("setGirlBtn").className =
           state.char === "girl" ? "btn btn-sm" : "btn btn-sm btn-soft";
         document.getElementById("setBoyBtn").className =
@@ -4147,8 +4180,14 @@
               desc: "يُستخدم للحديث عن العادات اليومية والحقائق العامة.",
               kw: ["always", "usually", "sometimes", "every day", "never"],
               examples: [
-                { en: "She reads books every day.", ar: "هي تقرأ الكتب كل يوم." },
-                { en: "We play football on Fridays.", ar: "نحن نلعب كرة القدم يوم الجمعة." },
+                {
+                  en: "She reads books every day.",
+                  ar: "هي تقرأ الكتب كل يوم.",
+                },
+                {
+                  en: "We play football on Fridays.",
+                  ar: "نحن نلعب كرة القدم يوم الجمعة.",
+                },
               ],
               tip: "لا تنسَ إضافة (s/es) للفعل مع المفرد الغائب (He, She, It) وحذفها بعد (does / doesn't).",
             },
@@ -4159,8 +4198,14 @@
               desc: "يُستخدم لوصف حدث يحدث الآن في لحظة الكلام.",
               kw: ["now", "at the moment", "Look!", "Listen!"],
               examples: [
-                { en: "I am studying English now.", ar: "أنا أدرس الإنجليزية الآن." },
-                { en: "They are running in the park.", ar: "هم يركضون في الحديقة." },
+                {
+                  en: "I am studying English now.",
+                  ar: "أنا أدرس الإنجليزية الآن.",
+                },
+                {
+                  en: "They are running in the park.",
+                  ar: "هم يركضون في الحديقة.",
+                },
               ],
               tip: "مع (I) نستخدم am، ومع المفرد is، ومع الجمع are.",
             },
@@ -4172,7 +4217,10 @@
               kw: ["than", "the", "more / most"],
               examples: [
                 { en: "Ali is taller than Omar.", ar: "علي أطول من عمر." },
-                { en: "Amman is the biggest city in Jordan.", ar: "عمّان أكبر مدينة في الأردن." },
+                {
+                  en: "Amman is the biggest city in Jordan.",
+                  ar: "عمّان أكبر مدينة في الأردن.",
+                },
               ],
               tip: "مع الصفات الطويلة (3 مقاطع أو أكثر) نستخدم more / the most.",
             },
@@ -4184,7 +4232,10 @@
               kw: ["can", "can't", "must", "mustn't"],
               examples: [
                 { en: "I can swim very well.", ar: "أستطيع السباحة جيداً." },
-                { en: "You must listen to your teacher.", ar: "يجب أن تستمع لمعلمك." },
+                {
+                  en: "You must listen to your teacher.",
+                  ar: "يجب أن تستمع لمعلمك.",
+                },
               ],
               tip: "يأتي بعد can و must الفعل المجرد (بدون أي إضافة) دائماً.",
             },
@@ -4202,7 +4253,10 @@
               kw: ["yesterday", "last week", "ago", "in 2020"],
               examples: [
                 { en: "We visited Petra yesterday.", ar: "زرنا البتراء أمس." },
-                { en: "He didn't go to school.", ar: "هو لم يذهب إلى المدرسة." },
+                {
+                  en: "He didn't go to school.",
+                  ar: "هو لم يذهب إلى المدرسة.",
+                },
               ],
               tip: "بعد did / didn't يعود الفعل إلى أصله (المجرد V1).",
             },
@@ -4213,8 +4267,14 @@
               desc: "للحديث عن وجود شيء في الماضي (كان يوجد).",
               kw: ["there was", "there were", "wasn't", "weren't"],
               examples: [
-                { en: "There was a cat in the garden.", ar: "كانت هناك قطة في الحديقة." },
-                { en: "There were many people at the festival.", ar: "كان هناك الكثير من الناس في المهرجان." },
+                {
+                  en: "There was a cat in the garden.",
+                  ar: "كانت هناك قطة في الحديقة.",
+                },
+                {
+                  en: "There were many people at the festival.",
+                  ar: "كان هناك الكثير من الناس في المهرجان.",
+                },
               ],
               tip: "للسؤال نعكس الترتيب: Was there...? / Were there...?",
             },
@@ -4225,7 +4285,10 @@
               desc: "للخطط والقرارات المستقبلية القريبة.",
               kw: ["tomorrow", "next week", "tonight", "soon"],
               examples: [
-                { en: "I am going to visit my grandma tomorrow.", ar: "سأزور جدتي غداً." },
+                {
+                  en: "I am going to visit my grandma tomorrow.",
+                  ar: "سأزور جدتي غداً.",
+                },
                 { en: "She is going to bake a cake.", ar: "هي ستخبز كعكة." },
               ],
               tip: "تأكد من وضع am/is/are قبل going to.",
@@ -4237,7 +4300,10 @@
               desc: "تحديد الكمية مع الأسماء المعدودة وغير المعدودة.",
               kw: ["some", "any", "how many", "how much"],
               examples: [
-                { en: "There is some milk in the fridge.", ar: "يوجد بعض الحليب في الثلاجة." },
+                {
+                  en: "There is some milk in the fridge.",
+                  ar: "يوجد بعض الحليب في الثلاجة.",
+                },
                 { en: "Are there any apples?", ar: "هل يوجد أي تفاح؟" },
               ],
               tip: "How many للسؤال عن العدد (المعدود)، و How much للكمية (غير المعدود).",
@@ -4255,8 +4321,14 @@
               desc: "لوصف حدث كان مستمراً في وقت محدد بالماضي أو قاطعه حدث آخر.",
               kw: ["while", "when", "at 5 o'clock yesterday"],
               examples: [
-                { en: "I was reading when my dad arrived.", ar: "كنت أقرأ عندما وصل أبي." },
-                { en: "They were playing while it rained.", ar: "كانوا يلعبون بينما كانت تمطر." },
+                {
+                  en: "I was reading when my dad arrived.",
+                  ar: "كنت أقرأ عندما وصل أبي.",
+                },
+                {
+                  en: "They were playing while it rained.",
+                  ar: "كانوا يلعبون بينما كانت تمطر.",
+                },
               ],
               tip: "غالباً يأتي الماضي المستمر بعد while، والماضي البسيط بعد when.",
             },
@@ -4267,8 +4339,14 @@
               desc: "لحدث بدأ في الماضي وما زال أثره أو نتيجته موجودة في الحاضر.",
               kw: ["already", "just", "yet", "ever", "never"],
               examples: [
-                { en: "She has just finished her homework.", ar: "لقد أنهت واجبها للتو." },
-                { en: "Have you ever visited Aqaba?", ar: "هل زرت العقبة من قبل؟" },
+                {
+                  en: "She has just finished her homework.",
+                  ar: "لقد أنهت واجبها للتو.",
+                },
+                {
+                  en: "Have you ever visited Aqaba?",
+                  ar: "هل زرت العقبة من قبل؟",
+                },
               ],
               tip: "He / She / It تأخذ has، والبقية تأخذ have.",
             },
@@ -4279,8 +4357,14 @@
               desc: "تُستخدم لإعطاء نصيحة أو اقتراح مفيد.",
               kw: ["should", "shouldn't"],
               examples: [
-                { en: "You should drink plenty of water.", ar: "ينبغي أن تشرب الكثير من الماء." },
-                { en: "You shouldn't eat too much sugar.", ar: "لا ينبغي أن تأكل الكثير من السكر." },
+                {
+                  en: "You should drink plenty of water.",
+                  ar: "ينبغي أن تشرب الكثير من الماء.",
+                },
+                {
+                  en: "You shouldn't eat too much sugar.",
+                  ar: "لا ينبغي أن تأكل الكثير من السكر.",
+                },
               ],
               tip: "أخفّ من must؛ تعني (من الأفضل أن تفعل).",
             },
@@ -4292,7 +4376,10 @@
               kw: ["carefully", "loudly", "well", "fast"],
               examples: [
                 { en: "He writes very carefully.", ar: "هو يكتب بحذر شديد." },
-                { en: "She speaks English well.", ar: "هي تتحدث الإنجليزية جيداً." },
+                {
+                  en: "She speaks English well.",
+                  ar: "هي تتحدث الإنجليزية جيداً.",
+                },
               ],
               tip: "الصفات الشاذة: good → well، و fast تبقى fast، و hard تبقى hard.",
             },
@@ -4309,8 +4396,14 @@
               desc: "نركز فيه على المفعول به (الحدث) وليس من قام به.",
               kw: ["is made of", "are grown", "by"],
               examples: [
-                { en: "Olives are grown in Jordan.", ar: "يُزرع الزيتون في الأردن." },
-                { en: "This table is made of wood.", ar: "هذه الطاولة مصنوعة من الخشب." },
+                {
+                  en: "Olives are grown in Jordan.",
+                  ar: "يُزرع الزيتون في الأردن.",
+                },
+                {
+                  en: "This table is made of wood.",
+                  ar: "هذه الطاولة مصنوعة من الخشب.",
+                },
               ],
               tip: "تذكر استخدام التصريف الثالث (V3) بعد am/is/are.",
             },
@@ -4321,8 +4414,14 @@
               desc: "للتحدث عن نتائج محتملة وحقيقية في المستقبل.",
               kw: ["if", "will", "won't"],
               examples: [
-                { en: "If you study hard, you will pass.", ar: "إذا درست بجد، ستنجح." },
-                { en: "If it rains, we won't go out.", ar: "إذا أمطرت، لن نخرج." },
+                {
+                  en: "If you study hard, you will pass.",
+                  ar: "إذا درست بجد، ستنجح.",
+                },
+                {
+                  en: "If it rains, we won't go out.",
+                  ar: "إذا أمطرت، لن نخرج.",
+                },
               ],
               tip: "ضع فاصلة (,) إذا بدأت الجملة بـ If.",
             },
@@ -4333,8 +4432,14 @@
               desc: "لربط جملتين وتوضيح المقصود من الاسم السابق.",
               kw: ["who", "which", "where"],
               examples: [
-                { en: "The teacher who helps us is kind.", ar: "المعلمة التي تساعدنا لطيفة." },
-                { en: "This is the school where I study.", ar: "هذه هي المدرسة التي أدرس فيها." },
+                {
+                  en: "The teacher who helps us is kind.",
+                  ar: "المعلمة التي تساعدنا لطيفة.",
+                },
+                {
+                  en: "This is the school where I study.",
+                  ar: "هذه هي المدرسة التي أدرس فيها.",
+                },
               ],
               tip: "انظر دائماً للكلمة التي قبل الفراغ مباشرةً لتحديد الضمير الصحيح.",
             },
@@ -4345,7 +4450,10 @@
               desc: "للتعبير عن عادة كانت تحدث في الماضي وتوقفت الآن.",
               kw: ["used to", "didn't use to"],
               examples: [
-                { en: "I used to play with toys.", ar: "كنتُ معتاداً أن ألعب بالألعاب." },
+                {
+                  en: "I used to play with toys.",
+                  ar: "كنتُ معتاداً أن ألعب بالألعاب.",
+                },
                 { en: "Did you use to live here?", ar: "هل كنت تسكن هنا؟" },
               ],
               tip: "في النفي والسؤال نستخدم use to (بدون d).",
@@ -4363,7 +4471,10 @@
               desc: "نميّز بين الروتين الدائم والحدث المؤقت الجاري الآن.",
               kw: ["always / usually", "now / currently / today"],
               examples: [
-                { en: "She usually wears jeans, but today she is wearing a dress.", ar: "عادةً ترتدي الجينز، لكن اليوم ترتدي فستاناً." },
+                {
+                  en: "She usually wears jeans, but today she is wearing a dress.",
+                  ar: "عادةً ترتدي الجينز، لكن اليوم ترتدي فستاناً.",
+                },
               ],
               tip: "أفعال الحواس والمشاعر (like, love, know, want) لا تأتي في المستمر غالباً.",
             },
@@ -4374,8 +4485,14 @@
               desc: "الحدث الأطول (ماضي مستمر) يقطعه الحدث الأقصر (ماضي بسيط).",
               kw: ["while", "as", "when"],
               examples: [
-                { en: "While I was walking, I found a key.", ar: "بينما كنت أمشي، وجدت مفتاحاً." },
-                { en: "We were eating when the phone rang.", ar: "كنا نأكل عندما رنّ الهاتف." },
+                {
+                  en: "While I was walking, I found a key.",
+                  ar: "بينما كنت أمشي، وجدت مفتاحاً.",
+                },
+                {
+                  en: "We were eating when the phone rang.",
+                  ar: "كنا نأكل عندما رنّ الهاتف.",
+                },
               ],
               tip: "اسأل نفسك: أي حدث استغرق وقتاً أطول؟ اجعله مستمراً (ing).",
             },
@@ -4386,8 +4503,14 @@
               desc: "will للوعود والتنبؤات والقرارات اللحظية.",
               kw: ["probably", "I think", "promise", "tomorrow"],
               examples: [
-                { en: "I think it will be sunny tomorrow.", ar: "أعتقد أن الجو سيكون مشمساً غداً." },
-                { en: "I'll help you with your bag.", ar: "سأساعدك في حمل حقيبتك." },
+                {
+                  en: "I think it will be sunny tomorrow.",
+                  ar: "أعتقد أن الجو سيكون مشمساً غداً.",
+                },
+                {
+                  en: "I'll help you with your bag.",
+                  ar: "سأساعدك في حمل حقيبتك.",
+                },
               ],
               tip: "تذكر أن نفي will هو won't وليس willn't.",
             },
@@ -4398,7 +4521,10 @@
               desc: "للمقارنة بين شيئين متساويين أو غير متساويين في صفة معينة.",
               kw: ["as ... as", "not as ... as"],
               examples: [
-                { en: "Gold is not as cheap as silver.", ar: "الذهب ليس رخيصاً مثل الفضة." },
+                {
+                  en: "Gold is not as cheap as silver.",
+                  ar: "الذهب ليس رخيصاً مثل الفضة.",
+                },
                 { en: "Sara is as tall as Lina.", ar: "سارة بطول لينا." },
               ],
               tip: "الصفة بين (as ... as) تبقى مجردة بدون er أو more.",
@@ -4416,8 +4542,14 @@
               desc: "نستخدمه في الكتابة الرسمية والأخبار والعلوم.",
               kw: ["is built", "was invented", "were discovered"],
               examples: [
-                { en: "The telephone was invented in 1876.", ar: "تم اختراع الهاتف عام 1876." },
-                { en: "English is spoken worldwide.", ar: "تُتحدث الإنجليزية حول العالم." },
+                {
+                  en: "The telephone was invented in 1876.",
+                  ar: "تم اختراع الهاتف عام 1876.",
+                },
+                {
+                  en: "English is spoken worldwide.",
+                  ar: "تُتحدث الإنجليزية حول العالم.",
+                },
               ],
               tip: "حدد زمن الجملة أولاً (مضارع أم ماضٍ) ثم اختر الفعل المساعد المناسب.",
             },
@@ -4428,8 +4560,14 @@
               desc: "الصفرية للحقائق العلمية الثابتة، والأولى للمستقبل المحتمل.",
               kw: ["If", "always", "will"],
               examples: [
-                { en: "If you heat ice, it melts.", ar: "إذا سخّنت الثلج، يذوب. (حقيقة)" },
-                { en: "If we leave early, we will catch the bus.", ar: "إذا غادرنا مبكراً، سنلحق بالحافلة." },
+                {
+                  en: "If you heat ice, it melts.",
+                  ar: "إذا سخّنت الثلج، يذوب. (حقيقة)",
+                },
+                {
+                  en: "If we leave early, we will catch the bus.",
+                  ar: "إذا غادرنا مبكراً، سنلحق بالحافلة.",
+                },
               ],
               tip: "الحقيقة العلمية الثابتة نستخدم معها مضارع بسيط في الطرفين.",
             },
@@ -4440,8 +4578,14 @@
               desc: "لنقل كلام شخص آخر مع إرجاع الزمن خطوة للماضي.",
               kw: ["said", "told me", "that"],
               examples: [
-                { en: '"I am happy." → He said he was happy.', ar: "قال إنه كان سعيداً." },
-                { en: '"I will call you." → She said she would call me.', ar: "قالت إنها ستتصل بي." },
+                {
+                  en: '"I am happy." → He said he was happy.',
+                  ar: "قال إنه كان سعيداً.",
+                },
+                {
+                  en: '"I will call you." → She said she would call me.',
+                  ar: "قالت إنها ستتصل بي.",
+                },
               ],
               tip: "تحويلات سريعة: am/is → was، are → were، will → would، can → could.",
             },
@@ -4452,8 +4596,14 @@
               desc: "تُستخدم عندما يكون الفاعل والمفعول به هو نفسه.",
               kw: ["myself", "yourself", "himself", "ourselves"],
               examples: [
-                { en: "She made this cake herself.", ar: "هي صنعت هذه الكعكة بنفسها." },
-                { en: "We enjoyed ourselves at the trip.", ar: "استمتعنا بوقتنا في الرحلة." },
+                {
+                  en: "She made this cake herself.",
+                  ar: "هي صنعت هذه الكعكة بنفسها.",
+                },
+                {
+                  en: "We enjoyed ourselves at the trip.",
+                  ar: "استمتعنا بوقتنا في الرحلة.",
+                },
               ],
               tip: "للمفرد نستخدم self- وللجمع selves-.",
             },
