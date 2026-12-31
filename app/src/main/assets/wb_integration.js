@@ -511,7 +511,7 @@
     selectOption,
     gradeQuiz,
     autoInjectIntoCurrentPage,
-  };  // === زر فحص مؤقت لحالة النصوص المستخرجة ===
+  }; // === زر فحص مؤقت لحالة النصوص المستخرجة ===
   function showOCRReport() {
     const old = document.getElementById("ocr-debug-overlay");
     if (old) old.remove();
@@ -580,5 +580,4 @@
   } else {
     addReportButton();
   }
-
 })();
