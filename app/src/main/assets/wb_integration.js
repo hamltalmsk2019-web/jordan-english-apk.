@@ -185,22 +185,27 @@
 
   function formatAIResponse(text) {
     if (!text) return "";
-    return escapeHtml(text)
-      // تحويل **نص** إلى خط عريض بلون بنفسجي
-      .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#6d28d9;">$1</strong>')
-      // إزالة النجوم المفردة *
-      .replace(/\*/g, "")
-      // تنسيق العناوين ###
-      .replace(/^#+\s*(.*)$/gm, '<div style="font-weight:bold;color:#5b21b6;margin-top:10px;">$1</div>')
-      // حذف خطوط الجداول |---|
-      .replace(/^\s*\|?[-:\s|]+\|?\s*$/gm, "")
-      // تحويل فواصل الجداول | إلى نقطة أنيقة
-      .replace(/\|/g, " • ")
-      // تقليل الأسطر الفارغة المتكررة
-      .replace(/\n{3,}/g, "\n\n")
-      .trim()
-      // تحويل الأسطر الجديدة إلى فواصل مرئية
-      .replace(/\n/g, "<br>");
+    return (
+      escapeHtml(text)
+        // تحويل **نص** إلى خط عريض بلون بنفسجي
+        .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#6d28d9;">$1</strong>')
+        // إزالة النجوم المفردة *
+        .replace(/\*/g, "")
+        // تنسيق العناوين ###
+        .replace(
+          /^#+\s*(.*)$/gm,
+          '<div style="font-weight:bold;color:#5b21b6;margin-top:10px;">$1</div>',
+        )
+        // حذف خطوط الجداول |---|
+        .replace(/^\s*\|?[-:\s|]+\|?\s*$/gm, "")
+        // تحويل فواصل الجداول | إلى نقطة أنيقة
+        .replace(/\|/g, " • ")
+        // تقليل الأسطر الفارغة المتكررة
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+        // تحويل الأسطر الجديدة إلى فواصل مرئية
+        .replace(/\n/g, "<br>")
+    );
   }
 
   async function solveCurrentPageWithAI(
