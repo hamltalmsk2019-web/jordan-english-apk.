@@ -758,7 +758,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -3465,20 +3468,37 @@
         const pool = generateInfiniteQuestions(u, 15, "all");
         const vocab = u.vocab || [];
         const cardColors = [
-          { bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)", border: "#0284c7", title: "#0369a1" },
-          { bg: "linear-gradient(135deg, #fef3c7, #fde68a)", border: "#d97706", title: "#b45309" },
-          { bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", border: "#9333ea", title: "#6b21a8" },
+          {
+            bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
+            border: "#0284c7",
+            title: "#0369a1",
+          },
+          {
+            bg: "linear-gradient(135deg, #fef3c7, #fde68a)",
+            border: "#d97706",
+            title: "#b45309",
+          },
+          {
+            bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)",
+            border: "#9333ea",
+            title: "#6b21a8",
+          },
         ];
         // Build 3 cards, up to 5 Q&A items per card
         const cards = [];
         for (let c = 0; c < 3; c++) {
-          const items = pool.slice(c * 5, (c + 1) * 5).map(q => ({
+          const items = pool.slice(c * 5, (c + 1) * 5).map((q) => ({
             q: q.q,
-            a: (q.options && q.options[q.correct]) ? q.options[q.correct] : q.exp || ""
+            a:
+              q.options && q.options[q.correct]
+                ? q.options[q.correct]
+                : q.exp || "",
           }));
           if (items.length === 0 && vocab.length > 0) {
             const vSlice = vocab.slice(c * 4, (c + 1) * 4);
-            vSlice.forEach(v => items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }));
+            vSlice.forEach((v) =>
+              items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }),
+            );
           }
           if (items.length > 0) cards.push(items);
         }
@@ -3500,9 +3520,10 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
-            ${cards.map((items, ci) => {
-              const col = cardColors[ci % cardColors.length];
-              return `
+            ${cards
+              .map((items, ci) => {
+                const col = cardColors[ci % cardColors.length];
+                return `
               <div class="card" style="background:${col.bg};border:2.5px solid ${col.border};border-radius:20px;padding:16px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
                   <div style="text-align:center;font-weight:900;font-size:15px;color:${col.title};margin-bottom:10px;padding-bottom:6px;border-bottom:2px dashed ${col.border};">
@@ -3519,12 +3540,13 @@
                   <div id="card_ans_${ci}" class="hidden" style="background:rgba(255,255,255,0.88);border-radius:14px;padding:10px 12px;border:1.5px solid ${col.border};">
                     <div style="font-size:11.5px;font-weight:800;color:${col.title};margin-bottom:4px;">✅ الإجابات الصحيحة:</div>
                     <ol style="padding-right:18px;margin:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.7;">
-                      ${items.map(it => `<li class="bidi-auto">${it.a}</li>`).join("")}
+                      ${items.map((it) => `<li class="bidi-auto">${it.a}</li>`).join("")}
                     </ol>
                   </div>
                 </div>
               </div>`;
-            }).join("")}
+              })
+              .join("")}
           </div>`;
       }
 
@@ -4751,7 +4773,10 @@
         if (!tabsEl || !contentEl) return;
 
         const allowedKeys = Object.keys(GRAMMAR_INFOGRAPHICS).filter((k) => {
-          return isBookUnlocked(k) || k === (state.bookKey || state.selectedBook || "g5_s1");
+          return (
+            isBookUnlocked(k) ||
+            k === (state.bookKey || state.selectedBook || "g5_s1")
+          );
         });
         if (!allowedKeys.includes(activeGramInfoKey)) {
           activeGramInfoKey = allowedKeys[0] || "g5_s1";
@@ -5277,7 +5302,7 @@
       }
     </script>
 
-                                                    <script src="ocr_data.js"></script>
+    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5353,7 +5378,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5390,7 +5418,10 @@
           </button>
           <button
             class="btn btn-sm"
-            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5542,7 +5573,7 @@
       </div>
     </div>
 
-                            <script src="wb_integration.js"></script>
+    <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5589,8 +5620,13 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
-                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
+                const parentCard = el.closest(
+                  ".wb-card, .card, .hint-box, .qa-item",
+                );
+                if (
+                  parentCard &&
+                  (parentCard.innerText || "").trim().length < 220
+                ) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5631,10 +5667,16 @@
 
     <script>
       function shareAchievementWhatsApp(type) {
-        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const student =
+          (typeof state !== "undefined" && state.student) || "طالب متميز";
         const score = (typeof state !== "undefined" && state.score) || 0;
-        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
-        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
+        const completed =
+          typeof state !== "undefined" && state.completed
+            ? state.completed.length
+            : 0;
+        const unitTitle =
+          (typeof state !== "undefined" && state.unit && state.unit.title) ||
+          "";
         let msg = "";
         if (type === "cert") {
           msg = `🏆 *شهادة إنجاز*
