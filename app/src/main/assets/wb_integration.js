@@ -110,7 +110,8 @@
     }
 
     const allSections = getBookSections(bookPrefix);
-    const isFiltered = source === "guide" && allSections.length > sections.length;
+    const isFiltered =
+      source === "guide" && allSections.length > sections.length;
 
     const label =
       source === "guide"
@@ -182,7 +183,13 @@
     container.innerHTML = html;
   }
 
-  async function solveCurrentPageWithAI(resultId, bookType, printedPage, imgSrc, btn) {
+  async function solveCurrentPageWithAI(
+    resultId,
+    bookType,
+    printedPage,
+    imgSrc,
+    btn,
+  ) {
     const resEl = document.getElementById(resultId);
     if (!resEl) return;
 
@@ -193,10 +200,15 @@
 
     const unitTitleEl = document.getElementById("unitTitle");
     const unitName = unitTitleEl ? unitTitleEl.innerText : "";
-    const bookLabel = bookType === "workbook" ? "كتاب التمارين (Activity Book)" : "كتاب الطالب (Student's Book)";
+    const bookLabel =
+      bookType === "workbook"
+        ? "كتاب التمارين (Activity Book)"
+        : "كتاب الطالب (Student's Book)";
 
     const ocrEntry =
-      (window.OCR_DATA && imgSrc && window.OCR_DATA[imgSrc.replace(/^\/+/, "")]) ||
+      (window.OCR_DATA &&
+        imgSrc &&
+        window.OCR_DATA[imgSrc.replace(/^\/+/, "")]) ||
       "";
     const ocrText =
       typeof ocrEntry === "string"
