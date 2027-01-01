@@ -91,18 +91,38 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
       }
       .vcard:hover {
         transform: translateY(-3px);
         box-shadow: 0 10px 22px rgba(142, 84, 199, 0.14);
       }
-      .vcard.c0 { border-color: #93c5fd; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
-      .vcard.c1 { border-color: #86efac; background: linear-gradient(180deg, #f4fff8 0%, #ffffff 100%); }
-      .vcard.c2 { border-color: #d8b4fe; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); }
-      .vcard.c3 { border-color: #f9a8d4; background: linear-gradient(180deg, #fff5fa 0%, #ffffff 100%); }
-      .vcard.c4 { border-color: #fcd34d; background: linear-gradient(180deg, #fffcf0 0%, #ffffff 100%); }
-      .vcard.c5 { border-color: #67e8f9; background: linear-gradient(180deg, #f0fdff 0%, #ffffff 100%); }
+      .vcard.c0 {
+        border-color: #93c5fd;
+        background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      }
+      .vcard.c1 {
+        border-color: #86efac;
+        background: linear-gradient(180deg, #f4fff8 0%, #ffffff 100%);
+      }
+      .vcard.c2 {
+        border-color: #d8b4fe;
+        background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+      }
+      .vcard.c3 {
+        border-color: #f9a8d4;
+        background: linear-gradient(180deg, #fff5fa 0%, #ffffff 100%);
+      }
+      .vcard.c4 {
+        border-color: #fcd34d;
+        background: linear-gradient(180deg, #fffcf0 0%, #ffffff 100%);
+      }
+      .vcard.c5 {
+        border-color: #67e8f9;
+        background: linear-gradient(180deg, #f0fdff 0%, #ffffff 100%);
+      }
 
       .vcard-num {
         position: absolute;
@@ -119,12 +139,24 @@
         color: #fff;
         box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
       }
-      .vcard.c0 .vcard-num { background: #3b82f6; }
-      .vcard.c1 .vcard-num { background: #22c55e; }
-      .vcard.c2 .vcard-num { background: #a855f7; }
-      .vcard.c3 .vcard-num { background: #ec4899; }
-      .vcard.c4 .vcard-num { background: #f59e0b; }
-      .vcard.c5 .vcard-num { background: #06b6d4; }
+      .vcard.c0 .vcard-num {
+        background: #3b82f6;
+      }
+      .vcard.c1 .vcard-num {
+        background: #22c55e;
+      }
+      .vcard.c2 .vcard-num {
+        background: #a855f7;
+      }
+      .vcard.c3 .vcard-num {
+        background: #ec4899;
+      }
+      .vcard.c4 .vcard-num {
+        background: #f59e0b;
+      }
+      .vcard.c5 .vcard-num {
+        background: #06b6d4;
+      }
 
       .vcard-top {
         display: flex;
@@ -243,8 +275,14 @@
         animation: popIn 0.22s ease;
       }
       @keyframes popIn {
-        from { opacity: 0; transform: translateY(8px) scale(0.95); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
       }
 
       /* تمييز الجملة أثناء القراءة الصوتية */
@@ -254,7 +292,9 @@
         border-radius: 14px;
         padding: 12px;
         margin: 8px 0;
-        transition: background 0.2s ease, border-color 0.2s ease;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease;
       }
       .reading-para-box.speaking-now {
         background: #fdf2f8;
@@ -289,54 +329,150 @@
         border-color: transparent;
         box-shadow: 0 8px 18px rgba(142, 84, 199, 0.25);
       }
-      .game-hub-card .gh-ic { font-size: 26px; display: block; margin-bottom: 4px; }
-      .game-hub-card .gh-title { font-weight: 900; font-size: 13.5px; display: block; }
-      .game-hub-card .gh-sub { font-size: 10.5px; opacity: 0.82; display: block; margin-top: 2px; }
+      .game-hub-card .gh-ic {
+        font-size: 26px;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .game-hub-card .gh-title {
+        font-weight: 900;
+        font-size: 13.5px;
+        display: block;
+      }
+      .game-hub-card .gh-sub {
+        font-size: 10.5px;
+        opacity: 0.82;
+        display: block;
+        margin-top: 2px;
+      }
 
-      .v-cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+      .v-cat-tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
       .v-cat-pill {
-        background: #f5f3ff; color: #6b21a8; border: 1.5px solid #e9d5ff;
-        border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+        background: #f5f3ff;
+        color: #6b21a8;
+        border: 1.5px solid #e9d5ff;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
       }
       .v-cat-pill.active {
-        background: linear-gradient(135deg, #8e54c7, #ec4899); color: #fff; border-color: transparent;
+        background: linear-gradient(135deg, #8e54c7, #ec4899);
+        color: #fff;
+        border-color: transparent;
       }
       .v-unit-lock-note {
-        background: #fdf2f8; border: 1px solid #fbcfe8; color: #831843;
-        font-size: 11.5px; font-weight: 700; border-radius: 10px; padding: 7px 10px; margin-bottom: 10px;
+        background: #fdf2f8;
+        border: 1px solid #fbcfe8;
+        color: #831843;
+        font-size: 11.5px;
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 7px 10px;
+        margin-bottom: 10px;
       }
       .v-game-hero {
-        background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #ede9fe 100%);
-        border: 2px solid #e9d5ff; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 12px;
+        background: linear-gradient(
+          135deg,
+          #fdf2f8 0%,
+          #f3e8ff 50%,
+          #ede9fe 100%
+        );
+        border: 2px solid #e9d5ff;
+        border-radius: 20px;
+        padding: 16px;
+        text-align: center;
+        margin-bottom: 12px;
       }
-      .v-eq-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+      .v-eq-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
       .v-eq-box {
-        background: #ffffff; border: 2px solid #a855f7; border-radius: 14px; padding: 10px 14px;
-        min-width: 72px; text-align: center; font-weight: 800; color: #581c87;
+        background: #ffffff;
+        border: 2px solid #a855f7;
+        border-radius: 14px;
+        padding: 10px 14px;
+        min-width: 72px;
+        text-align: center;
+        font-weight: 800;
+        color: #581c87;
       }
-      .v-eq-plus { font-size: 20px; font-weight: 900; color: #ec4899; }
-      .v-choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+      .v-eq-plus {
+        font-size: 20px;
+        font-weight: 900;
+        color: #ec4899;
+      }
+      .v-choice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
       .v-visual-card {
-        background: #ffffff; border: 2px solid #f3e8ff; border-radius: 16px; padding: 12px 8px;
-        text-align: center; cursor: pointer; transition: all 0.15s ease;
+        background: #ffffff;
+        border: 2px solid #f3e8ff;
+        border-radius: 16px;
+        padding: 12px 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
       }
-      .v-visual-card.correct { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; }
-      .v-visual-card.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+      .v-visual-card.correct {
+        background: #ecfdf5 !important;
+        border-color: #10b981 !important;
+        color: #065f46 !important;
+      }
+      .v-visual-card.wrong {
+        background: #fef2f2 !important;
+        border-color: #ef4444 !important;
+        color: #991b1b !important;
+      }
     </style>
   </head>
 
   <body>
     <header class="no-print">
       <div style="display: flex; align-items: center; gap: 6px">
-        <button class="btn btn-sm btn-soft hidden" id="globalBackBtn" onclick="goBackStep()">← رجوع</button>
+        <button
+          class="btn btn-sm btn-soft hidden"
+          id="globalBackBtn"
+          onclick="goBackStep()"
+        >
+          ← رجوع
+        </button>
         <h1>✨ منهاج الإنجليزية التفاعلي</h1>
       </div>
-      <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap">
+      <div
+        style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap"
+      >
         <span class="badge hidden" id="studentBadge">👤 طالب</span>
         <span class="badge" id="streakBadge">🔥 0</span>
         <span class="badge" id="scoreBadge">⭐ 0</span>
-        <button class="btn btn-sm btn-soft hidden" id="settingsBtn" onclick="openSettings()">⚙️ الإعدادات</button>
-        <button class="btn btn-sm btn-soft hidden" id="homeBtn" onclick="goHome()">الرئيسية</button>
+        <button
+          class="btn btn-sm btn-soft hidden"
+          id="settingsBtn"
+          onclick="openSettings()"
+        >
+          ⚙️ الإعدادات
+        </button>
+        <button
+          class="btn btn-sm btn-soft hidden"
+          id="homeBtn"
+          onclick="goHome()"
+        >
+          الرئيسية
+        </button>
       </div>
     </header>
 
@@ -344,24 +480,45 @@
       <!-- شاشة تسجيل الدخول -->
       <div id="loginView">
         <div class="card" style="text-align: center">
-          <h2 style="margin-top: 0; color: var(--primary-dark)">أهلاً بك في رحلة تعلّم الإنجليزية 🌟</h2>
+          <h2 style="margin-top: 0; color: var(--primary-dark)">
+            أهلاً بك في رحلة تعلّم الإنجليزية 🌟
+          </h2>
           <p style="color: var(--muted); font-size: 13px; margin-top: 0">
-            أضف اسمك أو بدّل بين المستخدمين بنقرة واحدة بدون كلمة مرور لحفظ تقدّم كل طالب منفصلاً.
+            أضف اسمك أو بدّل بين المستخدمين بنقرة واحدة بدون كلمة مرور لحفظ تقدّم
+            كل طالب منفصلاً.
           </p>
-          <input class="input-box" id="studentNameInput" placeholder="اكتب اسم الطالب/ة هنا (مثال: آصال، عمر، سارة...)" />
+          <input
+            class="input-box"
+            id="studentNameInput"
+            placeholder="اكتب اسم الطالب/ة هنا (مثال: آصال، عمر، سارة...)"
+          />
           <h4 style="margin: 12px 0 8px">اختر شخصيتك المساعدة ✨</h4>
           <div class="grid-2" style="margin-bottom: 14px">
-            <div class="char-card selected" id="loginGirl" onclick="pickLoginChar('girl')">
-              <div style="width: 96px; height: 128px; margin: 0 auto 6px" id="girlPreview"></div>
+            <div
+              class="char-card selected"
+              id="loginGirl"
+              onclick="pickLoginChar('girl')"
+            >
+              <div
+                style="width: 96px; height: 128px; margin: 0 auto 6px"
+                id="girlPreview"
+              ></div>
               <div style="font-weight: 800; color: #8e54c7">ريم (صوت بنت)</div>
             </div>
             <div class="char-card" id="loginBoy" onclick="pickLoginChar('boy')">
-              <div style="width: 96px; height: 128px; margin: 0 auto 6px" id="boyPreview"></div>
+              <div
+                style="width: 96px; height: 128px; margin: 0 auto 6px"
+                id="boyPreview"
+              ></div>
               <div style="font-weight: 800; color: #3b8ec9">رامي (صوت ولد)</div>
             </div>
           </div>
           <h4 style="margin: 10px 0 6px">اختر الصف والفصل الدراسي 📚</h4>
-          <select id="loginBookSelect" class="input-box" style="font-weight: 800; text-align: center; margin-bottom: 12px">
+          <select
+            id="loginBookSelect"
+            class="input-box"
+            style="font-weight: 800; text-align: center; margin-bottom: 12px"
+          >
             <option value="g5_s1">الصف الخامس – فصل 1</option>
             <option value="g5_s2">الصف الخامس – فصل 2</option>
             <option value="g6_s1">الصف السادس – فصل 1</option>
@@ -369,7 +526,13 @@
             <option value="g7_s1">الصف السابع – فصل 1</option>
             <option value="g7_s2">الصف السابع – فصل 2</option>
           </select>
-          <button class="btn" style="width: 100%; font-size: 15px; padding: 12px" onclick="loginStudent()">دخول وحفظ التقدم 🚀</button>
+          <button
+            class="btn"
+            style="width: 100%; font-size: 15px; padding: 12px"
+            onclick="loginStudent()"
+          >
+            دخول وحفظ التقدم 🚀
+          </button>
           <div id="savedStudentsWrap" style="margin-top: 16px"></div>
         </div>
       </div>
@@ -381,21 +544,65 @@
         <div id="rankGoalCardWrap"></div>
 
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
             <div>
-              <div style="font-weight: 800; font-size: 16px" id="welcomeStudent">مرحباً!</div>
-              <div style="font-size: 13px; color: var(--muted)" id="progressSummary">الوحدات المكتملة: 0</div>
+              <div
+                style="font-weight: 800; font-size: 16px"
+                id="welcomeStudent"
+              >
+                مرحباً!
+              </div>
+              <div
+                style="font-size: 13px; color: var(--muted)"
+                id="progressSummary"
+              >
+                الوحدات المكتملة: 0
+              </div>
             </div>
-            <button class="btn btn-sm btn-soft" onclick="document.getElementById('moreToolsDrawer').classList.toggle('hidden')">🧰 أدوات إضافية ▾</button>
+            <button
+              class="btn btn-sm btn-soft"
+              onclick="
+                document
+                  .getElementById('moreToolsDrawer')
+                  .classList.toggle('hidden')
+              "
+            >
+              🧰 أدوات إضافية ▾
+            </button>
           </div>
           <div id="moreToolsDrawer" class="quick-tools-row hidden">
-            <button class="btn btn-sm btn-soft" onclick="openMistakeJournal()">📓 أخطائي (<span id="mistakeCount">0</span>)</button>
-            <button class="btn btn-sm btn-star" onclick="openWordBank()">⭐ كلماتي (<span id="bankCount">0</span>)</button>
-            <button class="btn btn-sm btn-soft" onclick="openSmartDictModal()">🔎 المعجم</button>
-            <button class="btn btn-sm btn-soft" onclick="openAiTutorModal()">🤖 المصحّح الذكي</button>
-            <button class="btn btn-sm btn-soft" onclick="openLeaderboard()">🏆 لوحة الشرف</button>
-            <button class="btn btn-sm btn-soft" onclick="openParentReportModal()">📊 تقرير ولي الأمر</button>
-            <button class="btn btn-sm btn-soft" onclick="openUnlockModal()">🔑 تفعيل</button>
+            <button class="btn btn-sm btn-soft" onclick="openMistakeJournal()">
+              📓 أخطائي (<span id="mistakeCount">0</span>)
+            </button>
+            <button class="btn btn-sm btn-star" onclick="openWordBank()">
+              ⭐ كلماتي (<span id="bankCount">0</span>)
+            </button>
+            <button class="btn btn-sm btn-soft" onclick="openSmartDictModal()">
+              🔎 المعجم
+            </button>
+            <button class="btn btn-sm btn-soft" onclick="openAiTutorModal()">
+              🤖 المصحّح الذكي
+            </button>
+            <button class="btn btn-sm btn-soft" onclick="openLeaderboard()">
+              🏆 لوحة الشرف
+            </button>
+            <button
+              class="btn btn-sm btn-soft"
+              onclick="openParentReportModal()"
+            >
+              📊 تقرير ولي الأمر
+            </button>
+            <button class="btn btn-sm btn-soft" onclick="openUnlockModal()">
+              🔑 تفعيل
+            </button>
           </div>
         </div>
 
@@ -408,37 +615,87 @@
       <!-- شاشة اختيار القسم (الطالب / التمارين / الألعاب) -->
       <div id="pillarsView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
             <div>
-              <h3 id="pillarsBookTitle" style="margin: 0; color: var(--primary-dark)"></h3>
-              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">اختر القسم الذي تريد دراسته الآن:</div>
+              <h3
+                id="pillarsBookTitle"
+                style="margin: 0; color: var(--primary-dark)"
+              ></h3>
+              <div
+                style="font-size: 12px; color: var(--muted); margin-top: 2px"
+              >
+                اختر القسم الذي تريد دراسته الآن:
+              </div>
             </div>
-            <span id="pillarsBookStatus" class="badge" style="background: var(--primary-soft); color: var(--primary-dark)"></span>
+            <span
+              id="pillarsBookStatus"
+              class="badge"
+              style="
+                background: var(--primary-soft);
+                color: var(--primary-dark);
+              "
+            ></span>
           </div>
 
           <div class="quest-step" onclick="openPillar('student')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #8e54c7, #f08cb5)">📖</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #8e54c7, #f08cb5)"
+            >
+              📖
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">كتاب الطالب (Student's Book)</div>
-              <div style="font-size: 12px; color: var(--muted)">الدروس، القراءة الصوتية، المعاني المصوّرة، القواعد والألعاب</div>
+              <div style="font-weight: 800; font-size: 15px">
+                كتاب الطالب (Student's Book)
+              </div>
+              <div style="font-size: 12px; color: var(--muted)">
+                الدروس، القراءة الصوتية، المعاني المصوّرة، القواعد والألعاب
+              </div>
             </div>
             <span>◀</span>
           </div>
 
           <div class="quest-step" onclick="openPillar('workbook')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)">📘</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #3b8ec9, #52c1a0)"
+            >
+              📘
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">كتاب التمارين (Activity Book)</div>
-              <div style="font-size: 12px; color: var(--muted)">صفحات كتاب التمارين المصوّرة والقراءة والحلول النموذجية</div>
+              <div style="font-weight: 800; font-size: 15px">
+                كتاب التمارين (Activity Book)
+              </div>
+              <div style="font-size: 12px; color: var(--muted)">
+                صفحات كتاب التمارين المصوّرة والقراءة والحلول النموذجية
+              </div>
             </div>
             <span>◀</span>
           </div>
 
           <div class="quest-step" onclick="openPillar('games')">
-            <div class="quest-num" style="background: linear-gradient(135deg, #f5b942, #e0576e)">🎮</div>
+            <div
+              class="quest-num"
+              style="background: linear-gradient(135deg, #f5b942, #e0576e)"
+            >
+              🎮
+            </div>
             <div style="flex: 1">
-              <div style="font-weight: 800; font-size: 15px">مركز الألعاب المدمج (4 ألعاب)</div>
-              <div style="font-size: 12px; color: var(--muted)">أسئلة متنوعة محصورة في الوحدة التي تدرسها فقط</div>
+              <div style="font-weight: 800; font-size: 15px">
+                مركز الألعاب المدمج (4 ألعاب)
+              </div>
+              <div style="font-size: 12px; color: var(--muted)">
+                أسئلة متنوعة محصورة في الوحدة التي تدرسها فقط
+              </div>
             </div>
             <span>◀</span>
           </div>
@@ -448,31 +705,103 @@
       <!-- الإعدادات -->
       <div id="settingsView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+            "
+          >
             <h3 style="margin: 0">⚙️ إعدادات التطبيق</h3>
-            <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
+            <button class="btn btn-sm btn-soft" onclick="goBackStep()">
+              ← رجوع
+            </button>
           </div>
           <div class="wb-card">
-            <div style="font-weight: 800; margin-bottom: 6px">👤 الشخصية المساعدة والصوت</div>
+            <div style="font-weight: 800; margin-bottom: 6px">
+              👤 الشخصية المساعدة والصوت
+            </div>
             <div class="grid-2">
-              <button class="btn btn-sm" id="setGirlBtn" onclick="switchCharInSettings('girl')">ريم (صوت بنت)</button>
-              <button class="btn btn-sm btn-soft" id="setBoyBtn" onclick="switchCharInSettings('boy')">رامي (صوت ولد)</button>
+              <button
+                class="btn btn-sm"
+                id="setGirlBtn"
+                onclick="switchCharInSettings('girl')"
+              >
+                ريم (صوت بنت)
+              </button>
+              <button
+                class="btn btn-sm btn-soft"
+                id="setBoyBtn"
+                onclick="switchCharInSettings('boy')"
+              >
+                رامي (صوت ولد)
+              </button>
             </div>
           </div>
           <div class="wb-card">
-            <div style="font-weight: 800; margin-bottom: 6px">🐢 سرعة القراءة الصوتية</div>
-            <label style="font-size: 12px; color: var(--muted)">السرعة العادية: <b id="lblNormalRate">0.88</b></label>
-            <input type="range" id="normalRateRange" min="0.7" max="1.15" step="0.02" value="0.88" style="width: 100%" oninput="updateAudioSettings()" />
-            <label style="font-size: 12px; color: var(--muted); display: block; margin-top: 8px">السرعة البطيئة (🐢): <b id="lblSlowRate">0.48</b></label>
-            <input type="range" id="slowRateRange" min="0.32" max="0.65" step="0.02" value="0.48" style="width: 100%" oninput="updateAudioSettings()" />
+            <div style="font-weight: 800; margin-bottom: 6px">
+              🐢 سرعة القراءة الصوتية
+            </div>
+            <label style="font-size: 12px; color: var(--muted)"
+              >السرعة العادية: <b id="lblNormalRate">0.88</b></label
+            >
+            <input
+              type="range"
+              id="normalRateRange"
+              min="0.7"
+              max="1.15"
+              step="0.02"
+              value="0.88"
+              style="width: 100%"
+              oninput="updateAudioSettings()"
+            />
+            <label
+              style="
+                font-size: 12px;
+                color: var(--muted);
+                display: block;
+                margin-top: 8px;
+              "
+              >السرعة البطيئة (🐢): <b id="lblSlowRate">0.48</b></label
+            >
+            <input
+              type="range"
+              id="slowRateRange"
+              min="0.32"
+              max="0.65"
+              step="0.02"
+              value="0.48"
+              style="width: 100%"
+              oninput="updateAudioSettings()"
+            />
           </div>
           <div class="wb-card">
-            <div style="font-weight: 800; margin-bottom: 6px">🎯 الهدف اليومي من النجوم</div>
-            <input type="number" class="input-box" id="dailyGoalInput" min="10" max="300" step="10" value="50" style="max-width: 120px; text-align: center; font-weight: 800" onchange="updateDailyGoalSetting()" />
+            <div style="font-weight: 800; margin-bottom: 6px">
+              🎯 الهدف اليومي من النجوم
+            </div>
+            <input
+              type="number"
+              class="input-box"
+              id="dailyGoalInput"
+              min="10"
+              max="300"
+              step="10"
+              value="50"
+              style="max-width: 120px; text-align: center; font-weight: 800"
+              onchange="updateDailyGoalSetting()"
+            />
           </div>
           <div class="wb-card">
-            <div style="font-weight: 800; margin-bottom: 6px">📚 الصف والفصل الدراسي</div>
-            <select id="settingsBookSelect" class="input-box" style="font-weight: 800; text-align: center" onchange="switchBookInSettings()">
+            <div style="font-weight: 800; margin-bottom: 6px">
+              📚 الصف والفصل الدراسي
+            </div>
+            <select
+              id="settingsBookSelect"
+              class="input-box"
+              style="font-weight: 800; text-align: center"
+              onchange="switchBookInSettings()"
+            >
               <option value="g5_s1">الصف الخامس – فصل 1</option>
               <option value="g5_s2">الصف الخامس – فصل 2</option>
               <option value="g6_s1">الصف السادس – فصل 1</option>
@@ -482,9 +811,17 @@
             </select>
           </div>
           <div class="wb-card">
-            <div style="font-weight: 800; margin-bottom: 6px">👨‍👩‍👧‍👦 إدارة المستخدمين</div>
+            <div style="font-weight: 800; margin-bottom: 6px">
+              👨‍👩‍👧‍👦 إدارة المستخدمين
+            </div>
             <div id="settingsUsersList" style="margin-bottom: 8px"></div>
-            <button class="btn btn-sm" style="width: 100%" onclick="logoutStudent()">➕ إضافة مستخدم جديد / تبديل الحساب</button>
+            <button
+              class="btn btn-sm"
+              style="width: 100%"
+              onclick="logoutStudent()"
+            >
+              ➕ إضافة مستخدم جديد / تبديل الحساب
+            </button>
           </div>
         </div>
       </div>
@@ -492,11 +829,27 @@
       <!-- دفتر الأخطاء -->
       <div id="mistakesView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
             <h3 style="margin: 0">📓 دفتري الذكي للأخطاء</h3>
             <div style="display: flex; gap: 6px">
-              <button class="btn btn-sm btn-star" onclick="openQuickReview('mistakes')">🃏 مراجعة سريعة</button>
-              <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
+              <button
+                class="btn btn-sm btn-star"
+                onclick="openQuickReview('mistakes')"
+              >
+                🃏 مراجعة سريعة
+              </button>
+              <button class="btn btn-sm btn-soft" onclick="goBackStep()">
+                ← رجوع
+              </button>
             </div>
           </div>
           <div id="mistakesList"></div>
@@ -506,11 +859,27 @@
       <!-- بنك الكلمات -->
       <div id="wordBankView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
             <h3 style="margin: 0">⭐ بنك الكلمات الصعبة</h3>
             <div style="display: flex; gap: 6px">
-              <button class="btn btn-sm btn-star" onclick="openQuickReview('wordbank')">🃏 مراجعة سريعة</button>
-              <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
+              <button
+                class="btn btn-sm btn-star"
+                onclick="openQuickReview('wordbank')"
+              >
+                🃏 مراجعة سريعة
+              </button>
+              <button class="btn btn-sm btn-soft" onclick="goBackStep()">
+                ← رجوع
+              </button>
             </div>
           </div>
           <div id="wordBankList"></div>
@@ -520,9 +889,18 @@
       <!-- لوحة الشرف -->
       <div id="leaderboardView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+            "
+          >
             <h3 style="margin: 0">🏆 لوحة الشرف</h3>
-            <button class="btn btn-sm btn-soft" onclick="goBackStep()">← رجوع</button>
+            <button class="btn btn-sm btn-soft" onclick="goBackStep()">
+              ← رجوع
+            </button>
           </div>
           <div id="leaderboardList"></div>
         </div>
@@ -531,9 +909,25 @@
       <!-- قائمة الوحدات -->
       <div id="unitsView" class="hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 10px;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
             <h3 id="bookTitle" style="margin: 0"></h3>
-            <span id="bookStatusBadge" class="badge" style="background: var(--primary-soft); color: var(--primary-dark)"></span>
+            <span
+              id="bookStatusBadge"
+              class="badge"
+              style="
+                background: var(--primary-soft);
+                color: var(--primary-dark);
+              "
+            ></span>
           </div>
           <div id="unitsList"></div>
         </div>
@@ -541,20 +935,52 @@
 
       <!-- عرض الوحدة الموحّد (4 تبويبات فقط) -->
       <div id="unitView" class="hidden">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px" class="no-print">
-          <button class="btn btn-soft btn-sm" onclick="backToUnits()">← العودة للوحدات</button>
-          <button class="btn btn-sm btn-star" onclick="openAiTutorModal()">🤖 المصحّح الذكي</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+          class="no-print"
+        >
+          <button class="btn btn-soft btn-sm" onclick="backToUnits()">
+            ← العودة للوحدات
+          </button>
+          <button class="btn btn-sm btn-star" onclick="openAiTutorModal()">
+            🤖 المصحّح الذكي
+          </button>
         </div>
-        <h2 id="unitTitle" class="no-print" style="font-size: 18px; margin: 4px 0 10px; color: var(--primary-dark)"></h2>
+        <h2
+          id="unitTitle"
+          class="no-print"
+          style="
+            font-size: 18px;
+            margin: 4px 0 10px;
+            color: var(--primary-dark);
+          "
+        ></h2>
 
         <div class="tabs-v11 no-print" id="stageTabs">
-          <button class="tab-v11 active" data-stage="lesson" onclick="showStage('lesson')">
+          <button
+            class="tab-v11 active"
+            data-stage="lesson"
+            onclick="showStage('lesson')"
+          >
             <span class="tab-ic">📖</span><span>الدرس</span>
           </button>
-          <button class="tab-v11" data-stage="vocab" onclick="showStage('vocab')">
+          <button
+            class="tab-v11"
+            data-stage="vocab"
+            onclick="showStage('vocab')"
+          >
             <span class="tab-ic">🧠</span><span>المعاني والقواعد</span>
           </button>
-          <button class="tab-v11" data-stage="games" onclick="showStage('games')">
+          <button
+            class="tab-v11"
+            data-stage="games"
+            onclick="showStage('games')"
+          >
             <span class="tab-ic">🎮</span><span>الألعاب (4)</span>
           </button>
           <button class="tab-v11" data-stage="quiz" onclick="showStage('quiz')">
@@ -571,11 +997,30 @@
     </div>
 
     <!-- الشخصية العائمة القابلة للسحب (ريم / رامي) -->
-    <div id="floatingMascot" class="hidden no-print" title="اسحبني لأي مكان أو اضغط عليّ لتحدّي سريع!"></div>
+    <div
+      id="floatingMascot"
+      class="hidden no-print"
+      title="اسحبني لأي مكان أو اضغط عليّ لتحدّي سريع!"
+    ></div>
     <div id="mascotBubble" class="hidden no-print">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
-        <strong id="mbTitle" style="color: var(--primary-dark)">✨ ريم تقول لك:</strong>
-        <button class="btn btn-sm btn-soft" style="padding: 2px 7px; font-size: 11px" onclick="closeMascotBubble()">✕</button>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 6px;
+        "
+      >
+        <strong id="mbTitle" style="color: var(--primary-dark)"
+          >✨ ريم تقول لك:</strong
+        >
+        <button
+          class="btn btn-sm btn-soft"
+          style="padding: 2px 7px; font-size: 11px"
+          onclick="closeMascotBubble()"
+        >
+          ✕
+        </button>
       </div>
       <div id="mbBody" style="line-height: 1.6"></div>
     </div>
@@ -583,118 +1028,368 @@
     <!-- شريط العدسة الذكية للترجمة -->
     <div id="tooltipBar" class="tooltip-bar hidden no-print">
       <div style="flex: 1">
-        <div id="ttEn" style="font-weight: 800; font-size: 16px; direction: ltr; text-align: left; color: #ffd3e6"></div>
+        <div
+          id="ttEn"
+          style="
+            font-weight: 800;
+            font-size: 16px;
+            direction: ltr;
+            text-align: left;
+            color: #ffd3e6;
+          "
+        ></div>
         <div id="ttAr" style="font-size: 13px; margin-top: 2px"></div>
       </div>
       <div style="display: flex; gap: 5px">
-        <button class="btn btn-sm btn-star" id="ttStarBtn" onclick="toggleHardFromTooltip()">☆</button>
+        <button
+          class="btn btn-sm btn-star"
+          id="ttStarBtn"
+          onclick="toggleHardFromTooltip()"
+        >
+          ☆
+        </button>
         <button class="btn btn-sm" onclick="speak(ttWord.en)">🔊</button>
-        <button class="btn btn-sm btn-soft" onclick="speakSlow(ttWord.en)">🐢</button>
+        <button class="btn btn-sm btn-soft" onclick="speakSlow(ttWord.en)">
+          🐢
+        </button>
         <button class="btn btn-sm btn-soft" onclick="closeTooltip()">✕</button>
       </div>
     </div>
 
     <!-- نافذة تكبير الصورة -->
-    <div id="imgLightbox" class="img-lightbox hidden no-print" onclick="if (event.target === this) closeLightbox();">
+    <div
+      id="imgLightbox"
+      class="img-lightbox hidden no-print"
+      onclick="if (event.target === this) closeLightbox();"
+    >
       <img id="lightboxImg" src="" alt="صفحة الكتاب" />
-      <button class="btn btn-sm" style="margin-top: 12px" onclick="closeLightbox()">إغلاق الصورة ✕</button>
+      <button
+        class="btn btn-sm"
+        style="margin-top: 12px"
+        onclick="closeLightbox()"
+      >
+        إغلاق الصورة ✕
+      </button>
     </div>
 
     <!-- نافذة شهادة الإنجاز -->
-    <div id="certModal" class="modal-bg hidden" onclick="if (event.target === this) closeCertModal();">
+    <div
+      id="certModal"
+      class="modal-bg hidden"
+      onclick="if (event.target === this) closeCertModal();"
+    >
       <div class="modal-card" style="max-width: 520px; padding: 14px">
         <div class="cert-box" id="certPrintArea">
           <div class="cert-inner">
             <div class="cert-seal">🏆</div>
-            <div style="font-size: 12px; font-weight: 800; color: var(--primary)">شهادة تقدير وإنجاز</div>
-            <h2 style="margin: 6px 0; color: var(--primary-dark); font-size: 22px">Certificate of Achievement</h2>
-            <p style="font-size: 13px; color: var(--muted); margin: 6px 0">يُشهد بأن الطالب/ة المتميز/ة</p>
-            <div id="certStudentName" style="font-size: 22px; font-weight: 900; color: var(--primary-dark); margin: 4px 0 10px">—</div>
-            <p id="certBodyText" style="font-size: 13.5px; line-height: 1.7; margin: 6px 0 12px"></p>
-            <div style="display: flex; justify-content: center; gap: 12px; font-size: 12px; font-weight: 800; color: var(--primary-dark); margin-bottom: 12px">
-              <span id="certScoreBadge" class="rank-pill">⭐ 0</span>
-              <span id="certDateBadge" style="padding: 4px 10px; background: var(--primary-soft); border-radius: 999px">📅 —</span>
+            <div
+              style="font-size: 12px; font-weight: 800; color: var(--primary)"
+            >
+              شهادة تقدير وإنجاز
             </div>
-            <div style="font-size: 11.5px; color: var(--muted); font-weight: 700; border-top: 1px dashed #d5c1e8; padding-top: 8px">
+            <h2
+              style="margin: 6px 0; color: var(--primary-dark); font-size: 22px"
+            >
+              Certificate of Achievement
+            </h2>
+            <p style="font-size: 13px; color: var(--muted); margin: 6px 0">
+              يُشهد بأن الطالب/ة المتميز/ة
+            </p>
+            <div
+              id="certStudentName"
+              style="
+                font-size: 22px;
+                font-weight: 900;
+                color: var(--primary-dark);
+                margin: 4px 0 10px;
+              "
+            >
+              —
+            </div>
+            <p
+              id="certBodyText"
+              style="font-size: 13.5px; line-height: 1.7; margin: 6px 0 12px"
+            ></p>
+            <div
+              style="
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--primary-dark);
+                margin-bottom: 12px;
+              "
+            >
+              <span id="certScoreBadge" class="rank-pill">⭐ 0</span>
+              <span
+                id="certDateBadge"
+                style="
+                  padding: 4px 10px;
+                  background: var(--primary-soft);
+                  border-radius: 999px;
+                "
+                >📅 —</span
+              >
+            </div>
+            <div
+              style="
+                font-size: 11.5px;
+                color: var(--muted);
+                font-weight: 700;
+                border-top: 1px dashed #d5c1e8;
+                padding-top: 8px;
+              "
+            >
               إعداد وتطوير: المعلمة <b>عائشة الحريري</b> ✨
             </div>
           </div>
         </div>
-        <div class="no-print" style="display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap">
-          <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة / PDF</button>
-          <button class="btn btn-sm" style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff" onclick="shareAchievementWhatsApp('cert')">📲 واتساب</button>
-          <button class="btn btn-sm btn-soft" onclick="closeCertModal()">إغلاق</button>
+        <div
+          class="no-print"
+          style="
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+          "
+        >
+          <button class="btn btn-sm" onclick="printWorksheet()">
+            🖨️ طباعة / PDF
+          </button>
+          <button
+            class="btn btn-sm"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
+            onclick="shareAchievementWhatsApp('cert')"
+          >
+            📲 واتساب
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="closeCertModal()">
+            إغلاق
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة المراجعة السريعة (Flashcards) -->
-    <div id="quickReviewModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeQuickReview();">
+    <div
+      id="quickReviewModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeQuickReview();"
+    >
       <div class="modal-card" style="max-width: 460px">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
-          <h3 id="qrTitle" style="margin: 0; color: var(--primary-dark); font-size: 16px">🃏 مراجعة سريعة</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeQuickReview()">✕</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3
+            id="qrTitle"
+            style="margin: 0; color: var(--primary-dark); font-size: 16px"
+          >
+            🃏 مراجعة سريعة
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeQuickReview()">
+            ✕
+          </button>
         </div>
-        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted)">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+          "
+        >
           <span id="qrCounter">1 / 1</span><span>اضغط للقلب</span>
         </div>
-        <div class="progress-wrap"><div class="progress-bar" id="qrProgressBar" style="width: 0%"></div></div>
-        <div class="flashcard" id="qrCard" onclick="flipQuickReviewCard()">
-          <div id="qrMainText" style="font-size: 20px; font-weight: 800; color: var(--primary-dark); line-height: 1.6">—</div>
-          <div id="qrSubText" style="font-size: 12px; color: var(--muted); margin-top: 8px">اضغط لإظهار الإجابة</div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="qrProgressBar" style="width: 0%"></div>
         </div>
-        <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px">
-          <button class="btn btn-sm btn-soft" onclick="speakQuickReview(false)">🔊 نطق</button>
-          <button class="btn btn-sm btn-soft" onclick="speakQuickReview(true)">🐢 بطيء</button>
-          <button class="btn btn-sm btn-done" onclick="markQuickReviewDone()">✅ أتقنتها</button>
+        <div class="flashcard" id="qrCard" onclick="flipQuickReviewCard()">
+          <div
+            id="qrMainText"
+            style="
+              font-size: 20px;
+              font-weight: 800;
+              color: var(--primary-dark);
+              line-height: 1.6;
+            "
+          >
+            —
+          </div>
+          <div
+            id="qrSubText"
+            style="font-size: 12px; color: var(--muted); margin-top: 8px"
+          >
+            اضغط لإظهار الإجابة
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+          "
+        >
+          <button class="btn btn-sm btn-soft" onclick="speakQuickReview(false)">
+            🔊 نطق
+          </button>
+          <button class="btn btn-sm btn-soft" onclick="speakQuickReview(true)">
+            🐢 بطيء
+          </button>
+          <button class="btn btn-sm btn-done" onclick="markQuickReviewDone()">
+            ✅ أتقنتها
+          </button>
         </div>
         <div style="display: flex; justify-content: space-between; gap: 8px">
-          <button class="btn btn-sm btn-soft" onclick="navQuickReview(-1)">◀ السابقة</button>
-          <button class="btn btn-sm" onclick="navQuickReview(1)">التالية ▶</button>
+          <button class="btn btn-sm btn-soft" onclick="navQuickReview(-1)">
+            ◀ السابقة
+          </button>
+          <button class="btn btn-sm" onclick="navQuickReview(1)">
+            التالية ▶
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة المعجم -->
-    <div id="smartDictModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeSmartDictModal();">
+    <div
+      id="smartDictModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeSmartDictModal();"
+    >
       <div class="modal-card" style="max-width: 480px; text-align: right">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
-          <h3 style="margin: 0; color: var(--primary-dark)">🔎 المعجم الناطق الذكي</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeSmartDictModal()">✕</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            🔎 المعجم الناطق الذكي
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeSmartDictModal()">
+            ✕
+          </button>
         </div>
-        <input class="input-box" id="dictSearchInput" placeholder="ابحث بكلمة إنجليزية أو عربية..." oninput="runSmartDictSearch()" />
-        <div id="dictResultsBox" style="max-height: 50vh; overflow-y: auto; margin-top: 8px"></div>
+        <input
+          class="input-box"
+          id="dictSearchInput"
+          placeholder="ابحث بكلمة إنجليزية أو عربية..."
+          oninput="runSmartDictSearch()"
+        />
+        <div
+          id="dictResultsBox"
+          style="max-height: 50vh; overflow-y: auto; margin-top: 8px"
+        ></div>
       </div>
     </div>
 
     <!-- نافذة تقرير ولي الأمر -->
-    <div id="parentReportModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeParentReportModal();">
+    <div
+      id="parentReportModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeParentReportModal();"
+    >
       <div class="modal-card" style="max-width: 460px">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
-          <h3 style="margin: 0; color: var(--primary-dark)">📊 تقرير إنجاز الطالب</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeParentReportModal()">✕</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            📊 تقرير إنجاز الطالب
+          </h3>
+          <button
+            class="btn btn-sm btn-soft"
+            onclick="closeParentReportModal()"
+          >
+            ✕
+          </button>
         </div>
         <div id="parentReportBody"></div>
-        <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: center">
-          <button class="btn btn-sm" onclick="printWorksheet()">🖨️ طباعة</button>
-          <button class="btn btn-sm" style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff" onclick="shareAchievementWhatsApp('report')">📲 واتساب</button>
-          <button class="btn btn-sm btn-soft" onclick="closeParentReportModal()">إغلاق</button>
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+          "
+        >
+          <button class="btn btn-sm" onclick="printWorksheet()">
+            🖨️ طباعة
+          </button>
+          <button
+            class="btn btn-sm"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
+            onclick="shareAchievementWhatsApp('report')"
+          >
+            📲 واتساب
+          </button>
+          <button
+            class="btn btn-sm btn-soft"
+            onclick="closeParentReportModal()"
+          >
+            إغلاق
+          </button>
         </div>
       </div>
     </div>
 
     <!-- نافذة المصحّح الذكي -->
-    <div id="aiTutorModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeAiTutorModal();">
+    <div
+      id="aiTutorModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeAiTutorModal();"
+    >
       <div class="modal-card" style="max-width: 480px; text-align: right">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
-          <h3 style="margin: 0; color: var(--primary-dark)">🤖 المصحّح والمساعد الذكي</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeAiTutorModal()">✕</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            🤖 المصحّح والمساعد الذكي
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeAiTutorModal()">
+            ✕
+          </button>
         </div>
         <p style="font-size: 12.5px; color: var(--muted); margin: 0 0 8px">
-          اكتب جملة إنجليزية أو سؤالاً في القواعد، وسيقوم المساعد بتصحيحها وشرحها لك بالعربية المبسّطة:
+          اكتب جملة إنجليزية أو سؤالاً في القواعد، وسيقوم المساعد بتصحيحها وشرحها
+          لك بالعربية المبسّطة:
         </p>
-        <textarea class="input-box bidi-auto" id="aiTutorInput" rows="3" placeholder="مثال: Yesterday I go to school and play football."></textarea>
-        <button class="btn" style="width: 100%" onclick="askGeminiCorrection()">✨ صحّح لي الآن</button>
+        <textarea
+          class="input-box bidi-auto"
+          id="aiTutorInput"
+          rows="3"
+          placeholder="مثال: Yesterday I go to school and play football."
+        ></textarea>
+        <button class="btn" style="width: 100%" onclick="askGeminiCorrection()">
+          ✨ صحّح لي الآن
+        </button>
         <div id="aiTutorResult" style="margin-top: 10px"></div>
       </div>
     </div>
@@ -703,27 +1398,83 @@
     <div id="unlockModal" class="modal-bg hidden no-print">
       <div class="modal-card">
         <div style="font-size: 36px; margin-bottom: 6px">🔐</div>
-        <h3 style="margin: 0 0 6px; color: var(--primary-dark)">تفعيل الوحدات الكاملة</h3>
-        <p style="font-size: 13px; color: var(--muted); margin: 0 0 12px">الوحدة الأولى مجانية! أدخل كود التفعيل لفتح جميع الوحدات.</p>
-        <input class="input-box ltr" id="codeInput" placeholder="أدخل كود الاشتراك" style="text-align: center; font-weight: 800" />
-        <div id="unlockMsg" style="font-size: 13px; font-weight: 700; margin-bottom: 10px"></div>
-        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap">
-          <button class="btn" onclick="verifyActivationCode()">تفعيل الآن ✅</button>
-          <button class="btn" style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff" onclick="openWhatsAppPayment()">💬 واتساب</button>
-          <button class="btn btn-soft" onclick="closeUnlockModal()">إغلاق</button>
+        <h3 style="margin: 0 0 6px; color: var(--primary-dark)">
+          تفعيل الوحدات الكاملة
+        </h3>
+        <p style="font-size: 13px; color: var(--muted); margin: 0 0 12px">
+          الوحدة الأولى مجانية! أدخل كود التفعيل لفتح جميع الوحدات.
+        </p>
+        <input
+          class="input-box ltr"
+          id="codeInput"
+          placeholder="أدخل كود الاشتراك"
+          style="text-align: center; font-weight: 800"
+        />
+        <div
+          id="unlockMsg"
+          style="font-size: 13px; font-weight: 700; margin-bottom: 10px"
+        ></div>
+        <div
+          style="
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <button class="btn" onclick="verifyActivationCode()">
+            تفعيل الآن ✅
+          </button>
+          <button
+            class="btn"
+            style="
+              background: linear-gradient(135deg, #25d366, #128c7e);
+              color: #fff;
+            "
+            onclick="openWhatsAppPayment()"
+          >
+            💬 واتساب
+          </button>
+          <button class="btn btn-soft" onclick="closeUnlockModal()">
+            إغلاق
+          </button>
         </div>
         <div style="margin-top: 10px; font-size: 11px; color: var(--muted)">
-          للمعلمة فقط: <a href="#" style="color: var(--primary); font-weight: 800" onclick="event.preventDefault(); openCodeGenModal();">توليد أكواد اشتراك</a>
+          للمعلمة فقط:
+          <a
+            href="#"
+            style="color: var(--primary); font-weight: 800"
+            onclick="
+              event.preventDefault();
+              openCodeGenModal();
+            "
+            >توليد أكواد اشتراك</a
+          >
         </div>
       </div>
     </div>
 
     <!-- نافذة توليد الأكواد -->
-    <div id="codeGenModal" class="modal-bg hidden no-print" onclick="if (event.target === this) closeCodeGenModal();">
+    <div
+      id="codeGenModal"
+      class="modal-bg hidden no-print"
+      onclick="if (event.target === this) closeCodeGenModal();"
+    >
       <div class="modal-card" style="max-width: 440px">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
-          <h3 style="margin: 0; color: var(--primary-dark)">🔑 مولّد أكواد الاشتراك</h3>
-          <button class="btn btn-sm btn-soft" onclick="closeCodeGenModal()">✕</button>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 style="margin: 0; color: var(--primary-dark)">
+            🔑 مولّد أكواد الاشتراك
+          </h3>
+          <button class="btn btn-sm btn-soft" onclick="closeCodeGenModal()">
+            ✕
+          </button>
         </div>
         <select id="genScope" class="input-box" style="font-weight: 800">
           <option value="ALL">جميع الصفوف والفصول (ALL)</option>
@@ -734,9 +1485,20 @@
           <option value="g7_s1">الصف السابع – فصل 1</option>
           <option value="g7_s2">الصف السابع – فصل 2</option>
         </select>
-        <input id="genDeviceId" class="input-box ltr" placeholder="معرّف الجهاز" style="text-align: center; font-weight: 800" />
-        <input id="genStudent" class="input-box" placeholder="اسم الطالب (اختياري)" />
-        <button class="btn" style="width: 100%" onclick="generateBoundCode()">⚡ توليد كود خاص</button>
+        <input
+          id="genDeviceId"
+          class="input-box ltr"
+          placeholder="معرّف الجهاز"
+          style="text-align: center; font-weight: 800"
+        />
+        <input
+          id="genStudent"
+          class="input-box"
+          placeholder="اسم الطالب (اختياري)"
+        />
+        <button class="btn" style="width: 100%" onclick="generateBoundCode()">
+          ⚡ توليد كود خاص
+        </button>
         <div id="genResultBox"></div>
       </div>
     </div>
@@ -752,55 +1514,304 @@
       const VISUAL_VOCAB_BANK = {
         unit5: [
           // الجزء الأول
-          { en: "rock climbing", pos: "noun", def: "the sport of climbing rocks", ar: "تسلق الصخور", part: "الجزء 1", sticker: "mountain" },
-          { en: "horse-riding", pos: "noun", def: "the sport of riding a horse", ar: "ركوب الخيل", part: "الجزء 1", sticker: "saddle" },
-          { en: "ice hockey", pos: "noun", def: "a game played on ice with sticks", ar: "هوكي الجليد", part: "الجزء 1", sticker: "hockey" },
-          { en: "motor-racing", pos: "noun", def: "the sport of driving fast cars", ar: "سباق السيارات", part: "الجزء 1", sticker: "car" },
-          { en: "go-karting", pos: "noun", def: "the sport of driving small, low cars", ar: "سباق السيارات الصغيرة", part: "الجزء 1", sticker: "kart" },
-          { en: "surfboarding", pos: "noun", def: "the sport of riding a wave on a board", ar: "ركوب الأمواج على لوح", part: "الجزء 1", sticker: "wave" },
+          {
+            en: "rock climbing",
+            pos: "noun",
+            def: "the sport of climbing rocks",
+            ar: "تسلق الصخور",
+            part: "الجزء 1",
+            sticker: "mountain",
+          },
+          {
+            en: "horse-riding",
+            pos: "noun",
+            def: "the sport of riding a horse",
+            ar: "ركوب الخيل",
+            part: "الجزء 1",
+            sticker: "saddle",
+          },
+          {
+            en: "ice hockey",
+            pos: "noun",
+            def: "a game played on ice with sticks",
+            ar: "هوكي الجليد",
+            part: "الجزء 1",
+            sticker: "hockey",
+          },
+          {
+            en: "motor-racing",
+            pos: "noun",
+            def: "the sport of driving fast cars",
+            ar: "سباق السيارات",
+            part: "الجزء 1",
+            sticker: "car",
+          },
+          {
+            en: "go-karting",
+            pos: "noun",
+            def: "the sport of driving small, low cars",
+            ar: "سباق السيارات الصغيرة",
+            part: "الجزء 1",
+            sticker: "kart",
+          },
+          {
+            en: "surfboarding",
+            pos: "noun",
+            def: "the sport of riding a wave on a board",
+            ar: "ركوب الأمواج على لوح",
+            part: "الجزء 1",
+            sticker: "wave",
+          },
           // الجزء الثاني
-          { en: "water skiing", pos: "noun", def: "the sport of standing and moving on skis on water", ar: "التزلج على الماء", part: "الجزء 2", sticker: "wave" },
-          { en: "kite surfing", pos: "noun", def: "the sport of riding a board on water while holding a special kite", ar: "ركوب الأمواج بالطائرة الورقية", part: "الجزء 2", sticker: "kite" },
-          { en: "diving", pos: "noun", def: "the sport of swimming underwater with special breathing equipment", ar: "الغوص", part: "الجزء 2", sticker: "diving" },
-          { en: "squash", pos: "noun", def: "the sport of hitting a ball against a wall", ar: "الاسكواش", part: "الجزء 2", sticker: "racket" },
-          { en: "jogging", pos: "noun", def: "to run slowly", ar: "الركض ببطء", part: "الجزء 2", sticker: "shoe" },
-          { en: "golf", pos: "noun", def: "the sport of hitting a small ball into holes with a stick", ar: "الجولف", part: "الجزء 2", sticker: "golf" },
+          {
+            en: "water skiing",
+            pos: "noun",
+            def: "the sport of standing and moving on skis on water",
+            ar: "التزلج على الماء",
+            part: "الجزء 2",
+            sticker: "wave",
+          },
+          {
+            en: "kite surfing",
+            pos: "noun",
+            def: "the sport of riding a board on water while holding a special kite",
+            ar: "ركوب الأمواج بالطائرة الورقية",
+            part: "الجزء 2",
+            sticker: "kite",
+          },
+          {
+            en: "diving",
+            pos: "noun",
+            def: "the sport of swimming underwater with special breathing equipment",
+            ar: "الغوص",
+            part: "الجزء 2",
+            sticker: "diving",
+          },
+          {
+            en: "squash",
+            pos: "noun",
+            def: "the sport of hitting a ball against a wall",
+            ar: "الاسكواش",
+            part: "الجزء 2",
+            sticker: "racket",
+          },
+          {
+            en: "jogging",
+            pos: "noun",
+            def: "to run slowly",
+            ar: "الركض ببطء",
+            part: "الجزء 2",
+            sticker: "shoe",
+          },
+          {
+            en: "golf",
+            pos: "noun",
+            def: "the sport of hitting a small ball into holes with a stick",
+            ar: "الجولف",
+            part: "الجزء 2",
+            sticker: "golf",
+          },
           // الجزء الثالث
-          { en: "north", pos: "noun", def: "one of the four directions that goes up", ar: "الشمال", part: "الجزء 3", sticker: "compass" },
-          { en: "south", pos: "noun", def: "one of the four directions that goes down", ar: "الجنوب", part: "الجزء 3", sticker: "compass" },
-          { en: "east", pos: "noun", def: "one of the four directions that goes right", ar: "الشرق", part: "الجزء 3", sticker: "compass" },
-          { en: "west", pos: "noun", def: "one of the four directions that goes left", ar: "الغرب", part: "الجزء 3", sticker: "compass" },
-          { en: "sunrise", pos: "noun", def: "when the sun comes up", ar: "شروق الشمس", part: "الجزء 3", sticker: "sun" },
-          { en: "sunset", pos: "noun", def: "when the sun goes down", ar: "غروب الشمس", part: "الجزء 3", sticker: "sunset" },
-          { en: "wood", pos: "noun", def: "an area with trees", ar: "غابة / منطقة فيها أشجار", part: "الجزء 3", sticker: "trees" },
-          { en: "field", pos: "noun", def: "a flat, empty area of land with grass", ar: "حقل", part: "الجزء 3", sticker: "field" },
-          { en: "valley", pos: "noun", def: "an area of low land between mountains", ar: "وادٍ", part: "الجزء 3", sticker: "mountain" },
-          { en: "scenery", pos: "noun", def: "the natural surroundings", ar: "المناظر الطبيعية", part: "الجزء 3", sticker: "trees" },
-          { en: "tide", pos: "noun", def: "the rise and fall of the sea", ar: "المد والجزر", part: "الجزء 3", sticker: "wave" },
-          { en: "bay", pos: "noun", def: "a part of the coast that creates a curve", ar: "خليج", part: "الجزء 3", sticker: "wave" },
+          {
+            en: "north",
+            pos: "noun",
+            def: "one of the four directions that goes up",
+            ar: "الشمال",
+            part: "الجزء 3",
+            sticker: "compass",
+          },
+          {
+            en: "south",
+            pos: "noun",
+            def: "one of the four directions that goes down",
+            ar: "الجنوب",
+            part: "الجزء 3",
+            sticker: "compass",
+          },
+          {
+            en: "east",
+            pos: "noun",
+            def: "one of the four directions that goes right",
+            ar: "الشرق",
+            part: "الجزء 3",
+            sticker: "compass",
+          },
+          {
+            en: "west",
+            pos: "noun",
+            def: "one of the four directions that goes left",
+            ar: "الغرب",
+            part: "الجزء 3",
+            sticker: "compass",
+          },
+          {
+            en: "sunrise",
+            pos: "noun",
+            def: "when the sun comes up",
+            ar: "شروق الشمس",
+            part: "الجزء 3",
+            sticker: "sun",
+          },
+          {
+            en: "sunset",
+            pos: "noun",
+            def: "when the sun goes down",
+            ar: "غروب الشمس",
+            part: "الجزء 3",
+            sticker: "sunset",
+          },
+          {
+            en: "wood",
+            pos: "noun",
+            def: "an area with trees",
+            ar: "غابة / منطقة فيها أشجار",
+            part: "الجزء 3",
+            sticker: "trees",
+          },
+          {
+            en: "field",
+            pos: "noun",
+            def: "a flat, empty area of land with grass",
+            ar: "حقل",
+            part: "الجزء 3",
+            sticker: "field",
+          },
+          {
+            en: "valley",
+            pos: "noun",
+            def: "an area of low land between mountains",
+            ar: "وادٍ",
+            part: "الجزء 3",
+            sticker: "mountain",
+          },
+          {
+            en: "scenery",
+            pos: "noun",
+            def: "the natural surroundings",
+            ar: "المناظر الطبيعية",
+            part: "الجزء 3",
+            sticker: "trees",
+          },
+          {
+            en: "tide",
+            pos: "noun",
+            def: "the rise and fall of the sea",
+            ar: "المد والجزر",
+            part: "الجزء 3",
+            sticker: "wave",
+          },
+          {
+            en: "bay",
+            pos: "noun",
+            def: "a part of the coast that creates a curve",
+            ar: "خليج",
+            part: "الجزء 3",
+            sticker: "wave",
+          },
         ],
         unit6: [
           // الجزء الأول
-          { en: "on sale", pos: "phr", def: "available to buy", ar: "معروض للبيع / عليه تخفيض", part: "الجزء 1", sticker: "tag" },
-          { en: "queue", pos: "noun", def: "a line of people standing, waiting for something", ar: "طابور / صف انتظار", part: "الجزء 1", sticker: "queue" },
-          { en: "till", pos: "noun", def: "a machine where you can pay", ar: "صندوق الدفع / الكاشير", part: "الجزء 1", sticker: "cashier" },
-          { en: "designer labels", pos: "noun", def: "made by a famous clothes brand", ar: "ماركات مصممين مشهورين", part: "الجزء 1", sticker: "bag" },
-          { en: "get a refund", pos: "verb phrase", def: "to get your money back after returning something you bought", ar: "استرداد المال", part: "الجزء 1", sticker: "money" },
-          { en: "exchange", pos: "verb", def: "to give something and get something in return", ar: "يستبدل / يبادل", part: "الجزء 1", sticker: "swap" },
+          {
+            en: "on sale",
+            pos: "phr",
+            def: "available to buy",
+            ar: "معروض للبيع / عليه تخفيض",
+            part: "الجزء 1",
+            sticker: "tag",
+          },
+          {
+            en: "queue",
+            pos: "noun",
+            def: "a line of people standing, waiting for something",
+            ar: "طابور / صف انتظار",
+            part: "الجزء 1",
+            sticker: "queue",
+          },
+          {
+            en: "till",
+            pos: "noun",
+            def: "a machine where you can pay",
+            ar: "صندوق الدفع / الكاشير",
+            part: "الجزء 1",
+            sticker: "cashier",
+          },
+          {
+            en: "designer labels",
+            pos: "noun",
+            def: "made by a famous clothes brand",
+            ar: "ماركات مصممين مشهورين",
+            part: "الجزء 1",
+            sticker: "bag",
+          },
+          {
+            en: "get a refund",
+            pos: "verb phrase",
+            def: "to get your money back after returning something you bought",
+            ar: "استرداد المال",
+            part: "الجزء 1",
+            sticker: "money",
+          },
+          {
+            en: "exchange",
+            pos: "verb",
+            def: "to give something and get something in return",
+            ar: "يستبدل / يبادل",
+            part: "الجزء 1",
+            sticker: "swap",
+          },
           // الجزء الثاني
-          { en: "shop", pos: "noun", def: "a place where you buy things", ar: "محل / متجر", part: "الجزء 2", sticker: "shop" },
-          { en: "assistant", pos: "noun", def: "a person who helps customers in a shop", ar: "مساعد / بائع يساعد الزبائن", part: "الجزء 2", sticker: "badge" },
-          { en: "credit card", pos: "noun", def: "a small plastic card used to pay", ar: "بطاقة ائتمان", part: "الجزء 2", sticker: "card" },
-          { en: "customer", pos: "noun", def: "a person who buys things from a shop", ar: "زبون", part: "الجزء 2", sticker: "cart" },
-          { en: "second-hand", pos: "adj", def: "already used by someone else before", ar: "مستعمل / من يد ثانية", part: "الجزء 2", sticker: "recycle" },
-        ]
+          {
+            en: "shop",
+            pos: "noun",
+            def: "a place where you buy things",
+            ar: "محل / متجر",
+            part: "الجزء 2",
+            sticker: "shop",
+          },
+          {
+            en: "assistant",
+            pos: "noun",
+            def: "a person who helps customers in a shop",
+            ar: "مساعد / بائع يساعد الزبائن",
+            part: "الجزء 2",
+            sticker: "badge",
+          },
+          {
+            en: "credit card",
+            pos: "noun",
+            def: "a small plastic card used to pay",
+            ar: "بطاقة ائتمان",
+            part: "الجزء 2",
+            sticker: "card",
+          },
+          {
+            en: "customer",
+            pos: "noun",
+            def: "a person who buys things from a shop",
+            ar: "زبون",
+            part: "الجزء 2",
+            sticker: "cart",
+          },
+          {
+            en: "second-hand",
+            pos: "adj",
+            def: "already used by someone else before",
+            ar: "مستعمل / من يد ثانية",
+            part: "الجزء 2",
+            sticker: "recycle",
+          },
+        ],
       };
 
       // ملصقات SVG احترافية بألوان باستيل وبدون أي ملامح لذوات الأرواح
       function getFacelessVisualSVG(wordOrType, idx = 0) {
         const palettes = [
-          ["#eff6ff", "#3b82f6"], ["#f0fdf4", "#22c55e"], ["#faf5ff", "#a855f7"],
-          ["#fdf2f8", "#ec4899"], ["#fffbeb", "#f59e0b"], ["#ecfeff", "#06b6d4"]
+          ["#eff6ff", "#3b82f6"],
+          ["#f0fdf4", "#22c55e"],
+          ["#faf5ff", "#a855f7"],
+          ["#fdf2f8", "#ec4899"],
+          ["#fffbeb", "#f59e0b"],
+          ["#ecfeff", "#06b6d4"],
         ];
         const [bg, fg] = palettes[Math.abs(idx) % palettes.length];
         const k = String(wordOrType || "").toLowerCase();
@@ -826,7 +1837,11 @@
         if (/hockey|racket|squash|golf|shoe|jog/.test(k)) {
           return `<svg viewBox="0 0 64 64" width="54" height="54"><rect width="64" height="64" rx="14" fill="${bg}"/><circle cx="32" cy="28" r="12" fill="none" stroke="${fg}" stroke-width="4"/><line x1="40" y1="36" x2="52" y2="48" stroke="${fg}" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="44" r="5" fill="${fg}" opacity="0.75"/></svg>`;
         }
-        if (/tag|sale|bag|designer|shop|cart|cashier|till|card|money|refund|swap|exchange|recycle/.test(k)) {
+        if (
+          /tag|sale|bag|designer|shop|cart|cashier|till|card|money|refund|swap|exchange|recycle/.test(
+            k,
+          )
+        ) {
           return `<svg viewBox="0 0 64 64" width="54" height="54"><rect width="64" height="64" rx="14" fill="${bg}"/><path d="M18 24 H46 L43 48 H21 Z" fill="#fff" stroke="${fg}" stroke-width="3" stroke-linejoin="round"/><path d="M24 24 C24 16 40 16 40 24" fill="none" stroke="${fg}" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="4" fill="${fg}"/></svg>`;
         }
         const ch = (String(wordOrType || "A").trim()[0] || "A").toUpperCase();
@@ -872,10 +1887,18 @@
       // 2. دوال مساعدة أساسية وإدارة الحالة
       // ================================================================
       function safeHtml(str) {
-        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
       function esc(s) {
-        return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, " ");
+        return String(s || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/'/g, "\\'")
+          .replace(/\n/g, " ");
       }
       function escapeRegex(s) {
         return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -886,40 +1909,107 @@
       }
 
       const BOOKS_META = [
-        { key: "g5_s1", label: "📘 الخامس – فصل 1", title: "الصف الخامس – فصل 1" },
-        { key: "g5_s2", label: "📙 الخامس – فصل 2", title: "الصف الخامس – فصل 2" },
-        { key: "g6_s1", label: "📗 السادس – فصل 1", title: "الصف السادس – فصل 1" },
-        { key: "g6_s2", label: "📕 السادس – فصل 2", title: "الصف السادس – فصل 2" },
-        { key: "g7_s1", label: "💜 السابع – فصل 1", title: "الصف السابع – فصل 1" },
-        { key: "g7_s2", label: "💙 السابع – فصل 2", title: "الصف السابع – فصل 2" },
+        {
+          key: "g5_s1",
+          label: "📘 الخامس – فصل 1",
+          title: "الصف الخامس – فصل 1",
+        },
+        {
+          key: "g5_s2",
+          label: "📙 الخامس – فصل 2",
+          title: "الصف الخامس – فصل 2",
+        },
+        {
+          key: "g6_s1",
+          label: "📗 السادس – فصل 1",
+          title: "الصف السادس – فصل 1",
+        },
+        {
+          key: "g6_s2",
+          label: "📕 السادس – فصل 2",
+          title: "الصف السادس – فصل 2",
+        },
+        {
+          key: "g7_s1",
+          label: "💜 السابع – فصل 1",
+          title: "الصف السابع – فصل 1",
+        },
+        {
+          key: "g7_s2",
+          label: "💙 السابع – فصل 2",
+          title: "الصف السابع – فصل 2",
+        },
       ];
-      const PAGE_OFFSETS = { g5_s1: 2, g5_s2: 2, g6_s1: 2, g6_s2: 2, g7_s1: 2, g7_s2: 2 };
+      const PAGE_OFFSETS = {
+        g5_s1: 2,
+        g5_s2: 2,
+        g6_s1: 2,
+        g6_s2: 2,
+        g7_s1: 2,
+        g7_s2: 2,
+      };
       const PROFILES_KEY = "eng_student_profiles_v1";
       const ACTIVE_KEY = "eng_active_student_v1";
       const SETTINGS_KEY = "eng_app_settings_v1";
       const UNLOCK_STORAGE_KEY = "eng_unlocked_books_v1";
-      const AI_WORKER_URL = "https://sparkling-silence-1134.hamltalmsk2019.workers.dev";
+      const AI_WORKER_URL =
+        "https://sparkling-silence-1134.hamltalmsk2019.workers.dev";
       const WHATSAPP_NUMBER = "962791980131";
       const SECRET_SALT = "AISHA_HARIRI_2026_SECURE";
       const TEACHER_PIN = "aas265463";
 
       let appSettings = (() => {
-        try { return Object.assign({ normalRate: 0.88, slowRate: 0.48, dailyGoal: 50 }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); }
-        catch (e) { return { normalRate: 0.88, slowRate: 0.48, dailyGoal: 50 }; }
+        try {
+          return Object.assign(
+            { normalRate: 0.88, slowRate: 0.48, dailyGoal: 50 },
+            JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"),
+          );
+        } catch (e) {
+          return { normalRate: 0.88, slowRate: 0.48, dailyGoal: 50 };
+        }
       })();
-      function saveSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
-      function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || "{}"); } catch (e) { return {}; } }
-      function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
+      function saveSettings(s) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+      }
+      function loadProfiles() {
+        try {
+          return JSON.parse(localStorage.getItem(PROFILES_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveProfiles(p) {
+        localStorage.setItem(PROFILES_KEY, JSON.stringify(p));
+      }
 
       let loginCharChoice = "girl";
       let viewHistory = [];
       let state = {
-        student: null, char: "girl", score: 0, streak: 0, bestStreak: 0,
-        dailyStats: { date: getTodayKey(), pts: 0 }, completed: [], hardWords: [],
-        doneTasks: [], mistakes: [], lastStudy: null, hideBookImg: false,
-        bookKey: null, selectedBook: "g5_s1", unit: null, currentPillar: "student",
-        activeView: "loginView", activeStage: "lesson", activePage: 0,
-        activeGameGroup: 1, gIdx: 0, flashFlip: false, quizPool: [], quizAnswered: {}, quizCount: 10
+        student: null,
+        char: "girl",
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        dailyStats: { date: getTodayKey(), pts: 0 },
+        completed: [],
+        hardWords: [],
+        doneTasks: [],
+        mistakes: [],
+        lastStudy: null,
+        hideBookImg: false,
+        bookKey: null,
+        selectedBook: "g5_s1",
+        unit: null,
+        currentPillar: "student",
+        activeView: "loginView",
+        activeStage: "lesson",
+        activePage: 0,
+        activeGameGroup: 1,
+        gIdx: 0,
+        flashFlip: false,
+        quizPool: [],
+        quizAnswered: {},
+        quizCount: 10,
       };
 
       // ================================================================
@@ -928,14 +2018,31 @@
       function initDraggableMascot() {
         const el = document.getElementById("floatingMascot");
         if (!el) return;
-        const saved = (() => { try { return JSON.parse(localStorage.getItem("mascot_pos_v11") || "null"); } catch(e){ return null; } })();
-        if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
-          el.style.left = Math.max(4, Math.min(window.innerWidth - 88, saved.left)) + "px";
-          el.style.top = Math.max(60, Math.min(window.innerHeight - 114, saved.top)) + "px";
+        const saved = (() => {
+          try {
+            return JSON.parse(localStorage.getItem("mascot_pos_v11") || "null");
+          } catch (e) {
+            return null;
+          }
+        })();
+        if (
+          saved &&
+          typeof saved.left === "number" &&
+          typeof saved.top === "number"
+        ) {
+          el.style.left =
+            Math.max(4, Math.min(window.innerWidth - 88, saved.left)) + "px";
+          el.style.top =
+            Math.max(60, Math.min(window.innerHeight - 114, saved.top)) + "px";
           el.style.bottom = "auto";
         }
 
-        let isDragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
+        let isDragging = false,
+          moved = false,
+          startX = 0,
+          startY = 0,
+          origX = 0,
+          origY = 0;
 
         function onStart(e) {
           const pt = e.touches ? e.touches[0] : e;
@@ -955,7 +2062,10 @@
           const dy = pt.clientY - startY;
           if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
           const nx = Math.max(4, Math.min(window.innerWidth - 86, origX + dx));
-          const ny = Math.max(60, Math.min(window.innerHeight - 112, origY + dy));
+          const ny = Math.max(
+            60,
+            Math.min(window.innerHeight - 112, origY + dy),
+          );
           el.style.left = nx + "px";
           el.style.top = ny + "px";
           if (e.cancelable) e.preventDefault();
@@ -965,7 +2075,10 @@
           isDragging = false;
           if (moved) {
             const rect = el.getBoundingClientRect();
-            localStorage.setItem("mascot_pos_v11", JSON.stringify({ left: rect.left, top: rect.top }));
+            localStorage.setItem(
+              "mascot_pos_v11",
+              JSON.stringify({ left: rect.left, top: rect.top }),
+            );
           } else {
             openMascotChallenge();
           }
@@ -993,15 +2106,20 @@
         if (!vocab.length) {
           body.innerHTML = `أهلاً يا <b>${safeHtml(state.student || "بطل")}</b>! افتح أي وحدة لأطرح عليك أسئلة ذكية منها 🌟`;
           bubble.classList.remove("hidden");
-          speak(`Hello ${state.student || "friend"}! Open a unit and let's practice together!`);
+          speak(
+            `Hello ${state.student || "friend"}! Open a unit and let's practice together!`,
+          );
           return;
         }
         const v = vocab[Math.floor(Math.random() * vocab.length)];
-        const wrong = vocab.filter(x => x.en !== v.en).sort(() => Math.random() - 0.5).slice(0, 2);
+        const wrong = vocab
+          .filter((x) => x.en !== v.en)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 2);
         const opts = [v, ...wrong].sort(() => Math.random() - 0.5);
         body.innerHTML = `
           <div style="font-weight:800;margin-bottom:6px;">ما معنى كلمة <span class="en-text" style="color:var(--primary)">${v.en}</span>؟</div>
-          ${opts.map(o => `<button class="opt-btn" style="padding:7px 10px;font-size:12.5px" onclick="answerMascotQ(this, ${o.en === v.en}, '${esc(v.en)}')">${o.ar}</button>`).join("")}
+          ${opts.map((o) => `<button class="opt-btn" style="padding:7px 10px;font-size:12.5px" onclick="answerMascotQ(this, ${o.en === v.en}, '${esc(v.en)}')">${o.ar}</button>`).join("")}
         `;
         bubble.classList.remove("hidden");
         speak(v.en);
@@ -1023,58 +2141,84 @@
       // ================================================================
       let audioCtx = null;
       function getCtx() {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx)
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
         return audioCtx;
       }
       function playChime(type) {
         try {
-          const ctx = getCtx(), notes = type === "win" ? [523.25, 659.25, 783.99] : [260, 220];
+          const ctx = getCtx(),
+            notes = type === "win" ? [523.25, 659.25, 783.99] : [260, 220];
           notes.forEach((f, i) => {
-            const osc = ctx.createOscillator(), g = ctx.createGain();
+            const osc = ctx.createOscillator(),
+              g = ctx.createGain();
             osc.type = type === "win" ? "triangle" : "sine";
             osc.frequency.value = f;
             g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.22);
-            osc.connect(g); g.connect(ctx.destination);
-            osc.start(ctx.currentTime + i * 0.08); osc.stop(ctx.currentTime + i * 0.08 + 0.24);
+            g.gain.exponentialRampToValueAtTime(
+              0.001,
+              ctx.currentTime + i * 0.08 + 0.22,
+            );
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.08);
+            osc.stop(ctx.currentTime + i * 0.08 + 0.24);
           });
         } catch (e) {}
       }
       function showToast(msg) {
         const t = document.createElement("div");
-        t.className = "toast"; t.innerText = msg;
+        t.className = "toast";
+        t.innerText = msg;
         document.body.appendChild(t);
         setTimeout(() => t.remove(), 1900);
       }
       function speak(text, customRate = null, highlightEl = null) {
         if (!text) return;
-        const rate = customRate !== null ? customRate : appSettings.normalRate || 0.88;
+        const rate =
+          customRate !== null ? customRate : appSettings.normalRate || 0.88;
         const pitch = state.char === "boy" ? 0.82 : 1.15;
-        document.querySelectorAll(".speaking-now").forEach(x => x.classList.remove("speaking-now"));
+        document
+          .querySelectorAll(".speaking-now")
+          .forEach((x) => x.classList.remove("speaking-now"));
         if (highlightEl) highlightEl.classList.add("speaking-now");
 
-        if (window.AndroidTTS && typeof window.AndroidTTS.speakWithOptions === "function") {
+        if (
+          window.AndroidTTS &&
+          typeof window.AndroidTTS.speakWithOptions === "function"
+        ) {
           window.AndroidTTS.speakWithOptions(text, rate, pitch);
-        } else if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        } else if (
+          window.AndroidTTS &&
+          typeof window.AndroidTTS.speak === "function"
+        ) {
           window.AndroidTTS.speak(text);
         } else if ("speechSynthesis" in window) {
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = "en-GB"; u.rate = rate; u.pitch = pitch;
-          u.onend = () => { if (highlightEl) highlightEl.classList.remove("speaking-now"); };
+          u.lang = "en-GB";
+          u.rate = rate;
+          u.pitch = pitch;
+          u.onend = () => {
+            if (highlightEl) highlightEl.classList.remove("speaking-now");
+          };
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(u);
         }
       }
-      function speakSlow(text, highlightEl = null) { speak(text, appSettings.slowRate || 0.48, highlightEl); }
+      function speakSlow(text, highlightEl = null) {
+        speak(text, appSettings.slowRate || 0.48, highlightEl);
+      }
 
       function celebrate(pts = 10, sayTxt = null) {
         playChime("win");
         state.streak++;
-        if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
+        if (state.streak > (state.bestStreak || 0))
+          state.bestStreak = state.streak;
         state.score += pts;
         const tk = getTodayKey();
-        if (!state.dailyStats || state.dailyStats.date !== tk) state.dailyStats = { date: tk, pts: 0 };
+        if (!state.dailyStats || state.dailyStats.date !== tk)
+          state.dailyStats = { date: tk, pts: 0 };
         state.dailyStats.pts += pts;
         persistCurrentProfile();
         updateScoreUI();
@@ -1095,14 +2239,37 @@
       function showOnlyView(viewId, pushHist = true) {
         closeTooltip();
         closeMascotBubble();
-        if (pushHist && state.activeView && state.activeView !== viewId && state.activeView !== "loginView") {
+        if (
+          pushHist &&
+          state.activeView &&
+          state.activeView !== viewId &&
+          state.activeView !== "loginView"
+        ) {
           viewHistory.push(state.activeView);
         }
         state.activeView = viewId;
-        ["loginView","homeView","pillarsView","unitsView","unitView","leaderboardView","wordBankView","mistakesView","settingsView"]
-          .forEach(id => document.getElementById(id).classList.toggle("hidden", id !== viewId));
-        document.getElementById("globalBackBtn").classList.toggle("hidden", viewId === "loginView" || viewId === "homeView");
-        document.getElementById("floatingMascot").classList.toggle("hidden", viewId === "loginView");
+        [
+          "loginView",
+          "homeView",
+          "pillarsView",
+          "unitsView",
+          "unitView",
+          "leaderboardView",
+          "wordBankView",
+          "mistakesView",
+          "settingsView",
+        ].forEach((id) =>
+          document.getElementById(id).classList.toggle("hidden", id !== viewId),
+        );
+        document
+          .getElementById("globalBackBtn")
+          .classList.toggle(
+            "hidden",
+            viewId === "loginView" || viewId === "homeView",
+          );
+        document
+          .getElementById("floatingMascot")
+          .classList.toggle("hidden", viewId === "loginView");
       }
       function goBackStep() {
         if (viewHistory.length > 0) {
@@ -1120,15 +2287,26 @@
 
       function pickLoginChar(type) {
         loginCharChoice = type;
-        document.getElementById("loginGirl").classList.toggle("selected", type === "girl");
-        document.getElementById("loginBoy").classList.toggle("selected", type === "boy");
+        document
+          .getElementById("loginGirl")
+          .classList.toggle("selected", type === "girl");
+        document
+          .getElementById("loginBoy")
+          .classList.toggle("selected", type === "boy");
         document.body.className = type === "boy" ? "theme-boy" : "";
       }
       function renderSavedStudents() {
-        const profiles = loadProfiles(), names = Object.keys(profiles), wrap = document.getElementById("savedStudentsWrap");
+        const profiles = loadProfiles(),
+          names = Object.keys(profiles),
+          wrap = document.getElementById("savedStudentsWrap");
         wrap.innerHTML = names.length
           ? `<div style="font-size:13px;color:var(--muted);margin-bottom:6px">التبديل السريع:</div>` +
-            names.map(n => `<span class="student-chip" onclick="quickLogin('${esc(n)}')">👤 ${safeHtml(n)} (${profiles[n].score || 0} ⭐)</span>`).join("")
+            names
+              .map(
+                (n) =>
+                  `<span class="student-chip" onclick="quickLogin('${esc(n)}')">👤 ${safeHtml(n)} (${profiles[n].score || 0} ⭐)</span>`,
+              )
+              .join("")
           : "";
       }
       function quickLogin(name) {
@@ -1138,15 +2316,25 @@
         loginStudent();
       }
       function loginStudent() {
-        const raw = (document.getElementById("studentNameInput").value || "").trim();
+        const raw = (
+          document.getElementById("studentNameInput").value || ""
+        ).trim();
         if (!raw) return showToast("يرجى كتابة اسم الطالب أولاً ✍️");
         const profiles = loadProfiles();
         if (!profiles[raw]) {
           profiles[raw] = {
-            score: 0, char: loginCharChoice,
-            selectedBook: document.getElementById("loginBookSelect").value || "g5_s1",
-            streak: 0, bestStreak: 0, dailyStats: { date: getTodayKey(), pts: 0 },
-            completed: [], hardWords: [], doneTasks: [], mistakes: [], lastStudy: null
+            score: 0,
+            char: loginCharChoice,
+            selectedBook:
+              document.getElementById("loginBookSelect").value || "g5_s1",
+            streak: 0,
+            bestStreak: 0,
+            dailyStats: { date: getTodayKey(), pts: 0 },
+            completed: [],
+            hardWords: [],
+            doneTasks: [],
+            mistakes: [],
+            lastStudy: null,
           };
         }
         saveProfiles(profiles);
@@ -1160,16 +2348,30 @@
         state.score = profile.score || 0;
         state.streak = profile.streak || 0;
         state.bestStreak = profile.bestStreak || 0;
-        state.dailyStats = profile.dailyStats || { date: getTodayKey(), pts: 0 };
-        state.completed = Array.isArray(profile.completed) ? profile.completed : [];
-        state.hardWords = Array.isArray(profile.hardWords) ? profile.hardWords : [];
-        state.doneTasks = Array.isArray(profile.doneTasks) ? profile.doneTasks : [];
-        state.mistakes = Array.isArray(profile.mistakes) ? profile.mistakes : [];
+        state.dailyStats = profile.dailyStats || {
+          date: getTodayKey(),
+          pts: 0,
+        };
+        state.completed = Array.isArray(profile.completed)
+          ? profile.completed
+          : [];
+        state.hardWords = Array.isArray(profile.hardWords)
+          ? profile.hardWords
+          : [];
+        state.doneTasks = Array.isArray(profile.doneTasks)
+          ? profile.doneTasks
+          : [];
+        state.mistakes = Array.isArray(profile.mistakes)
+          ? profile.mistakes
+          : [];
         state.lastStudy = profile.lastStudy || null;
         document.body.className = state.char === "boy" ? "theme-boy" : "";
-        document.getElementById("floatingMascot").innerHTML = state.char === "boy" ? BOY_SVG : GIRL_SVG;
+        document.getElementById("floatingMascot").innerHTML =
+          state.char === "boy" ? BOY_SVG : GIRL_SVG;
         document.getElementById("studentBadge").innerText = "👤 " + name;
-        ["studentBadge", "settingsBtn", "homeBtn", "floatingMascot"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+        ["studentBadge", "settingsBtn", "homeBtn", "floatingMascot"].forEach(
+          (id) => document.getElementById(id).classList.remove("hidden"),
+        );
         updateScoreUI();
         showOnlyView("homeView", false);
       }
@@ -1177,38 +2379,63 @@
         if (!state.student) return;
         const profiles = loadProfiles();
         profiles[state.student] = {
-          score: state.score, char: state.char, selectedBook: state.selectedBook,
-          streak: state.streak, bestStreak: state.bestStreak, dailyStats: state.dailyStats,
-          completed: state.completed, hardWords: state.hardWords, doneTasks: state.doneTasks,
-          mistakes: state.mistakes, lastStudy: state.lastStudy
+          score: state.score,
+          char: state.char,
+          selectedBook: state.selectedBook,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          dailyStats: state.dailyStats,
+          completed: state.completed,
+          hardWords: state.hardWords,
+          doneTasks: state.doneTasks,
+          mistakes: state.mistakes,
+          lastStudy: state.lastStudy,
         };
         saveProfiles(profiles);
       }
       function logoutStudent() {
         localStorage.removeItem(ACTIVE_KEY);
         state.student = null;
-        ["studentBadge", "settingsBtn", "homeBtn", "floatingMascot", "globalBackBtn"].forEach(id => document.getElementById(id).classList.add("hidden"));
+        [
+          "studentBadge",
+          "settingsBtn",
+          "homeBtn",
+          "floatingMascot",
+          "globalBackBtn",
+        ].forEach((id) => document.getElementById(id).classList.add("hidden"));
         showOnlyView("loginView", false);
         renderSavedStudents();
       }
       function updateScoreUI() {
         document.getElementById("scoreBadge").innerText = "⭐ " + state.score;
         document.getElementById("streakBadge").innerText = "🔥 " + state.streak;
-        if (document.getElementById("bankCount")) document.getElementById("bankCount").innerText = state.hardWords.length;
-        if (document.getElementById("mistakeCount")) document.getElementById("mistakeCount").innerText = state.mistakes.length;
+        if (document.getElementById("bankCount"))
+          document.getElementById("bankCount").innerText =
+            state.hardWords.length;
+        if (document.getElementById("mistakeCount"))
+          document.getElementById("mistakeCount").innerText =
+            state.mistakes.length;
         if (document.getElementById("welcomeStudent") && state.student) {
-          document.getElementById("welcomeStudent").innerText = `مرحباً يا ${state.student} 👋`;
-          document.getElementById("progressSummary").innerText = `الوحدات المكتملة: ${state.completed.length} • الأسئلة المنجزة: ${state.doneTasks.length}`;
+          document.getElementById("welcomeStudent").innerText =
+            `مرحباً يا ${state.student} 👋`;
+          document.getElementById("progressSummary").innerText =
+            `الوحدات المكتملة: ${state.completed.length} • الأسئلة المنجزة: ${state.doneTasks.length}`;
         }
         renderHomeBooksAndAlerts();
       }
       function renderHomeBooksAndAlerts() {
         const grid = document.getElementById("booksGridHome");
         if (grid) {
-          const b = BOOKS_META.find(x => x.key === (state.selectedBook || "g5_s1")) || BOOKS_META[0];
+          const b =
+            BOOKS_META.find((x) => x.key === (state.selectedBook || "g5_s1")) ||
+            BOOKS_META[0];
           const units = window.CURRICULUM[b.key] || [];
-          const doneCount = units.filter(u => state.completed.includes(u.id)).length;
-          const pct = units.length ? Math.round((doneCount / units.length) * 100) : 0;
+          const doneCount = units.filter((u) =>
+            state.completed.includes(u.id),
+          ).length;
+          const pct = units.length
+            ? Math.round((doneCount / units.length) * 100)
+            : 0;
           grid.innerHTML = `
             <div class="book-focus-card">
               <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:4px">منهجك الدراسي الحالي</div>
@@ -1229,26 +2456,45 @@
       const _loadedScripts = new Set();
       function loadScriptOnce(src) {
         if (_loadedScripts.has(src)) return Promise.resolve();
-        return new Promise(resolve => {
+        return new Promise((resolve) => {
           const s = document.createElement("script");
-          s.src = src; s.async = true;
-          s.onload = () => { _loadedScripts.add(src); resolve(); };
+          s.src = src;
+          s.async = true;
+          s.onload = () => {
+            _loadedScripts.add(src);
+            resolve();
+          };
           s.onerror = () => resolve();
           document.body.appendChild(s);
         });
       }
       async function ensureBookLoaded(bookKey) {
-        await Promise.all([loadScriptOnce(`${bookKey}.js`), loadScriptOnce(`wb_${bookKey}.js`), loadScriptOnce(`wb_solutions_${bookKey}.js`)]);
+        await Promise.all([
+          loadScriptOnce(`${bookKey}.js`),
+          loadScriptOnce(`wb_${bookKey}.js`),
+          loadScriptOnce(`wb_solutions_${bookKey}.js`),
+        ]);
       }
-      function getUnlockedBooks() { try { return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"); } catch(e){ return []; } }
-      function isBookUnlocked(k) { const l = getUnlockedBooks(); return l.includes("ALL") || l.includes(k); }
+      function getUnlockedBooks() {
+        try {
+          return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+      function isBookUnlocked(k) {
+        const l = getUnlockedBooks();
+        return l.includes("ALL") || l.includes(k);
+      }
 
       async function openBook(key, title) {
         await ensureBookLoaded(key);
         state.bookKey = key;
         const unlocked = isBookUnlocked(key);
         document.getElementById("pillarsBookTitle").innerText = title;
-        document.getElementById("pillarsBookStatus").innerText = unlocked ? "🔓 مفعّل بالكامل" : "🎁 الوحدة 1 مجانية";
+        document.getElementById("pillarsBookStatus").innerText = unlocked
+          ? "🔓 مفعّل بالكامل"
+          : "🎁 الوحدة 1 مجانية";
         document.getElementById("bookTitle").innerText = title;
         showOnlyView("pillarsView");
       }
@@ -1259,30 +2505,45 @@
         const unlocked = isBookUnlocked(key);
         state.currentPillar = pillar;
         if (pillar === "student" || pillar === "games") {
-          document.getElementById("bookStatusBadge").innerText = pillar === "games" ? "🎮 مركز الألعاب (4)" : (unlocked ? "🔓 مفعّل" : "🎁 الوحدة 1 مجانية");
+          document.getElementById("bookStatusBadge").innerText =
+            pillar === "games"
+              ? "🎮 مركز الألعاب (4)"
+              : unlocked
+                ? "🔓 مفعّل"
+                : "🎁 الوحدة 1 مجانية";
           document.getElementById("unitsList").innerHTML = units.length
-            ? units.map((u, i) => {
-                const locked = !unlocked && i > 0;
-                const done = state.completed.includes(u.id) ? ' <span style="color:var(--ok)">✅</span>' : "";
-                return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i}, '${pillar === "games" ? "games" : "lesson"}')`}"><span>${locked ? "🔒" : (pillar === "games" ? "🎮" : "📖")} ${u.title}</span><span>${locked ? "🔒 تفعيل" : done}</span></button>`;
-              }).join("")
+            ? units
+                .map((u, i) => {
+                  const locked = !unlocked && i > 0;
+                  const done = state.completed.includes(u.id)
+                    ? ' <span style="color:var(--ok)">✅</span>'
+                    : "";
+                  return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between" onclick="${locked ? `openUnlockModal('${key}')` : `openUnit(${i}, '${pillar === "games" ? "games" : "lesson"}')`}"><span>${locked ? "🔒" : pillar === "games" ? "🎮" : "📖"} ${u.title}</span><span>${locked ? "🔒 تفعيل" : done}</span></button>`;
+                })
+                .join("")
             : `<div style="text-align:center;color:var(--muted);padding:16px">يرجى التأكد من وجود ملف <b>${key}.js</b> في نفس المجلد.</div>`;
           showOnlyView("unitsView");
         } else if (pillar === "workbook") {
           const wbKey = "wb_" + key;
           const wbData = window.ACTIVITY_BOOKS[wbKey];
-          document.getElementById("bookStatusBadge").innerText = "📘 كتاب التمارين";
-          document.getElementById("unitsList").innerHTML = (wbData && wbData.units && wbData.units.length)
-            ? wbData.units.map((u, i) => {
-                const locked = !unlocked && i > 0;
-                return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between" onclick="${locked ? `openUnlockModal('${key}')` : `openActivityUnit('${wbKey}', ${i})`}"><span>${locked ? "🔒" : "📘"} ${u.title}</span><span>${locked ? "🔒 تفعيل" : (u.pages ? u.pages.length + " ص" : "")}</span></button>`;
-              }).join("")
-            : `<div style="text-align:center;padding:16px;color:var(--muted)">جاري ربط صفحات كتاب التمارين لهذا الفصل.</div>`;
+          document.getElementById("bookStatusBadge").innerText =
+            "📘 كتاب التمارين";
+          document.getElementById("unitsList").innerHTML =
+            wbData && wbData.units && wbData.units.length
+              ? wbData.units
+                  .map((u, i) => {
+                    const locked = !unlocked && i > 0;
+                    return `<button class="btn btn-soft" style="width:100%;text-align:right;margin-bottom:8px;justify-content:space-between" onclick="${locked ? `openUnlockModal('${key}')` : `openActivityUnit('${wbKey}', ${i})`}"><span>${locked ? "🔒" : "📘"} ${u.title}</span><span>${locked ? "🔒 تفعيل" : u.pages ? u.pages.length + " ص" : ""}</span></button>`;
+                  })
+                  .join("")
+              : `<div style="text-align:center;padding:16px;color:var(--muted)">جاري ربط صفحات كتاب التمارين لهذا الفصل.</div>`;
           showOnlyView("unitsView");
         }
       }
 
-      function backToUnits() { openPillar(state.currentPillar || "student"); }
+      function backToUnits() {
+        openPillar(state.currentPillar || "student");
+      }
       function openUnit(idx, startStage = "lesson") {
         const u = window.CURRICULUM[state.bookKey][idx];
         state.unit = u;
@@ -1298,7 +2559,11 @@
       function showStage(stage) {
         closeTooltip();
         state.activeStage = stage;
-        document.querySelectorAll(".tab-v11").forEach(t => t.classList.toggle("active", t.dataset.stage === stage));
+        document
+          .querySelectorAll(".tab-v11")
+          .forEach((t) =>
+            t.classList.toggle("active", t.dataset.stage === stage),
+          );
         const box = document.getElementById("stageContent");
         if (stage === "lesson") renderLessonStage(box);
         else if (stage === "vocab") renderVocabAndGrammarStage(box);
@@ -1311,15 +2576,32 @@
       // ================================================================
       function getBookPages(u) {
         if (Array.isArray(u.pages) && u.pages.length) return u.pages;
-        return [{ num: "1", title: u.title, explanation: "شرح وتدريبات الوحدة.", content: (u.reading || []).map(r => r.en).join("\n"), qa: [] }];
+        return [
+          {
+            num: "1",
+            title: u.title,
+            explanation: "شرح وتدريبات الوحدة.",
+            content: (u.reading || []).map((r) => r.en).join("\n"),
+            qa: [],
+          },
+        ];
       }
 
       function splitCleanParagraphs(text) {
-        const normalized = String(text || "").replace(/\r\n/g, "\n").replace(/\s*\|\|\s*/g, "\n");
-        const lines = normalized.split("\n").map(l => l.trim()).filter(Boolean);
+        const normalized = String(text || "")
+          .replace(/\r\n/g, "\n")
+          .replace(/\s*\|\|\s*/g, "\n");
+        const lines = normalized
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
         const out = [];
         for (const l of lines) {
-          if (out.length && !/[.!?:]$/.test(out[out.length - 1]) && !/^\d+[\.\)]/.test(l)) {
+          if (
+            out.length &&
+            !/[.!?:]$/.test(out[out.length - 1]) &&
+            !/^\d+[\.\)]/.test(l)
+          ) {
             out[out.length - 1] += " " + l;
           } else {
             out.push(l);
@@ -1329,19 +2611,34 @@
       }
 
       function renderLessonStage(box) {
-        const u = state.unit, pages = getBookPages(u);
+        const u = state.unit,
+          pages = getBookPages(u);
         if (state.activePage >= pages.length) state.activePage = 0;
         const p = pages[state.activePage];
         const baseOffset = PAGE_OFFSETS[state.bookKey] || 2;
         const rawNum = parseInt(p.num, 10) || 1;
         const firstNum = parseInt(pages[0].num, 10) || 1;
         const imgNum = rawNum + (firstNum < 4 ? 4 - firstNum : 0) + baseOffset;
-        const autoImg = p.img || (state.bookKey ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg` : "");
+        const autoImg =
+          p.img ||
+          (state.bookKey
+            ? `pages_${state.bookKey.replace("_", "")}/p${imgNum}.jpg`
+            : "");
 
-        const pills = `<div class="lesson-pills">` + pages.map((pg, i) => `<button class="lesson-pill ${i === state.activePage ? "active" : ""}" onclick="state.activePage=${i};renderLessonStage(document.getElementById('stageContent'));">ص ${pg.num}</button>`).join("") + `</div>`;
+        const pills =
+          `<div class="lesson-pills">` +
+          pages
+            .map(
+              (pg, i) =>
+                `<button class="lesson-pill ${i === state.activePage ? "active" : ""}" onclick="state.activePage=${i};renderLessonStage(document.getElementById('stageContent'));">ص ${pg.num}</button>`,
+            )
+            .join("") +
+          `</div>`;
         const paras = splitCleanParagraphs(p.content || "");
 
-        const parasHtml = paras.map((para, pi) => `
+        const parasHtml = paras
+          .map(
+            (para, pi) => `
           <div class="reading-para-box" id="rpara_${pi}">
             <div style="font-size:11px;font-weight:800;color:var(--primary);margin-bottom:4px">فقرة ${pi + 1} من ${paras.length}</div>
             <div class="en-text" style="line-height:1.85;font-size:14.5px;color:#1e293b">${safeHtml(para)}</div>
@@ -1351,9 +2648,13 @@
               <button class="btn btn-sm btn-soft" onclick="translateParaSmart('ptr_${pi}', this, '${esc(para)}')">🌐 ترجمة</button>
             </div>
             <div id="ptr_${pi}" class="hidden" style="background:#fdf2f8;color:#4c1d95;padding:9px 11px;border-radius:10px;margin-top:8px;font-size:13px;border-right:3px solid #ec4899"></div>
-          </div>`).join("");
+          </div>`,
+          )
+          .join("");
 
-        const qaHtml = (p.qa || []).map((item, qi) => `
+        const qaHtml = (p.qa || [])
+          .map(
+            (item, qi) => `
           <div class="qa-item">
             <div class="bidi-auto" style="font-weight:800;font-size:13.5px">❓ ${safeHtml(item.q)}</div>
             <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
@@ -1361,7 +2662,9 @@
               <button class="btn btn-sm btn-soft" onclick="speak('${esc(item.a)}')">🔊</button>
             </div>
             <div id="pqa_${qi}" class="wb-ans hidden bidi-auto">✅ ${safeHtml(item.a)}</div>
-          </div>`).join("");
+          </div>`,
+          )
+          .join("");
 
         box.innerHTML = `
           ${pills}
@@ -1386,24 +2689,43 @@
       async function translateParaSmart(id, btn, text) {
         const el = document.getElementById(id);
         if (!el) return;
-        if (!el.classList.contains("hidden")) { el.classList.add("hidden"); btn.innerText = "🌐 ترجمة"; return; }
-        el.classList.remove("hidden"); btn.innerText = "إخفاء الترجمة";
+        if (!el.classList.contains("hidden")) {
+          el.classList.add("hidden");
+          btn.innerText = "🌐 ترجمة";
+          return;
+        }
+        el.classList.remove("hidden");
+        btn.innerText = "إخفاء الترجمة";
         if (el.dataset.done) return;
         el.innerText = "جاري الترجمة الدقيقة...";
         try {
           const r = await fetch(AI_WORKER_URL, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: `ترجم النص التالي ترجمة مدرسية دقيقة ومناسبة لمنهاج الأردن بدون مقدمات:\n${text}`, unitName: state.unit ? state.unit.title : "" })
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text: `ترجم النص التالي ترجمة مدرسية دقيقة ومناسبة لمنهاج الأردن بدون مقدمات:\n${text}`,
+              unitName: state.unit ? state.unit.title : "",
+            }),
           });
           const d = await r.json();
-          if (r.ok && d && d.reply) { el.innerText = d.reply; el.dataset.done = "1"; return; }
+          if (r.ok && d && d.reply) {
+            el.innerText = d.reply;
+            el.dataset.done = "1";
+            return;
+          }
         } catch (e) {}
         try {
-          const r2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`);
+          const r2 = await fetch(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`,
+          );
           const d2 = await r2.json();
-          el.innerText = (d2 && d2.responseData && d2.responseData.translatedText) || "تعذّرت الترجمة حالياً.";
+          el.innerText =
+            (d2 && d2.responseData && d2.responseData.translatedText) ||
+            "تعذّرت الترجمة حالياً.";
           el.dataset.done = "1";
-        } catch (e) { el.innerText = "تحققي من اتصال الإنترنت."; }
+        } catch (e) {
+          el.innerText = "تحققي من اتصال الإنترنت.";
+        }
       }
 
       // ================================================================
@@ -1414,9 +2736,15 @@
         const idLow = String((u && u.id) || "").toLowerCase();
         if (titleLow.includes("unit 5") || idLow.includes("u5")) {
           if (Array.isArray(u.vocab) && u.vocab.length >= 6) {
-            return u.vocab.map(v => {
-              const found = VISUAL_VOCAB_BANK.unit5.find(x => x.en.toLowerCase() === String(v.en || "").toLowerCase());
-              return Object.assign({ pos: "word", def: v.ex || "", sticker: v.en }, v, found || {});
+            return u.vocab.map((v) => {
+              const found = VISUAL_VOCAB_BANK.unit5.find(
+                (x) => x.en.toLowerCase() === String(v.en || "").toLowerCase(),
+              );
+              return Object.assign(
+                { pos: "word", def: v.ex || "", sticker: v.en },
+                v,
+                found || {},
+              );
             });
           }
           return VISUAL_VOCAB_BANK.unit5;
@@ -1424,18 +2752,29 @@
         if (titleLow.includes("unit 6") || idLow.includes("u6")) {
           return VISUAL_VOCAB_BANK.unit6;
         }
-        return (u && Array.isArray(u.vocab) ? u.vocab : []).map(v => ({
-          en: v.en, pos: v.pos || "word", def: v.def || v.ex || "", ar: v.ar, sticker: v.en
+        return (u && Array.isArray(u.vocab) ? u.vocab : []).map((v) => ({
+          en: v.en,
+          pos: v.pos || "word",
+          def: v.def || v.ex || "",
+          ar: v.ar,
+          sticker: v.en,
         }));
       }
 
       function renderVocabAndGrammarStage(box) {
         const u = state.unit;
         const vList = getUnitVisualVocab(u);
-        const g = (u && u.grammar) || { title: "قواعد الوحدة", intro: "شرح مبسّط لقاعدة الوحدة.", rules: [] };
+        const g = (u && u.grammar) || {
+          title: "قواعد الوحدة",
+          intro: "شرح مبسّط لقاعدة الوحدة.",
+          rules: [],
+        };
 
         const cardsHtml = vList.length
-          ? `<div class="vcard-grid">` + vList.map((v, i) => `
+          ? `<div class="vcard-grid">` +
+            vList
+              .map(
+                (v, i) => `
               <div class="vcard c${i % 6}">
                 <div class="vcard-num">${i + 1}</div>
                 <div class="vcard-top">
@@ -1453,10 +2792,15 @@
                   <button class="btn btn-sm btn-soft" onclick="speakSlow('${esc(v.en)}')">🐢</button>
                   <button class="btn btn-sm btn-star" onclick="toggleHardWord('${esc(v.en)}','${esc(v.ar)}','${esc(v.def || "")}')">${isHardWord(v.en) ? "⭐" : "☆"}</button>
                 </div>
-              </div>`).join("") + `</div>`
+              </div>`,
+              )
+              .join("") +
+            `</div>`
           : `<div class="hint-box">لا توجد مفردات مسجّلة لهذه الوحدة بعد.</div>`;
 
-        const rulesHtml = (g.rules || []).map(rl => `
+        const rulesHtml = (g.rules || [])
+          .map(
+            (rl) => `
           <div style="background:#ffffff;border:1.5px solid #e9d5ff;border-radius:14px;padding:12px;margin-bottom:8px">
             <div style="font-weight:900;color:var(--primary-dark)">${safeHtml(rl.heading)}</div>
             <div style="font-size:13px;margin:4px 0;line-height:1.6">${safeHtml(rl.desc)}</div>
@@ -1467,7 +2811,9 @@
                 <button class="btn btn-sm btn-icon btn-soft" onclick="speakSlow('${esc(rl.example)}')">🐢</button>
               </div>
             </div>
-          </div>`).join("");
+          </div>`,
+          )
+          .join("");
 
         box.innerHTML = `
           <div class="card">
@@ -1490,7 +2836,7 @@
       function getStrictUnitVocab(unit) {
         if (!unit) return [];
         const vList = getUnitVisualVocab(unit);
-        return vList.filter(v => v && v.en && v.ar);
+        return vList.filter((v) => v && v.en && v.ar);
       }
 
       function renderGamesHub(box) {
@@ -1498,22 +2844,46 @@
         const unitTitle = (state.unit && state.unit.title) || "الوحدة الحالية";
 
         const groups = [
-          { id: 1, ic: "🎴", title: "المفردات والصور", sub: "بطاقات • مطابقة • استماع" },
-          { id: 2, ic: "✍️", title: "الإملاء والحروف", sub: "اكتب • حرف ناقص • ترتيب" },
-          { id: 3, ic: "🧩", title: "بناء الجمل", sub: "معادلة بصرية • ترتيب جملة" },
-          { id: 4, ic: "⚡", title: "تحدي الوحدة", sub: "صح/خطأ • فراغات • قواعد" },
+          {
+            id: 1,
+            ic: "🎴",
+            title: "المفردات والصور",
+            sub: "بطاقات • مطابقة • استماع",
+          },
+          {
+            id: 2,
+            ic: "✍️",
+            title: "الإملاء والحروف",
+            sub: "اكتب • حرف ناقص • ترتيب",
+          },
+          {
+            id: 3,
+            ic: "🧩",
+            title: "بناء الجمل",
+            sub: "معادلة بصرية • ترتيب جملة",
+          },
+          {
+            id: 4,
+            ic: "⚡",
+            title: "تحدي الوحدة",
+            sub: "صح/خطأ • فراغات • قواعد",
+          },
         ];
 
         box.innerHTML = `
           <div class="card">
             <div class="v-unit-lock-note">🔒 جميع الأسئلة محصورة بدقة في مفردات وقواعد: <b>${safeHtml(unitTitle)}</b></div>
             <div class="games-4-grid">
-              ${groups.map(g => `
+              ${groups
+                .map(
+                  (g) => `
                 <button class="game-hub-card ${state.activeGameGroup === g.id ? "active" : ""}" onclick="state.activeGameGroup=${g.id};state.flashFlip=false;renderGamesHub(document.getElementById('stageContent'));">
                   <span class="gh-ic">${g.ic}</span>
                   <span class="gh-title">${g.title}</span>
                   <span class="gh-sub">${g.sub}</span>
-                </button>`).join("")}
+                </button>`,
+                )
+                .join("")}
             </div>
           </div>
           <div id="gameAreaV11"></div>`;
@@ -1527,7 +2897,13 @@
         const v = vocab[vIdx];
 
         if (state.activeGameGroup === 1) {
-          const opts = [...new Set([v, vocab[(vIdx + 1) % vocab.length], vocab[(vIdx + 2) % vocab.length]])].sort(() => Math.random() - 0.5);
+          const opts = [
+            ...new Set([
+              v,
+              vocab[(vIdx + 1) % vocab.length],
+              vocab[(vIdx + 2) % vocab.length],
+            ]),
+          ].sort(() => Math.random() - 0.5);
           area.innerHTML = `<div class="card">
             <div class="v-game-hero" onclick="state.flashFlip=!state.flashFlip;renderGamesHub(document.getElementById('stageContent'));" style="cursor:pointer">
               ${getFacelessVisualSVG(v.sticker || v.en, vIdx)}
@@ -1539,12 +2915,15 @@
               </div>
             </div>
             <div class="v-choice-grid">
-              ${opts.map(o => `<div class="v-visual-card" onclick="checkVisualAns(this,${o.en === v.en},'${esc(v.en)}')"><div style="font-weight:800">${safeHtml(o.ar)}</div></div>`).join("")}
+              ${opts.map((o) => `<div class="v-visual-card" onclick="checkVisualAns(this,${o.en === v.en},'${esc(v.en)}')"><div style="font-weight:800">${safeHtml(o.ar)}</div></div>`).join("")}
             </div>
             <button class="btn btn-sm btn-soft" style="width:100%;margin-top:12px" onclick="state.gIdx++;state.flashFlip=false;renderGamesHub(document.getElementById('stageContent'));">🔄 كلمة أخرى من الوحدة</button>
           </div>`;
         } else if (state.activeGameGroup === 2) {
-          const scrambled = v.en.split("").sort(() => Math.random() - 0.5).join(" - ");
+          const scrambled = v.en
+            .split("")
+            .sort(() => Math.random() - 0.5)
+            .join(" - ");
           area.innerHTML = `<div class="card">
             <div class="v-game-hero">
               ${getFacelessVisualSVG(v.sticker || v.en, vIdx)}
@@ -1564,7 +2943,9 @@
           </div>`;
         } else if (state.activeGameGroup === 3) {
           const builders = (state.unit && state.unit.builder) || [];
-          const b = builders.length ? builders[state.gIdx % builders.length] : null;
+          const b = builders.length
+            ? builders[state.gIdx % builders.length]
+            : null;
           if (!b) {
             area.innerHTML = `<div class="card"><div class="v-game-hero"><div style="font-weight:900;color:var(--primary-dark)">المعادلة البصرية للوحدة</div><div class="v-eq-row"><div class="v-eq-box en-text">${safeHtml(v.en)}</div><span class="v-eq-plus">=</span><div class="v-eq-box">${safeHtml(v.ar)}</div></div><button class="btn btn-sm" onclick="speak('${esc(v.en)}')">🔊 استمع</button></div><button class="btn btn-sm btn-soft" style="width:100%" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'));">🔄 أخرى</button></div>`;
           } else {
@@ -1572,7 +2953,13 @@
             area.innerHTML = `<div class="card">
               <div style="font-weight:900;color:var(--primary-dark);margin-bottom:6px">🧩 رتّب الجملة: ${safeHtml(b.ar)}</div>
               <div class="answer-box" id="gAnsV11"></div>
-              <div style="margin-top:8px">${[...b.words].sort(() => Math.random() - 0.5).map(w => `<span class="word-chip" onclick="gPickV11(this,'${esc(w)}')">${safeHtml(w)}</span>`).join("")}</div>
+              <div style="margin-top:8px">${[...b.words]
+                .sort(() => Math.random() - 0.5)
+                .map(
+                  (w) =>
+                    `<span class="word-chip" onclick="gPickV11(this,'${esc(w)}')">${safeHtml(w)}</span>`,
+                )
+                .join("")}</div>
               <div style="display:flex;gap:8px;margin-top:10px">
                 <button class="btn btn-sm" onclick="gCheckV11('${esc(b.en)}')">تحقق ✅</button>
                 <button class="btn btn-sm btn-soft" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'));">🔄 جملة أخرى</button>
@@ -1599,25 +2986,56 @@
       }
 
       function checkVisualAns(el, ok, w) {
-        if (ok) { el.classList.add("correct"); celebrate(10, w); }
-        else { el.classList.add("wrong"); gentleWrong(); }
+        if (ok) {
+          el.classList.add("correct");
+          celebrate(10, w);
+        } else {
+          el.classList.add("wrong");
+          gentleWrong();
+        }
       }
       function checkSimpleBtn(btn, ok, w) {
-        if (ok) { btn.classList.add("correct"); celebrate(10, w); }
-        else { btn.classList.add("wrong"); gentleWrong(); }
+        if (ok) {
+          btn.classList.add("correct");
+          celebrate(10, w);
+        } else {
+          btn.classList.add("wrong");
+          gentleWrong();
+        }
       }
       function checkSpellV11(ans) {
-        const val = (document.getElementById("spellInV11").value || "").trim().toLowerCase();
+        const val = (document.getElementById("spellInV11").value || "")
+          .trim()
+          .toLowerCase();
         const res = document.getElementById("spellResV11");
-        if (val === ans.trim().toLowerCase()) { res.style.color = "var(--ok)"; res.innerText = "ممتاز! إملاء صحيح 🎉"; celebrate(15, ans); }
-        else { res.style.color = "var(--bad)"; res.innerText = "الإجابة الصحيحة: " + ans; gentleWrong(); }
+        if (val === ans.trim().toLowerCase()) {
+          res.style.color = "var(--ok)";
+          res.innerText = "ممتاز! إملاء صحيح 🎉";
+          celebrate(15, ans);
+        } else {
+          res.style.color = "var(--bad)";
+          res.innerText = "الإجابة الصحيحة: " + ans;
+          gentleWrong();
+        }
       }
-      function gPickV11(el, w) { el.classList.add("used"); window._gArr.push(w); document.getElementById("gAnsV11").innerText = window._gArr.join(" "); speak(w); }
+      function gPickV11(el, w) {
+        el.classList.add("used");
+        window._gArr.push(w);
+        document.getElementById("gAnsV11").innerText = window._gArr.join(" ");
+        speak(w);
+      }
       function gCheckV11(target) {
         const got = (window._gArr || []).join(" ").trim().toLowerCase();
         const res = document.getElementById("gResV11");
-        if (got === target.trim().toLowerCase()) { res.style.color = "var(--ok)"; res.innerText = "رائع! جملة صحيحة 🎉"; celebrate(15, target); }
-        else { res.style.color = "var(--bad)"; res.innerText = "الجملة الصحيحة: " + target; gentleWrong(); }
+        if (got === target.trim().toLowerCase()) {
+          res.style.color = "var(--ok)";
+          res.innerText = "رائع! جملة صحيحة 🎉";
+          celebrate(15, target);
+        } else {
+          res.style.color = "var(--bad)";
+          res.innerText = "الجملة الصحيحة: " + target;
+          gentleWrong();
+        }
       }
 
       // ================================================================
@@ -1626,13 +3044,25 @@
       function renderQuizAndSummaryStage(box) {
         const u = state.unit;
         const vocab = getStrictUnitVocab(u);
-        const qs = vocab.slice(0, 6).map(v => {
-          const wrong = vocab.filter(x => x.en !== v.en).sort(() => Math.random() - 0.5).slice(0, 2);
-          const opts = [v.ar, ...wrong.map(w => w.ar)].sort(() => Math.random() - 0.5);
-          return { q: `ما معنى كلمة (${v.en}) بالعربية؟`, options: opts, correct: opts.indexOf(v.ar), exp: `${v.en} = ${v.ar}`, en: v.en };
+        const qs = vocab.slice(0, 6).map((v) => {
+          const wrong = vocab
+            .filter((x) => x.en !== v.en)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 2);
+          const opts = [v.ar, ...wrong.map((w) => w.ar)].sort(
+            () => Math.random() - 0.5,
+          );
+          return {
+            q: `ما معنى كلمة (${v.en}) بالعربية؟`,
+            options: opts,
+            correct: opts.indexOf(v.ar),
+            exp: `${v.en} = ${v.ar}`,
+            en: v.en,
+          };
         });
         state.quizPool = qs;
-        box.innerHTML = `
+        box.innerHTML =
+          `
           <div class="card no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <div>
               <h3 style="margin:0;color:var(--primary-dark)">📝 اختبار الوحدة وورقة العمل</h3>
@@ -1643,91 +3073,161 @@
               <button class="btn btn-sm btn-star" onclick="openCertificateModal('${esc(u.title)}')">🏆 شهادتي</button>
             </div>
           </div>` +
-          qs.map((q, qi) => `
+          qs
+            .map(
+              (q, qi) => `
             <div class="card">
               <div class="bidi-auto" style="font-weight:800;margin-bottom:8px">${qi + 1}. ${safeHtml(q.q)}</div>
               ${q.options.map((op, oi) => `<button class="opt-btn" onclick="checkSimpleBtn(this,${oi === q.correct},'${esc(q.en)}')">${safeHtml(op)}</button>`).join("")}
-            </div>`).join("");
+            </div>`,
+            )
+            .join("");
       }
 
       // ================================================================
       // 11. بقية الأدوات (دفتر الأخطاء، بنك الكلمات، المعجم، التقرير، التفعيل)
       // ================================================================
-      function isHardWord(en) { return state.hardWords.some(w => w.en.toLowerCase() === String(en).toLowerCase()); }
+      function isHardWord(en) {
+        return state.hardWords.some(
+          (w) => w.en.toLowerCase() === String(en).toLowerCase(),
+        );
+      }
       function toggleHardWord(en, ar, ex) {
-        const idx = state.hardWords.findIndex(w => w.en.toLowerCase() === String(en).toLowerCase());
-        if (idx >= 0) { state.hardWords.splice(idx, 1); showToast("أُزيلت من كلماتي"); }
-        else { state.hardWords.push({ en, ar, ex: ex || "" }); showToast("أُضيفت إلى ⭐ كلماتي"); }
-        persistCurrentProfile(); updateScoreUI();
-        if (state.activeView === "unitView" && state.activeStage === "vocab") renderVocabAndGrammarStage(document.getElementById("stageContent"));
+        const idx = state.hardWords.findIndex(
+          (w) => w.en.toLowerCase() === String(en).toLowerCase(),
+        );
+        if (idx >= 0) {
+          state.hardWords.splice(idx, 1);
+          showToast("أُزيلت من كلماتي");
+        } else {
+          state.hardWords.push({ en, ar, ex: ex || "" });
+          showToast("أُضيفت إلى ⭐ كلماتي");
+        }
+        persistCurrentProfile();
+        updateScoreUI();
+        if (state.activeView === "unitView" && state.activeStage === "vocab")
+          renderVocabAndGrammarStage(document.getElementById("stageContent"));
         if (state.activeView === "wordBankView") openWordBank();
       }
       function openWordBank() {
         showOnlyView("wordBankView");
         const el = document.getElementById("wordBankList");
         el.innerHTML = state.hardWords.length
-          ? state.hardWords.map(w => `<div class="vocab-item"><div><div class="en-text" style="font-weight:800">${safeHtml(w.en)}</div><div>${safeHtml(w.ar)}</div></div><button class="btn btn-icon" onclick="speak('${esc(w.en)}')">🔊</button></div>`).join("")
+          ? state.hardWords
+              .map(
+                (w) =>
+                  `<div class="vocab-item"><div><div class="en-text" style="font-weight:800">${safeHtml(w.en)}</div><div>${safeHtml(w.ar)}</div></div><button class="btn btn-icon" onclick="speak('${esc(w.en)}')">🔊</button></div>`,
+              )
+              .join("")
           : `<div style="text-align:center;color:var(--muted);padding:16px">بنك الكلمات فارغ حالياً.</div>`;
       }
       function openMistakeJournal() {
         showOnlyView("mistakesView");
         const el = document.getElementById("mistakesList");
         el.innerHTML = state.mistakes.length
-          ? state.mistakes.map((m, i) => `<div class="qa-item"><b>${i + 1}. ${safeHtml(m.q)}</b></div>`).join("")
+          ? state.mistakes
+              .map(
+                (m, i) =>
+                  `<div class="qa-item"><b>${i + 1}. ${safeHtml(m.q)}</b></div>`,
+              )
+              .join("")
           : `<div style="text-align:center;color:var(--muted);padding:16px">🎉 لا توجد أخطاء مسجلة!</div>`;
       }
       function openLeaderboard() {
         const profiles = loadProfiles();
-        const list = Object.keys(profiles).map(n => ({ name: n, score: profiles[n].score || 0 })).sort((a, b) => b.score - a.score);
-        document.getElementById("leaderboardList").innerHTML = list.map((s, i) => `<div class="vocab-item"><b>${i + 1}. ${safeHtml(s.name)}</b><span class="badge">⭐ ${s.score}</span></div>`).join("");
+        const list = Object.keys(profiles)
+          .map((n) => ({ name: n, score: profiles[n].score || 0 }))
+          .sort((a, b) => b.score - a.score);
+        document.getElementById("leaderboardList").innerHTML = list
+          .map(
+            (s, i) =>
+              `<div class="vocab-item"><b>${i + 1}. ${safeHtml(s.name)}</b><span class="badge">⭐ ${s.score}</span></div>`,
+          )
+          .join("");
         showOnlyView("leaderboardView");
       }
       function openSettings() {
-        document.getElementById("normalRateRange").value = appSettings.normalRate;
+        document.getElementById("normalRateRange").value =
+          appSettings.normalRate;
         document.getElementById("slowRateRange").value = appSettings.slowRate;
-        document.getElementById("lblNormalRate").innerText = appSettings.normalRate;
+        document.getElementById("lblNormalRate").innerText =
+          appSettings.normalRate;
         document.getElementById("lblSlowRate").innerText = appSettings.slowRate;
-        document.getElementById("dailyGoalInput").value = appSettings.dailyGoal || 50;
-        document.getElementById("settingsBookSelect").value = state.selectedBook || "g5_s1";
+        document.getElementById("dailyGoalInput").value =
+          appSettings.dailyGoal || 50;
+        document.getElementById("settingsBookSelect").value =
+          state.selectedBook || "g5_s1";
         showOnlyView("settingsView");
       }
       function updateAudioSettings() {
-        appSettings.normalRate = parseFloat(document.getElementById("normalRateRange").value);
-        appSettings.slowRate = parseFloat(document.getElementById("slowRateRange").value);
-        document.getElementById("lblNormalRate").innerText = appSettings.normalRate.toFixed(2);
-        document.getElementById("lblSlowRate").innerText = appSettings.slowRate.toFixed(2);
+        appSettings.normalRate = parseFloat(
+          document.getElementById("normalRateRange").value,
+        );
+        appSettings.slowRate = parseFloat(
+          document.getElementById("slowRateRange").value,
+        );
+        document.getElementById("lblNormalRate").innerText =
+          appSettings.normalRate.toFixed(2);
+        document.getElementById("lblSlowRate").innerText =
+          appSettings.slowRate.toFixed(2);
         saveSettings(appSettings);
       }
       function updateDailyGoalSetting() {
         const v = parseInt(document.getElementById("dailyGoalInput").value, 10);
-        if (!isNaN(v) && v >= 10) { appSettings.dailyGoal = v; saveSettings(appSettings); showToast("تم تحديث الهدف اليومي ⭐"); }
+        if (!isNaN(v) && v >= 10) {
+          appSettings.dailyGoal = v;
+          saveSettings(appSettings);
+          showToast("تم تحديث الهدف اليومي ⭐");
+        }
       }
       function switchCharInSettings(type) {
-        state.char = type; persistCurrentProfile();
+        state.char = type;
+        persistCurrentProfile();
         document.body.className = type === "boy" ? "theme-boy" : "";
-        document.getElementById("floatingMascot").innerHTML = type === "boy" ? BOY_SVG : GIRL_SVG;
+        document.getElementById("floatingMascot").innerHTML =
+          type === "boy" ? BOY_SVG : GIRL_SVG;
         showToast(type === "boy" ? "تم اختيار رامي" : "تم اختيار ريم");
       }
       function switchBookInSettings() {
-        state.selectedBook = document.getElementById("settingsBookSelect").value;
-        persistCurrentProfile(); renderHomeBooksAndAlerts(); showToast("تم تحديث الصف الدراسي ✅");
+        state.selectedBook =
+          document.getElementById("settingsBookSelect").value;
+        persistCurrentProfile();
+        renderHomeBooksAndAlerts();
+        showToast("تم تحديث الصف الدراسي ✅");
       }
 
-      function closeTooltip() { document.getElementById("tooltipBar").classList.add("hidden"); }
+      function closeTooltip() {
+        document.getElementById("tooltipBar").classList.add("hidden");
+      }
       let ttWord = { en: "", ar: "", ex: "" };
-      function toggleHardFromTooltip() { if (ttWord.en) toggleHardWord(ttWord.en, ttWord.ar, ttWord.ex); }
-      function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("imgLightbox").classList.remove("hidden"); }
-      function closeLightbox() { document.getElementById("imgLightbox").classList.add("hidden"); }
-      function printWorksheet() { window.print(); }
+      function toggleHardFromTooltip() {
+        if (ttWord.en) toggleHardWord(ttWord.en, ttWord.ar, ttWord.ex);
+      }
+      function openLightbox(src) {
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("imgLightbox").classList.remove("hidden");
+      }
+      function closeLightbox() {
+        document.getElementById("imgLightbox").classList.add("hidden");
+      }
+      function printWorksheet() {
+        window.print();
+      }
 
       function openCertificateModal(unitTitle) {
-        document.getElementById("certStudentName").innerText = state.student || "طالب متميز";
-        document.getElementById("certBodyText").innerHTML = `لإتمامه بنجاح وتفوّق وحدة:<br><b style="color:var(--primary-dark)">${safeHtml(unitTitle || "الوحدة")}</b>`;
-        document.getElementById("certScoreBadge").innerText = `⭐ ${state.score} نجمة`;
-        document.getElementById("certDateBadge").innerText = `📅 ${new Date().toLocaleDateString("ar-JO")}`;
+        document.getElementById("certStudentName").innerText =
+          state.student || "طالب متميز";
+        document.getElementById("certBodyText").innerHTML =
+          `لإتمامه بنجاح وتفوّق وحدة:<br><b style="color:var(--primary-dark)">${safeHtml(unitTitle || "الوحدة")}</b>`;
+        document.getElementById("certScoreBadge").innerText =
+          `⭐ ${state.score} نجمة`;
+        document.getElementById("certDateBadge").innerText =
+          `📅 ${new Date().toLocaleDateString("ar-JO")}`;
         document.getElementById("certModal").classList.remove("hidden");
       }
-      function closeCertModal() { document.getElementById("certModal").classList.add("hidden"); }
+      function closeCertModal() {
+        document.getElementById("certModal").classList.add("hidden");
+      }
 
       let qrState = { source: "mistakes", items: [], idx: 0, flipped: false };
       function openQuickReview(source) {
@@ -1737,68 +3237,147 @@
         document.getElementById("quickReviewModal").classList.remove("hidden");
         renderQuickReviewCard();
       }
-      function closeQuickReview() { document.getElementById("quickReviewModal").classList.add("hidden"); }
-      function renderQuickReviewCard() {
-        const item = qrState.items[qrState.idx]; if (!item) return closeQuickReview();
-        document.getElementById("qrCounter").innerText = `${qrState.idx + 1} / ${qrState.items.length}`;
-        document.getElementById("qrMainText").innerText = qrState.flipped ? (item.ar || "") : (item.en || item.q || "");
+      function closeQuickReview() {
+        document.getElementById("quickReviewModal").classList.add("hidden");
       }
-      function flipQuickReviewCard() { qrState.flipped = !qrState.flipped; renderQuickReviewCard(); }
-      function navQuickReview(d) { qrState.idx = (qrState.idx + d + qrState.items.length) % qrState.items.length; qrState.flipped = false; renderQuickReviewCard(); }
-      function speakQuickReview(slow) { const it = qrState.items[qrState.idx]; if (it) { slow ? speakSlow(it.en || it.q) : speak(it.en || it.q); } }
-      function markQuickReviewDone() { qrState.items.splice(qrState.idx, 1); persistCurrentProfile(); updateScoreUI(); renderQuickReviewCard(); }
+      function renderQuickReviewCard() {
+        const item = qrState.items[qrState.idx];
+        if (!item) return closeQuickReview();
+        document.getElementById("qrCounter").innerText =
+          `${qrState.idx + 1} / ${qrState.items.length}`;
+        document.getElementById("qrMainText").innerText = qrState.flipped
+          ? item.ar || ""
+          : item.en || item.q || "";
+      }
+      function flipQuickReviewCard() {
+        qrState.flipped = !qrState.flipped;
+        renderQuickReviewCard();
+      }
+      function navQuickReview(d) {
+        qrState.idx =
+          (qrState.idx + d + qrState.items.length) % qrState.items.length;
+        qrState.flipped = false;
+        renderQuickReviewCard();
+      }
+      function speakQuickReview(slow) {
+        const it = qrState.items[qrState.idx];
+        if (it) {
+          slow ? speakSlow(it.en || it.q) : speak(it.en || it.q);
+        }
+      }
+      function markQuickReviewDone() {
+        qrState.items.splice(qrState.idx, 1);
+        persistCurrentProfile();
+        updateScoreUI();
+        renderQuickReviewCard();
+      }
 
-      function openSmartDictModal() { document.getElementById("smartDictModal").classList.remove("hidden"); runSmartDictSearch(); }
-      function closeSmartDictModal() { document.getElementById("smartDictModal").classList.add("hidden"); }
+      function openSmartDictModal() {
+        document.getElementById("smartDictModal").classList.remove("hidden");
+        runSmartDictSearch();
+      }
+      function closeSmartDictModal() {
+        document.getElementById("smartDictModal").classList.add("hidden");
+      }
       function runSmartDictSearch() {
-        const q = (document.getElementById("dictSearchInput").value || "").trim().toLowerCase();
+        const q = (document.getElementById("dictSearchInput").value || "")
+          .trim()
+          .toLowerCase();
         const all = VISUAL_VOCAB_BANK.unit5.concat(VISUAL_VOCAB_BANK.unit6);
-        const filtered = q ? all.filter(v => v.en.toLowerCase().includes(q) || v.ar.includes(q)) : all.slice(0, 12);
-        document.getElementById("dictResultsBox").innerHTML = filtered.map(v => `<div class="vocab-item"><div><b class="en-text">${v.en}</b><div style="font-size:12.5px">${v.ar}</div></div><button class="btn btn-icon btn-sm" onclick="speak('${esc(v.en)}')">🔊</button></div>`).join("");
+        const filtered = q
+          ? all.filter(
+              (v) => v.en.toLowerCase().includes(q) || v.ar.includes(q),
+            )
+          : all.slice(0, 12);
+        document.getElementById("dictResultsBox").innerHTML = filtered
+          .map(
+            (v) =>
+              `<div class="vocab-item"><div><b class="en-text">${v.en}</b><div style="font-size:12.5px">${v.ar}</div></div><button class="btn btn-icon btn-sm" onclick="speak('${esc(v.en)}')">🔊</button></div>`,
+          )
+          .join("");
       }
 
       function openParentReportModal() {
-        document.getElementById("parentReportBody").innerHTML = `<div class="wb-card"><b>الطالب/ة:</b> ${safeHtml(state.student || "—")}<br><b>النجوم:</b> ⭐ ${state.score}<br><b>الوحدات المكتملة:</b> ${state.completed.length}</div>`;
+        document.getElementById("parentReportBody").innerHTML =
+          `<div class="wb-card"><b>الطالب/ة:</b> ${safeHtml(state.student || "—")}<br><b>النجوم:</b> ⭐ ${state.score}<br><b>الوحدات المكتملة:</b> ${state.completed.length}</div>`;
         document.getElementById("parentReportModal").classList.remove("hidden");
       }
-      function closeParentReportModal() { document.getElementById("parentReportModal").classList.add("hidden"); }
+      function closeParentReportModal() {
+        document.getElementById("parentReportModal").classList.add("hidden");
+      }
 
-      function openAiTutorModal() { document.getElementById("aiTutorModal").classList.remove("hidden"); }
-      function closeAiTutorModal() { document.getElementById("aiTutorModal").classList.add("hidden"); }
+      function openAiTutorModal() {
+        document.getElementById("aiTutorModal").classList.remove("hidden");
+      }
+      function closeAiTutorModal() {
+        document.getElementById("aiTutorModal").classList.add("hidden");
+      }
       async function askGeminiCorrection() {
-        const txt = (document.getElementById("aiTutorInput").value || "").trim();
+        const txt = (
+          document.getElementById("aiTutorInput").value || ""
+        ).trim();
         const resEl = document.getElementById("aiTutorResult");
         if (!txt) return showToast("اكتب جملتك أولاً ✍️");
         resEl.innerHTML = `<div style="text-align:center;font-weight:800">⏳ جاري التصحيح والشرح...</div>`;
         try {
           const r = await fetch(AI_WORKER_URL, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: txt, unitName: state.unit ? state.unit.title : "المنهاج الأردني" })
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text: txt,
+              unitName: state.unit ? state.unit.title : "المنهاج الأردني",
+            }),
           });
           const d = await r.json();
           resEl.innerHTML = `<div class="wb-ans" style="white-space:pre-line;line-height:1.7">${safeHtml(d.reply || "تعذّر الحصول على رد.")}</div>`;
-        } catch (e) { resEl.innerHTML = `<div class="hint-box">❌ تعذّر الاتصال بالمصحّح الذكي حالياً.</div>`; }
+        } catch (e) {
+          resEl.innerHTML = `<div class="hint-box">❌ تعذّر الاتصال بالمصحّح الذكي حالياً.</div>`;
+        }
       }
 
-      function openUnlockModal() { document.getElementById("unlockModal").classList.remove("hidden"); }
-      function closeUnlockModal() { document.getElementById("unlockModal").classList.add("hidden"); }
+      function openUnlockModal() {
+        document.getElementById("unlockModal").classList.remove("hidden");
+      }
+      function closeUnlockModal() {
+        document.getElementById("unlockModal").classList.add("hidden");
+      }
       function verifyActivationCode() {
-        const code = (document.getElementById("codeInput").value || "").trim().toUpperCase();
+        const code = (document.getElementById("codeInput").value || "")
+          .trim()
+          .toUpperCase();
         const msg = document.getElementById("unlockMsg");
-        const allowed = { "ALL-VIP-2026": "ALL", "G5S1-2026": "g5_s1", "G5S2-2026": "g5_s2", "G6S1-2026": "g6_s1", "G6S2-2026": "g6_s2", "G7S1-2026": "g7_s1", "G7S2-2026": "g7_s2" };
+        const allowed = {
+          "ALL-VIP-2026": "ALL",
+          "G5S1-2026": "g5_s1",
+          "G5S2-2026": "g5_s2",
+          "G6S1-2026": "g6_s1",
+          "G6S2-2026": "g6_s2",
+          "G7S1-2026": "g7_s1",
+          "G7S2-2026": "g7_s2",
+        };
         if (allowed[code]) {
-          const l = getUnlockedBooks(); l.push(allowed[code]); localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(l));
-          msg.style.color = "var(--ok)"; msg.innerText = "✅ تم التفعيل بنجاح!";
+          const l = getUnlockedBooks();
+          l.push(allowed[code]);
+          localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(l));
+          msg.style.color = "var(--ok)";
+          msg.innerText = "✅ تم التفعيل بنجاح!";
           setTimeout(closeUnlockModal, 800);
-        } else { msg.style.color = "var(--bad)"; msg.innerText = "❌ الكود غير صحيح."; }
+        } else {
+          msg.style.color = "var(--bad)";
+          msg.innerText = "❌ الكود غير صحيح.";
+        }
       }
       function openWhatsAppPayment() {
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("مرحباً، أرغب في تفعيل تطبيق منهاج الإنجليزية التفاعلي.")}`, "_blank");
+        window.open(
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("مرحباً، أرغب في تفعيل تطبيق منهاج الإنجليزية التفاعلي.")}`,
+          "_blank",
+        );
       }
       function shareAchievementWhatsApp(type) {
-        const msg = type === "cert"
-          ? `🏆 شهادة إنجاز للطالب/ة ${state.student || "متميز"} في منهاج الإنجليزية التفاعلي! مجموع النجوم: ⭐ ${state.score}`
-          : `📊 تقرير إنجاز: ${state.student || "—"} | النجوم: ⭐ ${state.score} | الوحدات المكتملة: ${state.completed.length}`;
+        const msg =
+          type === "cert"
+            ? `🏆 شهادة إنجاز للطالب/ة ${state.student || "متميز"} في منهاج الإنجليزية التفاعلي! مجموع النجوم: ⭐ ${state.score}`
+            : `📊 تقرير إنجاز: ${state.student || "—"} | النجوم: ⭐ ${state.score} | الوحدات المكتملة: ${state.completed.length}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
       }
       function openCodeGenModal() {
@@ -1806,10 +3385,13 @@
         if (pin !== TEACHER_PIN) return showToast("❌ الرمز غير صحيح");
         document.getElementById("codeGenModal").classList.remove("hidden");
       }
-      function closeCodeGenModal() { document.getElementById("codeGenModal").classList.add("hidden"); }
+      function closeCodeGenModal() {
+        document.getElementById("codeGenModal").classList.add("hidden");
+      }
       function generateBoundCode() {
         const scope = document.getElementById("genScope").value;
-        document.getElementById("genResultBox").innerHTML = `<div class="wb-ans" style="margin-top:8px;text-align:center"><b>${scope}-2026</b></div>`;
+        document.getElementById("genResultBox").innerHTML =
+          `<div class="wb-ans" style="margin-top:8px;text-align:center"><b>${scope}-2026</b></div>`;
       }
 
       // تشغيل التطبيق
@@ -1818,7 +3400,8 @@
       initDraggableMascot();
       const lastActive = localStorage.getItem(ACTIVE_KEY);
       const allProfiles = loadProfiles();
-      if (lastActive && allProfiles[lastActive]) applyStudentProfile(lastActive, allProfiles[lastActive]);
+      if (lastActive && allProfiles[lastActive])
+        applyStudentProfile(lastActive, allProfiles[lastActive]);
       else renderSavedStudents();
     </script>
     <script src="ocr_data.js"></script>
