@@ -11,16 +11,11 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
+  
     <style>
       /* === تحديث الألعاب البصرية الشاملة (ألوان باستيل وردي وبنفسجي + رسومات بدون ملامح وجه) === */
       .v-game-hero {
-        background: linear-gradient(
-          135deg,
-          #fdf2f8 0%,
-          #f3e8ff 50%,
-          #ede9fe 100%
-        );
+        background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #ede9fe 100%);
         border: 2px solid #e9d5ff;
         border-radius: 20px;
         padding: 16px;
@@ -83,10 +78,7 @@
         padding: 12px 8px;
         text-align: center;
         cursor: pointer;
-        transition:
-          transform 0.15s ease,
-          border-color 0.15s ease,
-          box-shadow 0.15s ease;
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         box-shadow: 0 3px 10px rgba(142, 84, 199, 0.06);
       }
       .v-visual-card:hover {
@@ -153,7 +145,7 @@
         border-radius: 999px;
       }
     </style>
-  </head>
+</head>
 
   <body>
     <header class="no-print">
@@ -900,10 +892,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -3413,6 +3402,49 @@
         );
       }
 
+      async function explainStudentPageWithAI(imgSrc, safeKey, pageNum, pageTitle, btn) {
+        const statusEl = document.getElementById("sb_ai_status_" + safeKey);
+        const resultEl = document.getElementById("sb_ai_result_" + safeKey);
+        if (!statusEl || !resultEl) return;
+
+        const cacheKey = "sb_ai_explain_" + safeKey;
+        let cached = null;
+        try { cached = localStorage.getItem(cacheKey); } catch (e) {}
+        if (cached) {
+          statusEl.innerText = "✅ تم تحميل الشرح المحفوظ لهذه الصفحة!";
+          resultEl.innerHTML = `<div class="card" dir="auto" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:8px;padding:14px;border-radius:16px;text-align:right;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#6b21a8;">🤖 شرح وحل صفحة ${pageNum}</strong><button type="button" class="btn btn-sm btn-soft" onclick="try{localStorage.removeItem('${cacheKey}');}catch(e){} explainStudentPageWithAI('${esc(imgSrc)}','${safeKey}','${esc(pageNum)}','${esc(pageTitle)}', this)">🔄 تحديث</button></div><div style="white-space:pre-line;line-height:1.85;font-size:13.5px;">${safeHtml(cached)}</div></div>`;
+          return;
+        }
+
+        if (btn) btn.disabled = true;
+        statusEl.innerText = "🤖 جاري تحضير الشرح والحل المبسط بالذكاء الاصطناعي...";
+        try {
+          const unitTitle = (state.unit && state.unit.title) || "منهاج الإنجليزية";
+          const pages = getBookPages(state.unit);
+          const curPage = pages[state.activePage] || {};
+          const pageText = curPage.content || pageTitle || "";
+          const prompt = `اشرح صفحة ${pageNum} (${pageTitle}) من وحدة ${unitTitle} للطالب بأسلوب مبسط جداً ومنظم بالعربية مع إبقاء الجمل الإنجليزية في أسطر مستقلة لسهولة القراءة. تضمّن: 1) الفكرة الرئيسية للصفحة 2) أهم الكلمات ومعانيها 3) شرح القاعدة أو الجمل 4) حل الأسئلة إن وُجدت.\n\nنص الصفحة:\n${pageText}`;
+          const r = await fetch(AI_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: prompt, unitName: unitTitle }),
+          });
+          const data = await r.json();
+          if (r.ok && data && data.reply) {
+            const reply = String(data.reply).trim();
+            try { localStorage.setItem(cacheKey, reply); } catch (e) {}
+            statusEl.innerText = "✅ تم تجهيز الشرح وحفظه لسرعة الفتح مستقبلاً!";
+            resultEl.innerHTML = `<div class="card" dir="auto" style="background:#faf5ff;border:1.5px solid #d8b4fe;margin-top:8px;padding:14px;border-radius:16px;text-align:right;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#6b21a8;">🤖 شرح وحل صفحة ${pageNum}</strong></div><div style="white-space:pre-line;line-height:1.85;font-size:13.5px;">${safeHtml(reply)}</div></div>`;
+          } else {
+            throw new Error("لم يتم استلام رد صالح");
+          }
+        } catch (err) {
+          statusEl.innerText = "⚠️ تعذّر الاتصال بالذكاء الاصطناعي حالياً، حاول مرة أخرى بعد قليل.";
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
       function renderBookModeStage(box) {
         const u = state.unit,
           pages = getBookPages(u);
@@ -3509,7 +3541,14 @@
           <div style="display:flex;gap:5px;flex-wrap:wrap;">${imgToggleBtn}</div>
         </div>
         ${imgHtml}
-        ${typeof window.renderOcrButton === "function" ? window.renderOcrButton(autoImg, `${u.id}_p${p.num}`) : ""}
+        <div style="margin:10px 0 12px;">
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;background:linear-gradient(135deg,#8e54c7,#6b21a8);color:#fff;font-size:14px;padding:11px;border-radius:14px;box-shadow:0 4px 12px rgba(107,33,168,0.22);"
+            onclick="explainStudentPageWithAI('${esc(autoImg)}', '${u.id}_p${p.num}', '${esc(p.num)}', '${esc(p.title)}', this)">
+            🤖 حل وشرح الصفحة بالذكاء الاصطناعي
+          </button>
+          <div id="sb_ai_status_${u.id}_p${p.num}" style="font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:6px;text-align:center;"></div>
+          <div id="sb_ai_result_${u.id}_p${p.num}"></div>
+        </div>
         <div style="background:var(--primary-soft);padding:10px 12px;border-radius:12px;font-size:13px;color:var(--primary-dark);margin-bottom:8px;">
           <b>🧠 فكرة الصفحة:</b> ${p.explanation}
         </div>
@@ -3610,37 +3649,20 @@
         const pool = generateInfiniteQuestions(u, 15, "all");
         const vocab = u.vocab || [];
         const cardColors = [
-          {
-            bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
-            border: "#0284c7",
-            title: "#0369a1",
-          },
-          {
-            bg: "linear-gradient(135deg, #fef3c7, #fde68a)",
-            border: "#d97706",
-            title: "#b45309",
-          },
-          {
-            bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)",
-            border: "#9333ea",
-            title: "#6b21a8",
-          },
+          { bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)", border: "#0284c7", title: "#0369a1" },
+          { bg: "linear-gradient(135deg, #fef3c7, #fde68a)", border: "#d97706", title: "#b45309" },
+          { bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", border: "#9333ea", title: "#6b21a8" },
         ];
         // Build 3 cards, up to 5 Q&A items per card
         const cards = [];
         for (let c = 0; c < 3; c++) {
-          const items = pool.slice(c * 5, (c + 1) * 5).map((q) => ({
+          const items = pool.slice(c * 5, (c + 1) * 5).map(q => ({
             q: q.q,
-            a:
-              q.options && q.options[q.correct]
-                ? q.options[q.correct]
-                : q.exp || "",
+            a: (q.options && q.options[q.correct]) ? q.options[q.correct] : q.exp || ""
           }));
           if (items.length === 0 && vocab.length > 0) {
             const vSlice = vocab.slice(c * 4, (c + 1) * 4);
-            vSlice.forEach((v) =>
-              items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }),
-            );
+            vSlice.forEach(v => items.push({ q: `ما معنى (${v.en}) بالعربية؟`, a: v.ar }));
           }
           if (items.length > 0) cards.push(items);
         }
@@ -3662,10 +3684,9 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;">
-            ${cards
-              .map((items, ci) => {
-                const col = cardColors[ci % cardColors.length];
-                return `
+            ${cards.map((items, ci) => {
+              const col = cardColors[ci % cardColors.length];
+              return `
               <div class="card" style="background:${col.bg};border:2.5px solid ${col.border};border-radius:20px;padding:16px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
                   <div style="text-align:center;font-weight:900;font-size:15px;color:${col.title};margin-bottom:10px;padding-bottom:6px;border-bottom:2px dashed ${col.border};">
@@ -3682,13 +3703,12 @@
                   <div id="card_ans_${ci}" class="hidden" style="background:rgba(255,255,255,0.88);border-radius:14px;padding:10px 12px;border:1.5px solid ${col.border};">
                     <div style="font-size:11.5px;font-weight:800;color:${col.title};margin-bottom:4px;">✅ الإجابات الصحيحة:</div>
                     <ol style="padding-right:18px;margin:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.7;">
-                      ${items.map((it) => `<li class="bidi-auto">${it.a}</li>`).join("")}
+                      ${items.map(it => `<li class="bidi-auto">${it.a}</li>`).join("")}
                     </ol>
                   </div>
                 </div>
               </div>`;
-              })
-              .join("")}
+            }).join("")}
           </div>`;
       }
 
@@ -3993,13 +4013,7 @@
         { id: 9, ic: "🧩", name: "ترتيب الجملة", cat: "build" },
         { id: 10, ic: "⚡", name: "تحدي الوحدة", cat: "quiz" },
         { id: 11, ic: "🖼️", name: "انظر واختر", cat: "visual", tag: "جديد" },
-        {
-          id: 12,
-          ic: "🧪",
-          name: "المعادلة البصرية",
-          cat: "visual",
-          tag: "جديد",
-        },
+        { id: 12, ic: "🧪", name: "المعادلة البصرية", cat: "visual", tag: "جديد" },
       ];
 
       // رسومات SVG لطيفة بألوان باستيل (بدون ملامح وجه تماماً) للبطاقات البصرية
@@ -4070,10 +4084,9 @@
           { id: "spell", label: "✍️ إملاء" },
           { id: "quiz", label: "⚡ أسئلة" },
         ];
-        const filteredGames =
-          state.gameCat === "all"
-            ? GAME_LIST
-            : GAME_LIST.filter((g) => g.cat === state.gameCat);
+        const filteredGames = state.gameCat === "all"
+          ? GAME_LIST
+          : GAME_LIST.filter((g) => g.cat === state.gameCat);
 
         box.innerHTML = `<div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
@@ -4146,7 +4159,9 @@
           area.innerHTML = `<div class="card"><div class="v-game-hero">${getFacelessVisualSVG(v.en, vIdx)}<div style="color:var(--muted);margin-top:4px;">المعنى: <b>${v.ar}</b></div><div class="en-text" style="font-size:20px;font-weight:800;text-align:center;margin:8px 0;color:var(--primary-dark);">${scr}</div></div><input class="input-box ltr" id="spellIn" placeholder="اكتب الكلمة المرتبة..."><button class="btn btn-sm" onclick="checkSpell('${esc(v.en)}')">تحقق ✅</button><button class="btn btn-sm btn-soft" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">🔄 أخرى</button><div id="spellRes" style="margin-top:8px;font-weight:800;"></div></div>`;
         } else if (state.activeGame === 7) {
           const isRight = Math.random() > 0.5,
-            shownAr = isRight ? v.ar : vocab[(vIdx + 1) % vocab.length].ar;
+            shownAr = isRight
+              ? v.ar
+              : vocab[(vIdx + 1) % vocab.length].ar;
           area.innerHTML = `<div class="card"><div class="v-game-hero">${getFacelessVisualSVG(v.en, vIdx)}<div class="en-text" style="font-size:22px;font-weight:800;text-align:center;color:var(--primary-dark);margin-top:6px;">${v.en}</div><div style="text-align:center;font-size:16px;margin-top:4px;">معناها: <b>${shownAr}</b></div></div><div class="grid-2"><button class="btn" onclick="checkSimple(this,${isRight},'${esc(v.en)}')">صح ✅</button><button class="btn btn-soft" onclick="checkSimple(this,${!isRight},'${esc(v.en)}')">خطأ ❌</button></div><button class="btn btn-sm btn-soft" style="margin-top:10px;" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">🔄 أخرى</button></div>`;
         } else if (state.activeGame === 8) {
           const rawEx = v.ex || v.en,
@@ -4188,11 +4203,8 @@
             v,
             vocab[(vIdx + 1) % vocab.length],
             vocab[(vIdx + 2) % vocab.length],
-          ]
-            .filter(
-              (item, i, arr) => arr.findIndex((x) => x.en === item.en) === i,
-            )
-            .sort(() => Math.random() - 0.5);
+          ].filter((item, i, arr) => arr.findIndex((x) => x.en === item.en) === i)
+           .sort(() => Math.random() - 0.5);
           area.innerHTML = `<div class="card">
             <div class="v-game-hero">
               ${getFacelessVisualSVG(v.en, vIdx)}
@@ -4207,10 +4219,8 @@
           </div>`;
         } else if (state.activeGame === 12) {
           // لعبة "المعادلة البصرية" (Build a Phrase) لتجميع كلمات الوحدة
-          const builders = state.unit.builder || [];
-          const b = builders.length
-            ? builders[state.gIdx % builders.length]
-            : null;
+          const builders = (state.unit.builder || []);
+          const b = builders.length ? builders[state.gIdx % builders.length] : null;
           if (!b) {
             area.innerHTML = `<div class="card" style="text-align:center;"><div style="font-weight:800;color:var(--primary-dark);">المعادلة البصرية لمفردات الوحدة</div><div class="v-eq-row"><div class="v-eq-box filled en-text">${v.en}</div><span class="v-eq-plus">=</span><div class="v-eq-box">${v.ar}</div></div><button class="btn btn-sm btn-soft" onclick="state.gIdx++;renderGamesHub(document.getElementById('stageContent'))">التالي ←</button></div>`;
           } else {
@@ -5059,10 +5069,7 @@
         if (!tabsEl || !contentEl) return;
 
         const allowedKeys = Object.keys(GRAMMAR_INFOGRAPHICS).filter((k) => {
-          return (
-            isBookUnlocked(k) ||
-            k === (state.bookKey || state.selectedBook || "g5_s1")
-          );
+          return isBookUnlocked(k) || k === (state.bookKey || state.selectedBook || "g5_s1");
         });
         if (!allowedKeys.includes(activeGramInfoKey)) {
           activeGramInfoKey = allowedKeys[0] || "g5_s1";
@@ -5234,13 +5241,9 @@
           }
 
           let fixedCached = null;
-          try {
-            fixedCached = localStorage.getItem("ocr_fixed_" + key);
-          } catch (e) {}
+          try { fixedCached = localStorage.getItem("ocr_fixed_" + key); } catch (e) {}
           const text =
-            fixedCached ||
-            (smart && smart.ocr_text) ||
-            findOcrEntry(db, key, imgSrc);
+            fixedCached || (smart && smart.ocr_text) || findOcrEntry(db, key, imgSrc);
 
           if (!text || text.trim().length < 5) {
             statusEl.innerText =
@@ -5306,12 +5309,10 @@
         const statusEl = document.getElementById("ocr_status_" + safeKey);
         const resultEl = document.getElementById("ocr_result_" + safeKey);
         if (!statusEl || !resultEl) return;
-        statusEl.innerText =
-          "🤖 جاري إعادة ترتيب النص وفصل فقاعات الحوار بالذكاء الاصطناعي...";
+        statusEl.innerText = "🤖 جاري إعادة ترتيب النص وفصل فقاعات الحوار بالذكاء الاصطناعي...";
         try {
           const prompt = `النص التالي مستخرج من صفحة كتاب مدرسي (وقد تكون بعض السطور أو فقاعات الحوار مدمجة أفقياً بالخطأ). أعد ترتيبه وفصل كل فقاعة حوار أو فقرة في سطر مستقل، وأصلح الكلمات المقطوعة فقط دون إضافة شرح عربي، وضع || بين كل فقرة وأخرى:\n\n${rawText}`;
-          const unitName =
-            (state.unit && state.unit.title) || "منهاج الإنجليزية";
+          const unitName = (state.unit && state.unit.title) || "منهاج الإنجليزية";
           const r = await fetch(AI_WORKER_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -5331,8 +5332,7 @@
             throw new Error("لم يتم استلام رد صالح");
           }
         } catch (err) {
-          statusEl.innerText =
-            "⚠️ تعذّر التصحيح التلقائي حالياً، حاولي مرة أخرى بعد قليل.";
+          statusEl.innerText = "⚠️ تعذّر التصحيح التلقائي حالياً، حاولي مرة أخرى بعد قليل.";
         }
       }
 
@@ -5530,7 +5530,7 @@
                 <button type="button" class="btn btn-sm ${mode === "paragraph" ? "" : "btn-soft"}" onclick="setOcrSplitMode('paragraph', '${safeKey}')">فقرات</button>
                 <button type="button" class="btn btn-sm ${mode === "sentence" ? "" : "btn-soft"}" onclick="setOcrSplitMode('sentence', '${safeKey}')">جملة بجملة</button>
                 <button type="button" class="btn btn-sm" onclick="translateAllOcr('${safeKey}', ${paragraphs.length})">🌐 ترجمة الكل</button>
-                <button type="button" class="btn btn-sm btn-star" onclick="fixOcrOrderWithAI((window._lastOcrTextMap['${safeKey}']||{}).text || '', '${safeKey}', '${esc(imgKey || "")}')">✨ تصحيح الترتيب</button>
+                <button type="button" class="btn btn-sm btn-star" onclick="fixOcrOrderWithAI((window._lastOcrTextMap['${safeKey}']||{}).text || '', '${safeKey}', '${esc(imgKey || '')}')">✨ تصحيح الترتيب</button>
               </div>
             </div>
             ${parasHtml}
@@ -5631,7 +5631,7 @@
       }
     </script>
 
-    <script src="ocr_data.js"></script>
+                                                    <script src="ocr_data.js"></script>
 
     <!-- نافذة المعجم الناطق الذكي -->
     <div
@@ -5707,10 +5707,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('report')"
           >
             📲 مشاركة التقرير
@@ -5747,10 +5744,7 @@
           </button>
           <button
             class="btn btn-sm"
-            style="
-              background: linear-gradient(135deg, #25d366, #128c7e);
-              color: #fff;
-            "
+            style="background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;"
             onclick="shareAchievementWhatsApp('cert')"
           >
             📲 مشاركة عبر واتساب
@@ -5902,7 +5896,7 @@
       </div>
     </div>
 
-    <script src="wb_integration.js"></script>
+                            <script src="wb_integration.js"></script>
 
     <script>
       (function () {
@@ -5934,10 +5928,10 @@
           document.querySelectorAll("button").forEach((btn) => {
             const txt = (btn.innerText || "").trim();
             if (txt.includes("حل وشرح الصفحة بالذكاء الاصطناعي")) {
-              btn.style.display = isWorkbook ? "" : "none";
+              btn.style.display = "";
             }
             if (txt.includes("قراءة النص الكامل")) {
-              btn.style.display = !isWorkbook ? "" : "none";
+              btn.remove();
             }
             if (txt.includes("فحص النصوص")) {
               btn.remove();
@@ -5949,13 +5943,8 @@
             if (el.children.length === 0) {
               const txt = (el.innerText || "").trim();
               if (txt.includes("لا تتوفر حلول محفوظة")) {
-                const parentCard = el.closest(
-                  ".wb-card, .card, .hint-box, .qa-item",
-                );
-                if (
-                  parentCard &&
-                  (parentCard.innerText || "").trim().length < 220
-                ) {
+                const parentCard = el.closest(".wb-card, .card, .hint-box, .qa-item");
+                if (parentCard && (parentCard.innerText || "").trim().length < 220) {
                   parentCard.remove();
                 } else {
                   el.remove();
@@ -5996,16 +5985,10 @@
 
     <script>
       function shareAchievementWhatsApp(type) {
-        const student =
-          (typeof state !== "undefined" && state.student) || "طالب متميز";
+        const student = (typeof state !== "undefined" && state.student) || "طالب متميز";
         const score = (typeof state !== "undefined" && state.score) || 0;
-        const completed =
-          typeof state !== "undefined" && state.completed
-            ? state.completed.length
-            : 0;
-        const unitTitle =
-          (typeof state !== "undefined" && state.unit && state.unit.title) ||
-          "";
+        const completed = (typeof state !== "undefined" && state.completed ? state.completed.length : 0);
+        const unitTitle = (typeof state !== "undefined" && state.unit && state.unit.title) || "";
         let msg = "";
         if (type === "cert") {
           msg = `🏆 *شهادة إنجاز*
